@@ -1,0 +1,33 @@
+{
+  "name": "dungeons-game",
+  "productName": "Dungeons",
+  "version": "1.0.0",
+  "description": "Данженс: воксельная кооп-игра",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "prep": "node scripts/prep.js",
+    "start": "npm run prep && electron .",
+    "dist:win": "npm run prep && electron-builder --win portable nsis --x64",
+    "dist:linux": "npm run prep && electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "com.phb.dungeons",
+    "productName": "Dungeons",
+    "files": ["electron/**", "www/**", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["portable", "nsis"], "artifactName": "Dungeons-${version}-${arch}-${target}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": { "target": ["AppImage"], "category": "Game" }
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "three": "0.128.0"
+  }
+}

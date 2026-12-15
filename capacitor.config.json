@@ -1,0 +1,7 @@
+{
+  "appId": "com.phb.dungeons",
+  "appName": "Данженс",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
