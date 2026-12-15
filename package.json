@@ -14,11 +14,34 @@
   "build": {
     "appId": "com.phb.dungeons",
     "productName": "Dungeons",
-    "files": ["electron/**", "www/**", "package.json"],
-    "directories": { "output": "dist" },
-    "win": { "target": ["portable", "nsis"], "artifactName": "Dungeons-${version}-${arch}-${target}.${ext}" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
-    "linux": { "target": ["AppImage"], "category": "Game" }
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Dungeons-setup.exe"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "portable": {
+      "artifactName": "Dungeons-portable.exe"
+    }
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",
