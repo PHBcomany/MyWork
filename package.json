@@ -8,8 +8,8 @@
   "scripts": {
     "prep": "node scripts/prep.js",
     "start": "npm run prep && electron .",
-    "dist:win": "npm run prep && electron-builder --win portable nsis --x64",
-    "dist:linux": "npm run prep && electron-builder --linux AppImage"
+    "dist:win": "npm run prep && electron-builder --win portable nsis --x64 --publish never",
+    "dist:linux": "npm run prep && electron-builder --linux AppImage --publish never"
   },
   "build": {
     "appId": "com.phb.dungeons",
