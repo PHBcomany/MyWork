@@ -444,14 +444,14 @@ body:not(.dev) #nav .dev{display:none}body.dev #nav .nodev{display:none}
     <div class="side pn p" style="display:none"><ul id="store"></ul><div id="mailtxt"></div></div>
     <div class="hint p" id="hhint"></div>
     <div id="craft" class="pn p"><h3 id="crt">Мясо на вертеле</h3><div class="cbar"><i class="zg"></i><i class="zp"></i><b id="crk"></b></div><div class="crow"><span id="crs" class="sm">Сыровато</span><button class="btn" id="crb">Снять с огня <kbd>F</kbd></button></div></div>
-    <div class="help pn"><b>WASD</b> — идти · <b>Пробел</b> — прыжок · <b>Shift</b> — рывок · <b>F</b> — действие<br>Костёр и котёл у дома, наковальня у входа. Камень подземелий отправит вас вниз.</div>
+    <div class="help pn"><b>WASD</b> — идти · <b>Пробел</b> — прыжок · <b>Shift</b> — рывок · <b>F</b> — действие<br>Костёр и котёл у дома, наковальня у входа. Камень телепорта перенесёт в город, оттуда путь в подземелья.</div>
   </section>
   <section id="ui-city" class="ui">
     <div class="top pn p"><div class="por" id="cpor"></div><div><h3 id="ccname" style="font-size:22px"></h3><div class="dim sm" id="csub"></div><div class="sm" id="cgold"></div><div class="hbtn"><button class="p" data-inv="eq">Сумка <kbd>I</kbd></button><button class="p" data-inv="tal">Таланты <kbd>T</kbd></button></div></div></div>
     <canvas id="cmap" width="190" height="190"></canvas>
     <div class="side pn p"><h3>Задания</h3><div id="cq" class="sm"></div></div>
     <div class="hint p" id="chint"></div>
-    <div class="help pn"><b>WASD</b> — идти · <b>Пробел</b> — прыжок · <b>F</b> — говорить и торговать<br>Знак «!» над головой: есть задание, «?»: можно сдать. Южные ворота ведут домой.</div>
+    <div class="help pn"><b>WASD</b> — идти · <b>Пробел</b> — прыжок · <b>F</b> — говорить и торговать<br>Знак «!» над головой: есть задание, «?»: можно сдать. Портал у южных ворот ведёт в подземелья и домой.</div>
   </section>
   <section id="ui-dungeon" class="ui">
     <div class="top pn p"><div class="por" id="dpor"></div><div><h3 id="floor" style="font-size:19px"></h3><div class="sm dim" id="fsub"></div><div class="hp"><b id="hpb"></b></div><div class="xp"><b id="xpb"></b></div><div class="cpet" id="cph" hidden><span id="cpn"></span><div class="hp"><b id="cpb"></b></div></div><div class="pas-row" id="pas"></div><div class="hbtn"><button class="p" data-inv="eq">Сумка <kbd>I</kbd></button><button class="p" data-inv="tal">Таланты <kbd>T</kbd><i class="dot"></i></button></div></div></div>
@@ -505,6 +505,11 @@ pick:'M2 6C7 1 17 1 22 6c-4-1.6-7.5-1.8-10-1l2.5 2.5-11 15-2-2L12.8 6.6C9.5 5.5 
 leaf:'M21 2C10 2 3 8 3 16c0 2 .6 4 1.2 5.5l2-1c-.3-1.2-.3-2.4.2-4C11 16 21 13 21 2z',
 pot:'M3 9h18v2c0 6.5-4 11-9 11S3 17.5 3 11zM7 2h2c0 2 2 2 2 5H9c0-2-2-2-2-5zm6 0h2c0 2 2 2 2 5h-2c0-2-2-2-2-5z',
 armor:'M7 2l5 2 5-2 5 4-3 4v13H5V10L2 6z',
+coin:'M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0zM4 9v3c0 1.7 3.6 3 8 3s8-1.3 8-3V9c0 1.7-3.6 3-8 3s-8-1.3-8-3zm0 5v3c0 1.7 3.6 3 8 3s8-1.3 8-3v-3c0 1.7-3.6 3-8 3s-8-1.3-8-3z',
+stall:'M2 3h20l-2 6H4zM4 10h16v11h-3v-7H7v7H4z',
+ring:'M12 1a8 11 0 1 0 .01 0zm0 3.5a4.6 7.5 0 1 1-.01 0z',
+mug:'M4 4h12v4h2.5A3.5 3.5 0 0 1 22 11.5v2A3.5 3.5 0 0 1 18.5 17H16v3H4zm12 6v5h2.5c.8 0 1.5-.7 1.5-1.5v-2c0-.8-.7-1.5-1.5-1.5z',
+tower:'M4 2h3v2h2V2h6v2h2V2h3v6l-2 2v12H6V10L4 8zm6 12v8h4v-8a2 2 0 0 0-4 0z',
 plus:'M12 2.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9zM3.5 21.5c0-5 3.8-8 8.5-8s8.5 3 8.5 8z',
 jump:'M12 1l7 7h-4.5v6h-5V8H5zM4 17h16v2.5H4zM7 21h10v2H7z',
 cube:'M12 1l10 5.5v11L12 23 2 17.5v-11zM12 3.3L5 7.1l7 3.9 7-3.9zM4 8.8v7.6l7 3.9v-7.6zm16 0l-7 3.9v7.6l7-3.9z'};
@@ -1684,7 +1689,7 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
  {p:FD.clone(),r:1.7,get label(){return `Кормушка: ${S.feeder} корма`},act(){const crop=S.store.crop||0,mint=S.store.mint||0,sp=S.store.spore||0;
   modal('Кормушка',`<p>Звери едят сами, когда проголодаются. Один корм наполняет сытость зверя полностью, его хватает примерно на 45 минут. Без еды зверь слабеет, а умирает только через 30 минут голода. Детёныш вырастает за 15 минут.</p><p>В кормушке: <b>${S.feeder}</b> корма. Взрослые сытые звери иногда приносят детёнышей.</p>`,
   [...FEEDK.filter(k=>(S.store[k]||0)>0).map(k=>{const n=S.store[k];return[`${rname(k)} → корм (${n})`,()=>{S.feeder+=n;S.store[k]=0;toast(`+${n} корма`);renderStore();save()}]}),['Закрыть',null,'ghost']])}},
- {p:new V3(0,0,17.2),r:2.6,label:'Врата подземелий',act(){dungeonGate()}},
+ {p:new V3(0,0,17.2),r:2.6,label:'Камень телепорта: в город',act(){go('city','tp')}},
  {p:CF.clone(),r:1.9,get label(){return cook?'Снять с огня':'Костёр: приготовить еду'},act(){if(cook){endCook();return}openCraft('cook',CH);return;
   modal('Костёр',`<p>Мясо крутится на вертеле само. Ваше дело снять его вовремя: в зелёной зоне блюдо выйдет идеальным, а передержанное подгорит.</p><p class="dim">Еда даёт бонус на весь следующий поход.</p>${FOOD.map(r=>`<p class="sm"><b>${r.n}</b>: ${r.d}<br><span class="dim">${needTxt(r.need)}</span></p>`).join('')}`,
    [...FOOD.map(r=>[r.n,has(r.need)?()=>startCook(r):()=>toast('Не хватает: '+needTxt(r.need)),has(r.need)?'':'ghost']),['Отмена',null,'ghost']])}},
@@ -1865,11 +1870,11 @@ function openMail(){if(!S.mail.length){modal('Почта','<p class="dim">Пис
   if(f>=2&&f%10!==0){const tc=L.cells.filter(k=>L.dist[k]>5&&k!==L.far&&!(lava&&lava[k])&&!L.rooms.some(r=>r.ks.includes(k))).sort(()=>Math.random()-.5);for(let i=0;i<Math.min(10,3+f)&&i<tc.length;i++)addTrap(cpos(tc[i]))}
   if(f%10!==0&&Math.random()<.6&&cand.length)addBabe(cpos(cand.shift()));cub=null;if(f%10!==0&&(f===2||Math.random()<.4)&&cand.length)addCub(cpos(cand.shift()),Math.random()<.5?'wolf':'bear');
   for(const it of inter)if(it.o&&it.p)it.o.position.y+=GH(it.p.x,it.p.z);for(const e of foes)for(const o of obst){const v=e.pos.clone().sub(new V3(o[0],0,o[1])).setY(0),L2=v.length();if(L2<o[2]+.4){v.normalize();if(L2<.01)v.set(1,0,0);e.pos.set(o[0],0,o[1]).addScaledVector(v,o[2]+.45);e.home.copy(e.pos)}}groundH=GH;
-  $('#floor').textContent=`Этаж ${f} · ${f%10===0?'Логово: '+BOSSES[((f/10|0)-1)%BOSSES.length].n:B.n}`;$('#fsub').textContent=(f%10===0?'Босс этажа':f%5===0?'На этаже есть портал домой':`До портала: ${5-f%5} эт. · до босса: ${10-f%10} эт.`)+(B.tip?' · '+B.tip:'');
+  $('#floor').textContent=`Этаж ${f} · ${f%10===0?'Логово: '+BOSSES[((f/10|0)-1)%BOSSES.length].n:B.n}`;$('#fsub').textContent=(f%10===0?'Босс этажа':f%5===0?'На этаже есть портал в город':`До портала: ${5-f%5} эт. · до босса: ${10-f%10} эт.`)+(B.tip?' · '+B.tip:'');
   renderBag();save()}
  function addPortal(p){const g=new THREE.Group(),t=new THREE.Mesh(new THREE.TorusGeometry(1,.14,4,4),G(0x4ae0d0,2));t.rotation.x=PI/2;t.position.y=.2;g.add(t);const d=at(box(1.3,.04,1.3,G(0x2aa0c0,1)),0,.12,0);d.rotation.y=PI/4;g.add(d);g.position.copy(p);lvl.add(g);g.userData.spin=t;
   const l=tl[5];l.color.setHex(0x4ae0d0);l.position.set(p.x,1.5,p.z);l.intensity=1.8;
-  inter.push({p,r:1.8,label:'Портал домой (добыча сохранится)',act(){portalHome()},o:g})}
+  inter.push({p,r:1.8,label:'Портал в город (добыча сохранится)',act(){portalHome()},o:g})}
  function addNode(t,p){const g=new THREE.Group(),r=RES[t],k=r[2];
   if(k==='mine'){const v=VB().b(-3,0,-3,6,4,6,0x4a4652).b(-2,4,-2,4,2,4,0x56525e).b(2,0,-4,2,3,2,0x4a4652);const ores=VB();for(let i=0;i<9;i++)ores.s(Math.floor(rnd(-3,3)),Math.floor(rnd(1,6)),pick([-4,3,Math.floor(rnd(-3,3))]),0);
    g.add(vprop(v,1/9),vprop(ores,1/9,G(r[1],t==='mithril'||t==='frost'?1.4:.6)))}
@@ -2068,10 +2073,10 @@ function shoot(t,dmg,col,size,speed,kind){const b=projMesh(col,size,kind);b.posi
  function die(){P.dead=true;sfx('die');P.hp=0;P.gather=null;P.hold=false;P.dodge=0;const lost=Object.entries(S.bag).filter(e=>e[1]>0),li=S.inv.filter(i=>i.run);burst(lvl,P.pos.clone().setY(1),0x8a1a1a,20,2,3,.12,1);
   const found=Math.random()<.45&&(lost.length||li.length);if(found){const half={};lost.forEach(([k,v])=>{half[k]=Math.ceil(v/2)});S.mail.push({from:pick(['Бродяга Ойген','Гномка Тиль','Старый рудокоп Брам']),text:`Нашёл вашу сумку у костей на ${F} этаже. Что смог, донёс. Остальное, увы, растащили крысы.`,bag:half,items:li.map(i=>Object.assign({},i,{run:0}))})}
   S.inv=S.inv.filter(i=>!i.run);S.bag={};const pet=P.pet;P.pet=null;save();
-  setTimeout(()=>modal('Вы пали',`<p>Этаж ${F}. Всё, что вы взяли в этом походе, осталось в подземелье:</p><ul class="dim">${lost.map(([k,v])=>`<li>${rname(k)}: ${v}</li>`).join('')}${li.map(i=>`<li>${i.n}</li>`).join('')}${pet?'<li>Детёныш кабана</li>':''}${!lost.length&&!li.length&&!pet?'<li>Ничего ценного</li>':''}</ul><p>Есть шанс, что кто-то найдёт вашу сумку и пришлёт её по почте.</p>`,[['Очнуться дома',()=>go('home')]]),1100)}
+  setTimeout(()=>modal('Вы пали',`<p>Этаж ${F}. Всё, что вы взяли в этом походе, осталось в подземелье:</p><ul class="dim">${lost.map(([k,v])=>`<li>${rname(k)}: ${v}</li>`).join('')}${li.map(i=>`<li>${i.n}</li>`).join('')}${pet?'<li>Детёныш кабана</li>':''}${!lost.length&&!li.length&&!pet?'<li>Ничего ценного</li>':''}</ul><p>Есть шанс, что кто-то найдёт вашу сумку и пришлёт её по почте.</p>`,[['Очнуться в городе',()=>go('city','tp')]]),1100)}
  function descend(){const b0=B;build(F+1);toast(B!==b0?`Этаж ${F}: ${B.n}`:`Этаж ${F}: враги стали сильнее`)}
  function portalHome(){const n=Object.values(S.bag).reduce((a,b)=>a+b,0);for(const k in S.bag)S.store[k]=(S.store[k]||0)+S.bag[k];S.bag={};S.inv.forEach(i=>delete i.run);if(P.pet){S.tamed.push({n:'Детёныш кабана',g:5,food:100,st:0});P.pet=null}
-  toast(`Добыча перенесена на склад: ${n} шт.`);save();go('home')}
+  toast(`Добыча перенесена на склад: ${n} шт.`);save();go('city','tp')}
  function killBoss(){boss.dead=1;sfx('boss');$('#bossbar').style.display='none';zones.forEach(z=>{lvl.remove(z.g);z.rock&&lvl.remove(z.rock)});zones=[];boss.aura.visible=false;boss.cast=null;$('#bcast').classList.remove('on');toast(`${boss.nm} повержен!`);S.bag.gold=(S.bag.gold||0)+100+F*10;qProg('boss',F,1);shake=1;const p=boss.pos.clone();boss.dy=1.2;
   for(let i=0;i<3;i++)later(i*.25,()=>burst(lvl,p.clone().setY(1.5),pick([0xff5a2a,0x4a4652,0xffa040]),20,4,5,.2,1.2));
   later(1.2,()=>{lvl.remove(boss.o);const ch=new THREE.Group();ch.add(vprop(VB().b(-5,0,-3,10,5,7,0x8a5a2e).b(-5,5,-3,10,1,7,0xc9a04a).b(-1,3,4,2,2,1,0xffe070),1/8));ch.position.set(p.x,0,p.z+2.5);sh(ch);lvl.add(ch);burst(lvl,ch.position.clone().setY(1),0xffd040,20,2,4,.1,1);
@@ -2456,12 +2461,12 @@ function mergeStatic(root,dir){root.updateMatrixWorld(true);const groups=new Map
  for(const o of rm)if(o.parent)o.parent.remove(o);return rm.length}
 
 // ===== Столица Арвендел: кварталы, каналы, мосты, королевский замок =====
-(()=>{const sc=new THREE.Scene();sc.background=new THREE.Color(0x9ac4ec);sc.fog=new THREE.Fog(0x9ac4ec,70,190);
+(()=>{const sc=new THREE.Scene();sc.background=new THREE.Color(0x8a8ec4);sc.fog=new THREE.Fog(0x8a8ec4,70,200);
  const cam=new THREE.PerspectiveCamera(45,1,1.5,240);const off=new V3(0,14,11);
- sc.add(new THREE.HemisphereLight(0xcfe0ff,0x5a4a3a,.75));
- const sun=new THREE.DirectionalLight(0xfff0d8,1.05);sun.castShadow=true;sun.shadow.mapSize.set(LOWGFX?1024:2048,LOWGFX?1024:2048);Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,far:100});sc.add(sun);sc.add(sun.target);
+ sc.add(new THREE.HemisphereLight(0xc0c4ff,0x5a4a3a,.7));
+ const sun=new THREE.DirectionalLight(0xffd8a8,1.05);sun.castShadow=true;sun.shadow.mapSize.set(LOWGFX?1024:2048,LOWGFX?1024:2048);Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,far:100});sc.add(sun);sc.add(sun.target);
  const XW=86,ZS=86,ZN=-96;
- const cW=[],cC=[],npcs=[],inter=[],smokes=[],spin=[],MAP={road:[],water:[],plaza:[],bld:[],park:[],poi:[]},bob=[],houses=[],cull=[];let cullT=0;let built=false,T=0;
+ const LBL=[],cW=[],cC=[],npcs=[],inter=[],smokes=[],spin=[],MAP={road:[],water:[],plaza:[],bld:[],park:[],poi:[]},bob=[],houses=[],cull=[];let cullT=0;let built=false,T=0;
  const rect=(x0,x1,z0,z1)=>cW.push([Math.min(x0,x1),Math.max(x0,x1),Math.min(z0,z1),Math.max(z0,z1)]);
  const zoneName=(x,z)=>z<-46&&Math.abs(x)<27?'Королевский замок':z>-14&&Math.abs(x)<34?'Торговый квартал':z>-14&&x<0?'Квартал магов':z>-14?'Старый город':x<0?'Площадь героев и парк':'Кузнечный квартал';
  const CAN=[[-36,-32,-16,74],[32,36,-16,74],[-86,86,-16,-12]],BRG=[[-36,-32,27.5,32.5],[32,36,27.5,32.5],[-3.5,3.5,-16,-12],[-54.5,-49.5,-16,-12],[49.5,54.5,-16,-12]];
@@ -2809,8 +2814,40 @@ function mergeStatic(root,dir){root.updateMatrixWorld(true);const groups=new Map
   if(n.role==='quest'||n.role==='king')inter.push({npc:n,p:n.m.position,r:n.role==='king'?4.6:2.4,get label(){return `Поговорить: ${n.name}`},act(){npcQuest(n)}})}
  for(const d of doors)if(d.id==='guild')inter.push({p:d.p.clone(),r:1.6,label:'Доска заданий гильдии',act(){guildBoard()}});
  inter.push({p:new V3(0,0,85),r:2.6,label:'Южные ворота: домой',act(){go('home')}});
- {const ob=new THREE.Group(),v=VB();v.b(-3,0,-3,6,2,6,0x5a5668).b(-2,2,-2,4,22,4,0x6a6678).b(-1,24,-1,2,3,2,0x7a7688);ob.add(vprop(v,1/8));const gl=VB();for(let y=5;y<22;y+=4)gl.b(-1,y,2,2,1,1,0).s(-2,y+1,2,0).s(1,y+1,2,0);const gm=vmesh(gl,G(0x9a7aff,1.1),1/8);gm.castShadow=false;ob.add(gm);const ring=new THREE.Mesh(new THREE.RingGeometry(1.1,1.3,32),G(0x9a7aff,.8));ring.rotation.x=-PI/2;ring.position.y=.05;ob.add(ring);ob.position.set(5,0,77);sc.add(ob);MAP.poi.push([5,77,'gate','Камень телепорта']);
-  inter.push({p:new V3(5,0,77),r:2.4,label:'Камень телепорта',act(){modal('Камень телепорта','<p>Камень переносит туда, куда вы захотите.</p>',[['Домой',()=>go('home')],['В подземелья',()=>dungeonGate(),'ghost'],['Отмена',null,'ghost']])}})}
+ {const ob=new THREE.Group(),v=VB();v.b(-4,0,-4,8,1,8,0x5a5668).b(-3,1,-3,6,1,6,0x6a6678);for(const sx of[-3,2])v.b(sx,2,-1,1,16,2,0x6a6678).b(sx,18,-1,1,1,2,0x7a7688);v.b(-3,17,-1,6,1,2,0x7a7688);ob.add(vprop(v,1/6));
+  const pane=new THREE.Mesh(new THREE.PlaneGeometry(.66,2.3),new THREE.MeshStandardMaterial({color:0x9a7aff,emissive:0x6a3aff,emissiveIntensity:1.6,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false}));pane.position.set(-.08,1.6,0);ob.add(pane);ob.userData.pane=pane;
+  const ring=new THREE.Mesh(new THREE.RingGeometry(1.4,1.6,32),new THREE.MeshBasicMaterial({color:0x8a5aff}));ring.rotation.x=-PI/2;ring.position.y=.2;ob.add(ring);ob.position.set(5.6,0,77);sc.add(ob);cC.push([5.6,77,.9]);spin.push&&0;MAP.poi.push([5.6,77,'gate','Портал: подземелья и дом']);
+  inter.push({p:new V3(5.6,0,77),r:2.6,label:'Портал: подземелья и дом',act(){modal('Портал','<p>Отсюда открываются все пути: в любое открытое подземелье или домой.</p>',[['В подземелья',()=>dungeonGate()],['Домой',()=>go('home'),'ghost'],['Отмена',null,'ghost']])}})}
+ // ---- рынок: прилавки с полосатыми навесами вокруг фонтана ----
+ {const AW=[[0x2a4aa8,0xf0ece0],[0xb03a3a,0xf0ece0],[0x6a3aa0,0xf0ece0],[0x2a8a6a,0xf0ece0],[0xd08a2a,0xf0ece0]],GD=[0xd83a3a,0xffa030,0xe8d040,0x7ad04a,0x9a4ad0,0x6ab0ff,0xc8a878];
+  for(let i=0;i<8;i++){const a=i/8*PI*2+PI/8,x=Math.sin(a)*8.2,z=30+Math.cos(a)*8.2,g=new THREE.Group(),aw=AW[i%AW.length];
+   g.add(at(box(2.6,.9,1.1,WD),0,.45,.2));for(const sx of[-1.2,1.2])for(const sz of[-.35,.65])g.add(at(box(.14,2.2,.14,WDd),sx,1.1,sz));
+   for(let k=0;k<6;k++){const st=at(box(.45,.1,1.8,Mc(k%2?aw[1]:aw[0])),-1.12+k*.45,2.3,.2);st.rotation.x=-.22;g.add(st)}
+   for(let k=0;k<7;k++)g.add(at(box(.26,.22,.26,Mc(pick(GD))),rnd(-1.05,1.05),1.01,rnd(0,.55)));
+   g.position.set(x,0,z);g.rotation.y=a;sc.add(g);cC.push([x,z,1.35])}}
+ // ---- знамёна на стенах ----
+ {const BM=Mc(0x2a4aa8),banner=(x,z,ry)=>{const g=new THREE.Group();g.add(at(box(1.1,2.4,.08,BM),0,0,0),at(box(1.4,.14,.16,WDd),0,1.25,0));const d=at(box(.42,.42,.1,GOLDm),0,.35,.03);d.rotation.z=PI/4;g.add(d);for(const sx of[-.34,.34])g.add(at(box(.42,.34,.08,BM),sx,-1.36,0));g.position.set(x,3.1,z);g.rotation.y=ry;sc.add(g)};
+  for(let x=-78;x<=78;x+=10){if(Math.abs(x)<11||Math.abs(Math.abs(x)-35)<4)continue;banner(x,ZS+.76,0);banner(x,ZS-.76,PI)}
+  for(let z=78;z>ZN+6;z-=12){if([52,18,-16,-50].some(t=>Math.abs(z-t)<4))continue;for(const sx of[-1,1]){banner(sx*(XW-.76),z,-sx*PI/2);banner(sx*(XW+.76),z,sx*PI/2)}}}
+ // ---- ров вокруг стен, гавань с кораблём, лес снаружи ----
+ for(const m of[[-97,-89,ZN-9,ZS+8.5],[89,97,ZN-9,ZS+8.5],[-97,97,ZN-9,ZN-2],[97,175,-60,110]]){const w=m[1]-m[0],d=m[3]-m[2],wm=new THREE.Mesh(new THREE.PlaneGeometry(w,d),WAT);wm.rotation.x=-PI/2;wm.position.set((m[0]+m[1])/2,.02,(m[2]+m[3])/2);sc.add(wm);MAP.water.push(m)}
+ {const pier=new THREE.Group();pier.add(at(box(18,.3,3,WD),106,.35,40));for(let x=98;x<=114;x+=4)for(const sz of[-1.3,1.3])pier.add(at(box(.3,1.4,.3,WDd),x,0,40+sz));sc.add(pier);
+  const sh=new THREE.Group(),HL=Mc(0x5a3a22),HL2=Mc(0x7a5030),SA=Mc(0xf0ece0);for(let k=0;k<5;k++){const L=16-k*1.6-(k?0:2),wd=4.6-k*.5;sh.add(at(box(L,.6,wd,k%2?HL2:HL),0,-.6+k*.6,0))}sh.add(at(box(15,.2,4.2,HL2),0,2.3,0),at(box(3,1.6,3.8,HL),-6,3.2,0),at(box(2.4,1.2,3.2,HL),6.4,2.9,0));
+  for(const[mx,mh]of[[-3,11],[2.5,13]]){sh.add(at(box(.3,mh,.3,WDd),mx,2.4+mh/2,0));for(const[y,w]of[[mh*.45,5],[mh*.8,4]])sh.add(at(box(.15,mh*.3,w,SA),mx+.25,2.4+y,0));sh.add(at(box(.08,.7,1.4,Mc(0x2a4aa8)),mx,2.6+mh,.7))}
+  sh.position.set(120,.2,46);sh.rotation.y=.12;sc.add(sh);bob.push&&0}
+ {const TR=new THREE.Group();for(let i=0;i<260;i++){const x=rnd(-210,210),z=rnd(-210,210);if(x>-100&&x<100&&z>ZN-12&&z<ZS+12)continue;if(x>95&&x<178&&z>-63&&z<113)continue;const t=new THREE.Mesh(TG[i%4],VMS);t.position.set(x,0,z);t.scale.setScalar(rnd(1.2,2));t.rotation.y=rnd(0,6);TR.add(t)}sc.add(TR)}
+ // ---- вывески над ключевыми местами ----
+ {const rr=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  const mk=(txt,ic,col,x,y,z)=>{const c=document.createElement('canvas');c.width=640;c.height=128;const g=c.getContext&&c.getContext('2d');if(!g)return;g.font='600 52px Rubik,system-ui,sans-serif';const tw=g.measureText(txt).width,W=Math.min(630,tw+140),x0=(640-W)/2;
+   g.fillStyle='rgba(22,16,28,.9)';rr(g,x0+3,16,W-6,96,24);g.fill();g.lineWidth=5;g.strokeStyle='#c9a04a';g.stroke();
+   g.fillStyle=col;g.beginPath();g.arc(x0+60,64,36,0,7);g.fill();g.lineWidth=3;g.strokeStyle='#ffd070';g.stroke();g.save();g.translate(x0+60-22,64-22);g.scale(44/24,44/24);g.fillStyle='#fff8ec';g.fill(new Path2D(IP[ic]),'evenodd');g.restore();
+   g.fillStyle='#f6ead2';g.textBaseline='middle';g.fillText(txt,x0+108,67);
+   const t=new THREE.CanvasTexture(c);t.anisotropy=4;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false,sizeAttenuation:false}));sp.renderOrder=60;sp.scale.set(.2,.04,1);sp.position.set(x,y,z);sc.add(sp);LBL.push(sp)};
+  const D=id=>doors.find(d=>d.id===id);
+  const L=[['tavern','Таверна','mug','#b0602a'],['bank','Банк','coin','#b08a2a'],['auction','Аукцион','rune','#6a4ab0'],['guild','Гильдия и задания','scroll','#4a3a9a'],['healer','Дом исцеления','heart','#3a7a5a'],
+   ['ore','Горное дело','pick','#6a6a7a'],['reag','Травничество','leaf','#3a7a3a'],['butcher','Снятие шкур','hide','#8a4a3a'],['alch','Алхимия','flask','#5a3a8a'],['forge','Кузнечное дело','anvil','#7a5a3a'],['ench','Наложение чар','rune','#4a4aa0'],['armor','Кожевничество','hide','#6a5a4a']];
+  for(const[id,t,ic,c]of L){const d=D(id);if(d)mk(t,ic,c,d.p.x,8.6,d.p.z)}
+  mk('Рынок','stall','#b03a3a',0,7.5,30);mk('Портал','ring','#6a3aff',5.6,5.4,77);mk('Королевский замок','tower','#2a4a9a',0,17,-60)}
  // ---- зубцы, текстуры, склейка ----
  texify(sc);{const mt=M(0x8a8478);const t=htex('stone');if(t)mt.map=t;const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.75,.7,1),mt,merl.length);const q=new THREE.Object3D();merl.forEach((r,i)=>{q.position.set(r[0],r[1],r[2]);q.rotation.set(0,r[3],0);q.scale.set(r[4]/.75*.9,1,1);q.updateMatrix();im.setMatrixAt(i,q.matrix)});im.castShadow=true;sc.add(im)}
  mergeStatic(sc);const NS=new Set(npcs.map(n=>n.m));sc.traverse(o=>{let q=o,npc=false;while(q){if(NS.has(q)){npc=true;break}q=q.parent}if(!npc&&o.isMesh&&o.geometry){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const c=o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);if(o.geometry.boundingSphere.radius<40&&o!==sc)cull.push([o,c.x,c.z,o.geometry.boundingSphere.radius])}});drawMap()}
@@ -2849,11 +2886,11 @@ function mergeStatic(root,dir){root.updateMatrixWorld(true);const groups=new Map
    else m.rotation.y=lerpA(m.rotation.y,n.face0,dt*3);
    if(d<45){animHero(m,dt,mv,false);const gy=cityGH(m.position.x,m.position.z);m.position.y+=(gy-m.position.y)*Math.min(1,dt*12)}}}
  function cityGH(x,z){for(const h of houses){const dx=x-h.o.x,dz=z-h.o.z;if(Math.abs(dx)>14||Math.abs(dz)>14)continue;const c=Math.cos(h.o.rot||0),s2=Math.sin(h.o.rot||0),lx=dx*c-dz*s2,lz=dx*s2+dz*c;if(Math.abs(lx)<=h.W/2+.5&&Math.abs(lz)<=h.D/2+.5)return 1;if(Math.abs(lx)<1.6+(h.o.keep?.5:0)&&lz>h.D/2+.5&&lz<h.D/2+1.05)return .5}return 0}
- views.city={sc,cam,ui:'#ui-city',gh:(x,z)=>cityGH(x,z),walk:1,inter:()=>inter,bigMap,info:()=>({MAP,npcs,cW,cC}),blocked:(x,z)=>blocked(x,z),dbg:(x,z)=>({w:cW.filter(r=>x>r[0]-.3&&x<r[1]+.3&&z>r[2]-.3&&z<r[3]+.3),c:cC.filter(c=>Math.hypot(x-c[0],z-c[1])<c[2]+.3)}),enter(){qInit();if(!built){built=true;build()}
-   setHero(sc);groundH=cityGH;P.pos.set(0,0,81);P.face=PI;P.dead=false;cam.position.copy(P.pos).add(off);
+ views.city={sc,cam,ui:'#ui-city',gh:(x,z)=>cityGH(x,z),walk:1,inter:()=>inter,bigMap,info:()=>({MAP,npcs,cW,cC}),blocked:(x,z)=>blocked(x,z),dbg:(x,z)=>({w:cW.filter(r=>x>r[0]-.3&&x<r[1]+.3&&z>r[2]-.3&&z<r[3]+.3),c:cC.filter(c=>Math.hypot(x-c[0],z-c[1])<c[2]+.3)}),enter(arg){qInit();if(!built){built=true;build()}
+   setHero(sc);groundH=cityGH;if(arg==='tp'){P.pos.set(5,0,73.2);P.face=PI}else{P.pos.set(0,0,81);P.face=PI}P.dead=false;cam.position.copy(P.pos).add(off);
    const ch=DB.chars[DB.cur];$('#ccname').textContent='Столица Арвендел';$('#cmap').onclick=bigMap;hud();renderQ();$('#ms').innerHTML=moveBtns();bindMoveBtns($('#ms'))},
   onInv:()=>hud(),
-  update(dt){T+=dt;const mv=moveP(dt,blocked,mods().spd);P.lock-=dt;placeHero(sc);animHero(P.h,dt,mv,false);dust(sc,dt);follow(cam,off,Math.min(1,dt*5));
+  update(dt){T+=dt;for(const l of LBL){const d=Math.hypot(l.position.x-P.pos.x,l.position.z-P.pos.z);l.visible=d<40&&d>3&&l.position.z<P.pos.z+4}const mv=moveP(dt,blocked,mods().spd);P.lock-=dt;placeHero(sc);animHero(P.h,dt,mv,false);dust(sc,dt);follow(cam,off,Math.min(1,dt*5));
    {const sx=Math.round(P.pos.x*8)/8,sz=Math.round(P.pos.z*8)/8;sun.position.set(sx+16,28,sz+10);sun.target.position.set(sx,0,sz)}
    for(const h of houses){const dx=P.pos.x-h.o.x,dz=P.pos.z-h.o.z;let inn=false;if(Math.abs(dx)<14&&Math.abs(dz)<14){const c=Math.cos(h.o.rot||0),s2=Math.sin(h.o.rot||0),lx=dx*c-dz*s2,lz=dx*s2+dz*c;inn=Math.abs(lx)<h.W/2+.3&&lz>-h.D/2-.3&&lz<h.D/2+1.2}const tg=inn?.14:1;if(Math.abs(h.op-tg)>.004){h.op+=(tg-h.op)*Math.min(1,dt*6);if(Math.abs(h.op-tg)<.01)h.op=tg;for(const m of h.hm){m.opacity=h.op;m.depthWrite=h.op>.95}h.hi.traverse(q=>{if(q.isMesh)q.castShadow=h.op>.5})}}
    cullT-=dt;if(cullT<=0){cullT=.4;for(const q of cull){const v=Math.hypot(q[1]-P.pos.x,q[2]-P.pos.z)<70+q[3];if(q[0].visible!==v)q[0].visible=v}}
@@ -2869,7 +2906,7 @@ views.prof={ui:'#ui-prof',nogl:1,enter(){renderProf()}};
 let lastWalk='home',DEVNAV=false;
 function dungeonGate(){const b=[];BIO.forEach((bi,d)=>{const f0=d*10+1,open=d===0||(S.best||0)>=d*10;if(!open)return;b.push([`${bi.n} · этажи ${f0}–${f0+9}`,()=>go('dungeon',f0),d?'ghost':''])});
   b.push(['Отмена',null,'ghost']);
-  modal('Камень подземелий',`<p>${BIO.length} отдельных подземелий по 10 этажей, у каждого свой мир, свои враги и свой босс на 10-м этаже. На 5-м этаже портал домой. Следующее подземелье открывается, когда вы дойдёте до босса предыдущего.</p><div class="sm">${BIO.map((bi,d)=>{const open=d===0||(S.best||0)>=d*10;return `<div style="opacity:${open?1:.45}">${open?'':'(закрыто) '}<b>${d+1}. ${bi.n}</b>: ${[...new Set(bi.mobs)].map(m=>MOB[m].n.toLowerCase()).join(', ')} · босс: ${BOSSES[d%BOSSES.length].n}</div>`}).join('')}</div><p class="dim">Ваш рекорд: этаж ${S.best||'—'}.</p>${S.food?`<p class="sm" style="color:var(--ok)">С собой: ${esc(S.food.n)}, ${foodTxt(S.food)}</p>`:''}`,b)}
+  modal('Камень подземелий',`<p>${BIO.length} отдельных подземелий по 10 этажей, у каждого свой мир, свои враги и свой босс на 10-м этаже. На 5-м этаже портал в город. Следующее подземелье открывается, когда вы дойдёте до босса предыдущего.</p><div class="sm">${BIO.map((bi,d)=>{const open=d===0||(S.best||0)>=d*10;return `<div style="opacity:${open?1:.45}">${open?'':'(закрыто) '}<b>${d+1}. ${bi.n}</b>: ${[...new Set(bi.mobs)].map(m=>MOB[m].n.toLowerCase()).join(', ')} · босс: ${BOSSES[d%BOSSES.length].n}</div>`}).join('')}</div><p class="dim">Ваш рекорд: этаж ${S.best||'—'}.</p>${S.food?`<p class="sm" style="color:var(--ok)">С собой: ${esc(S.food.n)}, ${foodTxt(S.food)}</p>`:''}`,b)}
 function go(v,arg){if(v==='back')v=S?lastWalk:'chars';if(['home','dungeon','prof','city'].includes(v)&&!S)v=DB.chars.length?'chars':'create';
  closeModal();{const bm=$('#bigmap');if(bm)bm.classList.remove('on');const gm=$('#gmap');if(gm)gm.classList.remove('on')}clearFl();clearParts();P.hold=false;P.lock=0;if(P.h){P.h.rotation.set(0,0,0);P.h.position.y=0}
  if(v!=='create'&&S){C=CL[S.c];const ch=DB.chars[DB.cur];CVOX=ch&&ch.vox||null}
