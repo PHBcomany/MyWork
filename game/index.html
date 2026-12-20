@@ -527,7 +527,7 @@ const LOWGFX=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 $('#load').remove();
 
-const IP={
+const IP={heal:'M4 20c0-9 5-14 16-16-1 11-6 16-15 16-.5 0-1 0-1 0zM4 20l8-8',
 cape:'M8 2h8l1.5 3L21 21l-3.5-1.5L15 22l-3-2-3 2-2.5-2.5L3 21 6.5 5z',
 blade:'M20 2h2v2L10.5 15.5l-2-2zM8.2 15.2l1.1 1.1-5.2 5.2-1.1-1.1z',
 burst:'M12 1l2.6 6.8L22 8.3l-5.6 4.8L18.2 21 12 16.9 5.8 21l1.8-7.9L2 8.3l7.4-.5z',
@@ -597,17 +597,17 @@ CL.push({id:'druid',n:'Друид',role:'Контроль, поддержка',b
  ps:[['Сила природы','+15% к урону','atk',1.15],['Кора','−15% входящего урона','def',.85]]});
 const STN=['Здоровье','Сила','Магия','Защита','Скорость'];
 const PLANTS={carrot:['Морковь',0xff8a2a,480,4],potato:['Картофель',0xc8a060,600,5],wheat:['Пшеница',0xe8c860,720,5],pumpkin:['Тыква',0xff9a1a,1500,4],berry:['Ягоды',0xd04a7a,900,5],mint:['Мята',0x6fcf6a,360,3]};const fmtT=t=>t>=60?Math.round(t/60)+' мин':Math.round(t)+' с';
-const RES={egg:['Яйцо',0xf2e8d0,'food'],milk:['Молоко',0xf4f4f0,'food'],wool:['Шерсть',0xe8e2d4,'skin'],copper:['Медная руда',0xc8743a,'mine'],iron:['Железная руда',0xa3acb8,'mine'],mithril:['Мифрил',0x7fe0ff,'mine'],mint:['Сумрачная мята',0x6fcf6a,'herb'],fire:['Огнекорень',0xff6a3a,'herb'],ess:['Эссенция искры',0xc07bff,'ench'],hide:['Грубая шкура',0x9b6b45,'skin'],bone:['Кость стража',0xe8e0cc,'skin'],crop:['Урожай мяты',0x9be08a,'herb'],meat:['Мясо',0xd2645a,'cook'],frost:['Ледяной кварц',0xa8e8ff,'mine'],spore:['Светящиеся споры',0x7affd0,'herb'],venom:['Паучий яд',0x9adf3a,'skin'],wing:['Кожистое крыло',0x7a6a8a,'skin'],cinder:['Угольки беса',0xff7a2a,'ench'],gel:['Слизь',0x6ad07a,'skin'],potion:['Зелье лечения',0xff4a6a,'alch'],gold:['Золото',0xffd04a,'coin']};for(const k in PLANTS){RES['seed_'+k]=['Семена: '+PLANTS[k][0].toLowerCase(),(((PLANTS[k][1]>>16&255)*.7|0)<<16|((PLANTS[k][1]>>8&255)*.7|0)<<8|((PLANTS[k][1]&255)*.7|0)),'seed'];if(!RES[k])RES[k]=[PLANTS[k][0],PLANTS[k][1],'crop']}RES.crop[0]='Овощи';const FEEDK=['crop','mint','carrot','potato','wheat','pumpkin','berry','spore','fire'];
-const PM=[
-{id:'alch',n:'Алхимия',i:'flask',d:'Зелья лечения, эликсиры силы, масла для оружия.',u:['Травы','Эссенции'],ex:['Зелье лечения','Эликсир ярости']},
-{id:'smith',n:'Кузнечное дело',i:'anvil',d:'Заточка и усиление вашего уникального оружия и брони.',u:['Руды','Кости'],ex:['Заточка +1','Пластины брони']},
-{id:'ench',n:'Наложение чар',i:'rune',d:'Чары на снаряжение: огонь, вампиризм, скорость.',u:['Эссенции','Мифрил'],ex:['Чары пламени','Чары ветра']},
-{id:'insc',n:'Начертание',i:'scroll',d:'Свитки возврата, руны к способностям, печати.',u:['Травы','Шкуры'],ex:['Свиток возврата','Руна силы']}];
-const PS=[
-{id:'skin',n:'Свежевание',i:'hide',d:'Шкуры и кости с убитых зверей и стражей.',u:['Монстры'],ex:['Грубая шкура','Кость стража']},
-{id:'mine',n:'Горное дело',i:'pick',d:'Медь, железо и мифрил из жил подземелья.',u:['Рудные жилы'],ex:['Медная руда','Мифрил']},
-{id:'herb',n:'Травничество',i:'leaf',d:'Травы подземелья и урожай с грядок дома.',u:['Травы','Грядки'],ex:['Сумрачная мята','Огнекорень']},
-{id:'cook',n:'Кулинария',i:'pot',d:'Еда даёт долгие бафы на весь поход.',u:['Мясо','Урожай'],ex:['Похлёбка','Пирог следопыта']}];
+const RES={egg:['Яйцо',0xf2e8d0,'food'],milk:['Молоко',0xf4f4f0,'food'],wool:['Шерсть',0xe8e2d4,'skin'],copper:['Медная руда',0xc8743a,'mine'],iron:['Железная руда',0xa3acb8,'mine'],mithril:['Мифрил',0x7fe0ff,'mine'],mint:['Сумрачная мята',0x6fcf6a,'herb'],fire:['Огнекорень',0xff6a3a,'herb'],ess:['Эссенция искры',0xc07bff,'ench'],hide:['Грубая шкура',0x9b6b45,'skin'],bone:['Кость стража',0xe8e0cc,'skin'],crop:['Урожай мяты',0x9be08a,'herb'],meat:['Мясо',0xd2645a,'cook'],frost:['Ледяной кварц',0xa8e8ff,'mine'],spore:['Светящиеся споры',0x7affd0,'herb'],venom:['Паучий яд',0x9adf3a,'skin'],wing:['Кожистое крыло',0x7a6a8a,'skin'],cinder:['Угольки беса',0xff7a2a,'ench'],gel:['Слизь',0x6ad07a,'skin'],potion:['Зелье лечения',0xff4a6a,'alch'],gold:['Золото',0xffd04a,'coin'],scroll:['Свиток возврата',0xe8d8a0,'insc'],rune:['Руна силы',0xff9a4a,'insc']};for(const k in PLANTS){RES['seed_'+k]=['Семена: '+PLANTS[k][0].toLowerCase(),(((PLANTS[k][1]>>16&255)*.7|0)<<16|((PLANTS[k][1]>>8&255)*.7|0)<<8|((PLANTS[k][1]&255)*.7|0)),'seed'];if(!RES[k])RES[k]=[PLANTS[k][0],PLANTS[k][1],'crop']}RES.crop[0]='Овощи';const FEEDK=['crop','mint','carrot','potato','wheat','pumpkin','berry','spore','fire'];
+const PCARD=[
+{id:'mine',n:'Горное дело',i:'pick',d:'Руда и мифрил из жил подземелья. Жилы добываются только с этой профессией.',u:['Рудные жилы'],ex:['Медная руда','Мифрил']},
+{id:'herb',n:'Травничество',i:'leaf',d:'Травы и грибы подземелья и урожай с грядок дома. Без профессии растения не собираются.',u:['Травы','Грядки'],ex:['Сумрачная мята','Огнекорень']},
+{id:'skinp',n:'Снятие шкур',i:'hide',d:'Шкуры и кости с убитых зверей и стражей. Без профессии трофеи не выпадают.',u:['Монстры'],ex:['Грубая шкура','Кость стража']},
+{id:'alch',n:'Алхимия',i:'flask',d:'Зелья лечения у котла алхимика дома.',u:['Травы','Эссенции'],ex:['Зелье лечения']},
+{id:'smith',n:'Кузнечное дело',i:'anvil',d:'Ковка и перековка оружия и брони у наковальни.',u:['Руды','Кости'],ex:['Перековка','Пластины брони']},
+{id:'ench',n:'Наложение чар',i:'rune',d:'Кольца и чары на оружие, нагрудник и сапоги у стола чар.',u:['Эссенции','Мифрил'],ex:['Кольцо искры','Чары пламени']},
+{id:'insc',n:'Начертание',i:'scroll',d:'Свитки возврата и руны силы у пюпитра писца.',u:['Травы','Эссенции'],ex:['Свиток возврата','Руна силы']},
+{id:'skin',n:'Кожевничество',i:'hide',d:'Кожаная броня и плащи у кожевенной рамы.',u:['Шкуры','Кожа'],ex:['Кожаная броня','Плащ']},
+{id:'cook',n:'Кулинария',i:'pot',d:'Блюда костра и котла. Готовая еда лежит в сумке и едится по H в подземелье.',u:['Мясо','Урожай'],ex:['Жареное мясо','Овощной суп']}];
 const ORD=[[1,1],[.7,1.3],[.5,1.6],[.35,2],[.25,2.5],[.2,3],[.15,3.5],[.1,4]];
 const NAMES=['Арвен','Борга','Тихомир','Ильса','Кейр','Мирра','Добрыня','Рангар','Велена','Торн'];
 const BIO=[
@@ -648,10 +648,13 @@ const newState=c=>({c,prof:{},store:{gold:120,copper:4,mint:2,hide:2,meat:2,seed
 let DB={chars:[],cur:-1};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.chars))DB=d}catch(e){}
 let S=null,C=CL[0],createC=0;
-function save(){DB.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}if(typeof MP!=='undefined')MP.mark()}
+// Сохраняет только одна вкладка, открытая последней: старые вкладки не затирают чужой прогресс
+let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2);
+function save(){if(READONLY)return;DB.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}if(typeof MP!=='undefined')MP.mark()}
+try{const bc=new BroadcastChannel('dungeons-save');bc.onmessage=e=>{const m=e.data||{};if(m.t==='takeover'&&m.id!==TAB_ID&&!READONLY){READONLY=true;setTimeout(()=>{try{modal('Игра открыта в другой вкладке','<p>Прогресс сохраняет только одна вкладка, чтобы герои не затирали друг друга. Эта вкладка остановлена: закройте её и играйте во второй.</p>',[['Понятно',null]])}catch(er){}},300)}};bc.postMessage({t:'takeover',id:TAB_ID})}catch(e){}
 function renderWho(){const ch=DB.chars[DB.cur];$('#who').innerHTML=ch?`<i style="--c:${hx(CL[ch.S.c].col)}"></i>${esc(ch.name)}<span>${CL[ch.S.c].n} · ур. ${ch.S.lv||1} · онлайн-город</span>`:'<span>Онлайн-город</span>';if(typeof talFree==='function')try{updDot()}catch(e){}}
 function updDot(){$$('.dot').forEach(d=>d.classList.toggle('on',!!S&&talFree()>0))}
-function useChar(i){if(DB.cur!==i&&typeof P!=='undefined'){P.hp=0;P.mp=undefined;P.dead=false}DB.cur=i;const ch=DB.chars[i];S=ch?ch.S:null;if(S){if(!S.prof){S.prof={cook:1};(S.order||[]).forEach(k=>{if(PROFS[k])S.prof[k]=1});if(!S.order||!S.order.length){S.prof.mine=1;S.prof.herb=1}}S.bag=S.bag||{};if(!S.v||S.v<3){S.v=3;S.store.meat=(S.store.meat||0)+2}if(S.v===4){S.v=5;S.store.seed_carrot=(S.store.seed_carrot||0)+3;S.store.seed_wheat=(S.store.seed_wheat||0)+3;S.store.seed_potato=(S.store.seed_potato||0)+2;S.bedK=S.bedK||[]}if(S.v<4){S.v=4;S.eq=S.eq||starter(CL[S.c].id);S.inv=S.inv||[];S.stash=S.stash||[];S.lv=S.lv||1;S.hxp=S.hxp||0;S.tal=S.tal||{};S.feeder=S.feeder||0;(S.items||[]).forEach(i=>{const it=makeItem(i.k==='w'?'weapon':'chest',10,Math.max(2,['Обычное','Необычное','Редкое','Эпическое','Легендарное'].indexOf(i.r)),CL[S.c].id);S.stash.push(it)});S.items=[];S.tamed.forEach(t=>{t.food=100;t.st=0})}C=CL[S.c]||CL[0]}CVOX=ch&&ch.vox||null;renderWho();save()}
+function useChar(i){if(DB.cur!==i&&typeof P!=='undefined'){P.hp=0;P.mp=undefined;P.dead=false}DB.cur=i;const ch=DB.chars[i];S=ch?ch.S:null;if(S){if(!S.prof){S.prof={cook:1};(S.order||[]).forEach(k=>{if(PROFS[k])S.prof[k]=1});if(!S.order||!S.order.length){S.prof.mine=1;S.prof.herb=1}}S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.order=(S.order||[]).filter(k=>PROFS[k]&&S.prof[k]);if(!S.v||S.v<3){S.v=3;S.store.meat=(S.store.meat||0)+2}if(S.v===4){S.v=5;S.store.seed_carrot=(S.store.seed_carrot||0)+3;S.store.seed_wheat=(S.store.seed_wheat||0)+3;S.store.seed_potato=(S.store.seed_potato||0)+2;S.bedK=S.bedK||[]}if(S.v<4){S.v=4;S.eq=S.eq||starter(CL[S.c].id);S.inv=S.inv||[];S.stash=S.stash||[];S.lv=S.lv||1;S.hxp=S.hxp||0;S.tal=S.tal||{};S.feeder=S.feeder||0;(S.items||[]).forEach(i=>{const it=makeItem(i.k==='w'?'weapon':'chest',10,Math.max(2,['Обычное','Необычное','Редкое','Эпическое','Легендарное'].indexOf(i.r)),CL[S.c].id);S.stash.push(it)});S.items=[];S.tamed.forEach(t=>{t.food=100;t.st=0})}C=CL[S.c]||CL[0]}CVOX=ch&&ch.vox||null;renderWho();save()}
 setInterval(save,5000);
 
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:true,roughness:.8,metalness:0},o||{}));
@@ -1662,7 +1665,7 @@ function profTalk(shop,orig){const ks=Object.keys(PROFS).filter(k=>PROFS[k].tr==
  const kindT=p.kind==='main'?`Основная профессия: можно знать не больше ${MAINMAX} (сейчас ${mainCount()})`:'Дополнительная профессия: не занимает места основных';
  modal(p.who,`<p><b>${p.n}</b>. ${p.d}.</p><p class="sm dim">${kindT}.</p>${has?'<p style="color:var(--ok)">Вы уже знаете эту профессию.</p>':`<p>Обучение стоит <b>${p.cost}</b> золота. У вас: <b>${gold()}</b>.</p>`}`,
   [...(orig?[['Торговать',()=>orig()]]:[]),...(has?[['Забыть профессию',()=>profForget(k),'bad']]:[[`Изучить за ${p.cost} зол.`,()=>profTrain(k)]]),['Уйти',null,'ghost']])}
-const PRN={cook:'Кулинария',alch:'Алхимия',smith:'Кузнечное дело',skin:'Кожевничество',ench:'Наложение чар'};
+const PRN={cook:'Кулинария',alch:'Алхимия',smith:'Кузнечное дело',skin:'Кожевничество',ench:'Наложение чар',insc:'Начертание'};
 const skLv=pr=>Math.floor(((S&&S.xp[pr])||0)/100)+1;
 function gearRecs(){const out=[],c=C?C.id:'warrior',arm=ARM[c]||'plate',sn=sl=>SLOTS.find(x=>x[0]===sl)[1];
  // кузница: оружие трёх видов, щит или вещь для левой руки, шлем и нагрудник; у латников ещё перчатки, поножи и сапоги
@@ -1681,14 +1684,29 @@ function gearRecs(){const out=[],c=C?C.id:'warrior',arm=ARM[c]||'plate',sn=sl=>S
 function allRecs(H){return[...FOOD.map((r,i)=>({pr:'cook',id:'f'+i,n:r.n,lv:1,need:r.need,d:r.d+'. Готовится на вертеле: снимите вовремя.',act:H&&H.cook?()=>H.cook(r):null,pic:['meat',0xd2645a]})),
  ...KETTLE.map((r,i)=>({pr:'cook',id:'k'+i,n:r.n,lv:1,need:r.need,d:r.d+'. Варится в котле у костра, без мини-игры: блюдо заберите у котла.',act:H&&H.kettle?()=>H.kettle(r):null,pic:['pot',0x6a8a4a]})),
  {pr:'cook',id:'kettle',n:'Котёл для костра',lv:1,need:KETTLE_NEED,d:S&&S.kOwned?'Котёл уже у вас. Повесьте его над костром.':'Чугунный котёл. Вешается над костром, варит овощные блюда сам.',act:H&&H.kmake&&!(S&&S.kOwned)?()=>H.kmake():null,pic:['pot',0x6a6a78]},
-    ...POT.map((r,i)=>({pr:'alch',id:'p'+i,n:r.n,lv:1,need:r.need,d:'Зелье лечения из добычи подземелий (травы идут только в еду). Пьётся в подземелье на Q.',act:H&&H.alch?()=>H.alch(r):null,pic:['potion',0xe04a5a]})),...gearRecs()]}
+    ...POT.map((r,i)=>({pr:'alch',id:'p'+i,n:r.n,lv:1,need:r.need,d:'Зелье лечения из добычи подземелий (травы идут только в еду). Пьётся в подземелье на Q.',act:H&&H.alch?()=>H.alch(r):null,pic:['potion',0xe04a5a]})),...gearRecs(),...INSC_R.map(r=>({...r,act:()=>inscStart(r)})),...ENCH_R.map(r=>({...r,act:()=>enchStart(r)}))]}
 let crPr='cook',crSel=null,crH=null;
 function openCraft(pr,H){if(PROFS[pr||'cook']&&!hasProf(pr||'cook')){profNeed(pr||'cook');return}crPr=pr||'cook';crH=H||crH;crSel=null;paused=true;P.hold=false;$('#crw').classList.add('on');$('#crx').onclick=closeCraft;renderCraft()}
+const INSC_R=[{pr:'insc',id:'s_ret',n:'Свиток возврата',lv:1,need:{mint:2,ess:1},out:'scroll',d:'В подземелье клавиша R: герой возвращается домой, добыча уходит на склад. Пишется у пюпитра писца.',pic:['blob',0xe8d8a0]},
+ {pr:'insc',id:'s_rune',n:'Руна силы',lv:2,need:{ess:2,cinder:1},out:'rune',d:'В подземелье клавиша Y: +25% к урону на 60 секунд.',pic:['blob',0xff9a4a]}];
+const ENCH_R=[{pr:'ench',id:'e_fire',n:'Чары пламени на оружие',lv:2,need:{ess:2,cinder:1},slot:'weapon',ench:'fire',d:'Оружие получает +8% к урону, пока чары на нём.',pic:['blob',0xff7a3a]},
+ {pr:'ench',id:'e_wind',n:'Чары ветра на сапоги',lv:2,need:{ess:2,mint:2},slot:'feet',ench:'wind',d:'Сапоги дают +8% к скорости.',pic:['blob',0x9ad8ff]},
+ {pr:'ench',id:'e_ward',n:'Чары стойкости на нагрудник',lv:3,need:{ess:2,mithril:1},slot:'chest',ench:'ward',d:'Нагрудник снижает входящий урон на 8%.',pic:['blob',0x9aff9a]}];
+// Начертание и чары идут через мини-игру «руны»: её качество задаёт число свитков и опыт
+function inscStart(r){if(!S)return;if(canMake(r)<1){toast('Не хватает материалов');return}
+ miniGame('runes','Начертание: '+r.n,q=>{if(canMake(r)<1)return;for(const k in r.need)S.store[k]-=r.need[k];const n=q>=.9?2:1;S.store[r.out]=(S.store[r.out]||0)+n;const x=addXP('insc',Math.round(25*(.5+q)));toast(`${r.n} ×${n} · опыт +${x}`);save();renderCraft();if(window.renderStoreG)renderStoreG()})}
+function enchStart(r){if(!S)return;const it=S.eq&&S.eq[r.slot];if(!it){toast('Сначала наденьте предмет для этих чар');return}if(it.ench===r.ench){toast('На этом предмете такие чары уже есть');return}if(canMake(r)<1){toast('Не хватает материалов');return}
+ miniGame('runes','Чары: '+r.n,q=>{if(canMake(r)<1)return;for(const k in r.need)S.store[k]-=r.need[k];it.ench=r.ench;const x=addXP('ench',Math.round(30*(.5+q)));toast(`${it.n}: ${r.n.toLowerCase()} · опыт +${x}`);save();renderCraft();if(window.renderStoreG)renderStoreG()})}
+// свиток возврата: как выход из подземелья, но герой попадает домой
+function scrollHome(){const n=Object.values(S.bag).reduce((a,b)=>a+b,0);for(const k in S.bag)S.store[k]=(S.store[k]||0)+S.bag[k];S.bag={};S.inv.forEach(i=>delete i.run);if(P.pet){S.tamed.push({n:'Детёныш кабана',g:5,food:100,st:0});P.pet=null}
+ toast(`Свиток возврата: добыча ${n} шт. на складе · поход ${fmtRun()}`);save();go('home','tp')}
+function useScroll(){if(!S||!((S.store.scroll||0)>0)){toast('Свитка возврата нет: его пишут у пюпитра писца');return}S.store.scroll--;scrollHome()}
+function useRune(){if(!S||!((S.store.rune||0)>0)){toast('Руны силы нет: её пишут у пюпитра писца');return}S.store.rune--;P.rune={t:60,m:1.25};toast('Руна силы: +25% к урону на 60 секунд');save();if(cur&&cur.renderStore)cur.renderStore()}
 function closeCraft(){$('#crw').classList.remove('on');paused=false}
 function recPix(r){if(r.pic)return pix(r.pic[0],r.pic[1]);const[sl,il,rr,k]=r.gear;return itemPix({s:sl,l:il,r:rr,c:C.id,k,n:r.n,a:sl==='back'?'cape':sl==='weapon'||sl==='ring'||sl==='off'?null:ARM[C.id]})}
 function canMake(r){let n=99;for(const k in r.need)n=Math.min(n,Math.floor((S.store[k]||0)/r.need[k]));return n}
 function renderCraft(){const recs=allRecs(crH),list=recs.filter(r=>r.pr===crPr),lv=skLv(crPr);if(!crSel||!list.find(r=>r.id===crSel))crSel=(list.find(r=>r.lv<=lv&&canMake(r)>0)||list[0]||{}).id;
- const STW={cook:'костру',alch:'котлу алхимика',smith:'наковальне',skin:'кожевенной раме',ench:'столу чар'};$('#crt2').innerHTML=Object.entries(PRN).map(([k,n])=>`<button data-p="${k}" class="${k===crPr?'on':'off'}" ${k===crPr?'':`disabled title="Подойдите к ${STW[k]}"`}>${n}</button>`).join('');
+ const STW={cook:'костру',alch:'котлу алхимика',smith:'наковальне',skin:'кожевенной раме',ench:'столу чар',insc:'пюпитру писца'};$('#crt2').innerHTML=Object.entries(PRN).map(([k,n])=>`<button data-p="${k}" class="${k===crPr?'on':'off'}" ${k===crPr?'':`disabled title="Подойдите к ${STW[k]}"`}>${n}</button>`).join('');
  $('#crl').innerHTML=`<h4>${PRN[crPr]} · уровень ${lv}</h4><p class="sm dim" style="margin:-4px 0 6px">Другие профессии работают у своих станков во дворе.</p>`+list.map(r=>{const q=canMake(r),lk=r.lv>lv;return `<button class="rc ${r.id===crSel?'on':''} ${lk?'lock':''} ${q?'':'no'}" data-r="${r.id}">${recPix(r)}<span class="n">${esc(r.n)}</span><span class="q">${lk?'ур. '+r.lv:q?'['+q+']':''}</span></button>`}).join('');
  const r=list.find(x=>x.id===crSel);
  $('#crd').innerHTML=r?`<div class="big">${recPix(r)}<div><h3>${esc(r.n)}</h3><div class="sm dim">${PRN[r.pr]} · нужен уровень ${r.lv}</div></div></div><p style="margin-top:10px">${esc(r.d)}</p>
@@ -1747,7 +1765,7 @@ const keys={};
 const P={h:null,pos:new V3(),vel:new V3(),y:0,vy:0,face:0,hp:100,max:100,cd:[0,0,0,0,0],acd:0,hold:false,dead:false,gather:null,pet:null,joy:null,aim:null,mv:0,dust:0,lock:0,dodge:0,inv:0,dcd:0,food:null,lavaT:0};
 const DCD=1.3;
 const stat=i=>C.st[i];
-function mods(){const m=modsB();m.spd*=1+tal('spdp')/100;return m}function modsB(){const m={atk:1,def:1,spd:1,regen:0};if(S&&(S.hunger??100)<25){m.atk*=.85;m.spd*=.9}if(S&&(S.hunger??100)<=0){m.atk*=.7;m.spd*=.8;m.def*=1.25}const add=(e,v)=>{if(e==='regen')m.regen+=v;else m[e]*=v};C.ps.forEach(b=>add(b[2],b[3]));if(P.food&&cur===views.dungeon)add(P.food.eff,P.food.val);if(P.bf&&cur===views.dungeon)for(const k in P.bf)if(P.bf[k][0]>0)m[k]*=P.bf[k][1];return m}
+function mods(){const m=modsB();m.spd*=1+tal('spdp')/100;return m}function modsB(){const m={atk:1,def:1,spd:1,regen:0};if(S&&(S.hunger??100)<25){m.atk*=.85;m.spd*=.9}if(S&&(S.hunger??100)<=0){m.atk*=.7;m.spd*=.8;m.def*=1.25}const add=(e,v)=>{if(e==='regen')m.regen+=v;else m[e]*=v};C.ps.forEach(b=>add(b[2],b[3]));if(P.food&&cur===views.dungeon)add(P.food.eff,P.food.val);if(P.bf&&cur===views.dungeon)for(const k in P.bf)if(P.bf[k][0]>0)m[k]*=P.bf[k][1];if(P.rune&&P.rune.t>0&&cur===views.dungeon)m.atk*=P.rune.m;if(S&&S.eq){const w=S.eq.weapon,b=S.eq.feet,c=S.eq.chest;if(w&&w.ench==='fire')m.atk*=1.08;if(b&&b.ench==='wind')m.spd*=1.08;if(c&&c.ench==='ward')m.def*=.92}return m}
 const maxMP=()=>Math.round((80+stat(2)*6)*(1+tal('mpp')/100)),skCost=s=>Math.round(10+s[2]*2.2);
 const KETTLE=[
  {n:'Овощной суп',need:{carrot:2,potato:1,mint:1},eff:'regen',val:4,hun:60,d:'+4 здоровья в секунду на поход'},
@@ -1760,7 +1778,19 @@ const KETTLE=[
  {n:'Овощное варево',need:{potato:2,carrot:2,pumpkin:1,mint:1},eff:'regen',val:5,hun:90,d:'+5 здоровья в секунду на поход'}];
 const KETTLE_T=20,KETTLE_NEED={iron:2,copper:2};
 const FOODV={milk:27,egg:36,pumpkin:75,potato:54,carrot:45,berry:40,wheat:27,crop:45,mint:18};
-function eatSnack(){if(!S)return;if((S.hunger??100)>=96){toast('Вы сыты');return}const k=Object.keys(FOODV).find(k=>(S.store[k]||0)>0);if(!k){toast('Нечего перекусить: вырастите урожай или купите еду в городе');return}
+// Блюда из костра и котла лежат в сумке (S.dishes) и едятся по H: в подземелье эффект работает весь поход
+const DISH_MAX=40;
+function dishAdd(d){S.dishes=S.dishes||[];if(S.dishes.length>=DISH_MAX)return false;S.dishes.push(d);return true}
+function dishEat(i){const d=(S.dishes||[])[i];if(!d)return;S.dishes.splice(i,1);
+ S.hunger=Math.min(100,(S.hunger??100)+Math.round((d.hun||40)*(1+tal('foodp')/100)));
+ const inRun=cur===views.dungeon&&!P.dead,f={n:d.n,eff:d.eff,val:d.val,ic:'pot'};
+ if(inRun){P.food=f;toast(`${d.n}: сытость ${Math.round(S.hunger)}%. Эффект действует весь поход`)}
+ else{S.food=f;toast(`${d.n}: сытость ${Math.round(S.hunger)}%. Эффект на следующий поход`)}
+ if(inRun&&typeof buildBar==='function')try{buildBar()}catch(e){}
+ cur&&cur.renderStore&&cur.renderStore();save()}
+function openEat(){const rows=S.dishes.map((d,i)=>[`${d.n}${d.q?' · '+d.q:''}: ${foodTxt(d)}`,()=>dishEat(i)]);
+ modal('Перекусить',`<p class="sm">Блюда из сумки. В подземелье эффект работает весь поход, дома он пойдёт в следующий.</p><p class="sm dim">Сытость: ${Math.round(S.hunger??100)}%</p>`,[...rows,['Отмена',null,'ghost']])}
+function eatSnack(){if(!S)return;if(S.dishes&&S.dishes.length){openEat();return}if((S.hunger??100)>=96){toast('Вы сыты');return}const k=Object.keys(FOODV).find(k=>(S.store[k]||0)>0);if(!k){toast('Нечего перекусить: вырастите урожай или купите еду в городе');return}
  S.store[k]--;S.hunger=Math.min(100,(S.hunger??100)+Math.round(FOODV[k]*(1+tal('foodp')/100)));toast(`Съедено: ${rname(k).toLowerCase()} · сытость ${Math.round(S.hunger)}%`);cur&&cur.renderStore&&cur.renderStore();save()}
 function hungerTick(dt){if(!S)return;if(S.hunger==null)S.hunger=100;const was=S.hunger;S.hunger=Math.max(0,S.hunger-dt*(cur===views.dungeon?.09:.04));
  if(was>=25&&S.hunger<25)toast('Вы проголодались: урон и скорость ниже. Перекусите (H) или поешьте в таверне');
@@ -1796,7 +1826,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat)
  if($('#modal').classList.contains('on')){if(e.code==='Escape')closeModal();return}
  if(cur&&cur.walk&&(e.code==='KeyI'||e.code==='KeyT'||e.code==='KeyC')){openInv(e.code==='KeyI'?'bag':e.code==='KeyC'?'hero':'tal');return}
  if(e.code==='KeyF'||e.code==='KeyE'){const it=cur&&cur.near;if(it)it.act()}
- if(e.code==='KeyG'&&cur&&cur.feedPet)cur.feedPet();if(e.code==='KeyH'&&cur&&cur.walk)eatSnack();if(e.code==='KeyM'&&cur===views.city)views.city.bigMap();
+ if(e.code==='KeyG'&&cur&&cur.feedPet)cur.feedPet();if(e.code==='KeyH'&&cur&&cur.walk)eatSnack();if(e.code==='KeyR'&&cur===views.dungeon&&!P.dead)useScroll();if(e.code==='KeyY'&&cur===views.dungeon&&!P.dead)useRune();if(e.code==='KeyM'&&cur===views.city)views.city.bigMap();
  if(e.code==='Space'){jump();e.preventDefault()}
  if(e.code==='ShiftLeft'||e.code==='ShiftRight')dodge();
  if(cur===views.dungeon){const n=['Digit1','Digit2','Digit3','Digit4','Digit5'].indexOf(e.code);if(n>=0)views.dungeon.cast(n);if(e.code==='KeyQ')views.dungeon.potion()}
@@ -1928,7 +1958,7 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
  sc.add(gPlane(new THREE.PlaneGeometry(220,220),'grass',[55,55],0x3a5236,-.06));
  {const cr=gPlane(new THREE.PlaneGeometry(7.2,11.6),'cobble',[3.6,5.8],0x7a4a3e,-.052);cr.position.set(0,-.052,9.8);sc.add(cr)}
  {const c1=gPlane(new THREE.CircleGeometry(2.7,28),'cobble',[2.7,2.7],0x7a4a3e,-.047);c1.position.set(-4.6,-.047,10.2);sc.add(c1);const c2=gPlane(new THREE.CircleGeometry(2.3,28),'cobble',[2.3,2.3],0x7a4a3e,-.043);c2.position.set(-5.3,-.043,6.3);sc.add(c2);
-  const pth=gPlane(new THREE.PlaneGeometry(2.2,11.6),'slab',[1.1,5.8],0x8a8478,-.04);pth.position.set(0,-.037,9.8);sc.add(pth);
+  const pth=gPlane(new THREE.PlaneGeometry(2.2,11.6),'slab',[1.1,5.8],0x8a8478,-.04);pth.position.set(0,-.037,9.8);sc.add(pth);{const p2=gPlane(new THREE.PlaneGeometry(2.2,14.6),'slab',[1.1,7.3],0x8a8478,-.04);p2.position.set(0,-.037,22.7);sc.add(p2)}
   const dz=gPlane(new THREE.PlaneGeometry(13,2),'slab',[6.5,1],0x8a8478,-.045);dz.position.set(0,-.045,-6.3);sc.add(dz)}
  // террасы, ступени
  const TER=[[-2.9,2.9,15.3,19.7,.3,0x8a8478,0x9a9488],[-12.4,-7.9,3.8,10.2,.32,0x6a6058,0x4e6a3a],[-18.6,-14,3.8,10.2,.32,0x6a6058,0x4e6a3a],[-18.6,-14,12.2,18.6,.32,0x6a6058,0x4e6a3a],[8,12.9,-5.5,-1.4,.3,0x6a6460,0x55783f],[8.8,12.2,-4.9,-2.1,.6,0x77716a,0x5f8445]];
@@ -1937,18 +1967,18 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
   for(let x=t[0]+.5;x<t[1];x+=1)for(const z of[t[2],t[3]])g.add(at(box(.96,t[4]*.9,.08,em),x,t[4]*.45,z));for(let z=t[2]+.5;z<t[3];z+=1)for(const x of[t[0],t[1]])g.add(at(box(.08,t[4]*.9,.96,em),x,t[4]*.45,z));g.traverse(o=>{if(o.isMesh)o.receiveShadow=true});sc.add(g)}
  {const pg=TER[0];for(let x=pg[0]+.5;x<pg[1];x+=1)for(let z=pg[2]+.5;z<pg[3];z+=1)if((Math.round(x*7+z*3)%4)===0)sc.add(at(box(.94,.02,.94,M(pick([0x7a756a,0x958e80,0x6e6a60]))),x,pg[4]+.05,z))}
  // трава, цветы, кусты, камни
- const noG=(x,z)=>(x>-7.3&&x<7.3&&z>-7.4&&z<6.9)||(Math.abs(x)<3.7&&z>3.8&&z<15.7)||Math.hypot(x+4.6,z-10.2)<2.8||Math.hypot(x+5.3,z-6.3)<2.4||(x>-11.7&&x<-8.7&&z>4.1&&z<9.9)||(x>-17.8&&x<-14.8&&((z>4.1&&z<9.9)||(z>12.5&&z<18.3)))||(x>-3&&x<3&&z>15.3&&z<19.7)||(x>13.2&&x<16&&z>-3.6&&z<-.6)||(x>-15&&x<-8.8&&z>-4.2&&z<-2.2)||Math.abs(x)>19.8||z<-9||z>22.6;
- {const bl=bladeGeo([[0,0,4],[2,1,5],[-2,-1,3],[-1,2,6]]),NT=2400,tm=new THREE.InstancedMesh(bl,VMS,NT),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sv=new V3(),pv=new V3(),c=new THREE.Color();let n=0;
-  for(let i=0;i<NT*3&&n<NT;i++){const x=rnd(-19.8,19.8),z=rnd(-9,22.6);if(noG(x,z))continue;const cl=Math.sin(x*.7)+Math.cos(z*.6);if(cl<-.6&&Math.random()<.6)continue;m4.compose(pv.set(x,homeGH(x,z)-.02,z),q.setFromAxisAngle(new V3(0,1,0),rnd(0,6.3)),sv.set(rnd(.8,1.3),rnd(.7,cl>.8?2:1.3),rnd(.8,1.3)));tm.setMatrixAt(n,m4);c.setHex(pick([0x5a9a40,0x4a8a3a,0x6aaa48,0x7ab84a,0x3f7a34,0x8ab858]));tm.setColorAt(n++,c)}
+ const noG=(x,z)=>(x>-7.3&&x<7.3&&z>-7.4&&z<6.9)||(Math.abs(x)<3.7&&z>3.8&&z<15.7)||Math.hypot(x+4.6,z-10.2)<2.8||Math.hypot(x+5.3,z-6.3)<2.4||(x>-11.7&&x<-8.7&&z>4.1&&z<9.9)||(x>-17.8&&x<-14.8&&((z>4.1&&z<9.9)||(z>12.5&&z<18.3)))||(x>-3&&x<3&&z>15.3&&z<19.7)||(x>13.2&&x<16&&z>-3.6&&z<-.6)||(x>-15&&x<-8.8&&z>-4.2&&z<-2.2)||Math.abs(x)>26||z<-11.6||z>29;
+ {const bl=bladeGeo([[0,0,4],[2,1,5],[-2,-1,3],[-1,2,6]]),NT=720,tm=new THREE.InstancedMesh(bl,VMS,NT),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sv=new V3(),pv=new V3(),c=new THREE.Color();let n=0;
+  for(let i=0;i<NT*3&&n<NT;i++){const x=rnd(-26,26),z=rnd(-11.6,29);if(noG(x,z))continue;const cl=Math.sin(x*.7)+Math.cos(z*.6);if(cl<-.6&&Math.random()<.6)continue;m4.compose(pv.set(x,homeGH(x,z)-.02,z),q.setFromAxisAngle(new V3(0,1,0),rnd(0,6.3)),sv.set(rnd(.8,1.3),rnd(.7,cl>.8?2:1.3),rnd(.8,1.3)));tm.setMatrixAt(n,m4);c.setHex(pick([0x5a9a40,0x4a8a3a,0x6aaa48,0x7ab84a,0x3f7a34,0x8ab858]));tm.setColorAt(n++,c)}
   tm.count=n;tm.castShadow=false;tm.receiveShadow=true;sc.add(tm);
-  const fg=vgeo(VB().b(0,0,0,1,4,1,0x4a8a3a).s(1,2,0,0x5aa040).b(-1,4,-1,2,1,2,0xffffff).b(0,4,0,2,1,2,0xffffff).s(0,5,0,0xffe070),1/16),NF=560,fm=new THREE.InstancedMesh(fg,VMS,NF);n=0;
-  for(let i=0;i<NF*4&&n<NF;i++){const x=rnd(-19.6,19.6),z=rnd(-9,22.4);if(noG(x,z))continue;const cx=Math.round(x/3),cz=Math.round(z/3),ph=(cx*7+cz*13)%5;if(Math.random()<.4)continue;m4.compose(pv.set(x,homeGH(x,z),z),q.setFromAxisAngle(new V3(0,1,0),rnd(0,6.3)),sv.setScalar(rnd(.9,1.4)));fm.setMatrixAt(n,m4);c.setHex([0xff6a7a,0xffe070,0x8ab0ff,0xffffff,0xd08aff][(ph+5)%5]);fm.setColorAt(n++,c)}fm.count=n;sc.add(fm);
+  const fg=vgeo(VB().b(0,0,0,1,4,1,0x4a8a3a).s(1,2,0,0x5aa040).b(-1,4,-1,2,1,2,0xffffff).b(0,4,0,2,1,2,0xffffff).s(0,5,0,0xffe070),1/16),NF=168,fm=new THREE.InstancedMesh(fg,VMS,NF);n=0;
+  for(let i=0;i<NF*4&&n<NF;i++){const x=rnd(-25.8,25.8),z=rnd(-11.4,28.8);if(noG(x,z))continue;const cx=Math.round(x/3),cz=Math.round(z/3),ph=(cx*7+cz*13)%5;if(Math.random()<.4)continue;m4.compose(pv.set(x,homeGH(x,z),z),q.setFromAxisAngle(new V3(0,1,0),rnd(0,6.3)),sv.setScalar(rnd(.9,1.4)));fm.setMatrixAt(n,m4);c.setHex([0xff6a7a,0xffe070,0x8ab0ff,0xffffff,0xd08aff][(ph+5)%5]);fm.setColorAt(n++,c)}fm.count=n;sc.add(fm);
   const bush=VB();for(let x=-4;x<=4;x++)for(let y=0;y<=6;y++)for(let z=-4;z<=4;z++){if(x*x/16+(y-2.5)*(y-2.5)/9+z*z/16<1.05&&Math.random()<.92)bush.s(x,y,z,pick([0x3a7a34,0x4a8a3a,0x2f6a2f,0x5a9a40]))}for(let k=0;k<5;k++)bush.s((Math.random()*6|0)-3,(Math.random()*4|0)+2,4,pick([0xff6a7a,0xffe070]));const bgeo=vgeo(bush,1/12);
-  const BP=[[-18.8,-8],[-18,1],[-19,11],[18.6,19.6],[18.6,13.4],[-9,-8.2],[9,-8.3],[-18.8,21.6],[6,21.5],[-6.5,21.8],[19,1.6],[-12,20.4],[12,20.4],[-19,20],[17.5,-7.5],[0,-8.4],[-11.5,-7.8],[19,-3]];for(const[x,z]of BP){const m=new THREE.Mesh(bgeo,VMS);m.position.set(x,0,z);m.scale.setScalar(rnd(.9,1.5));m.rotation.y=rnd(0,6);m.castShadow=true;sc.add(m)}
-  for(let i=0;i<44;i++){const x=rnd(-19.5,19.5),z=rnd(-8.8,22);if(noG(x,z))continue;const g=new THREE.Group();const n2=1+(Math.random()*3|0);for(let k=0;k<n2;k++){const r=at(box(rnd(.3,.7),rnd(.2,.45),rnd(.3,.6),M(pick([0x7e786e,0x8a8478,0x6a665e,0x9a9488]))),rnd(-.3,.3),.12,rnd(-.3,.3));r.rotation.y=rnd(0,3);g.add(r)}if(Math.random()<.5)g.add(at(box(.5,.06,.4,M(0x4a8a3a)),0,.3,0));g.position.set(x,homeGH(x,z),z);sh(g);sc.add(g)}
+  const BP=[[-23,-9],[23,-7],[-24,14],[23,17],[-16,26],[16,27]];for(const[x,z]of BP){const m=new THREE.Mesh(bgeo,VMS);m.position.set(x,0,z);m.scale.setScalar(rnd(.9,1.5));m.rotation.y=rnd(0,6);m.castShadow=true;sc.add(m)}
+  for(let i=0;i<13;i++){const x=rnd(-25.5,25.5),z=rnd(-11,28.5);if(noG(x,z))continue;const g=new THREE.Group();const n2=1+(Math.random()*3|0);for(let k=0;k<n2;k++){const r=at(box(rnd(.3,.7),rnd(.2,.45),rnd(.3,.6),M(pick([0x7e786e,0x8a8478,0x6a665e,0x9a9488]))),rnd(-.3,.3),.12,rnd(-.3,.3));r.rotation.y=rnd(0,3);g.add(r)}if(Math.random()<.5)g.add(at(box(.5,.06,.4,M(0x4a8a3a)),0,.3,0));g.position.set(x,homeGH(x,z),z);sh(g);sc.add(g)}
   for(let i=0;i<26;i++){const x=rnd(-19.5,19.5),z=rnd(-8.8,22);if(noG(x,z))continue;const g=new THREE.Group(),cc=pick([0xc04a3a,0xd8a04a,0xe0d0c0]);g.add(at(box(.06,.18,.06,M(0xe8e0d0)),0,.09,0),at(box(.22,.1,.22,M(cc)),0,.2,0));g.position.set(x,homeGH(x,z),z);sc.add(g)}}
  // каменная стена вокруг участка
- {const WX=20.4,Z0=-9.4,Z1=23.4,blk=[],add=(x,y,z,w,h,d,c)=>blk.push([x,y,z,w,h,d,c]);const runs=[[[-WX,Z0],[WX,Z0]],[[-WX,Z1],[WX,Z1]],[[-WX,Z0],[-WX,Z1]],[[WX,Z0],[WX,Z1]]],SC2=[0x8a8478,0x7e786e,0x958f82,0x6e6a62,0x6a7a5a];
+ {const WX=27.4,Z0=-12.4,Z1=30.4,blk=[],add=(x,y,z,w,h,d,c)=>blk.push([x,y,z,w,h,d,c]);const runs=[[[-WX,Z0],[WX,Z0]],[[-WX,Z1],[WX,Z1]],[[-WX,Z0],[-WX,Z1]],[[WX,Z0],[WX,Z1]]],SC2=[0x8a8478,0x7e786e,0x958f82,0x6e6a62,0x6a7a5a];
   for(const[[ax,az],[bx,bz]]of runs){const L=Math.hypot(bx-ax,bz-az),dx=(bx-ax)/L,dz=(bz-az)/L;for(let t=0;t<L;t+=1){const gate=az===Z1&&bz===Z1&&Math.abs(ax+dx*(t+.5))<1.6;for(let y=0;y<4;y++){if(gate&&y<3)continue;const off=(y%2)*.5,tt=Math.min(L,t+off),w=Math.min(1,L-tt);if(w<=.05)continue;add(ax+dx*(tt+w/2),.22+y*.45,az+dz*(tt+w/2),dx?w:.62,.46,dz?w:.62,pick(SC2))}
     if(Math.floor(t)%2===0&&!gate)add(ax+dx*(t+.5),2.0,az+dz*(t+.5),dx?.5:.66,.34,dz?.5:.66,pick(SC2))}
    for(let t=0;t<=L+.01;t+=4){const x=ax+dx*t,z=az+dz*t;for(let y=0;y<5;y++)add(x,.25+y*.5,z,.95,.5,.95,pick(SC2));add(x,2.62,z,1.15,.25,1.15,0x5a5450)}}
@@ -1957,7 +1987,7 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
   for(const sx of[-1,1]){const d=at(box(1.5,1.4,.14,M(0x5a3a22)),sx*.78,.7,Z1);d.add(at(box(1.5,.1,.16,M(0x2a2420)),0,.4,0),at(box(1.5,.1,.16,M(0x2a2420)),0,-.4,0));sc.add(d)}
   for(let i=0;i<6;i++){const v=at(box(.12,rnd(.6,1.4),.06,M(0x3a7a34)),rnd(-18,18),1.2,Z1+.34);sc.add(v)}}
  // за стеной: холмы и горы
- {const hills=[[-30,-16,12,9],[-32,6,10,13],[-29,30,12,10],[30,-16,12,10],[32,8,9,13],[29,31,13,10],[0,-24,16,8],[-13,-22,9,7],[14,-22,10,7],[0,38,18,7],[-17,38,10,8],[17,38,10,8]];
+ {const hills=[[-36,-18,12,9],[-37,6,10,13],[-35,34,12,10],[36,-18,12,10],[37,8,9,13],[35,34,13,10],[0,-30,16,8],[-13,-28,9,7],[14,-28,10,7],[0,41,18,7],[-17,42,10,8],[17,42,10,8]];
   for(const[x,z,w,d]of hills){const g=new THREE.Group(),tiers=2+(Math.random()*3|0);for(let k=0;k<tiers;k++){const s2=1-k*.24,hh=rnd(.9,1.6);g.add(at(box(w*s2,hh,d*s2,M(pick([0x6a5a48,0x5a4e40,0x7a6a58]))),rnd(-.5,.5),k*1.25+hh/2,rnd(-.5,.5)),at(box(w*s2+.04,.16,d*s2+.04,M(pick([0x4a7a3a,0x55803f,0x3f6f34]))),0,k*1.25+hh,0))}g.position.set(x,0,z);sh(g);sc.add(g)}
   for(let i=0;i<9;i++){const a=i/9*PI*2,r=rnd(58,66),h=rnd(10,20),m=at(box(rnd(10,18),h,rnd(8,14),M(0x343a5e)),Math.cos(a)*r,h/2-1,Math.sin(a)*r+5);m.rotation.y=rnd(0,3);sc.add(m);const cap=at(box(m.geometry.parameters.width*.5,1.2,m.geometry.parameters.depth*.5,M(0x8a90b0)),0,h/2+.6,0);m.add(cap)}}
  const hs=new THREE.Group(),up=new THREE.Group(),wd=M(0x7a5638),wd2=M(0x6a4a30),stn=M(0x8a8478),FM=[];
@@ -2047,8 +2077,17 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
  pt.position.set(0,.3,17.5);sh(pt);sc.add(pt);
  const pl=new THREE.PointLight(0x4ae0d0,1.8,9,1.4);pl.position.set(0,2.4,18.3);sc.add(pl);
  const TG=[0,1,2,3].map(treeGeo),treeG=new THREE.Group();
- for(let i=0;i<120;i++){let x,z;do{x=rnd(-48,48);z=rnd(-36,54)}while(Math.abs(x)<22&&z>-11&&z<25.2);const t=new THREE.Mesh(TG[i%4],VMS);t.castShadow=true;t.receiveShadow=true;t.scale.setScalar(rnd(.85,1.3));t.rotation.y=(i%4)*PI/2;t.position.set(x,0,z);treeG.add(t)}sc.add(treeG);
- // костёр с вертелом
+ for(let i=0;i<36;i++){let x,z;do{x=rnd(-48,48);z=rnd(-36,54)}while(Math.abs(x)<29&&z>-14&&z<33);const t=new THREE.Mesh(TG[i%4],VMS);t.castShadow=true;t.receiveShadow=true;t.scale.setScalar(rnd(.85,1.3));t.rotation.y=(i%4)*PI/2;t.position.set(x,0,z);treeG.add(t)}sc.add(treeG);
+ // станции кожевника, зачарователя и писца: модели стоят на своих местах, колайдеры в walls
+ {const wd=M(0x5a3e2a),wd2=M(0x7a5638),hd1=M(0x9b6b45),hd2=M(0xb08052),st2=M(0x5a5462),tp=M(0x3a3046),gl=G(0xa070ff,1.8),gld=G(0xffb040,2.2);
+  const LR=new THREE.Group();LR.add(at(box(.2,2.2,.2,wd),-.8,1.1,0),at(box(.2,2.2,.2,wd),.8,1.1,0),at(box(1.9,.18,.22,wd2),0,2.1,0),at(box(1.45,1.45,.05,hd1),-.35,1.1,.1),at(box(.85,1.15,.05,hd2),.5,1,.12),at(box(.7,.7,.7,wd2),1.2,.35,-.2),at(box(.55,.2,.55,M(0x6a4a30)),-.9,.1,-.5));
+  LR.position.set(-9.8,0,-2.7);LR.rotation.y=.2;sh(LR);sc.add(LR);
+  const ET=new THREE.Group();ET.add(at(box(1.8,.85,1.1,st2),0,.43,0),at(box(1.9,.1,1.2,tp),0,.9,0),at(box(.5,.5,.5,gl),0,1.45,0),at(box(.3,.1,.4,M(0x7a2a3a)),-.4,.98,0),at(box(.14,.14,.14,gl),.6,1.2,.2));
+  ET.position.set(-14,0,-2.4);sh(ET);sc.add(ET);
+  const rg=new THREE.Mesh(new THREE.RingGeometry(1,1.18,36),G(0xa070ff,1.3));rg.rotation.x=-PI/2;rg.position.set(-14,.03,-2.4);sc.add(rg);
+  const SD=new THREE.Group();SD.add(at(box(.7,.14,.7,wd),0,.07,0),at(box(.18,1,.18,wd),0,.57,0),at(box(1.1,.1,.8,wd2),0,1.1,.06),at(box(.9,.05,.6,wd2),0,1.18,.1),at(box(.38,.04,.5,M(0xe8dcc0)),-.2,1.24,.1),at(box(.38,.04,.5,M(0xe6d6b4)),.2,1.24,.1),at(box(.16,.05,.16,M(0x2a2a4a)),.38,1.16,-.25),at(box(.1,.04,.5,M(0xf0e8d0)),.42,1.2,.1),at(box(.07,.07,.07,gld),-.5,1.3,-.2));
+  SD.position.set(-14,0,.8);SD.rotation.y=.35;sh(SD);sc.add(SD)}
+ // костёр с вertелом
  const CF=new V3(-4.6,0,10.2),cf=new THREE.Group();
   {const st=[0x7a756a,0x8a8478,0x6a665e,0x5e5a54],v=VB();
   for(let x=-7;x<7;x++)for(let z=-7;z<7;z++){const r=Math.hypot(x+.5,z+.5);if(r<7.2&&r>4.6){v.s(x,0,z,pick(st));if(r>5.2&&r<6.6&&(x*3+z*5)%4)v.s(x,1,z,pick(st))}else if(r<=4.6)v.s(x,0,z,pick([0x2a1e18,0x3a2a20,0x6a2a12,0x8a3a14]))}
@@ -2072,11 +2111,11 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
  // кормушка у загона
  const FD=new V3(9,0,4.6),fd=new THREE.Group();fd.add(vprop(VB().b(-4,0,-2,8,1,4,0x6a4a30).b(-4,1,-2,8,2,1,0x7a5638).b(-4,1,1,8,2,1,0x7a5638).b(-4,1,-2,1,2,4,0x7a5638).b(3,1,-2,1,2,4,0x7a5638).b(-4,-0,-2,1,0,1,0),1/9));
  const fdFill=at(box(.72,.12,.25,M(0x9be08a)),0,.2,0);fd.add(fdFill);fd.position.copy(FD);sh(fd);sc.add(fd);const fd2=fd.clone();fd2.position.set(16.2,0,4.6);sc.add(fd2);
- const walls=[[-6.6,6.6,-5.4,-4.6],[-6.6,-5.9,-5,3.75],[5.9,6.6,-5,3.75],[-6.6,-1.2,3.4,4.1],[1.2,6.6,3.4,4.1],[-2.25,-1.95,5.55,5.85],[1.95,2.25,5.55,5.85],[3,4.5,-6.5,-5],[-5.9,-4.4,-.8,1.8],
+ const walls=[[-14.6,-13.4,0.2,1.4],[-6.6,6.6,-5.4,-4.6],[-6.6,-5.9,-5,3.75],[5.9,6.6,-5,3.75],[-6.6,-1.2,3.4,4.1],[1.2,6.6,3.4,4.1],[-2.25,-1.95,5.55,5.85],[1.95,2.25,5.55,5.85],[3,4.5,-6.5,-5],[-5.9,-4.4,-.8,1.8],
   [FD.x-.45,FD.x+.45,FD.z-.25,FD.z+.25],[15.75,16.65,4.35,4.85],...PENS.map(q=>[q[0]-.2,q[1]+.2,q[2]-.2,q[3]+.2]),[3.3,3.9,5.9,6.5],[-8.55,-7.15,1.1,2.95],[7.1,8.1,-1.1,.75],[8.5,10.7,1,2.6],[-6.85,-5.4,5.2,6.4],[-6.8,-6.6,7.1,7.3],[-3.5,-3.3,7.1,7.3],
   ...LP.map(([x,z])=>[x-.15,x+.15,z-.15,z+.15]),[9.7,11.1,-4.2,-2.8],[13.7,15.3,-3.2,-1.8],[-10.6,-9,-3.6,-3.2],[-14.55,-13.45,-3.5,-2.7],[-2.1,2.1,17.2,17.8],[-2.2,-1.3,17.1,17.9],[1.3,2.2,17.1,17.9],
   [CF.x-.5,CF.x+.5,CF.z-.5,CF.z+.5],[CA.x-.35,CA.x+.35,CA.z-.35,CA.z+.35],[AN.x-.35,AN.x+.35,AN.z-.25,AN.z+.25]];
- const blocked=(x,z)=>{if(x<-19.5||x>19.5||z<-8.6||z>22.4)return true;for(const w of walls)if(x>w[0]-.3&&x<w[1]+.3&&z>w[2]-.3&&z<w[3]+.3)return true;return false};
+ const blocked=(x,z)=>{if(x<-26.2||x>26.2||z<-11.6||z>29.2)return true;for(const w of walls)if(x>w[0]-.3&&x<w[1]+.3&&z>w[2]-.3&&z<w[3]+.3)return true;return false};
  let animals=[];
  function adoptPet(k,cost){if((S.store.meat||0)<cost){toast(`Нужно ${cost} мяса`);return}S.store.meat-=cost;const n=k==='bear'?'Медведь':'Волк',mx=k==='bear'?110+S.lv*25:50+S.lv*12;S.cpet={k,n,hp:mx,max:mx};toast(`${n} теперь ваш боевой питомец. Возьмите его в подземелье`);renderStore();save();syncPetHome()}
  function penModal(){const ad=S.tamed.filter(t=>t.g>=100),cpl=S.cpet?`<p>Боевой питомец: <b>${S.cpet.n}</b> · здоровье ${Math.round(S.cpet.hp)}/${Math.round(S.cpet.max)}. ${S.cpet.k==='bear'?'Медведь рёвом отвлекает врагов на себя.':'Волк быстро кусает и наносит много урона.'} Питомец не погибает: без сил он уходит на минуту и возвращается с половиной здоровья. Лечится заклинанием лечения или мясом (G).</p>`:'<p class="dim">Боевого питомца нет. Приручите волчонка или медвежонка в подземелье за 2 мяса или возьмите здесь.</p>',list=S.tamed.length?`<ul>${S.tamed.map(t=>`<li>${t.g>=100?(FARM[t.k||'boar']||FARM.boar).n:t.n}${(FARM[t.k||'boar']||{}).prod&&t.g>=100?` (даёт: ${rname(FARM[t.k].prod).toLowerCase()})`:''}: ${t.g<100?`растёт ${Math.round(t.g)}%`:'взрослый'} · сытость <b style="color:${t.food<30?'#ff7a6a':'var(--ok)'}">${Math.round(t.food)}%</b></li>`).join('')}</ul>`:'<p class="dim">Пока пусто. Поищите детёныша кабана в подземелье, шанс приручения 35%.</p>';
@@ -2091,9 +2130,9 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
  const has=need=>Object.entries(need).every(([k,v])=>(S.store[k]||0)>=v),take=need=>{for(const k in need)S.store[k]-=need[k]},needTxt=need=>Object.entries(need).map(([k,v])=>`${rname(k)} ${S.store[k]||0}/${v}`).join(', ');
  function startCook(r){take(r.need);cook={r,t:0};meat.visible=true;$('#craft').classList.add('on');$('#crt').textContent=r.n+' на вертеле';renderStore();save()}
  function endCook(){if(!cook)return;const k=cook.t/COOK_T,[qn,f]=cookQ(k),r=cook.r,val=r.eff==='regen'?Math.round(r.val*f*10)/10:Math.round((1+(r.val-1)*f)*100)/100;
-  S.food={n:`${r.n} (${qn.toLowerCase()})`,eff:r.eff,val,ic:'pot'};S.hunger=Math.min(100,(S.hunger??100)+Math.round(80*f*(1+tal('foodp')/100)));cook=null;meat.visible=false;$('#craft').classList.remove('on');const x=addXP('cook',f>1?30:15);
+  const dd={n:r.n,q:qn.toLowerCase(),eff:r.eff,val,hun:Math.round(80*f),ic:'pot'},put=dishAdd(dd);if(!put){S.food={n:`${r.n} (${dd.q})`,eff:r.eff,val,ic:'pot'};S.hunger=Math.min(100,(S.hunger??100)+Math.round(dd.hun*(1+tal('foodp')/100)))}cook=null;meat.visible=false;$('#craft').classList.remove('on');const x=addXP('cook',f>1?30:15);
   burst(sc,CF.clone().setY(1),f>1?0xffd040:0xffa060,f>1?22:10,2,3,.1,.8);P.h.userData.cs=.32;
-  modal('Блюдо готово',`<p><b>${esc(r.n)}</b>: ${qn.toLowerCase()}.</p><p class="dim">Эффект на следующий поход: ${foodTxt(S.food)}. Опыт кулинарии +${x}.</p><p class="sm dim">Снимайте мясо, когда метка в зелёной зоне: так эффект сильнее.</p>`,[['Отлично']]);save()}
+  modal('Блюдо готово',`<p><b>${esc(r.n)}</b>: ${qn.toLowerCase()}. ${put?'Блюдо в сумке. Съешьте его (H) в подземелье, и эффект будет весь поход.':'Сумка для блюд полна, поэтому блюдо съедено сразу.'}</p><p class="dim">Эффект: ${foodTxt(dd)}. Опыт кулинарии +${x}.</p><p class="sm dim">Снимайте мясо, когда метка в зелёной зоне: так эффект сильнее.</p>`,[['Отлично']]);save()}
  // котёл у костра: висит на перекладине над огнём, варит сам, мини-игры нет
  const KTL=new THREE.Group(),kLiq=at(box(.36,.02,.36,G(0x3a7a9a,.5)),0,.42,0);
  {const kv=VB();for(let x=-4;x<4;x++)for(let z=-4;z<4;z++){const r=Math.hypot(x+.5,z+.5);for(let y=0;y<5;y++){const Rr=3.2+y*.1;if(r<Rr&&(y===0||r>Rr-1))kv.s(x,y,z,pick([0x2c2c34,0x34343e,0x26262c]))}if(r<3.8&&r>2.8)kv.s(x,5,z,0x4a4a56)}
@@ -2115,9 +2154,9 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
    S.kOn=on;KTL.visible=on;toast(on?'Котёл повешен над костром':'Котёл снят с огня');save()}
  function kettleTake(){
    if(S.kr==null)return;const r=KETTLE[S.kr];S.kr=null;const hun=Math.round(r.hun*(1+tal('foodp')/100));
-   S.food={n:r.n,eff:r.eff,val:r.val,ic:'pot'};S.hunger=Math.min(100,(S.hunger??100)+hun);const x=addXP('cook',20);P.h.userData.cs=.32;
+   const dd={n:r.n,q:'',eff:r.eff,val:r.val,hun:r.hun,ic:'pot'},put=dishAdd(dd);if(!put){S.food={n:r.n,eff:r.eff,val:r.val,ic:'pot'};S.hunger=Math.min(100,(S.hunger??100)+hun)}const x=addXP('cook',20);P.h.userData.cs=.32;
    burst(sc,CF.clone().add(new V3(.3,.9,0)),0xffd040,22,2,3,.1,.8);
-   modal('Блюдо готово',`<p><b>${esc(r.n)}</b> сварилось в котле.</p><p class="dim">Эффект на следующий поход: ${foodTxt(S.food)}. Сытость +${hun}. Опыт кулинарии +${x}.</p>`,[['Отлично']]);renderStore();save()}
+   modal('Блюдо готово',`<p><b>${esc(r.n)}</b> сварилось в котле. ${put?'Оно лежит в сумке: съешьте его (H) в подземелье, и эффект будет весь поход.':'Сумка для блюд полна, поэтому блюдо съедено сразу.'}</p><p class="dim">Эффект: ${foodTxt(dd)}. Опыт кулинарии +${x}.</p>`,[['Отлично']]);renderStore();save()}
 const CH={cook:r=>startCook(r),alch:r=>startBrew(r),kettle:r=>kettleStart(r),kmake:()=>kettleMake()};window.renderStoreG=()=>renderStore();
  function startBrew(r){take(r.need);brew={t:0,d:5};P.h.userData.cs=.32;toast('Котёл закипает…');renderStore();save()}
  {const sg=new THREE.Group();sg.add(at(box(.16,2.2,.16,M(0x4a3222)),0,1.1,0),at(box(1.3,.34,.08,M(0xb08a5a)),.45,1.85,0),at(box(.2,.34,.08,M(0xb08a5a)),1.15,1.85,0),at(box(1.1,.3,.08,M(0x9a7448)),-.3,1.4,0));sg.position.set(6.2,0,18.6);sg.rotation.y=-.3;sh(sg);sc.add(sg)}
@@ -2144,14 +2183,15 @@ const CH={cook:r=>startCook(r),alch:r=>startBrew(r),kettle:r=>kettleStart(r),kma
    [...POT.map(r=>[r.n,has(r.need)?()=>startBrew(r):()=>toast('Не хватает: '+needTxt(r.need)),has(r.need)?'':'ghost']),['Отмена',null,'ghost']])}},
  {p:AN.clone(),r:1.6,label:'Наковальня: кузнечное дело',act(){openCraft('smith',CH)}},
   {p:new V3(-9.8,0,-2.7),r:1.6,label:'Кожевенная рама: кожевничество',act(){openCraft('skin',CH)}},
-  {p:new V3(-14,0,-2.4),r:1.6,label:'Стол чар: наложение чар',act(){openCraft('ench',CH)}},
+  {p:new V3(-14,0,-2.4),r:1.6,label:'Стол чар: наложение чар',act(){openCraft('ench',CH)}},{p:new V3(-14,0,.8),r:1.6,label:'Пюпитр писца: начертание',act(){openCraft('insc',CH)}},
   {p:new V3(14.5,0,-1.2),r:1.8,get label(){return S.cpet?`Место питомца: ${S.cpet.n}${S.petBuff?' (сыт)':''}`:'Место питомца'},act(){petModal()}}];
  beds.forEach((b,i)=>inter.push({p:new V3(BEDP[i][0],0,BEDP[i][1]),r:1.5,get label(){const t=S.beds[i],k=(S.bedK||[])[i],nm=PLANTS[k]?PLANTS[k][0]:'';return t<0?'Грядка: посадить семена':t<1?`${nm}: растёт… ${Math.round(t*100)}% · осталось ${fmtT((1-t)*(PLANTS[k]?PLANTS[k][2]:480))}`:`${nm}: собрать урожай`},act(){const t=S.beds[i];S.bedK=S.bedK||[];
   if(t<0){const opts=Object.keys(PLANTS).map(k=>{const n=S.store['seed_'+k]||0,pl=PLANTS[k];return[`${pl[0]} · семян ${n} · ${fmtT(pl[2])} → ${pl[3]} шт.`,n?()=>{S.store['seed_'+k]--;S.beds[i]=0;S.bedK[i]=k;P.h.userData.cs=.32;burst(sc,new V3(BEDP[i][0],.5,BEDP[i][1]),0x6a4a30,10,1.5,2,.1,.5);toast(`${pl[0]} посажена. Созреет за ${fmtT(pl[2])}. Растёт, даже когда игра закрыта`);renderStore();save()}:()=>toast(`Нет семян: ${pl[0].toLowerCase()}. Их можно найти у трав в подземелье или получить с урожая`),n?'':'ghost']});
    modal('Что посадить?','<p>Выберите семена. Урожай идёт в еду для вас и для животных. С каждого урожая возвращается 1–2 семени.</p>',[...opts,['Отмена',null,'ghost']]);return}
   else if(t>=1){const k=S.bedK[i]||'carrot',pl=PLANTS[k]||PLANTS.carrot,sd2=1+(Math.random()<.4?1:0);S.beds[i]=-1;S.bedK[i]=null;P.h.userData.cs=.32;burst(sc,new V3(BEDP[i][0],.8,BEDP[i][1]),pl[1],14,2,3,.1,.7);S.store[k]=(S.store[k]||0)+pl[3];S.store['seed_'+k]=(S.store['seed_'+k]||0)+sd2;toast(`+${pl[3]} ${pl[0].toLowerCase()}, +${sd2} семян · +${addXP('herb',20)} опыта травничества`);renderStore();save()}}}));
- function renderStore(){$('#store').innerHTML=Object.entries(S.store).filter(e=>e[1]>0).map(([k,v])=>`<li style="--c:${hx((RES[k]||[0,0x888888])[1])}"><span>${resPix(k)}${rname(k)}</span><b>${v}</b></li>`).join('')||'<li class="dim">Пусто</li>';
-  $('#mailtxt').textContent=(S.mail.length?`${S.mail.length} письмо ждёт в ящике`:'Новых писем нет')+` · в сундуке вещей: ${S.stash.length}`;$('#hfood').innerHTML=(S.food?`<span style="color:var(--ok)">Еда на поход: ${esc(S.food.n)}</span> · `:'')+`<span class="dim">${S.mail.length?`Почта: ${S.mail.length} письмо ждёт в ящике`:'Новых писем нет'}</span>`}
+ function renderStore(){const dm=new Map();(S.dishes||[]).forEach(d=>{const k=d.n+(d.q?' · '+d.q:'');if(!dm.has(k))dm.set(k,0);dm.set(k,dm.get(k)+1)});const dh=[...dm.entries()].map(([k,c])=>`<li style="--c:#e0a83a"><span>${svg('pot')}${esc(k)}</span><b>${c}</b></li>`).join('');
+ $('#store').innerHTML=(Object.entries(S.store).filter(e=>e[1]>0).map(([k,v])=>`<li style="--c:${hx((RES[k]||[0,0x888888])[1])}"><span>${resPix(k)}${rname(k)}</span><b>${v}</b></li>`).join('')+dh)||'<li class="dim">Пусто</li>';
+  $('#mailtxt').textContent=(S.mail.length?`${S.mail.length} письмо ждёт в ящике`:'Новых писем нет')+` · в сундуке вещей: ${S.stash.length}`;$('#hfood').innerHTML=(S.food?`<span style="color:var(--ok)">Еда на поход: ${esc(S.food.n)}</span> · `:'')+(S.dishes&&S.dishes.length?`<span class="dim">Блюд в сумке: ${S.dishes.length}</span> · `:'')+`<span class="dim">${S.mail.length?`Почта: ${S.mail.length} письмо ждёт в ящике`:'Новых писем нет'}</span>`}
  views.home={sc,cam,ui:'#ui-home',walk:1,inter:()=>inter,blk:(x,z)=>blocked(x,z),renderStore,onInv:renderStore,enter(){setHero(sc);groundH=homeGH;if(!restoreSpot('home')){P.pos.set(0,0,1);P.face=PI}P.dead=false;P.food=null;syncPetHome();cam.position.copy(P.pos).add(off);banner.color.setHex(C.col);
   $('#hpor').style.setProperty('--c',hx(C.col));const ch=DB.chars[DB.cur];$('#hname').textContent=ch?ch.name:C.n;$('#hsub').textContent=`${C.n} · дом пока скромный, но это начало`;syncAnimals();renderStore();
   $('#ms').innerHTML=moveBtns();bindMoveBtns($('#ms'));cook=null;meat.visible=false;KTL.visible=!!(S&&S.kOn);$('#craft').classList.remove('on')},
@@ -2786,16 +2826,16 @@ function renderProf(){const el=$('#ui-prof'),ch=hx(C.col);
  el.innerHTML=`<div class="wrap"><h1>Профессии: ${esc(nm)}</h1><p class="lead">Качать можно всё, что хочется, но порядок важен. Первая изученная профессия растёт быстрее всех, каждая следующая медленнее и требует больше ресурсов.</p>
  <div class="rule">${ORD.slice(0,4).map((o,i)=>`<div><strong>${i+1}-я</strong><span>опыт ×${o[0]} · ресурсы ×${o[1]}</span><u><i style="width:${o[0]*100}%"></i></u></div>`).join('')}</div>
  <p class="sm dim">Опыт за сбор и ремесло умножается на число из карточки выше.</p>
- <div class="sec" style="font-size:26px;margin-top:28px">Основные</div><div class="grid">${PM.map(card).join('')}</div>
- <div class="sec" style="font-size:26px;margin-top:28px">Дополнительные</div><div class="grid">${PS.map(card).join('')}</div>
+ <div class="sec" style="font-size:26px;margin-top:28px">Основные (знать можно ${MAINMAX})</div><div class="grid">${PCARD.filter(p=>PROFS[p.id].kind==='main').map(card).join('')}</div>
+ <div class="sec" style="font-size:26px;margin-top:28px">Дополнительные</div><div class="grid">${PCARD.filter(p=>PROFS[p.id].kind!=='main').map(card).join('')}</div>
  <div style="margin-top:14px"><button class="btn ghost" id="preset">Сбросить порядок</button></div>
  <div class="sec" style="font-size:26px;margin-top:34px">Станции крафта в доме</div>
  <div class="grid">${[['Костёр с вертелом','Кулинария','pot','Мясо крутится само. Снимите вовремя: в зелёной зоне блюдо выйдет идеальным. Еда даёт бонус на поход.','Готово'],
   ['Котёл у костра','Кулинария','pot','Чугунный котёл вешается над костром. Овощи, молоко и зерно варятся в нём сами, без мини-игры. Блюдо заберите у котла.','Готово'],
   ['Котёл','Алхимия','flask','Положите травы, котёл сам бурлит и варит зелье лечения. Пьётся в подземелье на Q.','Готово'],
   ['Наковальня','Кузнечное дело','anvil','Прокачка уникального оружия и брони рудой и костями. Ниже на этой странице.','Готово'],
-  ['Стол чар','Наложение чар','rune','Чары на снаряжение из эссенций. Мини-игра: соединить руны по порядку.','Скоро'],
-  ['Пюпитр писца','Начертание','scroll','Свитки и руны к способностям. Мини-игра: обвести знак.','Скоро']].map(([n,p,i,d,st])=>`<div class="pc ${st==='Готово'?'on':''}"><div class="hd"><span class="ic" style="--c:${st==='Готово'?'#c99a3a':'#5a4a6a'}">${svg(i)}</span><div><h3>${n}</h3><div class="sm dim">${p}</div></div></div><p>${d}</p><span class="badge" style="${st==='Готово'?'':'background:#3a3046;color:var(--dim)'}">${st}</span></div>`).join('')}</div>
+  ['Кожевенная рама','Кожевничество','hide','Шкуры растягиваются на раме: кожаная броня и плащи, по каждому виду свой рецепт.','Готово'],['Стол чар','Наложение чар','rune','Кольца и чары на оружие, нагрудник и сапоги. Мини-игра: соединить руны по порядку.','Готово'],
+  ['Пюпитр писца','Начертание','scroll','Свиток возврата (R в подземелье) и руна силы (Y): +25% к урону на 60 секунд. Мини-игра: руны.','Готово']].map(([n,p,i,d,st])=>`<div class="pc ${st==='Готово'?'on':''}"><div class="hd"><span class="ic" style="--c:${st==='Готово'?'#c99a3a':'#5a4a6a'}">${svg(i)}</span><div><h3>${n}</h3><div class="sm dim">${p}</div></div></div><p>${d}</p><span class="badge" style="${st==='Готово'?'':'background:#3a3046;color:var(--dim)'}">${st}</span></div>`).join('')}</div>
  <h1 style="margin-top:46px">Кузница: перековка снаряжения</h1><p class="lead">Это улучшение уже надетых вещей. Перековка поднимает уровень вещи на 1, вместе с ним растут урон, броня и здоровье. Платите рудой со склада, кузнец за каждую перековку получает опыт. Надеть другие вещи можно в окне героя (C).</p>
  <div class="gear" style="margin-top:18px">${SLOTS.map(x=>gc(x[0])).join('')}</div>
  <div style="margin-top:14px"><button class="btn ghost" id="openbag">Открыть окно героя</button></div>
@@ -3524,7 +3564,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   return{tick,render,use}})();
 try{applySet()}catch(e){}
 const clock=new THREE.Clock();
-(function loop(){requestAnimationFrame(loop);let dt=Math.min(clock.getDelta(),.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(cur===views.dungeon&&!P.dead){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
+(function loop(){requestAnimationFrame(loop);let dt=Math.min(clock.getDelta(),.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(P.rune&&P.rune.t>0)P.rune.t-=dt;if(cur===views.dungeon&&!P.dead){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
 if(cur&&!cur.nogl){cur.update(dt);try{MP.tick(dt)}catch(e){}try{QB.tick(dt)}catch(e){}if(cur===views.city||cur===views.home)dayNight(cur.sc);if(cur.walk&&!paused&&cur!==views.dungeon){hungerTick(dt);if(S&&P.max&&!P.dead){const fed=(S.hunger??100)>=50;if(fed&&P.hp<P.max)P.hp=Math.min(P.max,P.hp+dt*P.max*.02);if(P.mp<P.mmax)P.mp=Math.min(P.mmax,P.mp+dt*P.mmax*(fed?.03:.015))}}updUnit();renderGMap(dt);updLowHP(dt);SFX.tick(dt,cur===views.city?'city':cur===views.home?'home':cur===views.dungeon?'dungeon':'',cur===views.dungeon&&cur.mapInfo?(()=>{const I=cur.mapInfo();if(!I)return 0;let n=0;for(const e of I.foes)if(e.hp>0&&e.st==='chase')n++;return Math.min(1,n/4+(I.boss&&!I.boss.dead&&I.boss.agg?.8:0))})():0);if(cur.walk&&!paused)updParts(dt);R.render(cur.sc,cur.cam);updFl(dt)}})();
 if(DB.cur>=0&&DB.chars[DB.cur])useChar(DB.cur);else DB.cur=-1;
 renderWho();
