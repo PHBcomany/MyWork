@@ -1,0 +1,7 @@
+// lookb.js <page> <out> этаж... : логово босса из середины арены и от входа
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'); const [, , page, out, ...FL] = process.argv;
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const c = await b.newContext({ viewport: { width: 1100, height: 620 } }), p = await c.newPage(); p.on('pageerror', e => console.log('ошибка', String(e.stack || e).slice(0, 300)));
+  await p.addInitScript(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'mid', daynight: false })); }); await p.goto('file://' + page); await p.waitForSelector('#clist .cbtn'); await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Лира'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(1200);
+  await p.addStyleTag({ content: '.ui,#cmap,#mtog,.side,.hint,#toast,#fl,#unit,.hud,#mpbar,#chatb,#micro,#mini{display:none!important}' });
+  for (const f of FL.map(Number)) { await p.evaluate(f => { __dbg.go('dungeon', f); }, f); await p.waitForTimeout(2500); for (const [n, x, z] of [['a', 1, 9], ['b', 1, -7]]) { await p.evaluate(([x, z]) => { const P = __dbg.P; P.inv = 99; P.hp = P.max = 9e6; P.pos.set(x, 0, z); }, [x, z]); await p.waitForTimeout(1900); await p.screenshot({ path: `${out}_${f}${n}.jpg`, type: 'jpeg', quality: 88, timeout: 60000 }); } }
+  await b.close(); })().catch(e => { console.error('СБОЙ', e && e.stack || e); process.exit(1); });

@@ -16,6 +16,12 @@ rep("if(cb>smoothstep(.95,1.7,cp))discard;}}')};","if(cb>smoothstep(.95,1.7,cp))
 rep("LMU.a.value=n;LMU.map.value=T;","LMU.a.value=n;LMU.w.value=0;LMU.map.value=T;")
 rep("dayNight(cur.sc);else LMU.a.value=0;","dayNight(cur.sc);else if(cur===views.dungeon)cur.light();else LMU.a.value=0;")
 rep("views.dungeon={coop,sc,cam,","views.dungeon={coop,art:WART,light:dlight,sc,cam,")
+# --- простые материалы не получают положение камеры, поэтому окно вокруг героя берёт его само ---
+rep("const CUTP={value:new THREE.Vector3(0,-99,0)};","const CUTP={value:new THREE.Vector3(0,-99,0)},CUTE={value:new THREE.Vector3(0,14,9.5)};")
+rep("s.uniforms.uHero=CUTP;","s.uniforms.uHero=CUTP;s.uniforms.uEye=CUTE;")
+rep("varying vec3 vCw;uniform vec3 uHero;","varying vec3 vCw;uniform vec3 uHero,uEye;")
+rep("cd=normalize(cameraPosition-uHero)","cd=normalize(uEye-uHero)")
+rep("CUTP.value.set(P.pos.x,(P.gh||0)+P.y+1,P.pos.z);","CUTP.value.set(P.pos.x,(P.gh||0)+P.y+1,P.pos.z);CUTE.value.copy(cam.position);")
 # --- запечённый свет: теперь мягкая карта, стена освещена только с той стороны, где огонь ---
 cut(" function bakeLight(){"," // мягкое сияние вокруг пламени",""" function bakeLight(){const fl=B.floor[0],LK=Math.min(1,70/((fl>>16&255)*.3+(fl>>8&255)*.59+(fl&255)*.11)),M=N*2,L=new Float32Array(M*M*3),c=new THREE.Color(),seen=new Int32Array(N*N).fill(-1),op=k=>grid[k]||water&&water[k];
   LTS.forEach((s,si)=>{const R=s.r,k0=ci(s.z)*N+ci(s.x),S=Math.ceil(R/CS),lit=k=>op(k)&&seen[k]===si;c.setHex(s.c).lerp(WHT,.15);let q=[k0];seen[k0]=si;

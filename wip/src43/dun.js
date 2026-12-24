@@ -25,7 +25,7 @@
      else if(r()<.3)crack(X+W*(.2+r()*.6),Y+H*(.2+r()*.6),10+r()*10,sd(c,.55));
      }
     if(bi===3)for(let i=0;i<4;i++)walk(r()*Z,r()*Z,26+r()*20,r()*6.3,.9,(x,y)=>{f(0x140806,x-1,y-1,5,5);if(r()<.86)g(r()<.35?'#ffb23c':r()<.6?'#ff7a1e':'#d84a14',x,y,2+(r()<.3?1:0),2)});
-    if(bi===2)for(let i=0;i<9;i++){let X=r()*Z,Y=r()*Z;walk(X,Y,26,r()*6.3,1.1,(x,y)=>{f('rgba(236,250,255,.75)',x,y,2,1);f('rgba(60,110,160,.35)',x,y+1,2,1)});if(i<5){const X=r()*Z,Y=r()*Z,R=20+r()*30;for(let k=0;k<R*R*.5;k++){const q=Math.pow(r(),.6)*R,t=r()*6.3;f('rgba(232,246,255,.13)',X+Math.cos(t)*q*1.3,Y+Math.sin(t)*q*.8,4+(r()*3|0),2)}}}
+    if(bi===2)for(let i=0;i<9;i++){let X=r()*Z,Y=r()*Z;walk(X,Y,26,r()*6.3,1.1,(x,y)=>{f('rgba(236,250,255,.75)',x,y,2,1);f('rgba(60,110,160,.35)',x,y+1,2,1)});if(i<7){const X=r()*Z,Y=r()*Z,R=30+r()*44;for(let k=0;k<R*R*.16;k++){const q=Math.pow(r(),.5)*R,t=r()*6.3;f('rgba(226,242,255,.1)',X+Math.cos(t)*q*1.2,Y+Math.sin(t)*q*.8,6+(r()*10|0),2+(r()*2|0)*2)}}}
     if(bi===1)for(let i=0;i<11;i++)blob(r()*8*U|0,r()*8*U|0,9+r()*15,MOSS,.42);
     if(bi===0||bi===4)for(let i=0;i<9;i++)blob(r()*Z,r()*Z,6+r()*9,bi?MOSS:[0x4a4148,0x5a5058,0x3c353c],.35);
     if(bi===7)for(let i=0;i<7;i++)walk(r()*Z,r()*Z,30,r()*6.3,.9,(x,y)=>{if(r()<.8)g(r()<.3?'#9af4ff':'#2f9ac0',x,y,2,1)});
@@ -39,8 +39,8 @@
     if(bi===5)for(let i=0;i<3;i++)walk(r()*Z,r()*Z,24,r()*6.3,.9,(x,y)=>{if(r()<.8)g(r()<.3?'#b07aff':'#5a2aa0',x,y,2,2)})}}
   const mt=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=2;return t};
   return DTX[key]={map:mt(A),em:glow?mt(E):null}}
- const dmat=(bi,rock)=>{const key=bi+(rock?'r':'f');if(DMT[key])return DMT[key];const t=dtex(bi,rock),m=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:t.map||null,roughness:bi===2?.6:.95,metalness:0});if(t.em){m.emissive.setHex(0xffffff);m.emissiveMap=t.em}return DMT[key]=rock?cutMat(m):m};
- let DHM=null,DGM=null;const dhouse=()=>DHM||(DHM=cutMat(houseMat().clone())),dglow=()=>DGM||(DGM=new THREE.MeshBasicMaterial({vertexColors:true}));
+ const dmat=(bi,rock)=>{const key=bi+(rock?'r':'f');if(DMT[key])return DMT[key];const t=dtex(bi,rock),m=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,map:t.map||null});if(t.em){m.emissive.setHex(0xffffff);m.emissiveMap=t.em}return DMT[key]=rock?cutMat(m):m};
+ let DHM=null,DGM=null;const dhouse=()=>{if(!DHM){const h=houseMat();DHM=cutMat(new THREE.MeshLambertMaterial({vertexColors:true,map:h.map,emissive:0xffffff,emissiveMap:h.emissiveMap}))}return DHM},dglow=()=>DGM||(DGM=new THREE.MeshBasicMaterial({vertexColors:true}));
  // лава: тёмная корка и светящиеся жилы между плитами. Рисунок 4×4 метра, края сходятся
  let LVM=null;const lavaMat=()=>{if(LVM)return LVM;const Z=128,cv=document.createElement('canvas');cv.width=cv.height=Z;const x=cv.getContext&&cv.getContext('2d');let t=null;
   if(x){let s=4211;const r=()=>(s=(s*16807)%2147483647)/2147483647,S=Array.from({length:16},(_,i)=>[(i%4+.1+r()*.8)*32,((i>>2)+.1+r()*.8)*32]);
@@ -52,6 +52,20 @@
  function lavaMesh(){const L=GB(),is=(x,z)=>x>=0&&z>=0&&x<N&&z<N&&(lava[z*N+x]||water&&water[z*N+x])?1:0,br=(i,j)=>{let n=0;for(const a of[-1,0])for(const b of[-1,0])n+=is(Math.floor((i+a)/2),Math.floor((j+b)/2));return .62+n*.12};
   for(let z=0;z<N;z++)for(let x=0;x<N;x++){if(!is(x,z))continue;for(let a=0;a<2;a++)for(let b=0;b<2;b++){const i=x*2+a,j=z*2+b,X=i-N,Z=j-N;L.q([[X,-.1,Z+1],[X+1,-.1,Z+1],[X+1,-.1,Z],[X,-.1,Z]],[0,1,0],0xffffff,[br(i,j+1),br(i+1,j+1),br(i+1,j),br(i,j)])}if((x+z)%2===0)LTS.push({x:wx(x),z:wx(z),y:.2,c:0xff7a26,k:1.1,r:4.6})}
   return L.mesh(lavaMat())}
+ // арена босса: каменные кольца, лучи и светящаяся звезда в середине. Один рисунок на весь круг, 32 на 32 метра
+ let ARM=null;function arenaMat(bi){if(ARM&&ARM.userData.bi===bi)return ARM;if(ARM){for(const k of['map','emissiveMap'])if(ARM[k])ARM[k].dispose();ARM.dispose()}const Z=512,mk=()=>{const c=document.createElement('canvas');c.width=c.height=Z;return c},A=mk(),E=mk(),a=A.getContext&&A.getContext('2d'),e=E.getContext&&E.getContext('2d');ARM=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true});ARM.userData.bi=bi;if(!a||!e||!a.createImageData)return ARM;
+  const D=BIO[bi],I=a.createImageData(Z,Z),J=e.createImageData(Z,Z),rgb=c=>[c>>16&255,c>>8&255,c&255],F0=D.floor.map(rgb),TR=rgb(sd(D.wall[2],1.12)),GD=rgb(bi===2?0xdcecfa:0xa8843c),GC=rgb(D.flame||D.torch),hs=(p,q)=>{const v=Math.sin(p*127.1+q*311.7+bi*17.3)*43758.5453;return v-Math.floor(v)},np=[5,6,6,4,8,7,5,6][bi],TA=PI*2;
+  for(let j=0;j<Z;j++)for(let i=0;i<Z;i++){const x=(i+.5)/16-16,y=(j+.5)/16-16,r=Math.hypot(x,y),o=(j*Z+i)*4;let t=Math.atan2(y,x)/TA;if(t<0)t+=1;const n0=hs(i,j);let c,k=.9+n0*.16,g=0;
+   if(r<4){// звезда: ребро между внешней и внутренней вершиной
+    const u=(((t+.25)*np)%1+1)%1,f=Math.abs(u-.5)*2,an=(1-f)*PI/np,R=3.5,q=1.55,px=r*Math.cos(an),py=r*Math.sin(an),ex=q*Math.cos(PI/np)-R,ey=q*Math.sin(PI/np),d=(ex*py-ey*(px-R))/Math.hypot(ex,ey);
+    c=TR;if(r>3.72){c=GD;k*=.95}else if(Math.abs(d)<.1){c=F0[0];g=1}else if(d<0){k*=.62;if(Math.floor(r/.7)%2)k*=.93}else{k*=.95+hs(Math.floor(((t+.25)%1)*np*2),3)*.16;if(r<.75){c=GD;if(r<.45){g=.9;c=GC}}}}
+   else{const w=1.3,m=Math.floor((r-4)/w),q=(r-4)-m*w,n=Math.max(8,Math.round(TA*(4+m*w+w/2)/1.9)),v=t*n+(m%2)*.5,id=Math.floor(v),fr=v-id,ed=Math.min(fr,1-fr)/n*TA*r;c=F0[Math.floor(hs(m+5,id%n)*2.99)];k*=.86+hs(m,id%n)*.3;
+    if(q<.08||ed<.05)k*=.45;else if(q<.16)k*=.84;else if(q>w-.09)k*=1.18;
+    // светлые лучи по восьми сторонам, пояс с золотом и светящаяся нить
+    const s8=Math.abs(((t*8)%1+1)%1-.5),ray=(.5-s8)/8*TA*r;if(r<14.2&&ray<.34){c=TR;k=(.9+n0*.14)*(ray>.27?.6:1)}if(m===3){c=TR;k=(.86+n0*.14)*(q<.1||q>w-.1?.55:1);const z=((t*48)%1+1)%1;if(q>.42&&q<.88&&z>.3&&z<.7){c=GD;k=.95+n0*.1}}
+    if(Math.abs(r-7.75)<.07&&((t*32)%1+1)%1<.72)g=.85;if(r>14.2&&r<14.42){c=GD;k=.8+n0*.16}}
+   if(n0>.985)k*=.75;for(let z=0;z<3;z++){I.data[o+z]=Math.min(255,c[z]*k);J.data[o+z]=GC[z]*g}I.data[o+3]=J.data[o+3]=255}
+  a.putImageData(I,0,0);e.putImageData(J,0,0);const mt=c=>{const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=2;return t};ARM.map=mt(A);ARM.emissive.setHex(0xffffff);ARM.emissiveMap=mt(E);ARM.emissiveIntensity=.8;return ARM}
  // простые панели с яркостью в каждом углу: для пола и скалы
  const GB=()=>{const P=[],Q=[],U=[],K=[],I=[],cl=new THREE.Color();return{q(p,n,c,k,t){cl.setHex(c);const b=P.length/3;for(let i=0;i<4;i++){const v=p[i],s=k[i];P.push(v[0],v[1],v[2]);Q.push(n[0],n[1],n[2]);if(t){const a=t(v[0],v[2]);U.push(a[0],a[1])}else U.push((n[0]?v[2]:v[0])/4,(n[1]?-v[2]:v[1])/4);K.push(cl.r*s,cl.g*s,cl.b*s)}
    if(k[0]+k[2]>=k[1]+k[3])I.push(b,b+1,b+2,b,b+2,b+3);else I.push(b+1,b+2,b+3,b+1,b+3,b)},
@@ -79,7 +93,7 @@
   const turn=(X0,Z0)=>{const i=Math.floor(X0/4),j=Math.floor(Z0/4),h=nl[((i*7+j*31)%324+324)%324]*8|0;return(X,Y)=>{let u=X/4-i,v=Y/4-j;if(h&1)u=1-u;if(h&2)v=1-v;return h&4?[v,u]:[u,v]}};
   const solid=(i,j)=>{const X=Math.floor(i/2),Z=Math.floor(j/2);return op(X,Z)?0:1},gy=(i,j)=>{const X=Math.floor(i/2),Z=Math.floor(j/2);return X>=0&&Z>=0&&X<N&&Z<N?gh[Z*N+X]:0},AO=[1,.74,.56,.48,.42];
   const ao=(i,j,y)=>{let n=0,l=0;for(const a of[-1,0])for(const b of[-1,0]){n+=solid(i+a,j+b);if(gy(i+a,j+b)>y+.05)l++}return AO[n]*(1-l*.1)*(.86+.28*ns(i/9+7,j/9+2))};
-  for(let z=0;z<N;z++)for(let x=0;x<N;x++){const k=z*N+x;if(!grid[k]||lava&&lava[k])continue;const y=gh[k],C=chunk(wx(x),wx(z));for(let a=0;a<2;a++)for(let b=0;b<2;b++){const i=x*2+a,j=z*2+b,X0=i-N,Z0=j-N;C.f.q([[X0,y,Z0+1],[X0+1,y,Z0+1],[X0+1,y,Z0],[X0,y,Z0]],Yv,0xffffff,[ao(i,j+1,y),ao(i+1,j+1,y),ao(i+1,j,y),ao(i,j,y)],turn(X0,Z0))}
+  for(let z=0;z<N;z++)for(let x=0;x<N;x++){const k=z*N+x;if(!grid[k]||lava&&lava[k])continue;const y=gh[k],C=chunk(wx(x),wx(z)),ar=boss&&(x-N/2)**2+(z-N/2)**2<64,Q=ar?(CH.ar=CH.ar||{f:GB(),r:GB(),s:HB(),g:HB(),m:arenaMat(bi)}).f:C.f;for(let a=0;a<2;a++)for(let b=0;b<2;b++){const i=x*2+a,j=z*2+b,X0=i-N,Z0=j-N;Q.q([[X0,y,Z0+1],[X0+1,y,Z0+1],[X0+1,y,Z0],[X0,y,Z0]],Yv,0xffffff,[ao(i,j+1,y),ao(i+1,j+1,y),ao(i+1,j,y),ao(i,j,y)],ar?(X,Y)=>[(X-1)/32+.5,.5-(Y-1)/32]:turn(X0,Z0))}
    edges(x,z,y,C)}
   return CH}
  // верхняя кромка стен: ряд камней над открытыми клетками, у каждого вида подземелья свой
@@ -104,7 +118,7 @@
    else{b(0,1.42,.05,.26,.5,.1,0x2c2830,4);b(0,1.5,.2,.1,.1,.32,0x2c2830,4);b(0,1.66,.32,.14,.42,.14,0x5a3e28,2);b(0,1.88,.32,.24,.1,.24,0x2c2830,4);flame(x-dx*.32,2.04,z-dz*.32,1.15)}
    LTS.push({x:x-dx*.41,z:z-dz*.41,y:1.95,dx:-dx,dz:-dz,c:bi===1?B.torch:B.flame||B.torch,k:2.4,r:6.4,g:2.6,t:1})}
   wallArt(tsel);
-  for(const k in CH){const c=CH[k];for(const m of[c.f.mesh(dmat(bi,0)),c.r.mesh(dmat(bi,1)),c.s.size?c.s.mesh(dhouse()):null,c.g.size?c.g.mesh(dglow()):null])if(m){m.castShadow=false;lvl.add(m)}}}
+  for(const k in CH){const c=CH[k];for(const m of[c.f.mesh(c.m||dmat(bi,0)),c.r.mesh(dmat(bi,1)),c.s.size?c.s.mesh(dhouse()):null,c.g.size?c.g.mesh(dglow()):null])if(m){m.castShadow=false;lvl.add(m)}}}
  // детали на стенах, обращённых к зрителю. b: брусок у подножия стены (x вдоль стены, z от неё), g: то же, но светится
  const WFT={
   // шахтная крепь с фонарём
@@ -124,9 +138,14 @@
   rune(b,g,h,L){L(0,1.1,0xa06aff,1.2,3.8,2);const c=sd(pick(B.wall),1.25),R=pick([['..x..','.xxx.','x.x.x','..x..','.x.x.'],['xxx..','x.x..','xxxxx','..x.x','..xxx'],['x...x','.x.x.','..x..','.x.x.','xxxxx']]);b(0,1.06,.07,1.16,1.7,.14,sd(c,.72),0);b(0,1.96,.1,1.32,.16,.22,c,0);b(0,.12,.1,1.32,.24,.22,c,0);R.forEach((q,y)=>[...q].forEach((t,x)=>{if(t==='x')g(-.32+x*.16,1.42-y*.16,.15,.14,.14,.03,pick([0xb07aff,0x9a5aff,0xc89aff]))}))},
   roots(b,g,h){for(let i=0;i<4;i++){let x=rnd(-.8,.8);const d=rnd(-.2,.2),w=rnd(.13,.24),c=pick([0x6a4a2c,0x5a3e24,0x7a5834]);for(let y=h;y>-.1;y-=.36){b(x,y-.2,.08+(h-y)*.05,w,.46,w,c,2);x+=d+rnd(-.08,.08)}}for(let i=0;i<5;i++)b(rnd(-.9,.9),h-rnd(-.05,.3),.14,rnd(.2,.36),rnd(.14,.26),.2,pick([0x4a7d34,0x5f9a42,0x6faa4c]),4)},
   crys(b,g,h,L,x,z){L(0,.7,0x7ad8ff,1.1,3.8,2);for(let i=0;i<5;i++){const t=rnd(-.6,.6),c=Math.cos(t),s=Math.sin(t),w=rnd(.12,.24),l=rnd(.45,1.15),X=x-.5+i*.25;g.G.ob([X-s*l*.4,l*.42,z+.2],[c,s,0],[-s,c,0],[0,0,1],w,l,w,pick([0x7af0ff,0x9a8aff,0xbff8ff,0x5ac8f0]),4)}b(0,.12,.2,1.3,.24,.34,sd(pick(B.wall),.9),0)},
+  // рельеф логова: череп с горящими глазами, рога, факелы по бокам. Смотрит на вход
+  lair(b,g,h,L){const c=0x8f8674,fc=B.flame||B.torch,st=sd(pick(B.wall),1.5),q=.17,R=['..#########..','.###########.','#############','#############','##...###...##','##...###...##','###.##.##.###','.#####.#####.','..#########..','..#.#.#.#.#..','..#.#.#.#.#..'];
+   b(0,h/2,.05,4.4,h,.1,sd(st,.62),0,1);for(const e of[-1,1]){b(e*2.2,h/2,.14,.34,h+.1,.28,st,0);b(e*2.2,h+.1,.16,.5,.18,.36,sd(st,1.15),0);b(e*2.2,.14,.18,.5,.28,.38,sd(st,.9),0)}b(0,h+.06,.14,4.2,.2,.28,sd(st,1.1),0);
+   R.forEach((r,y)=>[...r].forEach((t,x)=>{const X=(x-6)*q,Y=h*.5+.9-y*q;if(t==='#')b(X,Y,.2+((y>2&&y<8)?.05:0),q+.004,q+.004,.2,sd(c,.86+((x*7+y*5)%4)*.05),4,31);else if(y===4||y===5)g(X,Y,.14,q,q,.06,fc)}));
+   for(const e of[-1,1])for(let i=0;i<5;i++)b(e*(1.12+i*.13),h*.5+.72+i*i*.05,.2,.18,.24-i*.03,.18-i*.02,sd(0x4c4034,1.15-i*.06),4,31);for(const e of[-1,1])L(e*3,1.4,fc,1.5,5,0)},
   spore(b,g,h){for(let i=0;i<7;i++)g(rnd(-.9,.9),rnd(.3,h-.3),.03,.07,.07,.05,pick([0x5affd0,0x9affe8]))}};
  const GLT0=0xd8a448,bi1=()=>DV.bi===1,bi5=()=>DV.bi===5,boss1=()=>DV.boss;
  const WSET=[['mine','mine','tools','vein'],['shelf','vines','shelf','spore'],['icicle','icicle','block'],['forge','forge','vein'],['niche','grate','vines','banner'],['rune','banner','rune','grate'],['roots','roots','vines'],['crys','crys','vein']];
  const WART=[];function wallArt(tsel){const{bi,boss,op,S,W,at3,H}=DV,set=boss?WSET[bi].concat('banner','banner','banner'):WSET[bi],last=WART;last.length=0;
-  for(let z=1;z<N;z++)for(let x=1;x<N-1;x++){if(op(x,z)!==1||op(x,z-1)||op(x-1,z-1)||op(x+1,z-1)||!op(x-1,z)||!op(x+1,z))continue;const X=wx(x),Z=wx(z)-1;if(tsel.some(s=>s.t[2]===-1&&Math.abs(s.p.x-X)<2.2&&Math.abs(s.p.z-1-Z)<.5)||last.some(q=>Math.abs(q[0]-X)<3.9&&Math.abs(q[1]-Z)<1)||Math.random()>.62)continue;const kd=pick(set);last.push([X,Z,kd]);
-   const h=H[(z-1)*N+x],b=at3(S(X,Z),X,0,Z,0),wg=W(X,Z),g1=at3(wg,X,0,Z,0),g=(a,y,c,w,hh,d,col)=>g1(a,y,c,w,hh,d,col,4),L=(a,y,c,k,r,g)=>LTS.push({x:X+a,z:Z+.45,y,dx:0,dz:1,c,k,r,g:g||0});g.G=wg;WFT[kd](b,g,h,L,X,Z)}}
+  const put=(kd,X,Z,h)=>{last.push([X,Z,kd]);const b=at3(S(X,Z),X,0,Z,0),wg=W(X,Z),g1=at3(wg,X,0,Z,0),g=(a,y,c,w,hh,d,col)=>g1(a,y,c,w,hh,d,col,4),L=(a,y,c,k,r,g)=>LTS.push({x:X+a,z:Z+.45,y,dx:0,dz:1,c,k,r,g:g||0});g.G=wg;WFT[kd](b,g,h,L,X,Z)};if(boss)put('lair',wx(N/2),wx(N/2-7)-1,H[(N/2-8)*N+N/2]);
+  for(let z=1;z<N;z++)for(let x=1;x<N-1;x++){if(op(x,z)!==1||op(x,z-1)||op(x-1,z-1)||op(x+1,z-1)||!op(x-1,z)||!op(x+1,z))continue;const X=wx(x),Z=wx(z)-1;if(tsel.some(s=>s.t[2]===-1&&Math.abs(s.p.x-X)<2.2&&Math.abs(s.p.z-1-Z)<.5)||last.some(q=>Math.abs(q[0]-X)<(q[2]==='lair'?4:3.9)&&Math.abs(q[1]-Z)<1)||Math.random()>.62)continue;put(pick(set),X,Z,H[(z-1)*N+x])}}
