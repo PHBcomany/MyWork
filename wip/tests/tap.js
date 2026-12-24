@@ -8,7 +8,7 @@ const [,, page] = process.argv;
   const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await p.addInitScript(() => { try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); } catch (e) {} });
   await p.goto('file://' + page); await p.waitForTimeout(1800);
-  await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Т'; document.querySelector('#cnew').requestSubmit(); });
+  await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Т'; document.querySelector('#cnew').requestSubmit(); const D = window.__dbg; for (const k of Object.keys(D.views.home.lots)) D.DB.acc.own[k] = 1; D.go('home'); });
   await p.waitForTimeout(2200);
   const cdp = await ctx.newCDPSession(p);
   const near = async () => { await p.evaluate(() => { window.__dbg.P.pos.set(-4.5, window.__dbg.P.pos.y, -1.9); }); await p.waitForTimeout(700); return p.evaluate(() => { const e = document.querySelector('#hhint'), r = e.getBoundingClientRect(); return { t: e.textContent, x: r.x + r.width / 2, y: r.y + r.height / 2, on: e.classList.contains('on') }; }); };
