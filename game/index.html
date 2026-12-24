@@ -120,9 +120,9 @@ body.touch #ui-home .top,body.touch #ui-city .top,body.touch #ui-dungeon .top{to
 #toast{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:6}
 #toast div{background:#000c;border:1px solid var(--ln);padding:6px 12px;border-radius:10px;font-size:14px;animation:tf 2.8s forwards;white-space:nowrap}
 @keyframes tf{0%{opacity:0;transform:translateY(-6px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
-#modal{position:absolute;inset:0;background:#050308a6;display:none;place-items:center;z-index:10;padding:16px}
+#modal{position:absolute;inset:0;background:#050308a6;display:none;place-items:center;z-index:45;padding:16px}
 #modal.on{display:grid}
-.mbox{width:min(560px,100%);max-height:92%;overflow:auto;padding:22px}
+.mbox{position:relative;display:flex;flex-direction:column;width:min(560px,100%);max-height:92%;overflow:hidden;padding:22px}.mbody{overflow:auto;min-height:0;flex:1 1 auto}.mbox h2{padding-right:44px}.mx{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #a07a40;background:#1c1624;color:var(--gold);font:600 18px/1 system-ui;display:grid;place-items:center;cursor:pointer;padding:0}.mx:active{transform:scale(.95)}
 .mbox h2{font-size:30px;margin-bottom:10px;color:var(--gold)}
 .mbox p{margin:6px 0}
 .mbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
@@ -313,7 +313,7 @@ body.touch .side{top:8px;right:8px;width:170px;font-size:12px;padding:8px 10px;m
 body.touch .side h3{font-size:15px}
 body.touch .top{padding:8px 10px;width:min(270px,45%)}
 body.touch .por{width:38px;height:38px}
-body.touch .hint{bottom:auto;top:40%;font-size:15px}
+body.touch .hint{bottom:auto;top:40%;font-size:15px}body.touch #ui-home .hint,body.touch #ui-city .hint,body.touch #ui-dungeon .hint{bottom:auto}
 body.touch #bossbar{top:8px;left:50%;transform:translateX(-50%);width:30%;padding:6px 10px}
 body.touch #bossbar h3{font-size:14px}
 @media(max-height:520px){header{height:44px}#stage{height:calc(100vh - 44px);height:calc(100dvh - 44px)}#ms{transform:scale(.78)}body.touch .top .sm{display:none}}
@@ -436,7 +436,7 @@ body.touch #ui-dungeon .side{display:none}
 body.touch #qbar,body.touch:has(#ui-dungeon.on) #qbar{bottom:6px;transform:translateX(-50%) scale(.8);transform-origin:50% 100%}
 #mtog{display:none;position:fixed;right:156px;top:8px;z-index:27;width:44px;height:44px;border-radius:50%;border:1px solid #a07a40;background:#1c1624e0;place-items:center;padding:0}
 #mtog svg{width:22px;height:22px;fill:#ffd070}
-body.touch:has(#micro.on) #mtog{display:grid}
+body.touch:has(#micro.on) #mtog{display:grid}body.touch:has(#modal.on) #mtog{display:none}
 body.touch #micro{top:58px;right:150px;bottom:auto;flex-direction:column;transform:scale(.8);transform-origin:100% 0;z-index:28;visibility:hidden;opacity:0;transition:opacity .15s}
 body.touch.mopen #micro{visibility:visible;opacity:1}
 body.nochat #chat,body.nochat #chatb{display:none!important}
@@ -1880,8 +1880,8 @@ function bindMoveBtns(root){root.querySelectorAll('[data-x]').forEach(b=>b.addEv
 function updUtil(){if(!S)return;const pc=String(S.store.potion||0),fn=String(foodN());$$('[data-x="p"] .n,[data-x="p"] b.n').forEach(b=>{if(b.textContent!==pc)b.textContent=pc});$$('[data-x="f"] .n').forEach(b=>{if(b.textContent!==fn)b.textContent=fn})}
 
 function toast(t){const d=document.createElement('div');d.textContent=t;$('#toast').appendChild(d);setTimeout(()=>d.remove(),2900)}
-function modal(title,html,btns){const m=$('#modal');m.innerHTML=`<div class="mbox pn p"><h2>${title}</h2><div>${html}</div><div class="mbtn">${btns.map((b,i)=>`<button data-i="${i}" class="btn ${b[2]||''}">${b[0]}</button>`).join('')}</div></div>`;m.classList.add('on');paused=true;P.hold=false;
- m.querySelectorAll('button').forEach(el=>el.onclick=()=>{const f=btns[+el.dataset.i][1];closeModal();f&&f()});const f=m.querySelector('button');f&&f.focus()}
+function modal(title,html,btns){const m=$('#modal'),cx=btns.some(b=>!b[1]);m.innerHTML=`<div class="mbox pn p">${cx?'<button class="mx" aria-label="Закрыть">✕</button>':''}<h2>${title}</h2><div class="mbody">${html}</div><div class="mbtn">${btns.map((b,i)=>`<button data-i="${i}" class="btn ${b[2]||''}">${b[0]}</button>`).join('')}</div></div>`;m.classList.add('on');paused=true;P.hold=false;
+ m.querySelectorAll('.mbtn button').forEach(el=>el.onclick=()=>{const f=btns[+el.dataset.i][1];closeModal();f&&f()});if(cx)m.querySelector('.mx').onclick=closeModal;const f=m.querySelector('.mbtn button');f&&f.focus()}
 function closeModal(){$('#modal').classList.remove('on');paused=false}
 const fls=[];
 function floater(p,t,c){const e=document.createElement('div');e.className='fl '+(c||'');const s=document.createElement('span');s.textContent=t;e.appendChild(s);stage.appendChild(e);fls.push({e,p:p.clone().add(new V3(rnd(-.4,.4),2.2,0)),t:0})}
@@ -1997,7 +1997,7 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
   for(let i=0;i<9;i++){const a=i/9*PI*2,r=rnd(58,66),h=rnd(10,20),m=at(box(rnd(10,18),h,rnd(8,14),M(0x343a5e)),Math.cos(a)*r,h/2-1,Math.sin(a)*r+5);m.rotation.y=rnd(0,3);sc.add(m);const cap=at(box(m.geometry.parameters.width*.5,1.2,m.geometry.parameters.depth*.5,M(0x8a90b0)),0,h/2+.6,0);m.add(cap)}}
  const hs=new THREE.Group(),up=new THREE.Group(),wd=M(0x7a5638),wd2=M(0x6a4a30),stn=M(0x8a8478),FM=[];
  const fm=(c,e)=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.9,transparent:true,opacity:1});if(e){m.emissive=new THREE.Color(c);m.emissiveIntensity=e}FM.push(m);return m};
- const SC=[0x8a8478,0x7e786e,0x958f82,0x77716a].map(c=>M(c)),SCf=[0x8a8478,0x7e786e,0x958f82,0x77716a].map(c=>fm(c)),TB=fm(0x4a3222),PL=fm(0xdccaa6),GW=fm(0xffc469,1.3),RF=[0x7a3e30,0x6a3428,0x84483a].map(c=>fm(c)),RFd=fm(0x4a2a22);[...RF,RFd].forEach(m=>m.userData.tx='shingle');PL.userData.tx='plaster';[TB,wd,wd2].forEach(m=>m.userData.tx='wood');[...SC,...SCf,stn].forEach(m=>m.userData.tx='stone');
+ const SC=[0x8a8478,0x7e786e,0x958f82,0x77716a].map(c=>M(c)),SCf=[0x8a8478,0x7e786e,0x958f82,0x77716a].map(c=>fm(c)),TB=fm(0x5b3d28),PL=fm(0xeee0c4),GW=fm(0xffc469,1.3),RF=[0xa8583e,0x96452f,0xb46a4e].map(c=>fm(c)),RFd=fm(0x3a2519);[...RF,RFd].forEach(m=>m.userData.tx='shingle');PL.userData.tx='plaster';[TB,wd,wd2].forEach(m=>m.userData.tx='wood');[...SC,...SCf,stn].forEach(m=>m.userData.tx='stone');
  for(let i=0;i<10;i++)hs.add(at(box(1,.1,7,i%2?wd:wd2),-4.5+i,.05,-.5));
  for(let i=0;i<10;i++)for(let y=0;y<5;y++)hs.add(at(box(1.02,.52,.3,pick(SC)),-4.5+i,.26+y*.52,-4));
  // нижние каменные стены: бока в доме, перед в исчезающей группе
@@ -2028,7 +2028,7 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
  // крыльцо с фонарями
  hs.add(at(box(4,.12,1.5,wd),0,.06,3.95));for(let i=0;i<4;i++)hs.add(at(box(4,.02,.04,wd2),0,.13,3.35+i*.4));
  for(const x of[-1.7,1.7])hs.add(at(box(.18,2.3,.18,TB),x,1.15,4.55));
- {const aw=at(box(4.4,.12,1.8,RF[0]),0,2.42,4.05);aw.rotation.x=.28;up.add(aw);}
+ {const aw=at(box(4.4,.12,1.8,RF[1]),0,2.42,4.05);aw.rotation.x=.28;up.add(aw);up.add(at(box(4.5,.22,.1,TB),0,2.17,4.94))}
  const LAN=[];for(const x of[-1.3,1.3]){const l=new THREE.Group();l.add(at(box(.04,.3,.04,M(0x2a2420)),0,.2,0),at(box(.26,.06,.26,M(0x2a2420)),0,.03,0),at(box(.26,.06,.26,M(0x2a2420)),0,-.33,0),at(box(.18,.26,.18,G(0xffb040,2.2)),0,-.15,0));l.position.set(x,2.05,4.6);hs.add(l);LAN.push(l)}
  const porchL=new THREE.PointLight(0xffaa50,1.2,8,1.6);porchL.position.set(0,2.25,6);sc.add(porchL);
  // флаги по бокам двери: кольцо, без крестов
@@ -2984,7 +2984,7 @@ function mergeStatic(root,dir){root.updateMatrixWorld(true);const groups=new Map
  sc.add(new THREE.HemisphereLight(0xc0c4ff,0x5a4a3a,.7));
  const sun=new THREE.DirectionalLight(0xffd8a8,1.05);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32,far:100});sc.add(sun);sc.add(sun.target);
  const XW=86,ZS=86,ZN=-96;
- const LBL=[],cW=[],cC=[],npcs=[],inter=[],smokes=[],spin=[],MAP={road:[],water:[],plaza:[],bld:[],park:[],poi:[]},bob=[],houses=[],cull=[];let cullT=0;let built=false,T=0;
+ const LBL=[],cW=[],cC=[],npcs=[],inter=[],smokes=[],spin=[],MAP={road:[],water:[],plaza:[],bld:[],park:[],poi:[]},bob=[],houses=[],cull=[];let cullT=0,cityG=-1,cityRep=-1;let built=false,T=0;
  const rect=(x0,x1,z0,z1)=>cW.push([Math.min(x0,x1),Math.max(x0,x1),Math.min(z0,z1),Math.max(z0,z1)]);
  const zoneName=(x,z)=>z<-46&&Math.abs(x)<27?'Королевский замок':z>-14&&Math.abs(x)<34?'Торговый квартал':z>-14&&x<0?'Квартал магов':z>-14?'Старый город':x<0?'Площадь героев и парк':'Кузнечный квартал';
  const CAN=[[-36,-32,-16,74],[32,36,-16,74],[-86,86,-16,-12]],BRG=[[-36,-32,27.5,32.5],[32,36,27.5,32.5],[-3.5,3.5,-16,-12],[-54.5,-49.5,-16,-12],[49.5,54.5,-16,-12]];
@@ -3409,7 +3409,7 @@ function mergeStatic(root,dir){root.updateMatrixWorld(true);const groups=new Map
    setHero(sc);groundH=cityGH;if(arg==='tp'){P.pos.set(5,0,73.2);P.face=PI}else if(!restoreSpot('city')){P.pos.set(0,0,81);P.face=PI}P.dead=false;cam.position.copy(P.pos).add(off);
    const ch=DB.chars[DB.cur];$('#ccname').textContent='Столица Арвендел';$('#cmap').onclick=bigMap;hud();renderQ();$('#ms').innerHTML=moveBtns();bindMoveBtns($('#ms'))},
   onInv:()=>hud(),
-  update(dt){T+=dt;for(const l of LBL){const d=Math.hypot(l.position.x-P.pos.x,l.position.z-P.pos.z);l.visible=SET.labels&&d<40&&d>3&&l.position.z<P.pos.z+4}const mv=moveP(dt,blocked,mods().spd);P.lock-=dt;placeHero(sc);animHero(P.h,dt,mv,false);dust(sc,dt);follow(cam,off,Math.min(1,dt*5));
+  update(dt){T+=dt;{const g=gold(),rp=S&&S.guild?(S.guild.rep||0):0;if(g!==cityG||rp!==cityRep){cityG=g;cityRep=rp;hud()}}for(const l of LBL){const d=Math.hypot(l.position.x-P.pos.x,l.position.z-P.pos.z);l.visible=SET.labels&&d<40&&d>3&&l.position.z<P.pos.z+4}const mv=moveP(dt,blocked,mods().spd);P.lock-=dt;placeHero(sc);animHero(P.h,dt,mv,false);dust(sc,dt);follow(cam,off,Math.min(1,dt*5));
    {const sx=Math.round(P.pos.x*8)/8,sz=Math.round(P.pos.z*8)/8;sun.position.set(sx+16,28,sz+10);sun.target.position.set(sx,0,sz)}
    for(const h of houses){const dx=P.pos.x-h.o.x,dz=P.pos.z-h.o.z;let inn=false;if(Math.abs(dx)<14&&Math.abs(dz)<14){const c=Math.cos(h.o.rot||0),s2=Math.sin(h.o.rot||0),lx=dx*c-dz*s2,lz=dx*s2+dz*c;inn=Math.abs(lx)<h.W/2+.3&&lz>-h.D/2-.3&&lz<h.D/2+1.2}const tg=inn?.14:1;if(Math.abs(h.op-tg)>.004){h.op+=(tg-h.op)*Math.min(1,dt*6);if(Math.abs(h.op-tg)<.01)h.op=tg;for(const m of h.hm){m.opacity=h.op;m.depthWrite=h.op>.95}h.hi.traverse(q=>{if(q.isMesh)q.castShadow=h.op>.5})}}
    cullT-=dt;if(cullT<=0){cullT=.4;for(const q of cull){const v=Math.hypot(q[1]-P.pos.x,q[2]-P.pos.z)<70+q[3];if(q[0].visible!==v)q[0].visible=v}}
@@ -3463,7 +3463,7 @@ function openJournal(tab){if(!S)return;dailyRoll();achCheck();tab=tab||'day';con
  const day=`<div class="sec">Награда за вход</div><p>День подряд: <b>${dl.streak}</b>. Сегодня: <b>${lr} золота</b>${dl.streak%7===0?' и зелье':''}.</p>${dl.login?'<p class="dim">Уже получено. Возвращайтесь завтра.</p>':'<button class="btn" id="jlog">Забрать награду</button>'}
   <div class="sec">Задания на сегодня</div>${dl.tasks.map((q,i)=>{const T=DTASK.find(x=>x[0]===q.t);return `<div class="qi ${q.done?'ok':''}" style="display:flex;gap:10px;align-items:center;margin:6px 0"><div style="flex:1"><b>${T[1]}</b>: ${q.have}/${q.n}<div class="sm dim">Награда: ${q.r} золота и опыт</div></div>${q.got?'<span class="dim">получено</span>':q.done?`<button class="btn" data-dq="${i}">Забрать</button>`:''}</div>`}).join('')}<p class="sm dim">Новые задания появляются каждый день.</p>`;
  const ach=`<p class="dim sm">Получено ${ACH.filter(a=>S.ach&&S.ach[a[0]]).length} из ${ACH.length}</p>${ACH.map(a=>{const got=S.ach&&S.ach[a[0]],v=Math.min(a[4],achVal(a[3]));return `<div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff12;opacity:${got?1:.75}"><span class="ic" style="--c:${got?'#c9a04a':'#3a3046'};width:34px;height:34px">${svg('trophy')}</span><div style="flex:1"><b>${a[1]}</b><div class="sm dim">${a[2]}${a[5]?` · награда ${a[5]} зол.`:''}</div></div><span class="sm" style="color:${got?'var(--ok)':'var(--dim)'}">${got?'готово':v+'/'+a[4]}</span></div>`}).join('')}`;
- modal('Журнал героя',`<div class="vrow"><button class="btn ${tab==='day'?'':'ghost'}" id="jt1">Ежедневное</button><button class="btn ${tab==='ach'?'':'ghost'}" id="jt2">Достижения</button></div><div style="max-height:56vh;overflow:auto;margin-top:8px">${tab==='day'?day:ach}</div>`,[['Закрыть',null,'ghost']]);
+ modal('Журнал героя',`<div class="vrow"><button class="btn ${tab==='day'?'':'ghost'}" id="jt1">Ежедневное</button><button class="btn ${tab==='ach'?'':'ghost'}" id="jt2">Достижения</button></div><div style="margin-top:8px">${tab==='day'?day:ach}</div>`,[['Закрыть',null,'ghost']]);
  $('#jt1').onclick=()=>openJournal('day');$('#jt2').onclick=()=>openJournal('ach');
  const jl=$('#jlog');if(jl)jl.onclick=()=>{dl.login=true;S.store.gold=(S.store.gold||0)+lr;if(dl.streak%7===0)S.store.potion=(S.store.potion||0)+1;sfx('click');toast(`+${lr} золота за вход`);achCheck();save();updJDot();openJournal('day')};
  $$('#modal [data-dq]').forEach(b=>b.onclick=()=>{const q=dl.tasks[+b.dataset.dq];if(q.got)return;q.got=true;S.store.gold=(S.store.gold||0)+q.r;heroXP(60+20*(S.lv||1));toast(`+${q.r} золота за ежедневное задание`);save();updJDot();openJournal('day')})}
