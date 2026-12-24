@@ -1,0 +1,34 @@
+// touch42.js <page> : кнопки на телефоне. Один палец, второй палец на джойстике, долгое касание, перетаскивание, прокрутка, ввод
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const [,, page] = process.argv; let bad = 0; const ok = (v, t, x) => { console.log(v ? '  ок ' : '  НЕТ', t, x === undefined ? '' : JSON.stringify(x)); if (!v) bad++; };
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), errs = [];
+  const ctx = await b.newContext({ viewport: { width: 870, height: 402 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36' });
+  const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 300)));
+  await p.addInitScript(() => { try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); } catch (e) { } window.__clicks = 0; addEventListener('click', () => window.__clicks++, true); });
+  await p.goto('file://' + page); await p.waitForSelector('#clist .cbtn'); await p.waitForTimeout(1200);
+  const cdp = await ctx.newCDPSession(p), send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints }), wait = ms => p.waitForTimeout(ms);
+  const at = (sel, re) => p.evaluate(([sel, re]) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().width > 2 && (!re || new RegExp(re).test(x.textContent))); if (!e) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, [sel, re || '']);
+  // касание: J уже стоящий палец, hold сколько держим
+  const tap = async (q, J, hold = 50) => { if (!q) return -1; const c0 = await p.evaluate(() => window.__clicks); await send('touchStart', [...(J ? [J] : []), { ...q, id: 7 }]); await wait(hold); if (J) await send('touchMove', [J]).catch(() => { }); if (J) await send('touchEnd', [{ ...q, id: 7 }]).catch(() => { }); else await send('touchEnd', []); await wait(450); return (await p.evaluate(() => window.__clicks)) - c0; };
+  const on = q => p.evaluate(q => { const e = document.querySelector(q); return !!e && e.classList.contains('on'); }, q), vis = q => p.evaluate(q => { const e = document.querySelector(q); return !!e && e.getBoundingClientRect().width > 2; }, q);
+  // создание героя касаниями: класс, имя, кнопка формы
+  ok(await tap(await at('#clist .cbtn[data-i="2"]')) === 1, 'выбор класса: одно нажатие'); await tap(await at('#cname')); await p.keyboard.type('Лира'); ok(await p.evaluate(() => document.activeElement.id === 'cname'), 'поле имени в работе');
+  await tap(await at('#cnew button', 'Создать')); await p.waitForFunction(() => document.querySelector('#ui-home').classList.contains('on'), null, { timeout: 25000 }); ok(1, 'кнопка «Создать»'); await wait(1500);
+  ok(await p.evaluate(() => !/INPUT/.test(document.activeElement.tagName)), 'клавиатура убрана');
+  const J = { x: 110, y: 300, id: 1 };
+  const mo = () => p.evaluate(() => { const e = document.querySelector('#mbag'), r = e.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('#mbag') === e; });
+  const menu0 = await mo(); const n1 = await tap(await at('#mtog')); ok(await mo() !== menu0 && n1 === 1, 'меню одним пальцем', n1); if (await mo()) await tap(await at('#mtog'));
+  await send('touchStart', [J]); await wait(200); const m0 = await mo(), n2 = await tap(await at('#mtog'), J); ok(await mo() !== m0 && n2 === 1, 'меню, когда второй палец держит джойстик', n2); await send('touchEnd', []).catch(() => { }); await wait(200); if (!await mo()) await tap(await at('#mtog'));
+  ok(await tap(await at('#mbag'), null, 650) === 1 && await on('#inv'), 'сумка при касании 0,65 с (долгий кадр)'); if (!await on('#inv')) { if (!await mo()) await tap(await at('#mtog')); await tap(await at('#mbag')); }
+  // вещи: выбор и перетаскивание
+  await p.evaluate(() => { const D = window.__dbg; if (D.addItem && D.makeItem) { for (let i = 0; i < 3; i++) D.addItem(D.makeItem('chest', 1, 1)); D.openInv && D.openInv(); } }).catch(() => { }); await wait(400);
+  const cell = await at('.cell[data-src="inv"]'); if (cell) { const c = await tap(cell); ok(c === 1 && await p.evaluate(() => !!document.querySelector('.cell.on, .cell.sel, .det .btn')), 'вещь выбрана одним касанием', c);
+    const eq = await p.evaluate(() => { const e = document.querySelector('[data-dsrc="eq"][data-di="chest"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }), q = await at('.cell[data-src="inv"]'), before = await p.evaluate(() => JSON.stringify(window.__dbg.S ? window.__dbg.S.eq.chest : null));
+    if (eq && q) { const c0 = await p.evaluate(() => window.__clicks); await send('touchStart', [{ ...q, id: 3 }]); for (let i = 1; i <= 8; i++) { await send('touchMove', [{ x: q.x + (eq.x - q.x) * i / 8, y: q.y + (eq.y - q.y) * i / 8, id: 3 }]); await wait(20); } await send('touchEnd', []); await wait(400); ok((await p.evaluate(() => window.__clicks)) === c0, 'перетаскивание не считается нажатием'); ok(!(await p.evaluate(() => document.querySelector('.dragg'))), 'вещь отпущена'); } }
+  await tap(await at('#invx')); ok(!await on('#inv'), 'крестик закрывает сумку');
+  // прокрутка окна пальцем с кнопки
+  if (!await mo()) await tap(await at('#mtog')); await tap(await at('#mjour')); await wait(400); const sc = await p.evaluate(() => { const m = document; const e = [...m.querySelectorAll('*')].find(x => x.scrollHeight > x.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(x).overflowY)); if (!e) return null; e.dataset.zz = 1; const r = e.getBoundingClientRect(); const bt = [...e.querySelectorAll('button')].find(b => { const q = b.getBoundingClientRect(); return q.y > r.y + 40 && q.bottom < r.bottom; }) || e; const q = bt.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, t: bt.tagName, top: e.scrollTop }; });
+  if (sc) { const c0 = await p.evaluate(() => window.__clicks); await send('touchStart', [{ x: sc.x, y: sc.y, id: 5 }]); for (let i = 1; i <= 10; i++) { await send('touchMove', [{ x: sc.x, y: sc.y - i * 11, id: 5 }]); await wait(16); } await send('touchEnd', []); await wait(500); ok((await p.evaluate(() => document.querySelector('[data-zz]').scrollTop)) > sc.top + 30, 'окно прокручивается, если вести пальцем с кнопки', sc.t); ok((await p.evaluate(() => window.__clicks)) === c0, 'прокрутка не нажимает кнопку'); } else console.log('   (прокручивать нечего)');
+  ok(!errs.length, 'ошибок страницы нет', errs); console.log(bad ? 'ПЛОХО: ' + bad : 'всё хорошо'); await b.close();
+})().catch(e => { console.error('СБОЙ', e && e.stack || e); process.exit(1); });

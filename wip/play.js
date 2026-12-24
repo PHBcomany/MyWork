@@ -44,10 +44,13 @@ const till = async (p, f, arg, ms = 60000) => { const t = Date.now(); while (Dat
 const text = (p, q) => p.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText.replace(/\s*\n+\s*/g, ' / ').trim() : 'НЕТ'; }, q);
 const press = (p, sel, re) => p.evaluate(([sel, re]) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().width > 2 && (!re || new RegExp(re).test(x.textContent))); if (!e) return false; e.click(); return true; }, [sel, re || '']);
 const hint = p => p.evaluate(() => [...document.querySelectorAll('.hint.on')].filter(e => e.getBoundingClientRect().width).map(e => e.textContent.trim()).join(' | '));
+// на машине проверки нет видеокарты, и рисование занимает почти всё время: пока идём, выключаем его, для снимков включаем
+const draw = (p, on) => p.evaluate(on => { const G = WebGL2RenderingContext.prototype, K = window.__draw = window.__draw || {}; for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { K[k] = K[k] || G[k]; G[k] = on ? K[k] : function () { }; } }, on);
 // новый герой на низком качестве: на машине проверки нет видеокарты
 async function hero(p, name, cls) {
   await p.evaluate(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); location.reload(); }).catch(() => { }); await wait(6000);
   await till(p, () => !!document.querySelector('#clist .cbtn'));
+  await draw(p, false);
   await p.evaluate(([n, c]) => { document.querySelector(`#clist .cbtn[data-i="${c}"]`).click(); document.querySelector('#cname').value = n; document.querySelector('#cnew').requestSubmit(); }, [name, cls]);
   return till(p, () => document.querySelector('#ui-home').classList.contains('on'));
 }
@@ -60,4 +63,4 @@ async function toDungeon(p, log) {
   log('портал в столице:', await walk(p, 'KeyD', /Портал/)); await press(p, '.hint.on'); await wait(700); await press(p, '#modal button', 'подземелья'); await wait(700); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
-module.exports = { attach, attachPhone, wait, till, text, press, hint, hero, key, walk, toDungeon, inDungeon };
+module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, toDungeon, inDungeon };

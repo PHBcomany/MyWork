@@ -1909,6 +1909,13 @@ const isTouch=()=>document.body.classList.contains('touch');
 function setTouch(t){document.body.classList.toggle('touch',t)}
 setTouch(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent));
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setTouch(true);else if(e.pointerType==='mouse')setTouch(false)},true);
+// касание кнопки: нажатие считаем сами, когда палец отпущен. Телефон не присылает нажатие, если второй палец держит джойстик или кадр оказался долгим
+{const T=new Map();
+ document.addEventListener('touchstart',e=>{for(const t of e.changedTouches){const b=t.target.closest&&t.target.closest('button');if(b)T.set(t.identifier,{b,x:t.clientX,y:t.clientY,t:e.timeStamp})}},{capture:true,passive:true});
+ document.addEventListener('touchmove',e=>{for(const t of e.changedTouches){const o=T.get(t.identifier);if(o&&Math.hypot(t.clientX-o.x,t.clientY-o.y)>12)T.delete(t.identifier)}},{capture:true,passive:true});
+ document.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)T.delete(t.identifier)},{capture:true,passive:true});
+ document.addEventListener('touchend',e=>{for(const t of e.changedTouches){const o=T.get(t.identifier);T.delete(t.identifier);if(!o||e.defaultPrevented||!e.cancelable||!o.b.isConnected||o.b.disabled||e.timeStamp-o.t>800)continue;
+  e.preventDefault();const f=document.activeElement;if(f&&f!==o.b&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))f.blur();o.b.click()}},{passive:false})}
 
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),gp=new THREE.Plane(new V3(0,1,0),0);
 function groundAt(e){if(!cur||!cur.cam)return null;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cur.cam);const p=new V3();return ray.ray.intersectPlane(gp,p)?p:null}
