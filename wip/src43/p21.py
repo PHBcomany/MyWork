@@ -61,4 +61,12 @@ rep("`Блюдо из слота съедается сразу по (H). ","`Б�
 rep("for(const k in S.prof)if(!PROFS[k])delete S.prof[k];","for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.tamed=(S.tamed||[]).filter(t=>t);for(const t of S.tamed)if(t.k&&!FARM[t.k])t.k='hen';")
 # числа урона не ложатся друг на друга: новое встаёт рядом или выше прежнего
 rep("s.textContent=t;e.appendChild(s);stage.appendChild(e);fls.push({e,p:p.clone().add(new V3(rnd(-.4,.4),2.2,0)),t:0})}","s.textContent=t;e.appendChild(s);stage.appendChild(e);const q=new V3(p.x+rnd(-.3,.3),p.y+2.2,p.z),w=.34+String(t).length*(c==='crit'?.15:.11),h=c==='crit'?.62:.48;q.w=w;for(let n=0;n<7;n++){const f=fls.find(f=>f.t<.95&&Math.abs(f.p.x-q.x)<(f.p.w+w)*.62&&Math.abs(f.p.z-q.z)<1.1&&Math.abs(f.p.y-q.y)<h);if(!f)break;q.y=f.p.y+h}fls.push({e,p:q,t:0});if(fls.length>36)fls.shift().e.remove()}")
+# щит, лук или посох за спиной прижимает верх плаща: на бегу развевается только низ, и плащ не проходит сквозь вещь
+rep("u.capeS[i].rotation.x=Math.max(i?-.6:-.1,Math.min(1.5,u.ca[i]));","if(!i){const bk=u.sheath&&u.cls!=='rogue'&&u.cls!=='bard'?1:0;u.bk=(u.bk||0)+(bk-(u.bk||0))*Math.min(1,dt*7)}{const cf=Math.max(i?-.6:-.1,Math.min(1.5,u.ca[i])),ct=i<2?Math.min(cf,.04):i===2?Math.min(1.1,cf+Math.max(0,u.ca[0]+u.ca[1])*.75):cf;u.capeS[i].rotation.x=cf+(ct-cf)*u.bk}")
+# маленькие экраны: короткая кнопка внешнего вида, показатели героя в один столбец
+rep("${invLookMode?'Готово':'Сменить внешний вид'}","${invLookMode?'Готово':'Внешний вид'}")
+rep(".hnm{font-size:11.5px}.hmid .btn{padding:5px 4px;font-size:11.5px}}",".hnm{font-size:11.5px}.hmid .btn{padding:5px 4px;font-size:12.5px}.hcol .stats{grid-template-columns:auto;gap:1px}.hcol .stats div{display:flex;justify-content:space-between}}")
+# страница профессий не рисует игру, поэтому подсказку первых шагов убирает сам переход
+rep("cur.near=null;cur.enter(arg);if(cur.sc)","cur.near=null;cur.enter(arg);FST=0;try{fsTick(0)}catch(e){}if(cur.sc)")
+rep("{i:dishIc(d.n),c:EFC[d.eff],","{i:dishIc(d.n),c:EFC[d.eff]||0x7a5a2a,")
 open(out,'w',encoding='utf-8').write(s);print('p21 ok',len(s))
