@@ -17,16 +17,22 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run prep
       - run: npx cap add android
-      - name: Landscape + fullscreen
-        run: |
-          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
+      - name: Полный экран, кнопка «Назад», значок, номер версии
+        run: node scripts/android.js
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Dungeons-android.apk
       - uses: actions/upload-artifact@v4
         with: { name: Dungeons-android, path: Dungeons-android.apk }
+      # постоянную подпись APK получает после сборки: ключа в репозитории нет, поэтому черновик ждёт её в отдельной ветке
+      - name: APK на подпись
+        run: |
+          mkdir out && cp Dungeons-android.apk out/ && cd out
+          git init -q && git checkout -q -b dungeons-apk && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "APK сборки ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-apk
   windows:
     runs-on: windows-latest
     steps:
@@ -42,14 +48,16 @@ jobs:
     needs: [android, windows]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: echo "ver=$(node -p "require('./package.json').version.split('.').slice(1).join('.').replace(/\\.0$/, '')")" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with: { path: out }
       - uses: softprops/action-gh-release@v2
         with:
           target_commitish: ${{ github.sha }}
           tag_name: build-${{ github.run_number }}
-          name: Сборка ${{ github.run_number }}
-          body: "APK для Android и программа для Windows. Скачайте файлы ниже."
+          name: Данженс ${{ steps.v.outputs.ver }}
+          body: "Windows: Dungeons-setup.exe (с установкой) или Dungeons-portable.exe (без установки). Android: Dungeons-android.apk."
           files: |
-            out/Dungeons-android/*.apk
             out/Dungeons-windows/*.exe

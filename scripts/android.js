@@ -1,0 +1,41 @@
+// Доводит проект Android после «npx cap add android»: полный экран, кнопка «Назад», значок, заставка, номер версии.
+// Постоянная подпись ставится после сборки (apksigner): ключ хранится отдельно и в репозиторий не попадает.
+// Каждая замена проверяется: если шаблон Capacitor изменится, сборка остановится здесь, а не выйдет испорченной.
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..'), src = path.join(root, 'android-src'), main = path.join(root, 'android', 'app', 'src', 'main'), res = path.join(main, 'res');
+const [major, minor, patch] = require('../package.json').version.split('.').map(Number);
+const edit = (file, pairs) => {
+  let s = fs.readFileSync(file, 'utf8');
+  for (const [from, to] of pairs) {
+    if (!s.includes(from)) throw new Error(`Не найдено в ${path.basename(file)}: ${from}`);
+    s = s.replace(from, to);
+  }
+  fs.writeFileSync(file, s);
+};
+const DARK = '#0e0b14';
+
+edit(path.join(main, 'AndroidManifest.xml'), [
+  ['<application', '<application\n        android:appCategory="game"'],
+  ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"'],
+  // подключили клавиатуру или геймпад, сменили размер шрифта: игра не перезапускается
+  ['smallestScreenSize|screenLayout|uiMode', 'smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection']
+]);
+edit(path.join(root, 'android', 'app', 'build.gradle'), [
+  ['versionCode 1', `versionCode ${major * 10000 + minor * 100 + patch}`],
+  ['versionName "1.0"', `versionName "${minor}${patch ? '.' + patch : ''}"`]
+]);
+fs.copyFileSync(path.join(src, 'MainActivity.java'), path.join(main, 'java', 'com', 'phb', 'dungeons', 'MainActivity.java'));
+
+// значок: обычный, круглый и слоистый для новых телефонов
+fs.cpSync(path.join(src, 'res'), res, { recursive: true });
+const layered = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@mipmap/ic_launcher_full"/>\n    <foreground android:drawable="@android:color/transparent"/>\n</adaptive-icon>\n';
+for (const n of ['ic_launcher', 'ic_launcher_round']) fs.writeFileSync(path.join(res, 'mipmap-anydpi-v26', n + '.xml'), layered);
+
+// заставка: значок на тёмном фоне вместо рисунка Capacitor
+for (const d of fs.readdirSync(res)) { const f = path.join(res, d, 'splash.png'); if (d.startsWith('drawable') && fs.existsSync(f)) fs.rmSync(f); }
+fs.writeFileSync(path.join(res, 'drawable', 'splash.xml'), `<?xml version="1.0" encoding="utf-8"?>\n<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n    <item><color android:color="${DARK}"/></item>\n    <item android:gravity="center" android:width="144dp" android:height="144dp" android:drawable="@mipmap/ic_launcher_round"/>\n</layer-list>\n`);
+edit(path.join(res, 'values', 'styles.xml'), [
+  ['<item name="android:background">@drawable/splash</item>', `<item name="android:background">@drawable/splash</item>\n        <item name="windowSplashScreenBackground">${DARK}</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>`]
+]);
+
+console.log('Android готов, версия', minor);
