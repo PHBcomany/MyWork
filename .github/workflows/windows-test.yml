@@ -1,0 +1,43 @@
+name: Проверка Windows
+on:
+  push:
+    branches: [dungeons-wip]
+    paths: ['wip/win/**', '.github/workflows/windows-test.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Скачать и установить игру из релиза
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir shots | Out-Null
+          gh release download (Get-Content wip/win/tag.txt).Trim() -p "Dungeons-*.exe" -D dl --repo $env:GITHUB_REPOSITORY
+          Start-Process dl/Dungeons-setup.exe -ArgumentList '/S' -Wait
+          Get-ChildItem "$env:LOCALAPPDATA/Programs","$env:ProgramFiles" -Recurse -Filter Dungeons.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName | Tee-Object exe.txt
+      - run: npm install --no-save --no-audit --no-fund playwright-core@1.56
+        working-directory: wip/win
+      - name: Сценарий
+        shell: pwsh
+        run: node wip/win/drive.js (Get-Content exe.txt).Trim()
+      - name: Версия без установки
+        shell: pwsh
+        run: |
+          $p = Start-Process dl/Dungeons-portable.exe -PassThru
+          Start-Sleep 25
+          "окон у версии без установки: " + @(Get-Process Dungeons -ErrorAction SilentlyContinue | Where-Object MainWindowTitle).Count | Add-Content shots/win.txt
+          Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
+      - name: Снимки в отдельную ветку
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p shots && cd shots
+          git init -q && git checkout -q -b dungeons-shots-win && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Снимки проверки Windows"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-win
