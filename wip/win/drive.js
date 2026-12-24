@@ -27,7 +27,7 @@ const size = () => p.evaluate(() => `${innerWidth}x${innerHeight} экран ${s
   await p.fill('#cname', 'Tester'); await p.click('#cnew button:has-text("Создать")'); await wait(8000); desk('yard'); log('кадров в секунду, двор', await fps());
   ps("Add-Type -AssemblyName System.Windows.Forms; (New-Object -ComObject WScript.Shell).AppActivate('Данженс') | Out-Null; Start-Sleep -Milliseconds 500; [System.Windows.Forms.SendKeys]::SendWait('{F11}')"); await wait(2500); log('после F11', await size()); desk('full');
   ps("Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('{F11}')"); await wait(2000); log('ещё раз F11', await size());
-  let h = ''; for (let i = 0; i < 6 && !/елепорт|ород/.test(h); i++) { await hold('KeyS', 1500); h = await hint(); log('подсказка:', h); }
+  let h = ''; for (let i = 0; i < 9 && !/елепорт|ород/.test(h); i++) { await hold('KeyS', 5000); h = await hint(); log('подсказка:', h); }
   await p.keyboard.press('KeyE'); await wait(2500); desk('portal'); log('окно портала', await p.evaluate(() => document.querySelector('#modal').classList.contains('on') + ' ' + document.querySelector('#modal').textContent.slice(0, 160)));
   const c = p.locator('#modal button', { hasText: 'ород' }).first(); if (await c.count()) await c.click(); await wait(12000); desk('city'); log('кадров в секунду, город', await fps());
   await hold('KeyW', 3000); desk('city_walk'); log('подсказка в городе:', await hint());

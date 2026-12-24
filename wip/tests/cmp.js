@@ -1,0 +1,8 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  try { const p = await b.newPage({ viewport: { width: 320, height: 180 } }); p.on('pageerror', e => console.log('ОШИБКА', String(e.stack || e).slice(0, 400)));
+    await p.addInitScript(() => { try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'high' })); } catch (e) { } const q = []; let T = 0; performance.now = () => T; window.requestAnimationFrame = cb => { q.push(cb); return q.length; }; window.__step = n => { for (let i = 0; i < n; i++) { T += 33; const a = q.splice(0); for (const f of a) f(T); } }; });
+    await p.goto('file:///tmp/qa/town/cmp.html'); await p.evaluate(() => { __step(2); for (let i = 0; i < 8; i++) document.querySelector(`#clist .cbtn[data-i="${i}"]`).click(); document.querySelector('#cname').value = 'Т'; document.querySelector('#cnew').requestSubmit(); __step(3); __dbg.R.render = () => { }; });
+    console.log('дом', JSON.stringify(await p.evaluate(() => __cmp))); await p.evaluate(() => { __dbg.go('city'); __step(3); }); console.log('город', JSON.stringify(await p.evaluate(() => __cmp)));
+    for (const f of [1, 10, 15, 25, 35, 45, 55, 65, 75, 80]) await p.evaluate(f => { __dbg.S.hp = 1; __dbg.go('home'); __dbg.go('dungeon', f); __step(20); __dbg.P.dead = true; }, f); console.log('подземелья', JSON.stringify(await p.evaluate(() => ({ n: __cmp.n, vox: __cmp.vox, bad: __cmp.bad.slice(0, 5), F: __dbg.views.dungeon.F }))));
+  } finally { await b.close(); } })().catch(e => { console.error('FAILED', e.stack || e); process.exit(1); });

@@ -42,10 +42,11 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   shot('start');
   await tap('#cname'); await wait(2500); shot('keyboard'); sh('adb shell input text Tester'); await wait(1200); shot('typed'); await back(); await wait(1000);
   log('имя', await ev(`return document.querySelector('#cname').value`)); shot('after_back');
-  await tapText('#cnew button', 'Создать'); await wait(9000); shot('yard');
+  await tapText('#cnew button', 'Создать'); { const t = Date.now(); while (Date.now() - t < 40000 && !await on('#ui-home')) await wait(300); log('двор открылся через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } await wait(6000); shot('yard');
   log('кадров в секунду, двор', await fps());
   await back(); shot('back_toast'); log('подсказка', await ev(`return document.querySelector('#toast')?document.querySelector('#toast').textContent:''`)); await wait(3500);
-  for (const [open, win] of [['#mtog', null], ['#mbag', '#inv']]) { await tap(open); await wait(1200); if (win) { log(win, 'открыто', await on(win)); shot('window'); await back(); log(win, 'после «Назад»', await on(win)); } else shot('menu'); }
+  for (let i = 1; i < 4; i++) { await tap('#mtog'); await wait(1500); if (await box('#mbag')) break; log('меню не открылось, попытка', i); }
+  for (const [open, win] of [['', null], ['#mbag', '#inv']]) { if (open) await tap(open); await wait(1200); if (win) { log(win, 'открыто', await on(win)); shot('window'); await back(); log(win, 'после «Назад»', await on(win)); } else shot('menu'); }
   const hint = () => ev(`return [...document.querySelectorAll('.hint.on')].map(e=>e.textContent.trim()).filter(Boolean).join(' | ')`);
   let h = ''; for (let i = 0; i < 5 && !/елепорт|ород/.test(h); i++) { await stick(0, 130, 6000); await wait(700); h = await hint(); log('подсказка действия:', h); }
   shot('walk'); await tap('.hint.on'); await wait(2500); shot('action'); log('окно', await on('#modal'), await ev(`return document.querySelector('#modal').textContent.slice(0,200)`));

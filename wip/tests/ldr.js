@@ -1,0 +1,13 @@
+// ldr.js <page> <out> : the loading screen is really visible while a place is being built, and goes away afterwards
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');const [,, page, out] = process.argv;
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const errs = [];
+  try { const c = await b.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1.3 }); const p = await c.newPage(); p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 300)));
+    await p.addInitScript(() => { window.__load = 1; try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); } catch (e) { } });
+    await p.goto('file://' + page); await p.waitForTimeout(1500); const on = () => p.evaluate(() => [document.querySelector('#load').classList.contains('on'), getComputedStyle(document.querySelector('#load')).visibility, document.querySelector('#load h2').textContent, [...document.querySelectorAll('.ui.on')].map(e => e.id).join()].join(' '));
+    await p.evaluate(() => { document.querySelector('#cname').value = 'Тест'; document.querySelector('#cnew').requestSubmit(); }); console.log('сразу после «Создать»:', await on()); await p.waitForTimeout(2500); console.log('потом:', await on());
+    await p.evaluate(() => { __dbg.P.pos.set(0, 0, 17.2); }); await p.waitForTimeout(500); const shot = p.screenshot({ path: out + '_ld.png' }).catch(() => { }); 
+    await p.evaluate(() => { __dbg.cur.near.act(); }); console.log('у портала:', await on()); await shot; await p.waitForTimeout(200); await p.screenshot({ path: out + '_ld2.png' }); await p.waitForTimeout(3000); console.log('город:', await on());
+    await p.evaluate(() => { document.querySelector('#load').classList.add('on'); }); await p.waitForTimeout(200); await p.screenshot({ path: out + '_ld3.png' }); await p.evaluate(() => { document.querySelector('#load').classList.remove('on'); });
+    await p.evaluate(() => { __dbg.dungeonGate(); }); await p.waitForTimeout(300); await p.evaluate(() => { document.querySelector('#modal .mbtn button').click(); }); console.log('подземелье:', await on()); await p.waitForTimeout(2500); console.log('этаж:', await on());
+    await p.evaluate(() => { const D = __dbg.views.dungeon; D.__descend(); D.__descend(); }); await p.waitForTimeout(1800); console.log('спуск, двойное нажатие даёт один этаж:', await p.evaluate(() => __dbg.views.dungeon.F), await on());
+  } finally { await b.close(); } console.log('ошибки:', errs.length ? errs.join('\n') : 'нет'); })().catch(e => { console.error('FAILED', e.stack || e); process.exit(1); });
