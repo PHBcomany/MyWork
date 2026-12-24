@@ -1,15 +1,10 @@
 #!/bin/bash
+# собирает рабочую игру из v40 и частей в src/
 set -e
 cd /tmp/qa/town
-python3 src/patch.py index_v40.html /home/user/work/index.html
-python3 src/patch2.py /home/user/work/index.html
-python3 src/patch3.py /home/user/work/index.html
-python3 src/patch4.py /home/user/work/index.html
-python3 src/patch5.py /home/user/work/index.html
-python3 mkdbg.py /home/user/work/index.html now.html
-python3 - <<'PY'
-import re
-s=open('/home/user/work/index.html',encoding='utf-8').read()
-open('/tmp/qa/town/chk.js','w').write(max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len))
-PY
+OUT=/home/user/work/index.html
+python3 src/patch.py index_v40.html $OUT
+for n in 2 3 4 5 6 7 8; do python3 src/patch$n.py $OUT; done
+python3 mkdbg.py $OUT now.html
+python3 chk.py $OUT chk.js
 node --check chk.js && echo syntax ok
