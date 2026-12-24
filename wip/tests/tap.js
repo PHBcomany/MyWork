@@ -18,7 +18,7 @@ const [,, page] = process.argv;
     if (joy) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 120, y: 270, id: 1 }] }); await p.waitForTimeout(60); }
     const J = joy ? [{ x: 120, y: 270, id: 1 }] : [];
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [...J, { x: h.x, y: h.y, id: 2 }] }); await p.waitForTimeout(50);
-    await cdp.send('Input.dispatchTouchEvent', J.length ? { type: 'touchMove', touchPoints: J } : { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(500);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: J.length ? [{ x: h.x, y: h.y, id: 2 }] : [] }); await p.waitForTimeout(500);
     out['open' + joy] = await st();
     if (joy) await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await p.screenshot({ path: `tap${joy}.png` });
