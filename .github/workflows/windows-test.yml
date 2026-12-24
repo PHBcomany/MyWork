@@ -8,7 +8,7 @@ permissions:
 jobs:
   test:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +18,8 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir shots | Out-Null
-          gh release download (Get-Content wip/win/tag.txt).Trim() -p "Dungeons-*.exe" -D dl --repo $env:GITHUB_REPOSITORY
+          $tag = (Get-Content wip/win/tag.txt).Trim()
+          foreach ($i in 1..30) { gh release download $tag -p "Dungeons-*.exe" -D dl --clobber --repo $env:GITHUB_REPOSITORY; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep 20 }
           Start-Process dl/Dungeons-setup.exe -ArgumentList '/S' -Wait
           Get-ChildItem "$env:LOCALAPPDATA/Programs","$env:ProgramFiles" -Recurse -Filter Dungeons.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName | Tee-Object exe.txt
       - run: npm install --no-save --no-audit --no-fund playwright-core@1.56
