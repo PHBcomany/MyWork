@@ -1,0 +1,7 @@
+// pics.js <page> <out> : картинки двенадцати построек из окна покупки
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), fs = require('fs'); const [, , page, out] = process.argv;
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const c = await b.newContext({ viewport: { width: 700, height: 420 } }), p = await c.newPage(); p.on('pageerror', e => console.log('ошибка', String(e.stack || e).slice(0, 400)));
+  await p.addInitScript(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'mid', daynight: false })); }); await p.goto('file://' + page); await p.waitForSelector('#clist .cbtn'); await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Лира'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(1200);
+  await p.evaluate(() => __dbg.go('home')); await p.waitForTimeout(1500);
+  const r = await p.evaluate(() => { const o = {}, t0 = performance.now(); for (const k of ['cook', 'g1', 'p1', 'pet', 'alch', 'smith', 'skin', 'insc', 'g2', 'ench', 'g3', 'p2']) o[k] = __dbg.views.home.pic(k); o.ms = performance.now() - t0; return o });
+  console.log('мс', Math.round(r.ms)); for (const k in r) if (k !== 'ms') fs.writeFileSync(`${out}_${k}.jpg`, Buffer.from(r[k].split(',')[1] || '', 'base64')); await b.close(); })();
