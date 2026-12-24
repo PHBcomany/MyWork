@@ -28,6 +28,8 @@ const INIT = `(() => {
   });
   const run = async (name, fn, arg) => { try { const r = await p.evaluate(fn, arg); out.push([name, r]); } catch (e) { out.push([name, 'FAIL ' + String(e).slice(0, 300)]); } };
   if (part === 'home') {
+    // новый герой живёт в городе, а двор покупается: для проверки двор куплен целиком
+    await run('двор куплен', () => { const D = window.__dbg, V = D.views.home; for (const k of Object.keys(V.lots)) D.DB.acc.own[k] = 1; D.go('city'); window.__step(4); D.go('home'); window.__step(8); return ['построек', Object.keys(D.DB.acc.own).length, 'мест', V.inter().length]; });
     await run('взаимодействия двора', () => {
       const D = window.__dbg, V = D.views.home, res = []; window.__draw(false);
       const n = V.inter().length;
@@ -56,7 +58,7 @@ const INIT = `(() => {
       for (const re of [/остёр/, /отёл/, /аковальня/, /ормушка/, /еллер|олка/, /очт/]) { const it = V.inter().find(i => re.test(i.label)); if (!it) { log.push(String(re) + ': нет'); continue; } D.P.pos.set(it.p.x, 0, it.p.z); window.__step(3); it.act(); window.__step(3); log.push(it.label + ' → ' + (window.__open().join(',') || (document.querySelector('#toast').lastChild || {}).textContent || '-')); for (let k = 0; k < 3; k++) { window.__shut(); window.__step(2); } }
       return log;
     });
-    await run('крыша дома прячется', () => { const D = window.__dbg, V = D.views.home; const F = V.__FM ? V.__FM() : null; if (!F) return 'нет хука'; D.P.pos.set(0, 0, 1); window.__step(60); const a = Math.max(...F.map(m => m.opacity)); D.P.pos.set(0, 0, 14); window.__step(60); return ['в доме', a.toFixed(2), 'снаружи', Math.min(...F.map(m => m.opacity)).toFixed(2), 'материалов', F.length]; });
+    await run('крыша дома прячется', () => { const D = window.__dbg, V = D.views.home; D.P.pos.set(0, 0, 1); window.__step(60); const a = V.__roof(); D.P.pos.set(0, 0, 14); window.__step(60); return ['в доме', a, 'снаружи', V.__roof()]; });
     await run('отрисовка двора', () => { window.__draw(true); const D = window.__dbg, r = []; for (const [x, z] of [[0, 1], [0, 14], [-10, 8], [14, 8]]) { D.P.pos.set(x, 0, z); window.__step(3); r.push(D.R.info.render.calls); } return r; });
   }
   if (part === 'city') {

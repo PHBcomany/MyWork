@@ -24,7 +24,12 @@ rep("for(const m of SWL)m.visible=false;shots=[]","for(const m of SWL)m.visible=
 # первый кадр этажа рисует все эффекты в точку: шейдеры собраны заранее, и первый удар не дёргает игру
 rep("buildBar();build(f||1)},update:upd};","buildBar();build(f||1);fxFirst()},update:upd};")
 rep(" function fxWarm(){",""" const WRM={warrior:['rock'],paladin:['ham','shield','blade'],mage:['ice','meteor'],priest:['blade'],hunter:['arrow','jaw'],bard:['slab','chev'],rogue:['knife'],druid:['root0','root1','vine','thorn']};
- function fxFirst(){const L=[SWL[0],...SWL.w,...PB.filter(Boolean)];for(const k of WRM[C.id]||[]){const m=(FPL[k]||[])[0]||propNew(k);if(m){m.count=1;m.instanceMatrix.array.fill(0,0,16);m.instanceMatrix.needsUpdate=true;L.push(m)}}for(const m of SWL.w)m.scale.setScalar(.001);for(const m of L){m.visible=true;if(m.isInstancedMesh&&!m.count){m.count=1;m.instanceMatrix.array.fill(0,0,16)}}let n=0;const e={m:null,t:0,d:1e9,f:()=>{if(++n>2)e.d=0},e:()=>{for(const m of L)m.visible=false}};fx.push(e)}
+ // заставка этажа ещё закрывает экран: под ней каждый вид эффекта рисуется один раз возле героя, и видеокарта собирает всё заранее
+ function fxFirst(){const p=P.pos,y=(P.gh||0)+.9,k=.14,q=new V3(p.x,y,p.z),L=[SWL[0],...SWL.w],U=SWL[0].material.uniforms;for(const m of L){m.position.copy(q);m.scale.setScalar(k);m.rotation.set(0,0,0);m.visible=true}for(const m of SWL.w.slice(3))m.quaternion.copy(cam.quaternion);
+  U.uS.value.set(1,.8,0,6.2);U.uF.value=1;U.uT.value=1;U.uV.value=.6;U.uA.value=1;U.uN.value=12;
+  for(const n of WRM[C.id]||[]){const m=(FPL[n]||[])[0]||propNew(n);if(!m)continue;const M=m.instanceMatrix.array;M.fill(0,0,16);M[0]=M[5]=M[10]=k;M[12]=p.x;M[13]=y;M[14]=p.z;M[15]=1;m.count=1;m.instanceMatrix.needsUpdate=true;m.visible=true;L.push(m)}
+  burst(lvl,q,0xffffff,1,.01,.01,.06,.16,0);sparks(lvl,q,0xffffff,1,{life:.24,sp:.1,w:.05,gr:0});puff(lvl,q,0xffffff,.14,.14,.14);star(lvl,q,0xffffff,.14,.14);
+  let n=0;const e={m:null,t:0,d:1e9,f:()=>{if(++n>2)e.d=0},e:()=>{for(const m of L)m.visible=false;for(const m of SWL.w)m.scale.setScalar(1)}};fx.push(e)}
  function fxWarm(){""")
 # кинжал без гарды, у стрел и кинжалов светлый росчерк за собой
 rep("g.add(vprop(VB().b(0,0,-3,1,1,2,0x3a2a22).b(-1,0,-1,3,1,1,0x9a2a3a).b(0,0,0,1,1,5,0xd8dee8),1/14))}","const q=new THREE.Group();q.add(vprop(VB().b(0,0,-4,1,1,3,0x3a2a30).s(0,0,-1,0xb8903a).b(0,0,0,1,1,5,0xe4e8f0).b(0,-1,0,1,1,3,0xa8aeba),1/12));g.add(q);g.userData.spin=q;ori=1;tail(g,0xb06aff,1.5)}")

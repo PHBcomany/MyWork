@@ -57,4 +57,6 @@ for a,b in [
 
 # ---- на телефоне нет клавиши H ----
 rep("`Блюдо из слота съедается сразу по (H). ","`Блюдо из слота съедается сразу ${isTouch()?'по кнопке «Еда»':'по клавише H'}. ")
+# неизвестный вид зверя в сохранении не должен останавливать двор
+rep("for(const k in S.prof)if(!PROFS[k])delete S.prof[k];","for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.tamed=(S.tamed||[]).filter(t=>t);for(const t of S.tamed)if(t.k&&!FARM[t.k])t.k='hen';")
 open(out,'w',encoding='utf-8').write(s);print('p21 ok',len(s))
