@@ -70,4 +70,8 @@ rep("#bossbar h3{font-size:20px;color:#ff9a7a}\n","""#bossbar h3{font-size:20px;
 body:not(.touch) #ui-dungeon.bossing #bossbar{top:12px}
 @media(max-width:1180px){body:not(.touch) #ui-dungeon.bossing #bossbar{left:calc(50% + 65px);width:min(480px,calc(100% - 566px));min-width:240px}}
 """)
+# кошелёк и портрет обновляются в первый же кадр после входа, а не через долю секунды
+rep("function useChar(i){","function useChar(i){PGLD=PSEA=null;UIT0=1;")
+rep("if((UIT-=dt)<=0){UIT=.2;","if((UIT-=dt)<=0||UIT0){UIT=.2;UIT0=0;")
+rep("let PGLD=null,PSEA=null;function purse(){","let PGLD=null,PSEA=null,UIT0=1;function purse(){")
 open(out,'w',encoding='utf-8').write(s);print('p12 ok',len(s))
