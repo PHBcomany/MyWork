@@ -58,6 +58,6 @@ jobs:
           target_commitish: ${{ github.sha }}
           tag_name: build-${{ github.run_number }}
           name: Данженс ${{ steps.v.outputs.ver }}
-          body: "Windows: Dungeons-setup.exe (с установкой) или Dungeons-portable.exe (без установки). Android: Dungeons-android.apk."
+          body: "Windows: Dungeons-setup.exe (с установкой) или Dungeons-portable.exe (без установки). APK для Android подписывается отдельно и лежит в библиотеке проекта."
           files: |
             out/Dungeons-windows/*.exe
