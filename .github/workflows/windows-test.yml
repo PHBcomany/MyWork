@@ -19,7 +19,7 @@ jobs:
         run: |
           mkdir shots | Out-Null
           $tag = (Get-Content wip/win/tag.txt).Trim()
-          foreach ($i in 1..30) { gh release download $tag -p "Dungeons-*.exe" -D dl --clobber --repo $env:GITHUB_REPOSITORY; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep 20 }
+          foreach ($i in 1..30) { gh release download $tag -p "Dungeons-*.exe" -D dl --clobber --repo $env:GITHUB_REPOSITORY; if ((Test-Path dl/Dungeons-setup.exe) -and (Test-Path dl/Dungeons-portable.exe)) { break }; Start-Sleep 20 }
           Start-Process dl/Dungeons-setup.exe -ArgumentList '/S' -Wait
           Get-ChildItem "$env:LOCALAPPDATA/Programs","$env:ProgramFiles" -Recurse -Filter Dungeons.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName | Tee-Object exe.txt
       - run: npm install --no-save --no-audit --no-fund playwright-core@1.56
