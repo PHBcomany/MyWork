@@ -40,7 +40,9 @@ jobs:
         if: always()
         timeout-minutes: 8
         shell: pwsh
-        run: node wip/win/save.js (Get-Content exe.txt).Trim()
+        run: |
+          Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
+          node wip/win/save.js (Get-Content exe.txt).Trim()
       - name: Сценарий одного игрока
         if: always()
         timeout-minutes: 10
