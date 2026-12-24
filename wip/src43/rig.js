@@ -1,0 +1,22 @@
+// Враг рисуется одним вызовом. Все его части лежат в одной сетке в исходной позе, у каждой точки записан номер сустава,
+// а положения суставов уходят в шейдер прямо перед отрисовкой. Сетка у вида общая, суставы и материал у каждого свои
+const MOBP=new Map(),RJN=16,RGA=Array.from({length:RJN},()=>new THREE.Matrix4()),RGT=new THREE.Matrix4();
+function rigBake(g){const u=g.userData,S=new Set([g]),J=[g];for(const k in u){const q=u[k];for(const n of Array.isArray(q)?q:[q])if(n&&n.isObject3D)S.add(n)}
+ g.traverse(n=>{if(n!==g&&S.has(n))J.push(n)});g.updateMatrixWorld(true);if(J.length>RJN)console.error('суставов больше',RJN);
+ const up=n=>{while(!S.has(n))n=n.parent;return n},I=J.map((j,i)=>i?J.indexOf(up(j.parent)):-1),pre=J.map((j,i)=>i&&j.parent!==J[I[i]]?new THREE.Matrix4().copy(J[I[i]].matrixWorld).invert().multiply(j.parent.matrixWorld):null),inv=J.map(j=>new THREE.Matrix4().copy(j.matrixWorld).invert());
+ const L=[];let nv=0,ni=0,base=null,tr=false;g.traverse(n=>{if(!n.isMesh)return;const m=n.material,gl=!m.emissive;if(!gl&&!base)base=m;if(m.transparent)tr=true;L.push([n,J.indexOf(up(n)),gl?255:0,m.transparent?Math.round(m.opacity*255):255]);nv+=n.geometry.attributes.position.count;ni+=n.geometry.index.count});
+ const P=new Float32Array(nv*3),N=new Float32Array(nv*3),C=new Float32Array(nv*3),A=new Uint8Array(nv*4),X=new(nv>65535?Uint32Array:Uint16Array)(ni),v=new THREE.Vector3(),nm=new THREE.Matrix3();let o=0,k=0;
+ for(const[n,j,gl,al]of L){const G=n.geometry,a=G.attributes,c=a.position.count;nm.getNormalMatrix(n.matrixWorld);for(let i=0;i<c;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(n.matrixWorld).toArray(P,(o+i)*3);v.fromBufferAttribute(a.normal,i).applyMatrix3(nm).normalize().toArray(N,(o+i)*3);A.set([j,gl,al,0],(o+i)*4)}C.set(a.color.array,o*3);for(let i=0;i<G.index.count;i++)X[k++]=G.index.array[i]+o;o+=c}
+ for(const[n]of L)n.geometry.dispose();const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setAttribute('color',new THREE.BufferAttribute(C,3));G.setAttribute('aj',new THREE.BufferAttribute(A,4));G.setIndex(new THREE.BufferAttribute(X,1));G.computeBoundingBox();G.computeBoundingSphere();G.boundingSphere.radius*=1.5;
+ return{G,J,I,pre,inv,u,tr,base}}
+function rigShade(h,uB,uG){h.uniforms.uB=uB;h.vertexShader='attribute vec4 aj;uniform mat4 uB['+RJN+'];\n'+h.vertexShader.replace('#include <begin_vertex>','vec3 transformed=(uB[int(aj.x+.5)]*vec4(position,1.)).xyz;'+(uG?'vGA=aj.yz/255.;':''));if(!uG)return;
+ h.uniforms.uG=uG;h.vertexShader='varying vec2 vGA;\n'+h.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=mat3(uB[int(aj.x+.5)])*normal;');
+ h.fragmentShader='varying vec2 vGA;uniform float uG;\n'+h.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=vGA.y;').replace('#include <tonemapping_fragment>','gl_FragColor.rgb=mix(gl_FragColor.rgb,diffuseColor.rgb*uG,vGA.x);\n#include <tonemapping_fragment>')}
+function rigCopy(p){const B=new Float32Array(16*RJN),uB={value:B},uG={value:1},g=new THREE.Group(),N=p.J.map((j,i)=>{if(!i)return g;const n=new THREE.Object3D();n.position.copy(j.position);n.rotation.copy(j.rotation);n.scale.copy(j.scale);for(const k of['b','ph','raw'])if(typeof j.userData[k]==='number')n.userData[k]=j.userData[k];return n});
+ for(let i=0;i<RJN;i++)B[i*16]=B[i*16+5]=B[i*16+10]=B[i*16+15]=1;
+ const b=p.base,m=VM({roughness:b.roughness,metalness:b.metalness,transparent:p.tr}),d=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
+ m.onBeforeCompile=h=>{rigShade(h,uB,uG);THREE.Material.prototype.onBeforeCompile.call(m,h)};m.customProgramCacheKey=()=>'rig';d.onBeforeCompile=h=>rigShade(h,uB);d.customProgramCacheKey=()=>'rigd';
+ const q=new THREE.Mesh(p.G,m);q.castShadow=q.receiveShadow=true;q.customDepthMaterial=d;q.userData.keep=1;
+ q.onBeforeRender=()=>{for(let i=1;i<N.length;i++){const n=N[i],a=p.I[i];n.updateMatrix();const M=RGA[i];if(p.pre[i])M.multiplyMatrices(a?RGA[a]:RGT,p.pre[i]).multiply(n.matrix);else if(a)M.multiplyMatrices(RGA[a],n.matrix);else M.copy(n.matrix);RGM.multiplyMatrices(M,p.inv[i]).toArray(B,i*16)}};
+ g.add(q);const u={};for(const k in p.u){const w=p.u[k],at=x=>{const i=x&&x.isObject3D?p.J.indexOf(x):-1;return i<0?x:N[i]};u[k]=Array.isArray(w)?w.map(at):at(w)}u.gw=uG;g.userData=u;return g}
+const RGM=new THREE.Matrix4(),mobCopy=(k,f)=>{let p=MOBP.get(k);if(!p)MOBP.set(k,p=rigBake(f()));return rigCopy(p)};
