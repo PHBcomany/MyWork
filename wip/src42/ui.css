@@ -1,0 +1,19 @@
+/* v42: игра вместе */
+#party{position:absolute;left:14px;top:132px;z-index:4;display:flex;flex-direction:column;gap:5px;width:206px}
+.pm{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;text-align:left;padding:5px 10px 6px 12px;border-radius:10px;border:1px solid #8a6634;border-left:4px solid var(--c);background:linear-gradient(#2c2028e8,#16101ae8);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 10px #0008}
+.pm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm span{font:700 11px Rubik;color:#ffd070}
+.pm i{grid-column:1/3;height:7px;border-radius:4px;background:#0e0a14;border:1px solid #000a;overflow:hidden;margin:2px 0}.pm u{display:block;height:100%;background:linear-gradient(#ff7a6a,#d0302a 50%,#8a1410);transition:width .2s}
+.pm em{grid-column:1/3;font-style:normal;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm.go{border-color:var(--gold)}.pm.go em{color:#ffd070}.pm.aw{opacity:.6}.pm.dead{border-color:#e04a3a;animation:pmd 1s ease-in-out infinite}.pm.dead em{color:#ff9a8a;font-weight:600}
+@keyframes pmd{50%{box-shadow:0 0 14px #ff4a3a}}
+body:has(#modal.on) #party,body:has(#inv.on) #party,body:has(#crw.on) #party,body:has(#vend.on) #party,body:has(#bigmap.on) #party{display:none}
+body.touch #party{transform:scale(.72);transform-origin:0 0;top:102px;left:10px}
+#fallen{position:absolute;left:50%;top:20%;transform:translateX(-50%);display:none;width:min(380px,calc(100% - 32px));padding:14px 20px 16px;text-align:center;z-index:6;border-radius:16px}
+#fallen.on{display:block}#fallen h3{margin:0 0 6px;color:#ff9a8a;font-size:22px}#fallen p{margin:0 0 12px;font-size:14.5px;line-height:1.4}
+body.touch #fallen{top:9%;padding:8px 16px 12px}
+#tg p{margin:0 0 12px}#tg .tga b{font-size:20px;color:#ffd070;letter-spacing:.5px}#tg .tgw{color:#ffd070;font-weight:600}
+.tgb{display:flex;gap:10px;margin:4px 0 14px}.tgb .btn{flex:1}
+.tgr{display:flex;align-items:center;gap:12px;padding:8px 12px;margin:0 0 6px;border-radius:12px;border:1px solid #ffffff1c;border-left:4px solid var(--c,#8a6634);background:#0004}
+.tgr>div{flex:1;min-width:0}.tgr b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}.tgr span{font-size:12.5px;color:var(--dim)}.tgr .btn{padding:8px 18px}
+.tgi{display:flex;gap:8px;margin:0 0 6px}.tgi input{flex:1;min-width:0;background:#0007;border:1px solid #6a5030;border-radius:10px;color:#fff;padding:10px 12px;font:inherit;user-select:text;-webkit-user-select:text}
+#chat .cht button[hidden]{display:none}
