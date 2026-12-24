@@ -39,6 +39,7 @@ rep("lerp(night,1-(k-.38)/.62)","lerp(night,nk)",2)
 rep("\n views.home={sc,cam,ui:'#ui-home',","\n try{const G=[],H=[];for(const[x,z]of LP){const d=x<0?.4:-.4;G.push([x+d,1,z,4.8,0xffc64c,1.1]);H.push([x+d,1.92,z,1.3,0xffb458])}for(const x of[-1.3,1.3]){G.push([x*1.25,1.6,5.9,4,0xffbc48,.7]);H.push([x*1.25,2.38,5.75,1.2,0xffb458])}G.push([CF.x,.6,CF.z,5.4,0xffae58,.75],[-5.3,.8,5.8,3.4,0xff7a30,.8],[0,2,18.6,6,0x58e8d8,.18]);H.push([CF.x,.7,CF.z,2.4,0xff7a30],[-1.75,1.2,-3.6,.9,0xffc070]);sc.userData.lm=lightMap(G,-34,-34,68);sc.userData.lmI=lightMap([...G,[3.75,1,-3.6,6,0xff8c40,1.1],[-1.75,1.2,-3.6,5,0xffb868,1],[-4.6,1.2,1.5,4,0xffa858,.7],[2.5,1.2,2,4.4,0xffa858,.6]],-34,-34,68);sc.userData.hal=halos(sc,H)}catch(e){console.warn(e)}\n views.home={sc,cam,ui:'#ui-home',")
 rep("const houseFx=(dt,T)=>{const p=P.pos,inn=p.x>-7&&p.x<7&&p.z<4.25&&p.z>-9;","const houseFx=(dt,T)=>{const p=P.pos,inn=p.x>-7&&p.x<7&&p.z<4.25&&p.z>-9;sc.userData.inn=inn;")
 rep("PV.r.render(PV.","LMU.a.value=0;PV.r.render(PV.")
+rep("R.setRenderTarget(rt);R.render(scn,cm);","LMU.a.value=0;R.setRenderTarget(rt);R.render(scn,cm);")
 # ---- окна ----
 # Escape не закрывает окно, в котором обязательно нужно выбрать ответ (например, «Вы погибли»)
 rep("if($('#modal').classList.contains('on')){if(e.code==='Escape')closeModal();return}","if($('#modal').classList.contains('on')){if(e.code==='Escape'){const x=$('#modal .mx');if(x)x.click()}return}\n if($('#crw').classList.contains('on')){if(e.code==='Escape')closeCraft();return}")

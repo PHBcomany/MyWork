@@ -1,0 +1,59 @@
+// сценарий на эмуляторе: касания через adb, состояние страницы через отладку WebView
+const { execSync } = require('child_process');
+const fs = require('fs');
+const sh = (c, o) => execSync(c, Object.assign({ encoding: 'utf8', maxBuffer: 1 << 28 }, o));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let ws, id = 0, wait4 = new Map(), errs = [], t0 = Date.now();
+const log = (...a) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...a);
+async function attach() {
+  for (let i = 0; i < 40; i++) {
+    try {
+      const pid = sh('adb shell pidof com.phb.dungeons').trim();
+      sh(`adb forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);
+      const l = await (await fetch('http://127.0.0.1:9222/json')).json(), p = l.find(x => x.type === 'page');
+      if (p) {
+        ws = new WebSocket(p.webSocketDebuggerUrl);
+        await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+        ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id) { const f = wait4.get(m.id); wait4.delete(m.id); f && f(m); return; }
+          if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; errs.push('ошибка: ' + ((d.exception && d.exception.description) || d.text).slice(0, 400)); }
+          if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) errs.push(m.params.type + ': ' + m.params.args.map(a => a.value || a.description || '').join(' ').slice(0, 300)); };
+        await cmd('Runtime.enable'); return true;
+      }
+    } catch (e) { }
+    await wait(1500);
+  }
+  throw new Error('страница игры не найдена');
+}
+const cmd = (method, params) => new Promise((r, j) => { const n = ++id; const t = setTimeout(() => { wait4.delete(n); j(new Error('нет ответа: ' + method)); }, 60000); wait4.set(n, m => { clearTimeout(t); r(m); }); ws.send(JSON.stringify({ id: n, method, params: params || {} })); });
+const ev = async js => { const m = await cmd('Runtime.evaluate', { expression: `(()=>{${js}})()`, returnByValue: true, awaitPromise: true }); if (m.result.exceptionDetails) throw new Error('js: ' + JSON.stringify(m.result.exceptionDetails).slice(0, 300)); return m.result.result.value; };
+let nshot = 0;
+const shot = name => { const f = `shots/${String(++nshot).padStart(2, '0')}_${name}.png`; fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', f); };
+const box = sel => ev(`const e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>{const r=x.getBoundingClientRect(),s=getComputedStyle(x);return r.width>2&&r.height>2&&s.visibility!=='hidden'&&s.display!=='none'});if(!e)return null;const r=e.getBoundingClientRect(),d=devicePixelRatio;return{x:(r.x+r.width/2)*d,y:(r.y+r.height/2)*d,t:e.textContent.trim().slice(0,60)}`);
+const tap = async sel => { const b = await box(sel); if (!b) { log('НЕТ КНОПКИ', sel); return false; } sh(`adb shell input tap ${Math.round(b.x)} ${Math.round(b.y)}`); log('касание', sel, b.t); await wait(900); return true; };
+const tapText = async (sel, txt) => { const b = await ev(`const e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>x.textContent.includes(${JSON.stringify(txt)})&&x.getBoundingClientRect().width>2);if(!e)return null;const r=e.getBoundingClientRect(),d=devicePixelRatio;return{x:(r.x+r.width/2)*d,y:(r.y+r.height/2)*d}`); if (!b) { log('НЕТ КНОПКИ', txt); return false; } sh(`adb shell input tap ${Math.round(b.x)} ${Math.round(b.y)}`); log('касание', txt); await wait(900); return true; };
+const back = async () => { sh('adb shell input keyevent KEYCODE_BACK'); log('назад'); await wait(900); };
+const on = q => ev(`const e=document.querySelector(${JSON.stringify(q)});return !!e&&e.classList.contains('on')`);
+const fps = (s = 5) => ev(`return new Promise(r=>{let n=0;const t=performance.now();(function f(){n++;const d=performance.now()-t;d<${s * 1000}?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`);
+const stick = async (dx, dy, ms) => { const b = await box('#jb') || { x: 200, y: 560 }; sh(`adb shell input swipe ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x + dx)} ${Math.round(b.y + dy)} ${ms}`); await wait(300); };
+const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity" || true').trim();
+(async () => {
+  await attach(); await wait(4000);
+  log('страница', JSON.stringify(await ev(`const c=document.createElement('canvas').getContext('webgl2');return{w:innerWidth,h:innerHeight,d:devicePixelRatio,ua:navigator.userAgent,gl:c&&c.getParameter(c.VERSION),touch:document.body.classList.contains('touch'),has:CSS.supports('selector(:has(*))')}`)));
+  shot('start');
+  await tap('#cname'); await wait(2500); shot('keyboard'); sh('adb shell input text Tester'); await wait(1200); shot('typed'); await back(); await wait(1000);
+  log('имя', await ev(`return document.querySelector('#cname').value`)); shot('after_back');
+  await tapText('#cnew button', 'Создать'); await wait(9000); shot('yard');
+  log('кадров в секунду, двор', await fps());
+  await back(); shot('back_toast'); log('подсказка', await ev(`return document.querySelector('#toast')?document.querySelector('#toast').textContent:''`)); await wait(3500);
+  for (const [open, win] of [['#mtog', null], ['#mbag', '#inv']]) { await tap(open); await wait(1200); if (win) { log(win, 'открыто', await on(win)); shot('window'); await back(); log(win, 'после «Назад»', await on(win)); } else shot('menu'); }
+  await stick(0, 150, 1500); await wait(1200); shot('walk'); log('подсказка действия', await ev(`return [...document.querySelectorAll('.hint')].map(e=>e.textContent.trim()).filter(Boolean).join(' | ')`));
+  await tap('.hint.on'); await wait(1500); shot('action'); log('окно', await on('#modal'), await ev(`return document.querySelector('#modal').textContent.slice(0,200)`));
+  if (await on('#modal')) { if (!await tapText('#modal button', 'ород')) await back(); await wait(14000); shot('city'); log('кадров в секунду, город', await fps()); await stick(0, -160, 2500); await wait(1500); shot('city_walk'); }
+  sh('adb shell input keyevent KEYCODE_HOME'); await wait(2500); log('свёрнуто', top()); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(3500); shot('resumed');
+  await back(); await wait(300); await back(); await wait(1500); log('после двух «Назад»', top());
+  sh('adb shell am force-stop com.phb.dungeons'); await wait(1500);
+  log('установка поверх:', sh('adb install -r Dungeons-android.apk').trim().split('\n').pop());
+  sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(5000); await attach(); await wait(7000); shot('after_update');
+  log('герой на месте', await ev(`return Object.keys(localStorage).map(k=>k+':'+localStorage.getItem(k).length).join(', ')+' имя: '+(document.body.innerText.includes('Tester')?'есть':'НЕТ')`));
+  log('ошибки страницы', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
+})().catch(e => { log('СБОЙ', e.stack || e); try { shot('fail'); } catch (_) { } log('ошибки', [...new Set(errs)].join('\n')); }).finally(() => process.exit(0));

@@ -39,7 +39,7 @@ jobs:
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash wip/android/run.sh
+          script: bash wip/emu/run.sh
       - name: Снимки в отдельную ветку
         if: always()
         run: |
