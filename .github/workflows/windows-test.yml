@@ -2,7 +2,7 @@ name: Проверка Windows
 on:
   push:
     branches: [dungeons-wip]
-    paths: ['wip/win/**', '.github/workflows/windows-test.yml']
+    paths: ['wip/win/**', 'game/**', 'electron/**', 'package.json', '.github/workflows/windows-test.yml']
 permissions:
   contents: write
 jobs:
@@ -33,10 +33,17 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright-core@1.56
         working-directory: wip
       - name: Две копии игры вместе
+        timeout-minutes: 14
         shell: pwsh
         run: node wip/win/coop.js (Get-Content exe.txt).Trim()
+      - name: Копия сохранения
+        if: always()
+        timeout-minutes: 8
+        shell: pwsh
+        run: node wip/win/save.js (Get-Content exe.txt).Trim()
       - name: Сценарий одного игрока
         if: always()
+        timeout-minutes: 10
         shell: pwsh
         run: |
           Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force

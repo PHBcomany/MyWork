@@ -1,14 +1,15 @@
 // телефон и компьютер в одной игре: на эмуляторе настоящий APK, рядом настоящая программа для ПК (Electron)
 const { execSync, spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
-const { attach, wait, till, text, press, hero, key, toDungeon, inDungeon } = require('../play.js');
+const { attach, attachPhone, wait, till, text, press, hero, key, toDungeon, inDungeon } = require('../play.js');
 const sh = (c, o) => execSync(c, Object.assign({ encoding: 'utf8', maxBuffer: 1 << 28 }, o)), t0 = Date.now(), errs = [];
 const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/coop.txt', s + '\n'); };
 const cap = n => { try { fs.writeFileSync(`shots/coop_${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', n); } catch (e) { log('снимок не вышел', n); } };
 const tap = async (p, sel, re) => { const b = await p.evaluate(([sel, re]) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().width > 2 && (!re || new RegExp(re).test(x.textContent))); if (!e) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), d = devicePixelRatio; return { x: Math.round((r.x + r.width / 2) * d), y: Math.round((r.y + r.height / 2) * d), h: Math.round(r.height) }; }, [sel, re || '']); if (!b) { log('НЕТ КНОПКИ', sel, re || ''); return false; } sh(`adb shell input tap ${b.x} ${b.y}`); log('касание', sel, re || '', 'высота ' + b.h); await wait(1200); return true; };
+setTimeout(() => { log('ВРЕМЯ ВЫШЛО', [...new Set(errs)].join('\n')); process.exit(1); }, 15 * 60000).unref();
 const fl = p => p.evaluate(() => [document.querySelector('#floor').textContent, (document.querySelector('#ui-dungeon').innerText.match(/врагов на этаже: \d+/) || [''])[0]].join(' · '));
 (async () => {
-  sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(4000); const pid = sh('adb shell pidof com.phb.dungeons').trim(); sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`); sh('adb forward tcp:47810 tcp:47800');
-  const P = (await attach(9333, errs, 'телефон')).p;
+  sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(4000); sh('adb forward tcp:47810 tcp:47800');
+  const P = (await attachPhone(async () => { sh('adb forward tcp:9333 localabstract:webview_devtools_remote_' + sh('adb shell pidof com.phb.dungeons').trim()); return (await fetch('http://127.0.0.1:9333/json')).json(); }, errs, 'телефон')).p;
   spawn('npx', ['electron', '.', '--no-sandbox', '--remote-debugging-port=9334', '--user-data-dir=' + path.join(os.tmpdir(), 'dg-pc')], { detached: true, stdio: 'ignore' }).unref(); const C = (await attach(9334, errs, 'компьютер')).p;
   log('двор: телефон', await hero(P, 'Лира', 0), 'компьютер', await hero(C, 'Борис', 2));
   // телефон открывает игру настоящими касаниями

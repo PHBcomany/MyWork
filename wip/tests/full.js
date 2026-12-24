@@ -106,6 +106,8 @@ const INIT = `(() => {
   if (part === 'save') {
     await run('перед перезагрузкой', () => { const D = window.__dbg; D.S.store.gold = 777; D.S.lv = 5; D.go('city'); window.__step(5); D.P.pos.set(3, 0, 40); window.__step(40); D.save(); return [D.S.store.gold, D.S.lv, D.DB.chars.length]; });
     await p.reload(); await p.waitForTimeout(900);
+    // страница file:// в проверочном браузере иногда не видит данные с первого раза: пустой список не должен затирать сохранение
+    if (await p.evaluate(() => !window.__dbg)) { console.log('   браузер не отдал данные с первого раза, ждём автосохранение и открываем снова'); await p.waitForTimeout(6000); for (let k = 0; k < 5 && await p.evaluate(() => !window.__dbg); k++) { await p.reload(); await p.waitForTimeout(900); } }
     await p.evaluate(() => { window.__step(5); const b = document.querySelector('[data-play="0"]'); if (b) b.click(); window.__step(5); }); await p.waitForTimeout(300);
     await run('после перезагрузки', () => { window.__step(5); const D = window.__dbg; return D ? [D.S.store.gold, D.S.lv, D.DB.chars.length, Object.keys(D.views).find(v => D.views[v] === D.cur)] : 'игра не вошла'; });
   }

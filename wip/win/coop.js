@@ -3,6 +3,9 @@ const { spawn, execFileSync } = require('child_process'), fs = require('fs'), pa
 const { attach, wait, till, text, press, hero, key, toDungeon, inDungeon } = require('../play.js');
 const EXE = process.argv[2], t0 = Date.now(), errs = []; const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/coop.txt', s + '\n'); };
 const EXTRA = process.platform === 'linux' ? ['--no-sandbox'] : [];
+// одно окно закрывает другое целиком: Windows перестаёт рисовать нижнее, а проверке нужны оба
+EXTRA.push('--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding');
+setTimeout(() => { log('ВРЕМЯ ВЫШЛО', [...new Set(errs)].join('\n')); process.exit(1); }, 12 * 60000).unref();
 const run = (n, port) => spawn(EXE, [...(process.argv[3] ? [process.argv[3]] : []), '--remote-debugging-port=' + port, '--user-data-dir=' + path.join(os.tmpdir(), 'dg-' + n), ...EXTRA], { detached: true, stdio: 'ignore' }).unref();
 const QUICK = process.env.QUICK;
 const shot = async (p, n) => { if (QUICK) return; try { await p.screenshot({ path: `shots/coop_${n}.png`, timeout: 60000 }); log('снимок', n); } catch (e) { log('снимок не вышел', n, String(e).slice(0, 100)); } };
@@ -19,7 +22,7 @@ const shot = async (p, n) => { if (QUICK) return; try { await p.screenshot({ pat
   // чат
   await press(a, '#chatb'); await wait(300); await a.evaluate(() => { const i = document.querySelector('#chat input'); i.value = 'Привет, Борис!'; document.querySelector('#chat form').requestSubmit(); }); await wait(1500); await press(b, '#chatb'); await wait(500); log('чат у B:', await text(b, '#chat .chl'));
   // A закрывает окно: B сразу узнаёт
-  await A.b.close().catch(() => { }); if (process.platform === 'win32') execFileSync('powershell', ['-NoProfile', '-Command', "Get-Process Dungeons | Where-Object { $_.MainWindowTitle } | Sort-Object StartTime | Select-Object -First 1 | ForEach-Object { $_.CloseMainWindow() | Out-Null }"]); else execFileSync('bash', ['-c', "pkill -TERM -f 'remote-debugging-port=9333' || true"]);
+  await A.b.close().catch(() => { }); if (process.platform === 'win32') execFileSync('powershell', ['-NoProfile', '-Command', "Get-Process Dungeons | Where-Object { $_.MainWindowTitle } | Sort-Object StartTime | Select-Object -First 1 | ForEach-Object { $_.CloseMainWindow() | Out-Null }"]); else execFileSync('bash', ['-c', "pkill -TERM -f '[r]emote-debugging-port=9333' || true"]);
   log('B узнал о закрытии:', await till(b, () => { const t = [...document.querySelectorAll('#toast div')].map(e => e.textContent).join(' / '); return /закрыл|пропала/.test(t) && t; }, null, 25000)); await wait(3000); log('B играет дальше:', await fl(b), '| друзья:', await text(b, '#party')); await shot(b, '4alone');
   log('ошибки страницы:', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
 })().catch(e => { log('СБОЙ', e.stack || e, '\n' + [...new Set(errs)].join('\n')); }).finally(() => process.exit(0));

@@ -51,6 +51,8 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",
+    "@fontsource/philosopher": "^5.2.0",
+    "@fontsource/rubik": "^5.2.0",
     "electron": "^31.7.7",
     "electron-builder": "^24.13.3",
     "three": "0.128.0"

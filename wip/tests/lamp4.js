@@ -1,0 +1,7 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const c = await b.newContext({ viewport: { width: 1000, height: 560 } }), p = await c.newPage(); 
+    await p.addInitScript(g => localStorage.setItem('dungeons.set', JSON.stringify({ gfx: g })), 'low'); await p.goto('file:///tmp/qa/town/now.html'); await p.waitForTimeout(900); await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Лира'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(900);
+    await p.evaluate(() => { __dbg.go('city'); __dbg.P.pos.set(0, 0, 6); }); await p.waitForTimeout(3000);
+    console.log(await p.evaluate(() => { const V = __dbg.views.city, im = V.sc.userData.hal, m = im.instanceMatrix.array, out = {}; for (let i = 0; i < im.count; i++) { const k = [m[i*16+12].toFixed(1), m[i*16+13].toFixed(1), m[i*16+14].toFixed(1), m[i*16].toFixed(2)].join(' '); out[k] = (out[k] || 0) + 1; } const L = Object.entries(out); return 'всего ' + im.count + ' разных ' + L.length + ' повторы ' + JSON.stringify(L.filter(x => x[1] > 1).slice(0, 40)) + ' рядом ' + JSON.stringify(L.filter(([k]) => { const [x, y, z] = k.split(' ').map(Number); return Math.abs(x) < 7 && z > -8 && z < 12; })); }));
+  await b.close(); })();

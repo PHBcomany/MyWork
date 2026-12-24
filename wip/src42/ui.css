@@ -19,3 +19,9 @@ body.touch .mbox:has(#tg) .mbtn{display:none}body.touch .mbox:has(#tg){padding-b
 .tgr>div{flex:1;min-width:0}.tgr b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}.tgr span{font-size:12.5px;color:var(--dim)}.tgr .btn{padding:8px 18px}
 .tgi{display:flex;gap:8px;margin:0 0 6px}.tgi input{flex:1;min-width:0;background:#0007;border:1px solid #6a5030;border-radius:10px;color:#fff;padding:10px 12px;font:inherit;user-select:text;-webkit-user-select:text}
 #chat .cht button[hidden]{display:none}
+/* v42: окно героя на телефоне помещается на экран целиком, вещи для примерки сразу видны справа */
+@media(max-height:520px) and (min-width:700px){.ibox{padding:10px 14px}.ihd{margin-bottom:8px}.tabs button{min-height:36px;padding:5px 13px}.ihd .btn{min-height:38px;padding:6px 18px}
+.herow{grid-template-columns:minmax(140px,1fr) 170px minmax(150px,1fr) minmax(212px,1.2fr);gap:10px}.hcol{gap:3px}.hsl{padding:1px;gap:7px}.hsl .cell{width:44px!important;height:44px!important}
+#hprev{height:206px}.hmid{gap:5px}.hmid .btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:nowrap}.hnm{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcol .stats{font-size:12px;gap:2px 8px;margin-top:4px}
+.hside{grid-column:auto;border-left:1px solid var(--ln);padding-left:10px;max-height:calc(100vh - 116px);overflow:auto}.hside h3{font-size:15px;margin-bottom:5px}.hside .grid6{grid-template-columns:repeat(auto-fill,46px);gap:5px}.hside .cell{width:46px;height:46px}.hside .det{margin-top:7px;font-size:13px}.looks{max-height:none}}
+@media(max-height:385px) and (min-width:700px){.herow{grid-template-columns:minmax(130px,1fr) 150px minmax(140px,1fr) minmax(204px,1.1fr)}.hsl .cell{width:39px!important;height:39px!important}.hcol{gap:2px}#hprev{height:186px}.hside .cell{width:42px;height:42px}.hside .grid6{grid-template-columns:repeat(auto-fill,42px)}.hmid .btn{font-size:12px}}

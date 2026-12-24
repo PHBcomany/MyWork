@@ -1,6 +1,7 @@
 const { app, BrowserWindow, Menu, shell, ipcMain } = require('electron');
 const path = require('path');
 const host = require('./host');
+const { createStore } = require('./save');
 
 // на ноутбуках с двумя видеокартами берём быструю
 app.commandLine.appendSwitch('force_high_performance_gpu');
@@ -20,12 +21,22 @@ function create() {
     if (i.type !== 'keyDown') return;
     if (i.key === 'F11' || (i.key === 'Enter' && i.alt)) win.setFullScreen(!win.isFullScreen());
   });
+  win.on('close', () => saves.flush());
   win.on('closed', () => { win = null; });
 }
 
-// игра вместе по домашней сети: действия принимаем только от страницы игры
+// действия принимаем только от страницы игры
+const own = e => !!win && e.sender === win.webContents && e.senderFrame === win.webContents.mainFrame && e.senderFrame.url.startsWith('file:');
+
+// копия сохранения в файле
+const saves = createStore(path.join(app.getPath('userData'), 'saves'));
+ipcMain.on('save:get', e => { e.returnValue = own(e) ? saves.get() : null; });
+ipcMain.on('save:put', (e, text) => { if (own(e)) saves.put(text); });
+app.on('will-quit', () => saves.flush());
+
+// игра вместе по домашней сети
 const lan = (name, f) => ipcMain.handle(name, (e, a) => {
-  if (!win || e.sender !== win.webContents || e.senderFrame !== win.webContents.mainFrame || !e.senderFrame.url.startsWith('file:')) throw new Error('нет доступа');
+  if (!own(e)) throw new Error('нет доступа');
   return f(a);
 });
 // у многих включён прокси или VPN: к другу в той же сети идём напрямую
