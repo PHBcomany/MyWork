@@ -1,0 +1,7 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const c = await b.newContext({ viewport: { width: 1000, height: 560 } }), p = await c.newPage(); 
+    await p.addInitScript(g => localStorage.setItem('dungeons.set', JSON.stringify({ gfx: g })), 'low'); await p.goto('file:///tmp/qa/town/now.html'); await p.waitForTimeout(900); await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Лира'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(900);
+    await p.evaluate(() => { __dbg.go('city'); __dbg.P.pos.set(0, 0, 6); }); await p.waitForTimeout(3000);
+    console.log(await p.evaluate(() => { const V = __dbg.views.city, out = []; V.sc.traverse(o => { if (!o.visible || !o.material) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (m.blending === 2 || o.isSprite || o.isPoints || m.transparent) { const w = o.getWorldPosition(new o.position.constructor()); out.push([o.type, m.type, 'бленд ' + m.blending, 'непр ' + (m.opacity || 0).toFixed(2), o.count || '', w.x.toFixed(1), w.y.toFixed(1), w.z.toFixed(1), 'цвет ' + (m.color ? m.color.r.toFixed(1) + ',' + m.color.g.toFixed(1) + ',' + m.color.b.toFixed(1) : ''), JSON.stringify(o.userData).slice(0, 60), o.name].join(' ')); } }); return out.join('\n'); }).then(t => t.split('\n').slice(0, 70).join('\n')));
+  await b.close(); })();

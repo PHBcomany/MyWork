@@ -1,0 +1,8 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  await Promise.all(process.argv.slice(2).map(async page => { const c = await b.newContext({ viewport: { width: 1280, height: 720 } }), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 400)));
+    await p.addInitScript(() => { window.__log = []; const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { window.__log.push(k + ' ' + String(v).length + ' ' + String(v).slice(0, 60)); return o.call(this, k, v); }; window.__first = (localStorage.getItem('dungeons.v2') || '').slice(0, 200); }); await p.goto('file://' + page); await p.waitForTimeout(900); await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Проба'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(900);
+    console.log(page, 'до', await p.evaluate(() => { const D = __dbg; D.S.store.gold = 777; D.save(); return JSON.stringify([D.DB.chars.length, D.DB.cur, (localStorage.getItem('dungeons.v2') || '').length]); }));
+    await p.reload(); await p.waitForTimeout(1500);
+    console.log(page, 'после', await p.evaluate(() => JSON.stringify({ первое: window.__first, длина: (localStorage.getItem('dungeons.v2') || '').length, записи: window.__log.slice(0, 6), двор: getComputedStyle(document.querySelector('#ui-home')).display, создание: getComputedStyle(document.querySelector('#ui-create')).display, dbg: !!window.__dbg })), errs); }));
+  await b.close(); })();

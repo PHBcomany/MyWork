@@ -1,0 +1,2 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage();await p.goto('http://127.0.0.1:8899/now43.html');await p.waitForSelector('#clist .cbtn');
+console.log(await p.evaluate(()=>{try{return JSON.stringify(PACKS.priest[0].pal.map(c=>'#'+(+c).toString(16).padStart(6,'0')))}catch(e){return String(e)}}));await b.close()})()

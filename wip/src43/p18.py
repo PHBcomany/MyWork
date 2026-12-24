@@ -9,7 +9,7 @@ def rep(a,b,n=1):
 def cut(a,b,new):
     global s
     assert s.count(a)==1,(s.count(a),a[:80]);i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
-rep("function animHero(h,dt,mv,gath){",rd('moves.js')+"function animHero(h,dt,mv,gath){")
+rep("function animHero(h,dt,mv,gath){",rd('moves.js').replace('/*УМЕНИЯ*/\n',rd('moves2.js'))+"function animHero(h,dt,mv,gath){")
 rep("const f=u.sw>0||u.cs>0||u.hi>0;u.lf=","const f=u.sw>0||u.cs>0||u.hi>0||u.tq;u.lf=")
 rep(" const sm=Math.min(1,dt*(sq>0||u.air?30:18));",""" // приём накладывается поверх обычной позы
  let aRy=0,aLy=0,aRr=-aLz+aRz,wR=0,wL=0,tH=0,tY=0;const B=TQB,stf=TQST[u.cls]&&u.W&&!u.sheath&&u.W.parent===u.hR;B[0]=lean;B[1]=twist;B[2]=roll;B[3]=hx;B[4]=hy;B[5]=aR;B[6]=0;B[7]=aRr;B[8]=eR;B[9]=stf?.05+.1*r:0;B[10]=aL;B[11]=0;B[12]=aLz;B[13]=eL;B[14]=0;B[15]=lL;B[16]=lR;B[17]=kL;B[18]=kR;B[19]=B[20]=B[21]=0;

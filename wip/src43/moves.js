@@ -69,6 +69,7 @@ const TQ=(()=>{
  stA:{d:.42,rel:.4,full:1,ex:1,k:[{t:0,b:[-.1,0,0],R:[-.8,0,-.3,-.7,.1],L:[-.8,0,.4,-.7,0],G:[-.7,.2,1.2,1]},{t:.24,b:[-.3,-.2,0],H:[.1,.1],R:[-2.6,0,-.3,-.4,-.4],L:[-2.5,0,.35,-.4,0],G:[-.9,.35,1.4,1.2]},{t:.42,b:[.35,.15,0],H:[-.2,-.1],R:[-1.2,.1,0,-.08,1.35],L:[-1.2,0,.05,-.1,0],G:[-.7,.2,1,.9]},{t:.65,b:[.32,.15,0]},{t:1,b:[.05,0,0],H:[0,0],R:SR,L:SL,G:[-.4,.2,.6,.5]}]}
  });
  Q.bd2=Object.assign({},Q.bd1,{k:tqM(Q.bd1.k)});for(const k in Q){Q[k].id=k;Q[k].k=tqK(Q[k].k)}return Q})();
+/*УМЕНИЯ*/
 const TQL=Object.keys(TQ);TQL.forEach((k,i)=>TQ[k].i=i);
 // серии: у каждого класса два порядка, они чередуются. Стрелки и маги бьют тройками, третий выстрел сильнее
 const TQS={warrior:[['cutR','cutL','chop','spin','leap'],['diag','bash','cutL','feint','leap']],paladin:[['diag','cutL','bash','spin','quake'],['cutR','bash','chop','feint','quake']],rogue:[['stabR','stabL','cross','dspin','dive'],['slashR','slashL','stabR','feint','dive']],

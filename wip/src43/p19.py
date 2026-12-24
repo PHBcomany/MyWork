@@ -1,0 +1,43 @@
+# Умения: у каждого своя поза и свой эффект, без утечек памяти и с малым числом вызовов рисования
+import sys,re
+src,out=sys.argv[1],sys.argv[2];s=open(src,encoding='utf-8').read()
+D=__file__.rsplit('/',1)[0]+'/'
+rd=lambda n:open(D+n,encoding='utf-8').read()
+def rep(a,b,n=1):
+    global s
+    c=s.count(a);assert c==n,(c,a[:110]);s=s.replace(a,b)
+def cut(a,b,new):
+    global s
+    assert s.count(a)==1,(s.count(a),a[:80]);i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
+# старые корни, лоза, листья, кольца
+cut(" const crackM=new THREE.MeshBasicMaterial({color:0x1a120a"," function updDruid(dt){","")
+rep("t.ring.material.opacity=.35+Math.sin(performance.now()/200)*.15;","t.ring.material.opacity=.45+Math.sin(TC*5)*.15;t.ring.rotation.y+=dt*.4;")
+rep("""z.g.children.forEach((c,j)=>{if(c.isMesh&&(c.geometry.type==='CircleGeometry'||c.geometry.type==='RingGeometry'))return;c.position.y=Math.min(0,-.3+(6-z.t)*2)-(z.t<.4?(.4-z.t)*1.5:0)});if(z.t<=0){lvl.remove(z.g);thz.splice(i,1)}""","if(z.t<=0)thz.splice(i,1)")
+cut(" function beamFx(a,b){"," function spear(","")
+cut(" function magicCircle(pos,R0,dur,big,A){"," // v28: новые эффекты удара",""" function magicCircle(pos,R0,dur,big,A){const id=(A?A.C:C).id,cs=MC[id],at=big?pos.clone():(A||P).pos;runeAt(at,R0,dur,cs[0],cs[1],id);
+  for(let k=0;k<(big?20:9);k++){const an=rnd(0,PI*2),r=rnd(.25,1)*R0;later(rnd(0,dur*.5),()=>puff(lvl,new V3(at.x+Math.cos(an)*r,GH(at.x,at.z)+.12,at.z+Math.sin(an)*r),pick(cs),.2,.05,.75,rnd(1.2,2.4)))}}
+""")
+cut(" function novaFx(A,r,col){"," // ---- удары. Показ приёма одинаков",rd('skills.js'))
+cut(" function cast(i){"," // ---- друг на этом этаже",rd('cast.js'))
+cut(" function castVis(A,i,f,x,z){"," // сон, слабость и уязвимость",rd('castvis.js'))
+rep("for(const m of SWL)m.visible=false;shots=[]","for(const m of SWL)m.visible=false;for(const k in FPL)for(const m of FPL[k])m.visible=false;shots=[]")
+# первый кадр этажа рисует все эффекты в точку: шейдеры собраны заранее, и первый удар не дёргает игру
+rep("buildBar();build(f||1)},update:upd};","buildBar();build(f||1);fxFirst()},update:upd};")
+rep(" function fxWarm(){",""" const WRM={warrior:['rock'],paladin:['ham','shield','blade'],mage:['ice','meteor'],priest:['blade'],hunter:['arrow','jaw'],bard:['slab','chev'],rogue:['knife'],druid:['root0','root1','vine','thorn']};
+ function fxFirst(){const L=[SWL[0],...SWL.w,...PB.filter(Boolean)];for(const k of WRM[C.id]||[]){const m=(FPL[k]||[])[0]||propNew(k);if(m){m.count=1;m.instanceMatrix.array.fill(0,0,16);m.instanceMatrix.needsUpdate=true;L.push(m)}}for(const m of SWL.w)m.scale.setScalar(.001);for(const m of L){m.visible=true;if(m.isInstancedMesh&&!m.count){m.count=1;m.instanceMatrix.array.fill(0,0,16)}}let n=0;const e={m:null,t:0,d:1e9,f:()=>{if(++n>2)e.d=0},e:()=>{for(const m of L)m.visible=false}};fx.push(e)}
+ function fxWarm(){""")
+# кинжал без гарды, у стрел и кинжалов светлый росчерк за собой
+rep("g.add(vprop(VB().b(0,0,-3,1,1,2,0x3a2a22).b(-1,0,-1,3,1,1,0x9a2a3a).b(0,0,0,1,1,5,0xd8dee8),1/14))}","const q=new THREE.Group();q.add(vprop(VB().b(0,0,-4,1,1,3,0x3a2a30).s(0,0,-1,0xb8903a).b(0,0,0,1,1,5,0xe4e8f0).b(0,-1,0,1,1,3,0xa8aeba),1/12));g.add(q);g.userData.spin=q;ori=1;tail(g,0xb06aff,1.5)}")
+rep(" function projMake(col,size,kind,id){"," const tail=(g,col,L)=>{const m=new THREE.Mesh(lanceGeo(),fxAdd({vertexColors:true,color:col}));m.scale.set(.17,.17,L);m.rotation.y=PI;g.add(m)};\n function projMake(col,size,kind,id){")
+rep("const gl=vprop(VB().s(0,0,0,0),.12,G(col,2));gl.position.z=.3;g.add(gl)}","const gl=vprop(VB().s(0,0,0,0),.12,G(col,2));gl.position.z=.3;g.add(gl);tail(g,kind==='arrow'?0x9aff8a:0xd8ffb0,size>.2?2.4:1.5)}")
+rep("const gl=new THREE.Mesh(new THREE.SphereGeometry(.12,6,5),addM(0x6aff4a));gl.position.z=.32;g.add(gl);","const gl=new THREE.Mesh(new THREE.SphereGeometry(.12,6,5),addM(0x6aff4a));gl.position.z=.32;g.add(gl);tail(g,0x4aff2a,2.2);")
+rep("if(s.m.userData.spin)s.m.userData.spin.rotation.y+=dt*14;","if(s.m.userData.spin){if(K==='dagger')s.m.userData.spin.rotation.x+=dt*26;else s.m.userData.spin.rotation.y+=dt*14}")
+# ядовитая стрела оставляет облако
+rep("else if(K==='fire')burst(lvl,p,pick(cs),10,2,3.4,.13,.6,-1);else","else if(K==='fire')burst(lvl,p,pick(cs),10,2,3.4,.13,.6,-1);else if(K==='poison'){for(let i=0;i<5;i++)puff(lvl,new V3(p.x+rnd(-.6,.6),p.y+rnd(-.3,.5),p.z+rnd(-.6,.6)),pick([0x2a8a1a,0x4ad02a,0x7aff3a]),.7,2.1,rnd(.5,1),.5);burst(lvl,p,0x6aff4a,8,2.2,3,.13,.7,9)}else if(K==='light'){wave(p,1.7,0xffd870,.32);puff(lvl,p,0xfff2c0,.8,2.4,.28)}else if(K==='hammer'){wave(p,2,0xffd870,.35);burst(lvl,p,0xffe08a,10,3,4,.15,.6,12)}else")
+# над ослабленным врагом сыплются лиловые искры
+rep("for(const k of['slow','vuln','root','stun','trap'])if(e[k]>0)e[k]-=dt;","for(const k of['slow','vuln','root','stun','trap'])if(e[k]>0)e[k]-=dt;vulnFx(e,dt);")
+rep("   if(e.stun>0){e.stun-=dt;mx=0;mz=0;","   vulnFx(e,dt);if(e.stun>0){e.stun-=dt;mx=0;mz=0;")
+rep(" const told=new Set();"," const vulnFx=(e,dt)=>{if(e.vuln>0&&Math.random()<dt*5)puff(lvl,new V3(e.pos.x+rnd(-.45,.45),GH(e.pos.x,e.pos.z)+(e.D.h||1.6)+.2,e.pos.z+rnd(-.45,.45)),pick([0xd04aff,0xff4a8a]),.3,.08,.7,-1.3)};\n const told=new Set();")
+for q in ['novaFx(','healFx(','buffFx(','debuffFx(','castRune(','rootOn(','rootSpike(','crackG','rootRingM']:
+    assert q not in s,q
+open(out,'w',encoding='utf-8').write(s);print('p19 ok',len(s))
