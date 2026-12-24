@@ -22,7 +22,7 @@ jobs:
         run: node scripts/android.js
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon && break; [ $i = 4 ] && exit 1; sleep $((i*40)); done
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Dungeons-android.apk
       - uses: actions/upload-artifact@v4
         with: { name: Dungeons-android, path: Dungeons-android.apk }
