@@ -52,14 +52,15 @@ async function hero(p, name, cls) {
   await till(p, () => !!document.querySelector('#clist .cbtn'));
   await draw(p, false);
   await p.evaluate(([n, c]) => { document.querySelector(`#clist .cbtn[data-i="${c}"]`).click(); document.querySelector('#cname').value = n; document.querySelector('#cnew').requestSubmit(); }, [name, cls]);
-  return till(p, () => document.querySelector('#ui-home').classList.contains('on'));
+  // с версии 43 новый герой начинает в столице, раньше начинал во дворе
+  return till(p, () => ['#ui-home', '#ui-city'].some(q => document.querySelector(q).classList.contains('on')));
 }
 const key = (p, code, type) => p.evaluate(([code, type]) => dispatchEvent(new KeyboardEvent(type, { code, key: code.replace('Key', '').toLowerCase(), bubbles: true })), [code, type]);
 // идём, пока не появится нужная подсказка действия
 async function walk(p, code, re, ms = 120000) { await key(p, code, 'keydown'); const t = Date.now(); let h = ''; while (Date.now() - t < ms) { h = await hint(p); if (re.test(h)) break; await wait(150); } await key(p, code, 'keyup'); return h; }
 // из двора через столицу на первый этаж
 async function toDungeon(p, log) {
-  log('камень телепорта:', await walk(p, 'KeyS', /елепорт/)); await press(p, '.hint.on'); await till(p, () => document.querySelector('#ui-city').classList.contains('on')); await wait(2500);
+  if (!await p.evaluate(() => document.querySelector('#ui-city').classList.contains('on'))) { log('камень телепорта:', await walk(p, 'KeyS', /елепорт/)); await press(p, '.hint.on'); await till(p, () => document.querySelector('#ui-city').classList.contains('on')); } await wait(2500);
   log('портал в столице:', await walk(p, 'KeyD', /Портал/)); await press(p, '.hint.on'); await wait(700); await press(p, '#modal button', 'подземелья'); await wait(700); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);

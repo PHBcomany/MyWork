@@ -42,17 +42,21 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   shot('start');
   await tap('#cname'); await wait(2500); shot('keyboard'); sh('adb shell input text Tester'); await wait(1200); shot('typed'); await back(); await wait(1000);
   log('имя', await ev(`return document.querySelector('#cname').value`)); shot('after_back');
-  await tapText('#cnew button', 'Создать'); { const t = Date.now(); while (Date.now() - t < 40000 && !await on('#ui-home')) await wait(300); log('двор открылся через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } await wait(6000); shot('yard');
-  log('кадров в секунду, двор', await fps());
+  await tapText('#cnew button', 'Создать'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-city')) await wait(300); log('столица открылась через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } await wait(9000); shot('city');
+  log('кадров в секунду, столица', await fps());
   await back(); shot('back_toast'); log('подсказка', await ev(`return document.querySelector('#toast')?document.querySelector('#toast').textContent:''`)); await wait(3500);
   for (let i = 1; i < 4; i++) { await tap('#mtog'); await wait(1500); if (await box('#mbag')) break; log('меню не открылось, попытка', i); }
-  for (const [open, win] of [['', null], ['#mbag', '#inv']]) { if (open) await tap(open); await wait(1200); if (win) { log(win, 'открыто', await on(win)); shot('window'); await back(); log(win, 'после «Назад»', await on(win)); } else shot('menu'); }
+  shot('menu'); await tap('#mbag'); await wait(1500); log('окно героя открыто', await on('#inv')); shot('window'); await tapText('.tabs button', 'Приёмы'); await wait(2500); shot('moves1'); await tapText('.mvr', 'Удар в прыжке'); await wait(900); shot('moves2'); await back(); log('окно после «Назад»', await on('#inv'));
   const hint = () => ev(`return [...document.querySelectorAll('.hint.on')].map(e=>e.textContent.trim()).filter(Boolean).join(' | ')`);
-  let h = ''; for (let i = 0; i < 5 && !/елепорт|ород/.test(h); i++) { await stick(0, 130, 6000); await wait(700); h = await hint(); log('подсказка действия:', h); }
-  shot('walk'); await tap('.hint.on'); await wait(2500); shot('action'); log('окно', await on('#modal'), await ev(`return document.querySelector('#modal').textContent.slice(0,200)`));
-  if (await on('#modal')) { if (!await tapText('#modal button', 'ород')) await back(); }
-  await wait(16000); shot('city'); log('кадров в секунду, город', await fps()); await stick(0, -130, 9000); await wait(800); shot('city_walk'); log('подсказка в городе:', await hint());
-  await tap('#mtog'); await wait(800); await tapText('#micro button', 'M') || await tap('#mset'); await wait(1500); shot('city_window'); await back(); await wait(800); shot('city_back');
+  let h = ''; for (let i = 0; i < 9 && !/Портал/.test(h); i++) { await stick(130, 0, 900); await wait(500); h = await hint(); log('подсказка действия:', h); }
+  shot('portal'); await tap('.hint.on'); await wait(1800); log('окно портала:', await ev(`return document.querySelector('#modal').innerText.replace(/\\n+/g,' / ').slice(0,200)`)); await tapText('#modal button', 'подземелья'); await wait(1500); await tapText('#modal button', 'этажи 1'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-dungeon')) { await wait(400); if (Date.now() - t > 6000 && await on('#modal')) await tapText('#modal button', 'Войти'); } log('подземелье открылось через', ((Date.now() - t) / 1000).toFixed(1), 'с'); }
+  await wait(6000); shot('dungeon'); log('кадров в секунду, подземелье', await fps());
+  // бой: удар держим пальцем, снимок посередине; потом способности, прыжок с ударом и рывок
+  const holdA = async (sel, ms) => { const b = await box(sel); if (!b) { log('НЕТ КНОПКИ', sel); return; } sh(`adb shell "input swipe ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x)} ${Math.round(b.y)} ${ms} > /dev/null 2>&1 &"`); };
+  for (let i = 0; i < 3; i++) await stick([130, 0, -130][i], [0, -130, 0][i], 1500);
+  await holdA('.mb.atk', 9000); await wait(2500); shot('fight1'); await wait(1500); shot('fight2'); log('кадров в секунду, удары', await fps(3)); await wait(3500);
+  for (let i = 0; i < 5; i++) { await tap(`.mb.sk[data-k="${i}"]`); if (i % 2 === 0) shot('skill' + (i + 1)); await wait(1200); }
+  await tap('.mb.ut[data-x="j"]'); shot('jump'); await tap('.mb.ut[data-x="d"]'); await wait(800); log('герой', await ev(`return [document.querySelector('#floor').textContent,(document.querySelector('#ui-dungeon').innerText.match(/побеждено в походе: \\d+/)||[''])[0]].join(' · ')`)); shot('after_fight');
   sh('adb shell input keyevent KEYCODE_HOME'); await wait(2500); log('свёрнуто', top()); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(3500); shot('resumed');
   await back(); await wait(300); await back(); await wait(1500); log('после двух «Назад»', top());
   sh('adb shell am force-stop com.phb.dungeons'); await wait(1500);

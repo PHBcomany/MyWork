@@ -11,7 +11,7 @@ async function session(port, act) {
   const { p } = await attach(port, errs, 'игра'); const r = await act(p); await wait(500); p.evaluate(() => window.close()).catch(() => { });
   if (!await Promise.race([out, wait(20000).then(() => false)])) { log('программа не вышла сама'); c.kill(); await out; } return r;
 }
-const where = p => till(p, () => document.querySelector('#ui-home').classList.contains('on') ? 'двор, ' + document.querySelector('#who').textContent.split('·')[0] : document.querySelector('#ui-create').classList.contains('on') ? 'создание героя' : '', null, 20000);
+const where = p => till(p, () => ['#ui-home', '#ui-city'].some(q => document.querySelector(q).classList.contains('on')) ? (document.querySelector('#ui-city').classList.contains('on') ? 'столица, ' : 'двор, ') + document.querySelector('#who').textContent.split('·')[0] : document.querySelector('#ui-create').classList.contains('on') ? 'создание героя' : '', null, 20000);
 (async () => {
   log('новая игра:', await session(9341, where));
   log('герой создан:', await session(9342, p => hero(p, 'Мирослава', 2)), '| файл:', names(file));
