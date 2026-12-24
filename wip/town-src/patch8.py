@@ -6,7 +6,7 @@ def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(a[:110],s.count(a))
     s=s.replace(a,b)
-rep("body.touch:has(#modal.on) #mtog{display:none}","body.touch:has(#modal.on) #mtog,body.touch:has(#inv.on) #mtog,body.touch:has(#crw.on) #mtog,body.touch:has(#craft.on) #mtog,body.touch:has(#vend.on) #mtog,body.touch:has(#bigmap.on) #mtog{display:none}[data-x][hidden]{display:none!important}")
+rep("body.touch:has(#modal.on) #mtog{display:none}","body.touch:has(#modal.on) #mtog,body.touch:has(#inv.on) #mtog,body.touch:has(#crw.on) #mtog,body.touch:has(#craft.on) #mtog,body.touch:has(#vend.on) #mtog,body.touch:has(#bigmap.on) #mtog{display:none}[data-x][hidden]{display:none!important}body:has(#modal.on) #chatb,body:has(#inv.on) #chatb,body:has(#crw.on) #chatb,body:has(#craft.on) #chatb,body:has(#vend.on) #chatb,body:has(#bigmap.on) #chatb{display:none!important}body.touch .tabs kbd,body.touch .hbtn kbd{display:none}")
 rep("body.touch #ui-dungeon .top{top:6px;bottom:auto;left:50%;right:auto;transform:translateX(-50%) scale(.72);transform-origin:50% 0;max-width:none;width:auto}",
 "body.touch #ui-dungeon .top{top:6px;bottom:auto;left:calc(50% + 36px);right:auto;transform:translateX(-50%) scale(.72);transform-origin:50% 0;max-width:calc((100% - 480px)/.72);min-width:0;width:max-content}body.touch #bossbar{top:8px;left:calc(50% + 36px);width:max-content;min-width:170px;max-width:min(400px,calc(100% - 480px))}body.touch #ui-dungeon:has(#bossbar[style*=block]) .top{display:none}body.touch #toast{top:84px}@media(max-width:1500px){body:not(.touch) #ui-dungeon .help{bottom:104px!important}}")
 rep("function toast(t){","const tkx=t=>isTouch()?String(t).replace(/ \\((?:J|I|M|C|T|H|P|G|R|Y|Q)\\)/g,''):t;\nfunction toast(t){t=tkx(t);")

@@ -1,0 +1,2 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.on('pageerror', e => console.log('ERR', String(e.stack || e).slice(0, 600))); p.on('console', m => { if (m.type() === 'error') console.log('C', m.text().slice(0, 300)); }); await p.goto('file://' + process.argv[2]); await p.waitForTimeout(2000); console.log(await p.evaluate(() => !!document.querySelector('#clist .cbtn'))); await b.close(); })();

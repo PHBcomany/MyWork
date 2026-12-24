@@ -2,6 +2,12 @@
   "appId": "com.phb.dungeons",
   "appName": "Данженс",
   "webDir": "www",
-  "android": { "allowMixedContent": false },
-  "server": { "androidScheme": "https" }
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0e0b14"
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "backgroundColor": "#0e0b14"
 }
