@@ -69,4 +69,12 @@ rep(".hnm{font-size:11.5px}.hmid .btn{padding:5px 4px;font-size:11.5px}}",".hnm{
 # страница профессий не рисует игру, поэтому подсказку первых шагов убирает сам переход
 rep("cur.near=null;cur.enter(arg);if(cur.sc)","cur.near=null;cur.enter(arg);FST=0;try{fsTick(0)}catch(e){}if(cur.sc)")
 rep("{i:dishIc(d.n),c:EFC[d.eff],","{i:dishIc(d.n),c:EFC[d.eff]||0x7a5a2a,")
+# номер версии: вместе играют только одинаковые версии
+rep("const GAMEV=42;","const GAMEV=43;")
+# кто ещё проходит первые шаги в городе, после перезапуска появляется в городе, а не в пустом дворе. «Назад» со страницы профессий возвращает туда, откуда пришли
+rep("useChar(+b.dataset.sel);goL('home')","useChar(+b.dataset.sel);goL(bootView())")
+rep("useChar(+b.dataset.play);goL('home')","useChar(+b.dataset.play);goL(bootView())")
+rep("go(S?'home':DB.chars.length?'chars':'create');","go(S?bootView():DB.chars.length?'chars':'create');")
+rep("if(cur===views.prof){go('home');return 1}","if(cur===views.prof){go('back');return 1}")
+rep("function go(v,arg){","function bootView(){return S&&S.fs>=0&&S.fs<3?'city':'home'}\nfunction go(v,arg){")
 open(out,'w',encoding='utf-8').write(s);print('p21 ok',len(s))
