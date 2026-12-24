@@ -37,11 +37,14 @@ cut(" let fid=0,coopSeed=null;function build(f){"," function build0(f){fid=0;","
  const mulb=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const RS=k=>{if(SR)Math.random=mulb(SR+k*15485863|0)},SV=(k,f)=>{if(!SR)return f();const r=Math.random;Math.random=mulb((SR^k*2654435761)|0);try{return f()}finally{Math.random=r}};
  const shk=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);
- function build(f){const R0=Math.random;SR=(Math.imul(SEED,7919)+f*104729|0)||1;try{RS(1);build0(f)}finally{Math.random=R0;SR=0}
+ // собранное на этаже: если уйти и вернуться к другу, руда и травы не вырастают заново
+ let I0=[];const offs=new Map();
+ function build(f){offs.set(CO.fk,I0.map((it,i)=>it.off?i:-1).filter(i=>i>=0));if(offs.size>20)offs.delete(offs.keys().next().value);const R0=Math.random;SR=(Math.imul(SEED,7919)+f*104729|0)||1;try{RS(1);build0(f)}finally{Math.random=R0;SR=0}
   fbase=fid;TC=0;gone.clear();
   // отпечаток этажа: друзья видят друг друга, только если карта, враги и ловушки совпали
   let h=5381;const H=v=>{h=Math.imul(h,33)^Math.round(v)|0};for(let k=0;k<N*N;k++)H((grid[k]?1:0)+(lava&&lava[k]?2:0)+(water&&water[k]?4:0)+gh[k]*25);for(const o of obst){H(o[0]*50);H(o[1]*50)}for(const e of foes){H(e.t.charCodeAt(0)*31+e.t.charCodeAt(1));H(e.home.x*50);H(e.home.z*50);H(e.el|0)}for(const t of traps){H(t.p.x*50);H(t.p.z*50);H(t.t*50)}
-  CO.sd=SEED;CO.md=EPIC?2:HEROIC?1:0;CO.fk=[SEED,CO.md,f,(h>>>0).toString(36)].join(':');CO.ev=[];CO.hits=[];CO.wait=0;fallen(0);
+  CO.sd=SEED;CO.md=EPIC?2:HEROIC?1:0;CO.fk=[SEED,CO.md,f,(h>>>0).toString(36)].join(':');CO.ev=[];CO.hits=[];told.clear();CO.wait=0;fallen(0);
+  I0=inter.slice();for(const i of offs.get(CO.fk)||[]){const it=I0[i];if(!it||it.off)continue;it.off=1;if(it.o)lvl.remove(it.o);if(it===babe)babe=null;if(it===cub)cub=null}
   const L=MP.onFloor(CO.fk);CO.ek=1+L.reduce((m,p)=>Math.max(m,p.ek),0);const w=CO.want&&L.find(p=>p.peer===CO.want.to);CO.want=null;
   if(L.length){const c=w&&!w.dead?new V3(w.tx,0,w.tz):P.pos.clone();for(let i=0;i<24;i++){const a=i*2.4+CO.ek,r=1.3+(i>11?1:0),p=c.clone().add(new V3(Math.cos(a)*r,0,Math.sin(a)*r));if(!blocked(p.x,p.z)&&!onLava(p)&&los(c,p)&&!L.some(q=>Math.hypot(q.tx-p.x,q.tz-p.z)<1)){P.pos.copy(p);break}}cam.position.copy(P.pos).add(off);if(w)P.inv=2}}
 """)
@@ -133,7 +136,7 @@ cut(" function die(){P.dead=true;sfx('die');","S.inv=S.inv.filter(i=>!i.run);S.b
 rep("[['Очнуться в городе',()=>goL('city','tp')]]),1100)}","[['Очнуться в городе',()=>goL('city','tp')]]),now?0:1100)}")
 
 # ---- босс ----
-rep(" function killBoss(){boss.dead=1;sfx('boss');"," // quiet: босса победили до нашего прихода, остаётся только портал\n function killBoss(quiet){if(boss.dead)return;boss.dead=1;if(CO.own&&!quiet)CO.push('bd');for(const k of['sl','sw'])if(boss[k]){lvl.remove(boss[k].m);boss[k]=null}if(quiet){$('#bossbar').style.display='none';$('#bcast').classList.remove('on');lvl.remove(boss.o);boss.aura.visible=false;addPortal(boss.pos.clone().add(new V3(0,0,-2.5)));return}sfx('boss');")
+rep(" function killBoss(){boss.dead=1;sfx('boss');"," // quiet: босса победили до нашего прихода, остаётся только портал. Награда за босса одна, даже если уйти и вернуться к другу\n const bossWon=new Set();\n function killBoss(quiet){if(boss.dead)return;boss.dead=1;if(CO.own&&!quiet)CO.push('bd');if(bossWon.has(CO.fk))quiet=1;else if(!quiet)bossWon.add(CO.fk);for(const k of['sl','sw'])if(boss[k]){lvl.remove(boss[k].m);boss[k]=null}if(quiet){$('#bossbar').style.display='none';$('#bcast').classList.remove('on');lvl.remove(boss.o);boss.aura.visible=false;addPortal(boss.pos.clone().add(new V3(0,0,-2.5)));return}sfx('boss');")
 rep(" function bossMech(b,dt,d,ph){if(P.dead)return;const BR=(b.rage?3:1)*1.4,"," function bossMech(b,dt,d,ph,H){if(H.dead)return;const BR=(b.rage?3:1)*1.4,")
 rep("  if(b.en==null){Object.assign(b,{en:360,so:16,mk:9,st2:12,sz:14,ad:18,cu:11,stun:0})}\n","  if(b.so==null)Object.assign(b,{en:b.en==null?360:b.en,so:16,mk:9,st2:12,sz:14,ad:18,cu:11,stun:b.stun||0});\n")
 rep("b.rage=1;toast(`Энрейдж: ${b.nm} в ярости! Урон ×3`);shake=1}\n  const mm=Math.max(0,Math.ceil(b.en)),tt=`${mm/60|0}:${String(mm%60).padStart(2,'0')}`;$('#bph').textContent=`· фаза ${ph} · ${b.rage?'ЯРОСТЬ':'ярость через '+tt}`;","b.rage=1;CO.say(`Энрейдж: ${b.nm} в ярости! Урон ×3`);shake=1}\n  bossTxt(b,ph);")

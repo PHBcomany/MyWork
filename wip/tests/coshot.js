@@ -1,0 +1,20 @@
+// coshot.js <page> <desk|phone>: картинки совместной игры
+const { T, W, till, relay, open, st, done } = require('./colib.js'); const page = process.argv[2], kind = process.argv[3] || 'desk';
+(async () => { const r = await relay(47800).catch(() => relay()); const port = r.port;
+  const init = `window.dgLan={open:async n=>({port:${port},ips:['192.168.1.5','10.0.0.7'],win:${kind === 'desk'}}),close:async()=>{},find:async()=>window.__near||[]}`;
+  const ctx = kind === 'phone' ? { viewport: { width: 870, height: 402 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36' } : { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 };
+  const A = await open(page, 'Лира', 0, 'mid', { init, ctx, draw: 1 }), B = await open(page, 'Борис', 2, 'low', { init }), C = await open(page, 'Вера', 3, 'low', { init });
+  const shot = async n => { await A.screenshot({ path: `/tmp/qa/town/s42_${kind}_${n}.png`, timeout: 60000 }); console.log(n); };
+  await A.evaluate(() => { window.__near = [{ ip: '192.168.1.12', port: 47800, name: 'Борис', n: 2 }]; MP.together(); }); await W(600); await shot('1find');
+  await A.evaluate(() => MP.openLan()); await W(500); await B.evaluate(p => MP.joinLan('127.0.0.1', p), port); await C.evaluate(p => MP.joinLan('127.0.0.1', p), port); await W(1800); await shot('2open');
+  await A.evaluate(() => { document.querySelector('#modal .mx').click(); __dbg.go('city'); }); await B.evaluate(() => __dbg.go('city')); await C.evaluate(() => __dbg.go('city')); await W(800);
+  await A.evaluate(() => P.pos.set(0, 0, 6)); await B.evaluate(() => { P.pos.set(-1.8, 0, 5.4); P.face = .6; }); await C.evaluate(() => { P.pos.set(2, 0, 5); P.face = -.5; }); await W(2500); await shot('3city');
+  await B.evaluate(() => __dbg.goL('dungeon', 4)); await W(1500); await A.evaluate(() => __dbg.dungeonGate()); await W(500); await shot('4gate');
+  await A.evaluate(() => { const b = [...document.querySelectorAll('#modal .mbtn button')].find(b => /К другу/.test(b.textContent)); b.click(); }); await W(2500); await C.evaluate(() => MP.follow(MP.friends().find(q => q.nm === 'Борис'))); await W(1500);
+  for (const p of [A, B, C]) await p.evaluate(() => { P.max = P.hp = 1e6; P.mmax = P.mp = 1e6; });
+  const c0 = await A.evaluate(() => { const e = V.foes.filter(e => e.st !== 'sleep')[6]; return [e.pos.x, e.pos.z]; });
+  await A.evaluate(c => { P.pos.set(c[0] + 1.6, 0, c[1] + 1.4); }, c0); await B.evaluate(c => { P.pos.set(c[0] - 1.8, 0, c[1] + 1); }, c0); await C.evaluate(c => { P.pos.set(c[0], 0, c[1] + 2.6); }, c0); await W(1200);
+  for (const p of [B, C]) await p.evaluate(() => { P.hold = true; window.__c = setInterval(() => { P.cd.fill(0); V.cast(Math.random() * 5 | 0); }, 700); }); await W(2600); await shot('5fight');
+  for (const p of [B, C]) await p.evaluate(() => { clearInterval(__c); P.hold = false; }); await B.evaluate(() => { P.max = 100; P.hp = 1; P.inv = 0; V.__hurt(500, 'lava'); }); await W(700); await A.evaluate(() => { const p = MP.friends().find(q => q.dead); if (p) P.pos.set(p.tx + 1.2, 0, p.tz + .4); }); await W(1800); await shot('6down');
+  await A.evaluate(() => { P.max = 100; P.hp = 1; P.inv = 0; P.revived = 1; V.__hurt(500, 'lava'); }); await W(1600); await shot('7fallen');
+  await r.close(); await done(); })().catch(e => { console.log('СБОЙ', e); process.exit(2); });

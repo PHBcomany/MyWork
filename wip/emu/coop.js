@@ -1,0 +1,30 @@
+// телефон и компьютер в одной игре: на эмуляторе настоящий APK, рядом настоящая программа для ПК (Electron)
+const { execSync, spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
+const { attach, wait, till, text, press, hero, key, toDungeon, inDungeon } = require('../play.js');
+const sh = (c, o) => execSync(c, Object.assign({ encoding: 'utf8', maxBuffer: 1 << 28 }, o)), t0 = Date.now(), errs = [];
+const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/coop.txt', s + '\n'); };
+const cap = n => { try { fs.writeFileSync(`shots/coop_${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', n); } catch (e) { log('снимок не вышел', n); } };
+const tap = async (p, sel, re) => { const b = await p.evaluate(([sel, re]) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().width > 2 && (!re || new RegExp(re).test(x.textContent))); if (!e) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), d = devicePixelRatio; return { x: Math.round((r.x + r.width / 2) * d), y: Math.round((r.y + r.height / 2) * d), h: Math.round(r.height) }; }, [sel, re || '']); if (!b) { log('НЕТ КНОПКИ', sel, re || ''); return false; } sh(`adb shell input tap ${b.x} ${b.y}`); log('касание', sel, re || '', 'высота ' + b.h); await wait(1200); return true; };
+const fl = p => p.evaluate(() => [document.querySelector('#floor').textContent, (document.querySelector('#ui-dungeon').innerText.match(/врагов на этаже: \d+/) || [''])[0]].join(' · '));
+(async () => {
+  sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(4000); const pid = sh('adb shell pidof com.phb.dungeons').trim(); sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${pid}`); sh('adb forward tcp:47810 tcp:47800');
+  const P = (await attach(9333, errs, 'телефон')).p;
+  spawn('npx', ['electron', '.', '--no-sandbox', '--remote-debugging-port=9334', '--user-data-dir=' + path.join(os.tmpdir(), 'dg-pc')], { detached: true, stdio: 'ignore' }).unref(); const C = (await attach(9334, errs, 'компьютер')).p;
+  log('двор: телефон', await hero(P, 'Лира', 0), 'компьютер', await hero(C, 'Борис', 2));
+  // телефон открывает игру настоящими касаниями
+  await tap(P, '#mtog'); await tap(P, '#mfr'); await wait(1500); cap('1window'); log('окно на телефоне:', await text(P, '#modal')); await tap(P, '#tg button', 'Открыть'); log('телефон открыл игру:', !!await till(P, () => /открыта/.test(document.querySelector('#tg').innerText)), await text(P, '#tg')); cap('2open');
+  log('телефон видит свою игру поиском:', JSON.stringify(await P.evaluate(() => window.dgLan.find())));
+  // компьютер входит по адресу
+  await key(C, 'KeyO', 'keydown'); await wait(1200); await C.evaluate(() => { document.querySelector('#tgi').value = '127.0.0.1:47810'; }); await press(C, '[data-a="addr"]'); log('компьютер вошёл к телефону:', !!await till(C, () => /игре друга/.test(document.querySelector('#tg').innerText) && /Лира/.test(document.querySelector('#tg').innerText)), await text(C, '#tg')); await wait(1500); log('телефон видит:', await text(P, '#tg')); cap('3friend');
+  for (const p of [P, C]) await press(p, '#modal .mx'); await wait(500);
+  await toDungeon(C, (...x) => log('компьютер', ...x)); await press(C, '#modal .mbtn button', 'этажи 1'); log('компьютер в подземелье:', await inDungeon(C)); await wait(3000); cap('4call'); log('телефон видит друга:', await text(P, '#party')); await tap(P, '#party .pm.go'); log('телефон в подземелье:', await inDungeon(P)); await wait(8000);
+  log('телефон:', await fl(P), '|', await text(P, '#party')); log('компьютер:', await fl(C), '|', await text(C, '#party')); log('НА ОДНОМ ЭТАЖЕ:', /рядом/.test(await text(P, '#party')) && /рядом/.test(await text(C, '#party')) ? 'да' : 'НЕТ'); cap('5together'); await C.screenshot({ path: 'shots/coop_5pc.png', timeout: 60000 }).catch(() => { });
+  // чат с телефона: клавиатура
+  await tap(P, '#chatb'); await tap(P, '#chat input'); await wait(1500); sh('adb shell input text Hello'); await wait(800); cap('6chat'); sh('adb shell input keyevent 66'); await wait(2000); await press(C, '#chatb'); await wait(400); log('чат у компьютера:', await text(C, '#chat .chl'));
+  // телефон закрывает игру: компьютер узнаёт сразу
+  await P.evaluate(() => { const x = document.querySelector('#chat .cx'); if (x) x.click(); }); await tap(P, '#mtog'); await tap(P, '#mfr'); await tap(P, '#tg button', 'Закрыть игру'); log('компьютер узнал о закрытии:', await till(C, () => { const t = [...document.querySelectorAll('#toast div')].map(e => e.textContent).join(' / '); return /закрыл/.test(t) && t; }, null, 15000)); log('повтор: компьютер открывает, телефон входит по адресу');
+  await key(C, 'KeyO', 'keydown'); await wait(1200); await press(C, '#tg button', 'Открыть'); log('компьютер открыл игру:', !!await till(C, () => /открыта/.test(document.querySelector('#tg').innerText)), await text(C, '#tg')); await wait(1500); cap('7window'); await tap(P, '#tgi'); await wait(1500); sh('adb shell input text 10.0.2.2'); await wait(800); cap('8address'); sh('adb shell input keyevent 66'); log('телефон вошёл к компьютеру:', !!await till(P, () => /игре друга/.test(document.querySelector('#tg').innerText) && /Борис/.test(document.querySelector('#tg').innerText)), await text(P, '#tg')); cap('9joined');
+  // свернули игру на телефоне: компьютер видит это, после возвращения всё на месте
+  await press(P, '#modal .mx'); sh('adb shell input keyevent KEYCODE_HOME'); await wait(3000); log('телефон свёрнут, у компьютера:', await text(C, '#party')); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(6000); log('телефон вернулся, у компьютера:', await text(C, '#party')); log('у телефона:', await text(P, '#party')); cap('10back');
+  log('ошибки страницы:', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
+})().catch(e => { log('СБОЙ', e.stack || e, '\n' + [...new Set(errs)].join('\n')); cap('fail'); }).finally(() => process.exit(0));

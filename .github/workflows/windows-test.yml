@@ -8,28 +8,43 @@ permissions:
 jobs:
   test:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Скачать и установить игру из релиза
+      # tag.txt: номер релиза для проверки готовой сборки или слово build, чтобы собрать программу из этой ветки
+      - name: Собрать или скачать игру
         shell: pwsh
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", CSC_IDENTITY_AUTO_DISCOVERY: "false" }
         run: |
           mkdir shots | Out-Null
           $tag = (Get-Content wip/win/tag.txt).Trim()
-          foreach ($i in 1..30) { gh release download $tag -p "Dungeons-*.exe" -D dl --clobber --repo $env:GITHUB_REPOSITORY; if ((Test-Path dl/Dungeons-setup.exe) -and (Test-Path dl/Dungeons-portable.exe)) { break }; Start-Sleep 20 }
-          Start-Process dl/Dungeons-setup.exe -ArgumentList '/S' -Wait
-          Get-ChildItem "$env:LOCALAPPDATA/Programs","$env:ProgramFiles" -Recurse -Filter Dungeons.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName | Tee-Object exe.txt
+          if ($tag -eq 'build') {
+            npm install --no-audit --no-fund
+            npm run prep
+            npx electron-builder --win dir --x64 --publish never
+            (Resolve-Path dist/win-unpacked/Dungeons.exe).Path | Tee-Object exe.txt
+          } else {
+            foreach ($i in 1..30) { gh release download $tag -p "Dungeons-*.exe" -D dl --clobber --repo $env:GITHUB_REPOSITORY; if ((Test-Path dl/Dungeons-setup.exe) -and (Test-Path dl/Dungeons-portable.exe)) { break }; Start-Sleep 20 }
+            Start-Process dl/Dungeons-setup.exe -ArgumentList '/S' -Wait
+            Get-ChildItem "$env:LOCALAPPDATA/Programs","$env:ProgramFiles" -Recurse -Filter Dungeons.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName | Tee-Object exe.txt
+          }
       - run: npm install --no-save --no-audit --no-fund playwright-core@1.56
-        working-directory: wip/win
-      - name: Сценарий
+        working-directory: wip
+      - name: Две копии игры вместе
         shell: pwsh
-        run: node wip/win/drive.js (Get-Content exe.txt).Trim()
+        run: node wip/win/coop.js (Get-Content exe.txt).Trim()
+      - name: Сценарий одного игрока
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
+          node wip/win/drive.js (Get-Content exe.txt).Trim()
       - name: Версия без установки
         shell: pwsh
         run: |
+          if (-not (Test-Path dl/Dungeons-portable.exe)) { exit 0 }
           $p = Start-Process dl/Dungeons-portable.exe -PassThru
           Start-Sleep 25
           "окон у версии без установки: " + @(Get-Process Dungeons -ErrorAction SilentlyContinue | Where-Object MainWindowTitle).Count | Add-Content shots/win.txt

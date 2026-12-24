@@ -16,7 +16,7 @@
     else toast('Фаза 3 (30%): камнепад и Обвал свода, ищите зелёный круг!')}}
   const spd=(ph===3?1.45:1)*(b.rage?1.6:1),busy=b.sl||b.sw||b.cast||b.stun>0;let walking=false;
   if(own){if(!hd&&dg<16&&!busy)b.o.rotation.y=lerpA(b.o.rotation.y,Math.atan2(dir.x,dir.z),dt*6);walking=!hd&&dg<16&&d>2.6&&!busy;if(walking){dir.normalize();b.pos.addScaledVector(dir,1.6*spd*dt)}}
-  else if(b.q){const dx=b.q.x-b.pos.x,dz=b.q.z-b.pos.z,L=Math.hypot(dx,dz);if(L>3.5){burst(lvl,b.pos.clone().setY(1.5),0xb05aff,30,3,3,.12,.7);b.pos.set(b.q.x,0,b.q.z);burst(lvl,b.pos.clone().setY(1.5),0xb05aff,30,3,3,.12,.7);shake=.6}else{const k=Math.min(1,dt*9);b.pos.x+=dx*k;b.pos.z+=dz*k;walking=L>.05&&!busy}b.o.rotation.y=lerpA(b.o.rotation.y,b.q.r,Math.min(1,dt*8));if(b.stun>0)b.stun-=dt}
+  else if(b.q){const dx=b.q.x-b.pos.x,dz=b.q.z-b.pos.z,L=Math.hypot(dx,dz);if(b.en>0)b.en=Math.max(0,b.en-dt);bossTxt(b,ph);if(L>3.5){burst(lvl,b.pos.clone().setY(1.5),0xb05aff,30,3,3,.12,.7);b.pos.set(b.q.x,0,b.q.z);burst(lvl,b.pos.clone().setY(1.5),0xb05aff,30,3,3,.12,.7);shake=.6}else{const k=Math.min(1,dt*9);b.pos.x+=dx*k;b.pos.z+=dz*k;walking=L>.05&&!busy}b.o.rotation.y=lerpA(b.o.rotation.y,b.q.r,Math.min(1,dt*8));if(b.stun>0)b.stun-=dt}
   if(walking){const st=Math.sin(b.ph*5*spd);u.bd.rotation.z=st*.06;if(Math.abs(st)>.98&&!b.st){b.st=1;shake=Math.max(shake,.12);burst(lvl,b.pos.clone().setY(.1),0x5a5462,4,1.5,1.5,.12,.5)}if(Math.abs(st)<.9)b.st=0}else u.bd.rotation.z*=.9;
   b.o.position.copy(b.pos);u.bd.position.y=Math.sin(T*2)*.05;u.core.material.emissiveIntensity=(ph>1?3:2)+Math.sin(T*(ph>1?10:6))*.8;
   let aL=walking?Math.sin(b.ph*5)*.4:0,aR=-aL,lean=walking?.08:0;const wk2=walking?Math.sin(b.ph*5*spd):0;

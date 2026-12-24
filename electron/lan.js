@@ -7,16 +7,16 @@ const { WebSocketServer } = require('ws');
 const PORT = 47800, FIND = 47801, PROTO = 1;
 const MAX_PLAYERS = 10, MAX_BYTES = 48 * 1024, MAX_RATE = 90, MAX_CHANNELS = 4;
 
-// адреса компьютера в домашней сети и адреса «всем сразу» для объявлений
+// адреса компьютера в домашней сети и адреса «всем сразу» для поиска
 function addresses() {
   const out = [];
-  for (const list of Object.values(os.networkInterfaces())) for (const a of list || []) {
+  for (const [name, list] of Object.entries(os.networkInterfaces())) for (const a of list || []) {
     if (a.family !== 'IPv4' || a.internal || a.address.startsWith('169.254.')) continue;
     const ip = a.address.split('.').map(Number), mask = a.netmask.split('.').map(Number);
-    out.push({ ip: a.address, all: ip.map((b, i) => (b & mask[i]) | (~mask[i] & 255)).join('.') });
+    out.push({ ip: a.address, all: ip.map((b, i) => (b & mask[i]) | (~mask[i] & 255)).join('.'), virt: /virtual|vethernet|vmware|vbox|docker|wsl|hyper-v|loopback|tailscale|zerotier|radmin|hamachi/i.test(name) });
   }
-  // домашние адреса впереди: у виртуальных сетевых карт обычно 172.x
-  const rank = a => a.ip.startsWith('192.168.') ? 0 : a.ip.startsWith('10.') ? 1 : 2;
+  // домашние адреса впереди, виртуальные сетевые карты в конце
+  const rank = a => (a.virt ? 10 : 0) + (a.ip.startsWith('192.168.') ? 0 : a.ip.startsWith('10.') ? 1 : 2);
   return out.sort((a, b) => rank(a) - rank(b));
 }
 
@@ -48,7 +48,7 @@ function createRelay(opts = {}) {
     const hi = setTimeout(() => { if (!p.hello) ws.close(4002, 'hello'); }, 5000);
     ws.on('pong', () => { p.alive = true; });
     ws.on('error', () => { });
-    ws.on('close', () => { clearTimeout(hi); for (const c of [...p.in]) leave(p, c); players.delete(p.id); opts.onCount && opts.onCount(players.size); });
+    ws.on('close', () => { clearTimeout(hi); for (const c of [...p.in]) leave(p, c); players.delete(p.id); });
     ws.on('message', (raw, binary) => {
       const now = Date.now();
       if (now - p.t > 1000) { p.t = now; p.n = 0; }
@@ -64,7 +64,6 @@ function createRelay(opts = {}) {
         players.set(p.id, p);
         send(ws, { t: 'me', id: p.id });
         join(p, '');
-        opts.onCount && opts.onCount(players.size);
         return;
       }
       const c = typeof m.c === 'string' && /^[a-z0-9-]{0,24}$/.test(m.c) ? m.c : null;
@@ -84,49 +83,63 @@ function createRelay(opts = {}) {
   return {
     ready: new Promise((ok, no) => { wss.once('listening', () => ok(wss.address().port)); wss.once('error', no); }),
     count: () => players.size,
-    close: () => new Promise(ok => { clearInterval(beat); for (const ws of wss.clients) ws.terminate(); wss.close(() => ok()); })
+    // code 4000: хозяин закрыл игру, гости не ждут возвращения
+    close: code => new Promise(ok => {
+      clearInterval(beat);
+      for (const ws of wss.clients) {
+        if (!code) { ws.terminate(); continue; }
+        try { ws.close(code, 'closed'); } catch (e) { }
+        setTimeout(() => ws.terminate(), 300);
+      }
+      wss.close(() => ok());
+    })
   };
 }
 
-// объявление игры: раз в полторы секунды короткое сообщение всем в домашней сети
-function announce(info) {
+// Хозяин отвечает на вопрос «кто открыл игру?». Спрашивает тот, кто ищет: так ему не нужно открывать порт в брандмауэре
+function answer(info, onReady) {
   const s = dgram.createSocket({ type: 'udp4', reuseAddr: true });
-  s.on('error', () => { });
-  s.bind(0, () => { try { s.setBroadcast(true); } catch (e) { } });
-  const say = () => {
-    const b = Buffer.from(JSON.stringify({ g: 'dungeons', p: PROTO, ...info() }));
-    for (const a of new Set(['255.255.255.255', ...addresses().map(x => x.all)])) s.send(b, FIND, a, () => { });
-  };
-  const t = setInterval(say, 1500);
-  setTimeout(say, 200);
-  return () => { clearInterval(t); try { s.close(); } catch (e) { } };
-}
-
-// поиск: слушаем объявления, игра пропадает из списка через пять секунд молчания
-function find(onList) {
-  const seen = new Map(), s = dgram.createSocket({ type: 'udp4', reuseAddr: true });
-  let last = '';
-  const tell = () => {
-    const now = Date.now();
-    for (const [k, v] of seen) if (now - v.t > 5000) seen.delete(k);
-    const l = [...seen.values()].map(({ t, ...v }) => v), j = JSON.stringify(l);
-    if (j !== last) { last = j; onList(l); }
-  };
-  s.on('error', () => { });
+  s.on('error', () => { try { s.close(); } catch (e) { } });
   s.on('message', (b, from) => {
-    if (b.length > 400 || seen.size > 20) return;
+    if (b.length > 100) return;
     try {
       const m = JSON.parse(b.toString('utf8'));
-      if (m.g !== 'dungeons' || m.p !== PROTO) return;
-      const port = m.port | 0;
-      if (port < 1024 || port > 65535) return;
-      seen.set(from.address, { ip: from.address, port, name: String(m.name || 'Игра').slice(0, 24), n: Math.max(1, Math.min(MAX_PLAYERS, m.n | 0)), t: Date.now() });
-      tell();
+      if (m.g !== 'dungeons' || m.q !== 1) return;
+      const o = info();
+      s.send(Buffer.from(JSON.stringify({ g: 'dungeons', p: PROTO, name: String(o.name || '').slice(0, 24), port: o.port, n: o.n })), from.port, from.address, () => { });
     } catch (e) { }
   });
-  s.bind(FIND);
-  const t = setInterval(tell, 1000);
-  return () => { clearInterval(t); try { s.close(); } catch (e) { } };
+  s.bind(FIND, () => onReady && onReady());
+  return () => { try { s.close(); } catch (e) { } };
 }
 
-module.exports = { PORT, FIND, PROTO, addresses, createRelay, announce, find };
+// поиск: спрашиваем всех в домашней сети три раза за секунду и собираем ответы
+function find(ms = 1300) {
+  return new Promise(ok => {
+    const seen = new Map(), s = dgram.createSocket({ type: 'udp4', reuseAddr: true });
+    let end = false;
+    const stop = () => { if (end) return; end = true; clearInterval(t); try { s.close(); } catch (e) { } ok([...seen.values()]); };
+    const ask = () => {
+      const b = Buffer.from(JSON.stringify({ g: 'dungeons', q: 1 }));
+      for (const a of new Set(['255.255.255.255', '127.0.0.1', ...addresses().map(x => x.all)])) try { s.send(b, FIND, a, () => { }); } catch (e) { }
+    };
+    s.on('error', stop);
+    s.on('message', (b, from) => {
+      if (b.length > 400 || seen.size > 20) return;
+      try {
+        const m = JSON.parse(b.toString('utf8')), port = m.port | 0;
+        if (m.g !== 'dungeons' || m.p !== PROTO || port < 1024 || port > 65535) return;
+        seen.set(from.address + ':' + port, { ip: from.address, port, name: String(m.name || 'Игра').slice(0, 24), n: Math.max(1, Math.min(MAX_PLAYERS, m.n | 0)) });
+      } catch (e) { }
+    });
+    const t = setInterval(ask, 400);
+    s.bind(0, () => { try { s.setBroadcast(true); } catch (e) { } ask(); });
+    setTimeout(stop, ms);
+  }).then(l => {
+    // своя открытая игра видна и по 127.0.0.1, и по домашнему адресу: оставляем одну строку
+    const mine = new Set(addresses().map(a => a.ip));
+    return l.filter(g => g.ip !== '127.0.0.1' || !l.some(o => o !== g && o.port === g.port && mine.has(o.ip)));
+  });
+}
+
+module.exports = { PORT, FIND, PROTO, addresses, createRelay, answer, find };

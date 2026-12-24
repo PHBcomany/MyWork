@@ -9,7 +9,7 @@ def rep(a,b,n=1):
 a=src.index(" // ===== Мультиплеер: город, чат, группа, совместные подземелья, облачное сохранение =====")
 b=src.index("  // облако\n  const docRef=()=>db.doc(",a)
 src=src[:a]+rd('mpall.js')+src[b:]
-rep("  return{tick,mark,coopHit,get online(){return peers.size},get on(){return!!room},get grp(){return grp?gcode:''},makeGroup,joinGroup,_gp:gp}})();","  return{tick,mark,together,follow:follow1,onFloor,built:()=>{if(lastTick)awake(performance.now()-lastTick)},friends:()=>[...gp.values()].filter(p=>p.hi),where,get online(){return peers.size},get on(){return!!room},get lan(){return lan},get grp(){return grp?gcode:''},makeGroup,joinGroup,joinLan,openLan,closeLan,_gp:gp}})();")
+rep("  return{tick,mark,coopHit,get online(){return peers.size},get on(){return!!room},get grp(){return grp?gcode:''},makeGroup,joinGroup,_gp:gp}})();","  return{tick,mark,together,follow:follow1,onFloor,built:()=>{split=null;if(lastTick)awake(performance.now()-lastTick)},friends:()=>[...gp.values()].filter(p=>p.hi),where,get online(){return peers.size},get on(){return!!room},get lan(){return lan},get canLan(){return!!L0()},get grp(){return grp?gcode:''},makeGroup,joinGroup,joinLan,openLan,closeLan,_gp:gp}})();")
 # этаж построен: пока он строился, друзья не пропадали
 rep("  const L=MP.onFloor(CO.fk);CO.ek=1+","  MP.built();const L=MP.onFloor(CO.fk);CO.ek=1+")
 # окно и кнопка в меню
@@ -22,6 +22,6 @@ rep("String(t).replace(/ \\((?:J|I|M|C|T|H|P|G|R|Y|Q)\\)/g,'')","String(t).repla
 # камень подземелий: вход к друзьям
 rep("function dungeonGate(){const b=[];","function dungeonGate(){const b=MP.friends().filter(p=>p.v==='dungeon'&&!p.aw).map(p=>[`К другу: ${esc(p.nm)} · ${MP.where(p)}${p.md?p.md>1?' · эпохальный':' · героический':''}`,()=>MP.follow(p)]);")
 rep("${bi.n} · этажи ${f0}–${f0+9} · для 1 игрока`","${bi.n} · этажи ${f0}–${f0+9}`")
-rep("  b.push(['Отмена',null,'ghost']);\n  modal('Камень подземелий'","  if(!MP.lan&&window.dgLan)b.push(['Играть вместе с друзьями',()=>MP.together(),'ghost']);b.push(['Отмена',null,'ghost']);\n  modal('Камень подземелий'")
+rep("  b.push(['Отмена',null,'ghost']);\n  modal('Камень подземелий'","  if(!MP.lan&&MP.canLan)b.push(['Играть вместе с друзьями',()=>MP.together(),'ghost']);b.push(['Отмена',null,'ghost']);\n  modal('Камень подземелий'")
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('p2 ok',len(src))

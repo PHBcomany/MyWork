@@ -1,5 +1,5 @@
 // проверка пересылки: вход, каналы, выход, ограничения, поиск игры
-const {createRelay,announce,find,addresses,PROTO,FIND}=require('./electron/lan.js');const WebSocket=require('ws');
+const {createRelay,addresses,PROTO,FIND}=require('./electron/lan.js');const WebSocket=require('ws');
 const W=ms=>new Promise(r=>setTimeout(r,ms));let ok=0,bad=0;const T=(n,c)=>{c?ok++:bad++;console.log((c?'ok  ':'BAD ')+n)};
 function cl(port){const ws=new WebSocket('ws://127.0.0.1:'+port),c={ws,log:[],id:null,close:null};ws.on('open',()=>ws.send(JSON.stringify({t:'hi',p:PROTO})));ws.on('message',b=>{const m=JSON.parse(b);if(m.t==='me')c.id=m.id;c.log.push(m)});ws.on('close',(k,r)=>c.close=[k,String(r)]);c.s=o=>ws.send(JSON.stringify(o));c.in=()=>new Promise(r=>{const t=setInterval(()=>{if(c.id||c.close){clearInterval(t);r()}},5)});return c}
 (async()=>{console.log('адреса',addresses());const R=createRelay({port:0});const port=await R.ready;
@@ -16,7 +16,6 @@ function cl(port){const ws=new WebSocket('ws://127.0.0.1:'+port),c={ws,log:[],id
  const big=cl(port);await big.in();big.s({t:'p',c:'',d:{s:'x'.repeat(60000)}});await W(50);T('слишком большое сообщение отклонено '+JSON.stringify(big.close),!!big.close);
  const old=new WebSocket('ws://127.0.0.1:'+port);let oc=null;old.on('open',()=>old.send('{"t":"hi","p":99}'));old.on('close',(k,r)=>oc=k);await W(80);T('другая версия отклонена '+oc,oc===4004);
  const many=[];for(let i=0;i<12;i++)many.push(cl(port));await W(200);T('не больше 10 игроков: '+R.count()+', отказов '+many.filter(c=>c.close&&c.close[0]===4001).length,R.count()===10&&many.filter(c=>c.close&&c.close[0]===4001).length===3);
- let L=null;const stopF=find(l=>L=l),stopA=announce(()=>({name:'Лира',n:3,port:47800}));await W(900);T('игра найдена '+JSON.stringify(L),L&&L.length>0&&L[0].name==='Лира'&&L[0].n===3);stopA();await W(6500);T('и пропала после закрытия',L&&L.length===0);stopF();
  await R.close();await W(50);T('закрытие отключает всех',b.close!==null);
  const R1=createRelay({port:0}),p1=await R1.ready;let er=null;const R2=createRelay({port:p1});await R2.ready.catch(e=>er=e.code);T('занятый порт: '+er,er==='EADDRINUSE');await R1.close();
  console.log(ok+' ok, '+bad+' bad');process.exit(bad?1:0)})();
