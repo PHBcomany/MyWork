@@ -1,0 +1,19 @@
+# Подписанный APK прикрепляется к релизу. Ключ подписи хранится отдельно и сюда не попадает.
+name: APK к релизу
+on:
+  push:
+    branches: [dungeons-signed]
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверить подпись и прикрепить
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$signer" verify --print-certs Dungeons-android.apk | tee cert.txt
+          grep -q "$(cat cert.sha256)" cert.txt
+          gh release upload "$(cat tag.txt)" Dungeons-android.apk --clobber --repo "$GITHUB_REPOSITORY"
