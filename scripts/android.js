@@ -16,7 +16,9 @@ const DARK = '#0e0b14';
 
 edit(path.join(main, 'AndroidManifest.xml'), [
   ['<application', '<application\n        android:appCategory="game"'],
-  ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"']
+  ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"'],
+  // подключили клавиатуру или геймпад, сменили размер шрифта: игра не перезапускается
+  ['smallestScreenSize|screenLayout|uiMode', 'smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection']
 ]);
 edit(path.join(root, 'android', 'app', 'build.gradle'), [
   ['versionCode 1', `versionCode ${major * 10000 + minor * 100 + patch}`],

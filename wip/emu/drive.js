@@ -46,9 +46,12 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   log('кадров в секунду, двор', await fps());
   await back(); shot('back_toast'); log('подсказка', await ev(`return document.querySelector('#toast')?document.querySelector('#toast').textContent:''`)); await wait(3500);
   for (const [open, win] of [['#mtog', null], ['#mbag', '#inv']]) { await tap(open); await wait(1200); if (win) { log(win, 'открыто', await on(win)); shot('window'); await back(); log(win, 'после «Назад»', await on(win)); } else shot('menu'); }
-  await stick(0, 150, 1500); await wait(1200); shot('walk'); log('подсказка действия', await ev(`return [...document.querySelectorAll('.hint')].map(e=>e.textContent.trim()).filter(Boolean).join(' | ')`));
-  await tap('.hint.on'); await wait(1500); shot('action'); log('окно', await on('#modal'), await ev(`return document.querySelector('#modal').textContent.slice(0,200)`));
-  if (await on('#modal')) { if (!await tapText('#modal button', 'ород')) await back(); await wait(14000); shot('city'); log('кадров в секунду, город', await fps()); await stick(0, -160, 2500); await wait(1500); shot('city_walk'); }
+  const hint = () => ev(`return [...document.querySelectorAll('.hint.on')].map(e=>e.textContent.trim()).filter(Boolean).join(' | ')`);
+  let h = ''; for (let i = 0; i < 5 && !/елепорт|ород/.test(h); i++) { await stick(0, 130, 6000); await wait(700); h = await hint(); log('подсказка действия:', h); }
+  shot('walk'); await tap('.hint.on'); await wait(2500); shot('action'); log('окно', await on('#modal'), await ev(`return document.querySelector('#modal').textContent.slice(0,200)`));
+  if (await on('#modal')) { if (!await tapText('#modal button', 'ород')) await back(); }
+  await wait(16000); shot('city'); log('кадров в секунду, город', await fps()); await stick(0, -130, 9000); await wait(800); shot('city_walk'); log('подсказка в городе:', await hint());
+  await tap('#mtog'); await wait(800); await tapText('#micro button', 'M') || await tap('#mset'); await wait(1500); shot('city_window'); await back(); await wait(800); shot('city_back');
   sh('adb shell input keyevent KEYCODE_HOME'); await wait(2500); log('свёрнуто', top()); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(3500); shot('resumed');
   await back(); await wait(300); await back(); await wait(1500); log('после двух «Назад»', top());
   sh('adb shell am force-stop com.phb.dungeons'); await wait(1500);

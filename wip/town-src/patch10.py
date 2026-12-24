@@ -54,6 +54,10 @@ rep(" const wake=()=>{init();"," document.addEventListener('visibilitychange',()
 rep("const clock=new THREE.Clock();","document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)try{save()}catch(e){}});\nconst clock=new THREE.Clock();")
 # на ноутбуке с двумя видеокартами браузер берёт быструю
 rep("new THREE.WebGLRenderer({canvas:cv,antialias:!LOWGFX})","new THREE.WebGLRenderer({canvas:cv,antialias:!LOWGFX,powerPreference:'high-performance'})")
+# телефон сразу открывается с кнопками на экране, не дожидаясь первого касания
+rep("setTouch(matchMedia('(pointer:coarse)').matches);","setTouch(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent));")
+# после запуска игры у героя было 100 здоровья вместо полного
+rep("face:0,hp:100,max:100,","face:0,hp:0,max:100,")
 # ---- номер версии ----
 rep("${opt('daynight',false,'Всегда день')}</div>`,[['Готово']]);","${opt('daynight',false,'Всегда день')}</div><p class=\"sm dim\" style=\"margin-top:14px\">Версия игры: "+VER+"</p>`,[['Готово']]);")
 open(p,'w',encoding='utf-8').write(s);print('patch10 ok',len(s))

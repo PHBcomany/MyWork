@@ -1,10 +1,12 @@
 #!/bin/bash
 # ставит игру на эмулятор, проходит сценарий настоящими касаниями и складывает снимки в shots/
 mkdir -p shots
-adb shell wm size 720x1600
-adb shell wm density 280
+adb shell wm size 540x1200
+adb shell wm density 210
 adb shell settings put system screen_off_timeout 1800000
 adb shell settings put secure show_ime_with_hard_keyboard 1
+adb shell settings put secure immersive_mode_confirmations confirmed
+sleep 3
 adb logcat -c
 adb install -r Dungeons-android.apk
 adb shell am start -W -n com.phb.dungeons/.MainActivity
