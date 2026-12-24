@@ -1,6 +1,7 @@
 package com.phb.dungeons;
 
 import android.os.Bundle;
+import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
 
@@ -16,6 +17,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(LanPlugin.class);
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         hideBars();
@@ -38,6 +40,15 @@ public class MainActivity extends BridgeActivity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) hideBars();
+    }
+
+    /** После возврата в игру система ещё раз показывает свои полосы, поэтому прячем их и чуть позже. */
+    @Override
+    public void onResume() {
+        super.onResume();
+        View top = getWindow().getDecorView();
+        top.postDelayed(this::hideBars, 350);
+        top.postDelayed(this::hideBars, 1500);
     }
 
     private void hideBars() {

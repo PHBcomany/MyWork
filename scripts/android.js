@@ -15,16 +15,18 @@ const edit = (file, pairs) => {
 const DARK = '#0e0b14';
 
 edit(path.join(main, 'AndroidManifest.xml'), [
-  ['<application', '<application\n        android:appCategory="game"'],
+  // игра вместе идёт по домашней сети без шифрования: сервер стоит на телефоне или компьютере друга
+  ['<application', '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>\n\n    <application\n        android:appCategory="game"\n        android:usesCleartextTraffic="true"'],
   ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"'],
   // подключили клавиатуру или геймпад, сменили размер шрифта: игра не перезапускается
   ['smallestScreenSize|screenLayout|uiMode', 'smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection']
 ]);
 edit(path.join(root, 'android', 'app', 'build.gradle'), [
   ['versionCode 1', `versionCode ${major * 10000 + minor * 100 + patch}`],
-  ['versionName "1.0"', `versionName "${minor}${patch ? '.' + patch : ''}"`]
+  ['versionName "1.0"', `versionName "${minor}${patch ? '.' + patch : ''}"`],
+  ['dependencies {', "dependencies {\n    implementation 'org.java-websocket:Java-WebSocket:1.5.7'"]
 ]);
-fs.copyFileSync(path.join(src, 'MainActivity.java'), path.join(main, 'java', 'com', 'phb', 'dungeons', 'MainActivity.java'));
+for (const f of ['MainActivity.java', 'Lan.java', 'LanPlugin.java']) fs.copyFileSync(path.join(src, f), path.join(main, 'java', 'com', 'phb', 'dungeons', f));
 
 // значок: обычный, круглый и слоистый для новых телефонов
 fs.cpSync(path.join(src, 'res'), res, { recursive: true });

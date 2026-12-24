@@ -3,7 +3,7 @@
   "appName": "Данженс",
   "webDir": "www",
   "android": {
-    "allowMixedContent": false,
+    "allowMixedContent": true,
     "backgroundColor": "#0e0b14"
   },
   "server": {
