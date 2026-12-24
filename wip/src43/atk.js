@@ -11,13 +11,15 @@
  function strike(id,dmg,Rr,col,sp,crit,wt){const q=TQ[id],u=P.h.userData,d=q.d*sp,mul=q.d*DPM*(q.m||1);P.acd=d*.97;P.lock=Math.max(.3,d*.75);tqShow(P,id,d,Rr,col);CO.push('at',0,q.i,r2(P.face),r2(Rr),col,0,r2(d));sfx(q.snd||'swing',{w:u.wk|0});
   if(q.mv)later(q.mv[0]*d,()=>{const t=foeAhead(5),L=t?Math.max(0,Math.min(q.mv[2],t-1.25)):q.mv[2]*.55;step(L,Math.max(2,L/((q.mv[1]-q.mv[0])*d)))});
   else if(id==='lunge')later(.2*d,()=>{const t=foeAhead(6);step(t?Math.max(.15,Math.min(3,t-1.35)):1.7,13)});
+  // удар после уклона возвращает к врагу одним скачком
+  else if(id==='rise')later(.05*d,()=>{const t=foeAhead(6);if(t>1.6)step(Math.min(3.4,t-1.4),15)});
   else if(!q.ex&&P.mv<.15){const t=foeAhead(3.8);if(t>1.75)later(.12*d,()=>step(Math.min(1.2,t-1.45),7.5))}
   for(const h of q.hit)later(h.t*d,()=>{if(P.dead)return;Object.assign(HD,{on:1,s:h.s||0,u:h.u||0,c:col,hv:h.hv||0,p:h.p||0});FCR=crit||0;const H=hitArea(h.r*Rr,h.dot,dmg*mul*h.k),any=H.length||boss&&boss.hp>0&&inArc(boss.pos,h.r*Rr+1.2,h.dot);HD.on=0;FCR=0;
    for(const e of H){wProc(e,dmg,mul*h.k);if(e.kb)e.kb.multiplyScalar(h.hv>1?1.9:h.hv?1.5:1);if(e.hp<=0)continue;if(q.fin&&wt.stun){e.stun=Math.max(e.stun||0,.9);if(!CO.own)CO.hit(e.id,0,2);floater(e.pos,'Оглушён','')}else if(h.st&&CO.own){e.wind=0;e.cd=Math.max(e.cd,.6)}if(h.hv&&h.u>0)e.sq=.3}
    if(any){shake=Math.max(shake,h.hv>1?.4:h.hv?.24:.1);if(h.hv)hitstop=Math.max(hitstop,h.hv>1?.075:.05);if(q.fin)floater(P.pos,q.id==='airDn'?'С высоты!':'Комбо!','crit')}})}
  const hitCol=wr=>wr>=2?RTRIM[wr]:(MC[C.id]||[C.col])[0];
  function attack(){if(paused||P.dead||P.acd>0||cur!==views.dungeon||P.dodge>0)return;const mel=C.ba==='melee',u=P.h.userData,wt=wkT(),sp=wt.sp||1,wr=(S.eq.weapon&&S.eq.weapon.r)|0,now=P.ctime||0,gap=now-(u.lastAt==null?-9:u.lastAt),air=P.y>.15&&!(P.pre>0),rip=now<(P.rip||0);if(air&&P.airAt)return;
-  const ai=aim(mel?3.8:12,!mel),dmg=dmgBase()*.75*mods().atk*gearMul()*(wt.dm||1);P.face=ai.a;P.gather=null;u.lastAt=now;P.rip=0;if(rip){floater(P.pos.clone().add(new V3(0,.5,0)),'Финт!','crit');sfx('feint')}
+  const ai=aim(mel?(rip?6:3.8):12,!mel),dmg=dmgBase()*.75*mods().atk*gearMul()*(wt.dm||1);P.face=ai.a;P.gather=null;u.lastAt=now;P.rip=0;if(rip){floater(P.pos.clone().add(new V3(0,.5,0)),'Финт!','crit');sfx('feint')}
   if(mel){const col=hitCol(wr),Rr=(wt.r||1)*(1+tal('aoep')/100);
    // в воздухе: замах держится, пока герой не приземлится, удар приходит в землю
    if(air){P.airAt=1;P.slam={dmg,Rr,col,sp,crit:rip?1:0};P.vy=Math.max(P.vy,2.4);P.lock=.8;P.acd=.15;tqGo(u,'airUp',0,col);CO.push('at',0,TQ.airUp.i,r2(P.face),1,col,0,.18);sfx('swing');return}

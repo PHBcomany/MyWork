@@ -1,7 +1,7 @@
  // ---- эффекты удара: взмах, выпад, вспышка, волна по земле ----
  const SWL=[],HD={on:0,s:0,u:0,c:0xffffff,hv:0,p:0},PLB=new THREE.Color(0xffc890),PLF={t:0,d:.16,k:0,c:new THREE.Color()},gyOf=A=>(A.gh||0)+(A.y||0);let FCR=0;
  // свет у героя на миг берёт цвет удара
- function lightHit(col,k,d){if(GFXT==='low'&&k<1)return;PLF.c.setHex(col);PLF.k=k;PLF.t=PLF.d=d||.16}
+ function lightHit(col,k,d){if(GFXT==='low'&&k<1)return;PLF.c.setHex(col);PLF.k=FXOC.value>.9?k*.45:k;PLF.t=PLF.d=d||.16}
  function fxWarm(){pbTo(sc);while(SWL.length<4){const m=swNew();SWL.push(m);sc.add(m)}if(!SWL.w){SWL.w=[flat(fxT('ring'),0xffffff),flat(fxT('crack'),0xffffff,0),new THREE.Mesh(lanceGeo(),fxAdd({vertexColors:true}))];for(const m of SWL.w){m.visible=false;sc.add(m)}}}
  function swipe(A,o){let m=SWL.find(q=>!q.visible);if(!m){if(SWL.length>11)return;m=swNew();SWL.push(m);sc.add(m)}const U=m.material.uniforms,y=o.y==null?.9:o.y;U.uS.value.set(o.r,o.w||o.r*.46,o.a0,o.a1);U.uF.value=o.full?1:0;U.uC.value.setHex(o.c);U.uK.value.setHex(o.k||0xffffff);U.uN.value=Math.max(6,Math.round(Math.abs(o.a1-o.a0)*o.r/.15));U.uA.value=o.o||1;U.uT.value=0;U.uV.value=-1;m.rotation.set(o.pitch||0,A.face+(o.yaw||0),o.roll||0,'YXZ');
   const put=()=>m.position.set(A.pos.x,gyOf(A)+y,A.pos.z);put();m.visible=true;fx.push({m,t:0,d:o.d||.27,f:(q,k)=>{put();U.uT.value=1.93*(1-Math.pow(1-k,1.7))},e:()=>{m.visible=false}})}

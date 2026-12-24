@@ -1,14 +1,4 @@
  // ===== Умения: у каждого своя поза и свой эффект =====
- // поза, её длительность и миг, когда умение срабатывает, в секундах
- const SKD={
-  warrior:[['kCleave',.5,.18],['kCharge',.46,.2],['kWhirl',.8,.25],['kSunder',.62,.26],['kRage',.95,.3]],
-  paladin:[['kHammer',.6,.25],['kDawn',.8,.18],['kConsec',.7,.25],['kJudge',.42,.13],['kSunsh',1.05,.34]],
-  mage:[['st1',.32,.13],['kFrost',.66,.25],['kBlink',.34,0],['kMeteor',1,.58],['kChain',.46,.15]],
-  priest:[['st1',.32,.13],['kHeal',.75,.2],['kFrost',.66,.25],['kRenew',.95,.3],['kSunbeam',.8,.22]],
-  hunter:[['bow3',.46,.28],['kVolley',.66,.24],['kLeap',.5,0],['kTrap',.76,.42],['bow1',.46,.26]],
-  bard:[['kPower',.85,.3],['kStone',.85,.32],['kWind',.85,.1],['kBreak',.7,.26],['kSleep',1,.3]],
-  rogue:[['cross',.42,.18],['dspin',.56,.2],['kShadow',.4,.16],['kThrow',.36,.12],['kVenom',.66,.28]],
-  druid:[['kPlant',.66,.21],['kWhip',.54,.18],['kTree',.95,.4],['kThorn',.62,.22],['kWrath',1.05,.46]]};
  // ---- предметы эффектов: сколько бы их ни вылетело, это один вызов рисования на пачку ----
  const FPL={},_o3=new THREE.Object3D(),_cw=new THREE.Color();let FXR=null;_o3.rotation.order='YXZ';
  const unlit=o=>new THREE.MeshBasicMaterial(Object.assign({vertexColors:true},o||{})),sp3=(R,f)=>{const v=VB();for(let x=-R;x<=R;x++)for(let y=-R;y<=R;y++)for(let z=-R;z<=R;z++){const c=f(x,y,z,Math.hypot(x,y,z));if(c!=null)v.s(x,y,z,c)}return v};
@@ -181,4 +171,4 @@
   (A,c,h)=>{leafSwirl(A);runeAt(c,3.4,h+.4,0x7ad04a,0xc0563a,'druid',.8)},
   // гнев леса: вихрь листьев на весь зал
   (A,c,h)=>{charge(A,[0x7ad04a,0xd8ff9a],20,h);leafSwirl(A);later(h,()=>{rootsFx(A.pos.clone(),7);later(.15,()=>wave(A.pos,7.3,0xb8e87a,.55,.6));pillar(A,1.5,5,0x7ad04a,.6,.6);for(let i=0;i<3;i++)later(i*.12,()=>orbit(lvl,{pos:A.pos.clone(),y:0,gh:A.gh},leaves,22,{k:0,fl:1,r0:1,r1:6.6,w:4,y0:.3,y1:2.6,life:1.2,s:.2}));lightHit(0x7ad04a,1.9,.45);shake=Math.max(shake,A===P?.6:.25)})}]};
- const skFx=(A,i,c)=>{const id=(A.C||C).id,K=SKD[id][i],u=A.h&&A.h.userData;if(u)tqGo(u,K[0],K[1],MC[id][0]);try{SKF[id][i](A,c,K[2])}catch(e){console.warn('умение',id,i,e)}};
+ const skFx=(A,i,c)=>{const id=(A.C||C).id,K=SKTM[id][i],u=A.h&&A.h.userData;if(u)tqGo(u,K[0],K[1],MC[id][0]);try{SKF[id][i](A,c,K[2])}catch(e){console.warn('умение',id,i,e)}};

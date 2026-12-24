@@ -14,7 +14,7 @@ rep(" function play(k,o){if(!on||!ac||ac.state!=='running')return;const now=ac.c
 rd('snd2.js')+""" // o.v тише: так слышно удары друга издалека
  function play(k,o){if(!on||!ac||ac.state!=='running')return;const now=ac.currentTime,q=o&&o.v!=null?k+'~':k;if(last[q]&&now-last[q]<(k==='hit'?.04:.07))return;last[q]=now;const f=S2[k];if(f)try{VK=o&&o.v!=null?o.v:1;f(o)}catch(e){console.warn('звук',k,e)}finally{VK=1}}""")
 rep(" const env=(g,t,a,d,v)=>{g.gain"," let VK=1;const env=(g,t,a,d,v)=>{v*=VK;g.gain")
-rep("sfx('c_'+C.id,{i});","sfx('c_'+C.id,{i,h:SKD[C.id][i][2]});")
+rep("sfx('c_'+C.id,{i});","sfx('c_'+C.id,{i,h:SKTM[C.id][i][2]});")
 s=s.replace("sfx('c_priest',{i:2})","sfx('revive')")
 # друг на экране: его взмахи, выстрелы и умения слышны тише, чем дальше, тем слабее
 rep("A.face=q[4];const d=q[8]||TQ[id].d;","A.face=q[4];const d=q[8]||TQ[id].d,fv=farV(A);if(fv>.04)sfx(q[2]?'shoot':TQ[id].snd||'swing',{v:fv,c:A.C.id,em:TQ[id].em});")

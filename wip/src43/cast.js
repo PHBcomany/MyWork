@@ -4,7 +4,7 @@
  function hitPath(p,q,w,r,dmg){const dx=q.x-p.x,dz=q.z-p.z,L2=dx*dx+dz*dz||1,near=(e,x)=>{const k=Math.max(0,Math.min(1,((e.pos.x-p.x)*dx+(e.pos.z-p.z)*dz)/L2));return Math.hypot(e.pos.x-p.x-dx*k,e.pos.z-p.z-dz*k)<w+x||Math.hypot(e.pos.x-q.x,e.pos.z-q.z)<r+x};let n=0;for(const e of foes.slice())if(e.hp>0&&near(e,0)){n++;hurtFoe(e,dmg*rnd(.9,1.1))}if(boss&&boss.hp>0&&near(boss,1.2)){n++;hurtBoss(dmg*rnd(.9,1.1))}return n}
  function hitRound(c,r,dmg){let n=0;for(const e of foes.slice())if(e.hp>0&&Math.hypot(e.pos.x-c.x,e.pos.z-c.z)<=r){n++;hurtFoe(e,dmg*rnd(.9,1.1))}if(boss&&boss.hp>0&&Math.hypot(boss.pos.x-c.x,boss.pos.z-c.z)<=r+1.2){n++;hurtBoss(dmg*rnd(.9,1.1))}return n}
  function cast(i){if(paused||P.dead||cur!==views.dungeon||P.cd[i]>0)return;const s=C.sk[i],t=s[3],cost=skCost(s);if((P.mp||0)<cost){floater(P.pos,'Нет маны','hurt');return}P.mp-=cost;sfx('c_'+C.id,{i});
-  const m=mods(),dmg=dmgBase()*(+s[4]||1)*m.atk*gearMul(),col=fxCol(),big=s[4]>2,h=SKD[C.id][i][2],met=C.id==='mage'&&i===3,p0=P.pos.clone();P.gather=null;P.cd[i]=s[2]*(1-tal('cdr')/100);P.slam=null;P.airAt=0;
+  const m=mods(),dmg=dmgBase()*(+s[4]||1)*m.atk*gearMul(),col=fxCol(),big=s[4]>2,h=SKTM[C.id][i][2],met=C.id==='mage'&&i===3,p0=P.pos.clone();P.gather=null;P.cd[i]=s[2]*(1-tal('cdr')/100);P.slam=null;P.airAt=0;
   let c1=p0.clone(),ai=null;if(t==='root'&&!big||t==='thorns'||met){c1=aimPt(9.5,4.5);const dx=c1.x-p0.x,dz=c1.z-p0.z;if(Math.hypot(dx,dz)>.3)P.face=Math.atan2(dx,dz)}
   else if(!['heal','buff','debuff','tree','root'].includes(t)){ai=aim(t==='bolt'?14:t==='vine'?5:12,t==='bolt'||t==='vine');P.face=ai.a}
   else if(t==='tree'){c1=ahead(P,1.2).setY(0);if(!cell(c1.x,c1.z))c1.copy(p0)}

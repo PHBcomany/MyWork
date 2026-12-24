@@ -4,7 +4,7 @@ set -e
 cd /tmp/qa/town
 OUT=/home/user/work43/index.html
 python3 src43/net.py /home/user/work/index.html $OUT
-for n in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do [ -f src43/p$n.py ] && python3 src43/p$n.py $OUT $OUT; done
+for n in 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22; do [ -f src43/p$n.py ] && python3 src43/p$n.py $OUT $OUT; done
 python3 mkdbg42.py $OUT now43.html
 sed -i "s#const ONLINE='';#const ONLINE='${ONLINE:-ws://127.0.0.1:8787}';#" now43.html
 sed -i 's#coop,art:WART,#coop,art:WART,MAKE,golem,BOSSES,rigBake,rigCopy,animFoe:(...a)=>animFoe(...a),dieFoe:(...a)=>dieFoe(...a),#' now43.html

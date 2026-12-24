@@ -45,3 +45,13 @@
  };
  for(const k in Q){const q=TQ[k]=Q[k];q.id=k;q.skill=1;if(!Array.isArray(q.k[0]))q.k=tqK(q.k)}
 }
+// поза, её длительность и миг, когда умение срабатывает, в секундах
+const SKTM={
+ warrior:[['kCleave',.5,.18],['kCharge',.46,.2],['kWhirl',.8,.25],['kSunder',.62,.26],['kRage',.95,.3]],
+ paladin:[['kHammer',.6,.25],['kDawn',.8,.18],['kConsec',.7,.25],['kJudge',.42,.13],['kSunsh',1.05,.34]],
+ mage:[['st1',.32,.13],['kFrost',.66,.25],['kBlink',.34,0],['kMeteor',1,.58],['kChain',.46,.15]],
+ priest:[['st1',.32,.13],['kHeal',.75,.2],['kFrost',.66,.25],['kRenew',.95,.3],['kSunbeam',.8,.22]],
+ hunter:[['bow3',.46,.28],['kVolley',.66,.24],['kLeap',.5,0],['kTrap',.76,.42],['bow1',.46,.26]],
+ bard:[['kPower',.85,.3],['kStone',.85,.32],['kWind',.85,.1],['kBreak',.7,.26],['kSleep',1,.3]],
+ rogue:[['cross',.42,.18],['dspin',.56,.2],['kShadow',.4,.16],['kThrow',.36,.12],['kVenom',.66,.28]],
+ druid:[['kPlant',.66,.21],['kWhip',.54,.18],['kTree',.95,.4],['kThorn',.62,.22],['kWrath',1.05,.46]]};

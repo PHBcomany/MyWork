@@ -35,7 +35,7 @@ function burst(par,p,c,n,sp,up,sz,life,gr){pbTo(par);const cap=pcap();if(parts.l
 function sparks(par,p,c,n,o){pbTo(par);o=o||{};const cap=pcap(),d=o.d,cn=o.cone==null?.7:o.cone,cs=Array.isArray(c)?c:[c];n=Math.max(1,Math.round(n*PMUL()));for(let i=0;i<n&&parts.length<cap;i++){const q=pbAdd(1,p,cs[i%cs.length],(o.life||.3)*rnd(.55,1)),v=(o.sp||8)*rnd(.45,1);let x,y,z;if(d){x=d.x+rnd(-cn,cn);y=(d.y||0)+rnd(-cn*.5,cn);z=d.z+rnd(-cn,cn)}else{const a=rnd(0,PI*2);x=Math.cos(a);z=Math.sin(a);y=rnd(-.15,.8)}
   const l=Math.hypot(x,y,z)||1;q.vx=x/l*v;q.vy=y/l*v+(o.up||0);q.vz=z/l*v;q.gr=o.gr==null?14:o.gr;q.s=(o.w||.05)*rnd(.7,1.2);q.s2=o.len||.045;q.x+=q.vx*.012;q.y+=q.vy*.012;q.z+=q.vz*.012}}
 // огонёк: мягкое пятно света, растёт от s0 до s1 и гаснет
-function puff(par,p,c,s0,s1,life,vy){pbTo(par);if(parts.length>=pcap())return null;const q=pbAdd(2,p,c,life);q.s=s0;q.s2=s1;q.vy=vy||0;return q}
+let PFO=0;function puff(par,p,c,s0,s1,life,vy){pbTo(par);if(parts.length>=pcap()||GFXT==='low'&&s1>1.2&&(PFO^=1))return null;const q=pbAdd(2,p,c,life);q.s=s0;q.s2=s1;q.vy=vy||0;return q}
 function star(par,p,c,s,life){pbTo(par);const q=pbAdd(3,p,c,life||.14);q.s=s;return q}
 const _pbn=[0,0,0,0];
 function updParts(dt){if(!PBS)return;const cam=cur&&cur.cam,E=cam?cam.matrixWorld.elements:null;_pbn[0]=_pbn[1]=_pbn[2]=_pbn[3]=0;
