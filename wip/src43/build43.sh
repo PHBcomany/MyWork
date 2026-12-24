@@ -8,7 +8,7 @@ for n in 5 6 7 8 9 10 11 12 13 14 15 16; do [ -f src43/p$n.py ] && python3 src43
 python3 mkdbg42.py $OUT now43.html
 sed -i "s#const ONLINE='';#const ONLINE='${ONLINE:-ws://127.0.0.1:8787}';#" now43.html
 sed -i 's#coop,art:WART,#coop,art:WART,MAKE,golem,BOSSES,rigBake,rigCopy,animFoe:(...a)=>animFoe(...a),dieFoe:(...a)=>dieFoe(...a),#' now43.html
-sed -i 's#^// ===== Мобы =====#&\nsetTimeout(()=>{try{window.__MOB=MOB}catch(e){}try{try{window.__farm=farmMove}catch(e){}try{window.__itemPix=itemPix}catch(e){}window.__beasts=typeof BEAF==="undefined"?{hen,cow,sheep,boar,bear}:Object.fromEntries(Object.keys(BEAF).map(k=>[k,()=>beastOf(k)]))}catch(e){}});#' now43.html
+sed -i 's#^// ===== Мобы =====#&\nsetTimeout(()=>{try{window.__MOB=MOB}catch(e){}try{try{window.__farm=farmMove}catch(e){}try{window.__itemPix=itemPix}catch(e){}window.__hx={lookParse,sd,HN,PI,VMS,VM,grp,G,hero,dressHero,sheathe,CL,makeItem,animHero,assemble,weapon,rebuildWeapon,VB,vgeo,vmesh,getS:()=>S,setS:x=>{S=x}};window.__beasts=typeof BEAF==="undefined"?{hen,cow,sheep,boar,bear}:Object.fromEntries(Object.keys(BEAF).map(k=>[k,()=>beastOf(k)]))}catch(e){}});#' now43.html
 python3 chk.py $OUT chk43.js
 node --check chk43.js && echo syntax ok
 # в версии 43 новый герой сразу в городе: проверочные имена нужны с самого начала
