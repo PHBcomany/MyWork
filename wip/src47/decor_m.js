@@ -132,6 +132,11 @@ const DPROP={
  // рыбки: 0-2 в пруду видны сверху, 3-5 в аквариуме видны сбоку
  fish:{cut:()=>false,f(v,h,g,r,c,bi){const P=[[0xff7a2a,0xfff0e0],[0xfff4ea,0xf0483a],[0xffc23a,0xfff0b0],[0xffa02a,0xffffff],[0x4a8aff,0xffe04a],[0xff6aa8,0xffd0e4]][bi];if(bi<3){hB(v,-2,0,-1,5,1,2,(x)=>x===0||x===1?P[1]:P[0]);hB(v,-4,0,-2,2,1,1,P[0]);hB(v,-4,0,1,2,1,1,P[0]);hB(v,-3,0,-1,1,1,2,P[0])}else{hB(v,-2,-1,0,4,3,1,(x,y)=>x===0?P[1]:P[0]);hB(v,2,-1,0,1,2,1,P[0]);v.s(1,1,0,0x20242e);hB(v,-4,1,0,2,1,1,P[1]);hB(v,-4,-2,0,2,1,1,P[1]);hB(v,-3,-1,0,1,2,1,P[0]);hB(v,-1,2,0,2,1,1,P[1])}}},
  // мелочь во дворе: камни со мхом и грибы
+ sgn:{f(v,h,g,r){GLB(v,0,1.4,0,3.8,3,3.6,9,r,DS,{moss:.4});hB(v,-1,2,-1,3,35,3,(x,y,z)=>y%12===0?DK.d:x<0?DK.s:x>0?DK.l:DK.b);hB(v,-2,37,-2,5,2,5,(x,y)=>y>37?DK.h:DK.l);hB(v,-1,39,-1,3,1,3,DG.b);
+  const ar=(x0,L,y0,H,T)=>{const m=(H-1)/2;for(let x=0;x<L;x++)for(let y=0;y<H;y++){if(Math.abs(y-m)>L-1-x)continue;const e=y===0||y===H-1||x===0||Math.abs(y-m)===L-1-x;for(let z=2;z<4;z++)v.s(x0+x,y0+y,z,e?T.s:HN(x>>2,y>>1,7)<.3?T.l:T.b)}};
+  ar(-3,25,25,9,DW);ar(-3,20,14,7,TN(0x8a5c36));for(const y of[27,31])v.s(-1,y,4,DG.h);v.s(-1,17,4,DG.h);
+  ['X.X.X','XXXXX','.XXX.','.X.X.'].forEach((q,y)=>[...q].forEach((k,x)=>{if(k==='X')v.s(5+x,31-y,4,DG.b)}));hB(v,12,29,4,5,1,1,DG.s);hB(v,3,17,4,8,1,1,DW.d);
+  for(const[x,z]of[[-4,3],[4,3],[3,-4]])for(let y=0;y<2+(x&1);y++)v.s(x,y,z,DLV[y+1])}},
  lst:{f(v,h,g,r,c,bi){const T=TN([0x8d8678,0x7d776c,0x978c7a][bi]);GLB(v,0,1.4,0,[4.4,5,3.8][bi],[3,3.6,4.2][bi],[3.8,4,3.6][bi],9,r,T,{moss:[.5,.25,.6][bi]});if(bi!==2)GLB(v,5.4,.8,2.4,2.6,2.2,2.4,8,r,T,{moss:.3});dDust(v,r,6.6,4,[T.s,T.b])}},
  bsh:{f(v,h,g,r,c,bi){dCr(v,0,5,0,8,6.4,7.4);dCr(v,6,3.4,2.6,5,4.4,4.8);dCr(v,-6,3,2,4.8,4,4.6);const P=DFL[[0,1,5][bi]];for(let i=0;i<15;i++){const x=Math.round(-9+(i*7%19)),z=Math.round(-4+(i*5%12)),y=dTop(v,x,z);if(y>1)dFl(v,x,y+1,z,P,0)}}},
  lmu:{f(v,h,g,r,c,bi){const K=[[0xc8463a,0xf6e6d0],[0xc98a4a,0xe8c08a]][bi];for(const[x,z,H,R]of[[0,0,5,3],[5,2,3,2],[-4,3,2,2]].slice(0,bi?2:3)){hB(v,x-1,0,z-1,2,H,2,(X,y)=>y?0xf0e6d4:0xd8ccb8);for(let a=-R;a<R;a++)for(let b=-R;b<R;b++){if(Math.hypot(a+.5,b+.5)>R*1.12)continue;v.s(x+a,H,z+b,K[0]);if(Math.hypot(a+.5,b+.5)<R*.8)v.s(x+a,H+1,z+b,HN(x+a,H,z+b)<.24?K[1]:hMix(K[0],0xffffff,.12))}}}}

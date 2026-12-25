@@ -31,8 +31,8 @@
   h.position.y=lerp(g,s.y+.1-hp,e)+P.y;
   if(t.sw){const a=t.sw.rotation.x*e,py=t.y+37/16-h.position.y,c=Math.cos(a),n=Math.sin(a),dz=-py*n;h.position.y+=py-py*c;h.position.x+=Math.sin(s.f)*dz;h.position.z+=Math.cos(s.f)*dz;h.rotation.x=a}}
  // ---- жизнь: качели, огонь, рыбки, маятник. Одинаково во дворе и в окне каталога ----
- function decAnim(t,dt){const T=DTT;
-  if(t.sw){const on=P.seat&&P.seat.t===t&&P.seat.q>.8&&!P.seat.out;t.am=lerp(t.am||.03,on?.34:.03,Math.min(1,dt*(on?.7:.9)));t.sw.rotation.x=Math.sin(T*1.9+(t.ph||0))*t.am}
+ function decAnim(t,dt){const T=t.tm==null?DTT:t.tm+=dt;
+  if(t.sw){const on=t.on||P.seat&&P.seat.t===t&&P.seat.q>.8&&!P.seat.out;t.am=lerp(t.am||.03,on?.34:.03,Math.min(1,dt*(on?.7:.9)));t.sw.rotation.x=Math.sin(T*1.9+(t.ph||0))*t.am}
   if(t.fl)t.fl.forEach((f,i)=>{const s=f.userData.s,w=T*(9+i*2.3)+(t.ph||0)+i*2;f.scale.set(s*(1+Math.sin(w)*.07),s*(1+Math.sin(w*1.31)*.16),s*(1+Math.cos(w)*.07));f.rotation.y=Math.sin(T*(1.7+i)+i)*.5});
   if(t.k==='pond'&&t.fs)t.fs.forEach((f,i)=>{const s=i%2?-1:1,w=T*(.34+i*.07)*s+i*2.1,rx=1.02-i*.16,rz=.62-i*.12;f.position.set(Math.cos(w)*rx,.128,Math.sin(w)*rz);f.rotation.y=Math.atan2(-Math.cos(w)*rz*s,-Math.sin(w)*rx*s)+Math.sin(T*7+i)*.12});
   if(t.k==='aqua'&&t.fs){t.fd=Math.max(0,(t.fd||0)-dt);t.fs.forEach((f,i)=>{const w=T*(.55+i*.16)+i*2.4,dr=Math.cos(w)>0?0:PI;f.position.set(Math.sin(w)*(.56-i*.05),lerp(1.02+i*.17+Math.sin(T*.9+i*2)*.05,1.5-i*.06,Math.min(1,t.fd)),-.06+i*.08);f.rotation.y+=(dr-f.rotation.y)*Math.min(1,dt*7)})}

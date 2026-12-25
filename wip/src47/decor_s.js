@@ -1,6 +1,6 @@
 // ===== Памятник герою: он застывает в позе, все его вещи сливаются в один камень. p: 0 стоит, 1 поднимает оружие, 2 ведёт за собой, 3 победа =====
 const STM=new Map(),STO=[0x57514a,0x7a7368,0x9a9182,0xb9b09e,0xd6cdb9,0xeee6d3];let STGK='';
-function statG(p){const key=`${STGK}|${p}|${GFXT==='high'?1:0}`;let G=STM.get(key);if(G)return G;const h=hero(C,CVOX),u=h.userData;try{dressHero(h)}catch(e){}u.danger=1;try{sheathe(u,false)}catch(e){}
+function statG(p){const key=`${statKey()}|${p}|${GFXT==='high'?1:0}`;let G=STM.get(key);if(G)return G;const h=hero(C,CVOX),u=h.userData;try{dressHero(h)}catch(e){}u.danger=1;try{sheathe(u,false)}catch(e){}
  for(let i=0;i<16;i++){if(p===1){u.alt=0;u.sw=.34*.7}else if(p===2){u.rc=1;u.csD=.32;u.cs=.32*.5}else if(p===3)u.hi=.25;animHero(h,.02,0,false)}
  h.position.set(0,0,0);h.rotation.set(0,0,0);h.updateMatrixWorld(true);const L=[],nm=new THREE.Matrix3(),v=new V3(),a=new THREE.Color(),b=new THREE.Color();let n=0,m=0;
  h.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry||!o.geometry.attributes.position||!o.geometry.attributes.normal)return;for(let q=o;q;q=q.parent)if(!q.visible)return;const t=Array.isArray(o.material)?o.material[0]:o.material;if(!t||t.transparent||t.blending===THREE.AdditiveBlending||t.name==='sh')return;const c=o.geometry.attributes.position.count;if(!c)return;L.push([o,t]);n+=c;m+=o.geometry.index?o.geometry.index.count:c});
