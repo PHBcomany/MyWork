@@ -94,7 +94,7 @@ nav button.on{background:#2a2135;color:var(--ink)}
 #fsb b{display:flex;justify-content:space-between;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.02em}#fsb b span{color:var(--dim);font-weight:500}#fsb p{margin:3px 0 1px;font-size:16px;font-weight:600;color:#fff1d0}#fsb i{font-style:normal;color:#cfc2ae;display:block}
 #fsb div{display:flex;gap:4px;margin-top:8px}#fsb u{flex:1;height:5px;border-radius:3px;background:#ffffff1f}#fsb u.ok{background:var(--ok)}#fsb u.on{background:var(--gold)}
 #fsb button{position:absolute;right:4px;top:3px;width:30px;height:30px;border:0;background:none;color:var(--dim);font-size:15px;cursor:pointer}#fsb button:hover{color:#fff}#fsb.nw{animation:fsn .5s}@keyframes fsn{0%{transform:translateX(-16px);opacity:.2}60%{border-color:#fff3c0}}
-body.touch #fsb{top:121px;left:10px;width:330px;transform:scale(.72);transform-origin:0 0;padding-top:7px;padding-bottom:8px}body.touch #fsb.nw{animation:none}body.fson.pon #party{top:252px}body.touch.fson.pon #party{top:188px}
+body.touch #fsb{top:121px;left:10px;width:330px;transform:scale(.72);transform-origin:0 0;padding-top:7px;padding-bottom:8px}body.touch #fsb.nw{animation:none}body.fson.pon #party{top:calc(156px + var(--fsh,96px))}body.touch.fson.pon #party{top:12px;left:278px}body.touch.fson:has(#party .pm) #chatb{top:calc(129px + var(--fsh,110px)*.72);left:12px}
 body:has(#modal.on) #fsb,body:has(#inv.on) #fsb,body:has(#crw.on) #fsb,body:has(#vend.on) #fsb,body:has(#bigmap.on) #fsb{display:none!important}
 .fdh{position:relative;height:24px;border-radius:12px;background:#0007;overflow:hidden;margin:2px 0 10px;border:1px solid #6a5130}.fdh i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#f0b43a,#c8842a)}.fdh span{position:relative;display:block;text-align:center;font:600 13px/22px Rubik,sans-serif;text-shadow:0 1px 2px #000}
 .fdr{display:grid;grid-template-columns:46px 1fr auto auto;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;background:rgba(255,255,255,.05);margin-bottom:6px}.fdr .btn{padding:8px 12px;font-size:14px}.fdi{position:relative;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 70%,#000);border:1px solid color-mix(in srgb,var(--c) 70%,#fff)}.fdi svg{width:26px;height:26px;fill:#fff4dc}.fdi.rw{background:#0006;border-color:#6a5130}.fdi.rw canvas,.fdi.rw img{width:32px;height:32px}.fdi b{position:absolute;right:-4px;bottom:-5px;min-width:18px;height:18px;border-radius:9px;background:#140f1b;border:1px solid #6a5130;font:600 11px/16px Rubik,sans-serif;text-align:center;padding:0 3px}
@@ -155,7 +155,7 @@ body.touch #bintro{top:60%}body.touch #bintro b{font-size:28px}body.touch #bintr
 .fl.heal span{color:var(--ok)}.fl.hurt span{color:#ff6a5a}.fl.loot span{color:var(--gold);font-size:15px}.fl.crit span{color:#ffd23a;font-size:26px}
 @keyframes pop{0%{transform:scale(.3)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 #toast{position:absolute;left:50%;top:150px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:6}
-#toast div{background:#000c;border:1px solid var(--ln);padding:6px 12px;border-radius:10px;font-size:14px;animation:tf 2.8s forwards;white-space:nowrap}
+#toast div{background:#000c;border:1px solid var(--ln);padding:6px 12px;border-radius:10px;font-size:14px;animation:tf 2.8s forwards;text-align:center;max-width:max(300px,calc(100vw - 690px))}
 @keyframes tf{0%{opacity:0;transform:translateY(-6px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
 #modal{position:absolute;inset:0;background:#050308a6;display:none;place-items:center;z-index:45;padding:16px}
 #modal.on{display:grid}
@@ -484,7 +484,7 @@ h2,h3{font-family:Philosopher,Georgia,serif;letter-spacing:.2px}
 .cbtn .ci{width:38px;height:38px}
 @media(max-width:760px){#ui-chars .chp{left:8px;right:8px;top:auto;bottom:84px;width:auto;max-height:42%}.chinfo{display:none}#chname h2{font-size:28px}#chgo{bottom:14px}#cback{left:8px;top:auto;bottom:70px}}
 body.touch #ui-home .top,body.touch #ui-city .top{display:none}
-@media(max-width:1180px){body:not(.touch) #ui-dungeon .top,body:not(.touch) #ui-home .top,body:not(.touch) #ui-city .top{left:calc(50% + 65px);max-width:min(440px,calc(100% - 566px));min-width:0}}body.touch #ui-dungeon .top{top:6px;bottom:auto;left:calc(50% + 36px);right:auto;transform:translateX(-50%) scale(.72);transform-origin:50% 0;max-width:calc((100% - 480px)/.72);min-width:0;width:max-content}body.touch #bossbar{top:8px;left:calc(50% + 36px);width:max-content;min-width:170px;max-width:min(400px,calc(100% - 480px))}body.touch #ui-dungeon:has(#bossbar[style*=block]) .top{display:none}body.touch #toast{top:84px}@media(max-width:1500px){body:not(.touch) #ui-dungeon .help{bottom:104px!important}}
+@media(max-width:1180px){body:not(.touch) #ui-dungeon .top,body:not(.touch) #ui-home .top,body:not(.touch) #ui-city .top{left:calc(50% + 65px);max-width:min(440px,calc(100% - 566px));min-width:0}}body.touch #ui-dungeon .top{top:6px;bottom:auto;left:calc(50% + 36px);right:auto;transform:translateX(-50%) scale(.72);transform-origin:50% 0;max-width:calc((100% - 480px)/.72);min-width:0;width:max-content}body.touch #bossbar{top:8px;left:calc(50% + 36px);width:max-content;min-width:170px;max-width:min(400px,calc(100% - 480px))}body.touch #ui-dungeon:has(#bossbar[style*=block]) .top{display:none}body.touch #toast{top:84px;left:calc(50% + 40px);width:max-content}body.touch #toast div{max-width:calc(100vw - 454px)}@media(max-width:760px){body.touch #toast div{font-size:13px;line-height:1.3;padding:5px 9px}}@media(max-width:1500px){body:not(.touch) #ui-dungeon .help{bottom:104px!important}}
 body.touch #ui-dungeon .top .hbtn,body.touch #ui-dungeon .top .sm{display:none}
 body.touch #ui-dungeon .side{display:none}
 body.touch #qbar,body.touch:has(#ui-dungeon.on) #qbar{bottom:6px;transform:translateX(-50%) scale(.8);transform-origin:50% 100%}
@@ -509,7 +509,7 @@ body:not(.dev) #nav .dev{display:none}body.dev #nav .nodev{display:none}
 @keyframes pmd{50%{box-shadow:0 0 14px #ff4a3a}}
 body:has(#modal.on) #party,body:has(#inv.on) #party,body:has(#crw.on) #party,body:has(#vend.on) #party,body:has(#bigmap.on) #party{display:none}
 body.touch #party{transform:scale(.72);transform-origin:0 0;top:102px;left:10px}
-body.touch:has(#party .pm) #chatb{top:106px;left:166px}
+body.touch:not(.fson):has(#party .pm) #chatb{top:114px;left:166px}@media(max-height:385px){#jb{top:calc(100% - 90px)}}
 #fallen{position:absolute;left:50%;top:20%;transform:translateX(-50%);display:none;width:min(380px,calc(100% - 32px));padding:14px 20px 16px;text-align:center;z-index:6;border-radius:16px}
 #fallen.on{display:block}#fallen h3{margin:0 0 6px;color:#ff9a8a;font-size:22px}#fallen p{margin:0 0 12px;font-size:14.5px;line-height:1.4}
 body.touch #fallen{top:9%;padding:8px 16px 12px}
@@ -808,11 +808,14 @@ function goldBox(){const a=DB.acc,put=n=>()=>{n=Math.min(n,gold());if(n<=0){toas
 let PGLD=null,PSEA=null,UIT0=1;function purse(){const el=$('#pur');if(!el||!S)return;const hid=cur===views.dungeon;if(el.hidden!==hid||document.body.classList.contains('pon')===hid){el.hidden=hid;document.body.classList.toggle('pon',!hid)}const set=(q,v,o)=>{const b=$(q),p=b.parentNode;b.textContent=v;if(o!=null&&!hid){p.dataset.d=(v>o?'+':'−')+Math.abs(v-o);p.classList.remove('bump','less');void p.offsetWidth;p.classList.add('bump');if(v<o)p.classList.add('less')}};
  const g=(S.store.gold||0),s=DB.acc.seals;if(g!==PGLD){set('#pgold',g,PGLD);PGLD=g}if(s!==PSEA){set('#pseal',s,PSEA);PSEA=s}}
 
-// Сохраняет только одна вкладка, открытая последней: старые вкладки не затирают чужой прогресс
-let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2);
+// Сохраняет только одна вкладка, открытая последней: старые вкладки не затирают чужой прогресс.
+// Кто новее, решает время запуска: сообщения вкладок могут прийти в любом порядке
+let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2),TAB_AT=performance.timeOrigin||Date.now(),APP=!!(window.dgSave||window.Capacitor);
 // Пустой список героев ничего не перезаписывает, если игрок сам не удалил последнего героя
 function save(){if(READONLY||!DB.chars.length&&!DB.del)return;DB.at=Date.now();const t=JSON.stringify(DB);try{localStorage.setItem(KEY,t)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}if(typeof MP!=='undefined')MP.mark()}
-try{const bc=new BroadcastChannel('dungeons-save');bc.onmessage=e=>{const m=e.data||{};if(m.t==='takeover'&&m.id!==TAB_ID&&!READONLY){READONLY=true;setTimeout(()=>{try{modal('Игра открыта в другой вкладке','<p>Прогресс сохраняет только одна вкладка, чтобы герои не затирали друг друга. Эта вкладка остановлена: закройте её и играйте во второй.</p>',[['Понятно',null]])}catch(er){}},300)}};bc.postMessage({t:'takeover',id:TAB_ID})}catch(e){}
+try{const bc=new BroadcastChannel('dungeons-save'),say=()=>bc.postMessage({t:'takeover',id:TAB_ID,at:TAB_AT});
+ bc.onmessage=e=>{const m=e.data||{},a=+m.at||0;if(m.t!=='takeover'||m.id===TAB_ID||READONLY)return;if(a<TAB_AT||a===TAB_AT&&m.id<TAB_ID){say();return}READONLY=true;
+  if(!APP)setTimeout(()=>{try{modal('Игра открыта в другой вкладке','<p>Прогресс сохраняет только одна вкладка, чтобы герои не затирали друг друга. Играйте в той вкладке, а эту закройте.</p>',[['Играть здесь',()=>location.reload()],['Понятно',null,'ghost']])}catch(er){}},300)};say()}catch(e){}
 function renderWho(){const ch=DB.chars[DB.cur];$('#who').innerHTML=ch?`<i style="--c:${hx(CL[ch.S.c].col)}"></i>${esc(ch.name)}<span>${CL[ch.S.c].n} · ур. ${ch.S.lv||1} · онлайн-город</span>`:'<span>Онлайн-город</span>';if(typeof talFree==='function')try{updDot()}catch(e){}}
 function updDot(){$$('.dot').forEach(d=>d.classList.toggle('on',!!S&&talFree()>0))}
 function useChar(i){PGLD=PSEA=null;UIT0=1;if(DB.cur!==i&&typeof P!=='undefined'){P.hp=0;P.mp=undefined;P.dead=false}DB.cur=i;const ch=DB.chars[i];S=ch?ch.S:null;if(S){if(!S.prof){S.prof={cook:1};(S.order||[]).forEach(k=>{if(PROFS[k])S.prof[k]=1});if(!S.order||!S.order.length){S.prof.mine=1;S.prof.herb=1}}S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.tamed=(S.tamed||[]).filter(t=>t);for(const t of S.tamed)if(t.k&&!FARM[t.k])t.k='hen';S.order=(S.order||[]).filter(k=>PROFS[k]&&S.prof[k]);if(!S.v||S.v<3){S.v=3;S.store.meat=(S.store.meat||0)+2}if(S.v===4){S.v=5;S.store.seed_carrot=(S.store.seed_carrot||0)+3;S.store.seed_wheat=(S.store.seed_wheat||0)+3;S.store.seed_potato=(S.store.seed_potato||0)+2;S.bedK=S.bedK||[]}if(S.v<4){S.v=4;S.eq=S.eq||starter(CL[S.c].id);S.inv=S.inv||[];S.stash=S.stash||[];S.lv=S.lv||1;S.hxp=S.hxp||0;S.tal=S.tal||{};S.feeder=S.feeder||0;(S.items||[]).forEach(i=>{const it=makeItem(i.k==='w'?'weapon':'chest',10,Math.max(2,['Обычное','Необычное','Редкое','Эпическое','Легендарное'].indexOf(i.r)),CL[S.c].id);S.stash.push(it)});S.items=[];S.tamed.forEach(t=>{t.food=100;t.st=0})}C=CL[S.c]||CL[0]}CVOX=ch&&ch.vox||null;renderWho();save()}
@@ -2461,7 +2464,7 @@ function mvSpec(){const bow=C.id==='hunter';return C.ba==='melee'?[
  ['rise',bow?'Выстрел после рывка':'Чары после рывка','Shift, затем ЛКМ','рывок, затем атака','Первый выстрел после рывка всегда критический','dash']]}
 const mvPct=q=>Math.round((q.hit?q.hit.reduce((a,h)=>a+h.k,0)*2.593:(q.em?2.51:1.86)*(q.ex?1.86:1))*q.d*(q.m||1)*100),
  mvHow=q=>q.hit?(q.hit[0].dot==null?'по всем вокруг':q.hit[0].p?'прямо вперёд':q.hit[0].dot>.3?'перед собой':'широкой дугой'):q.ex?'веером вперёд':'вперёд до цели',
- mvSec=x=>String(Math.round(x*10)/10).replace('.',',')+' с';
+ mvSec=x=>String(Math.round(x*10)/10).replace('.',',')+'\u00a0с';
 const MVK={warrior:0xff5a3a,paladin:0xffd870,rogue:0x9a4aff,mage:0x6ab0ff,priest:0xffd870,bard:0xd04aff,druid:0x7ad04a,hunter:0x7aff6a};
 let MV={q:[],i:0,w:0,jt:null,key:''};
 // показ: по шагам, прыжок поднимает героя по дуге, после последнего шага короткая пауза
@@ -2887,7 +2890,7 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
   $('#cinfo').style.setProperty('--c',ch);
   $('#cinfo').innerHTML=`<h1>${C.n}</h1><div class="role">${C.role} · базовая атака ${C.ba==='melee'?'в ближнем бою':'издалека'}</div><p class="dim" style="margin:0">${C.d}</p>
   <div class="sec">Характеристики</div>${C.st.map((v,j)=>`<div class="stat"><span>${STN[j]}</span><div><b style="width:${v*10}%"></b></div></div>`).join('')}
-  <div class="sec">5 способностей</div>${C.sk.map((s,j)=>`<div class="sk"><span class="ic sk2">${skIcon(C.id,j,s)}</span><div>${j+1}. ${s[0]}<em>${s[1]} · перезарядка ${s[2]} с</em></div></div>`).join('')}
+  <div class="sec">5 способностей</div>${C.sk.map((s,j)=>`<div class="sk"><span class="ic sk2">${skIcon(C.id,j,s)}</span><div>${j+1}. ${s[0]}<em>${s[1]} · перезарядка ${s[2]}\u00a0с</em></div></div>`).join('')}
   <div class="sec">2 пассивные способности</div>${C.ps.map(b=>`<div class="sk"><span class="ic pas">${svg(BI[b[2]])}</span><div>${b[0]}<em>${b[1]} · всегда активна</em></div></div>`).join('')}
   <div class="sec">Уникальное снаряжение</div><p class="sm dim" style="margin:0">${C.wn} и ${C.an}. Растут вместе с героем.</p>
   <div class="sec">Внешность</div>${appUI()}
@@ -4695,7 +4698,7 @@ function qProg(t,k,n){try{progEv(t,k,n)}catch(e){}if(!S||!S.quests)return;let ch
   if(t==='kill'&&(q.k===k||q.k==='any')){q.have+=n;ch=1}else if(t==='gather'&&q.k===k){q.have+=n;ch=1}else if(t==='floor'){q.have=Math.max(q.have,k);ch=1;if(q.have>=q.n)q.have=q.n}else if(t==='boss'&&k>=q.k){q.have=1;ch=1}
   if((q.t==='floor'?q.have>=q.n:q.have>=q.n)&&!q.done){q.done=true;toast(`Задание выполнено: ${qText(q)}. Вернитесь в город за наградой`)}}
  if(ch)renderQ()}
-function renderQ(){if(!S)return;qInit();const h=S.quests.length?S.quests.map(q=>`<div class="qi ${qReady(q)?'ok':''}"><b>${esc(q.title||'Задание')}</b><br>${qText(q)}${qReady(q)?' · <span style="color:var(--ok)">готово</span>':''}</div>`).join(''):'<div class="dim">Нет заданий. Загляните в гильдию или поговорите с горожанами со знаком «!»</div>';
+function renderQ(){if(!S)return;qInit();const h=S.quests.length?S.quests.map(q=>`<div class="qi ${qReady(q)?'ok':''}"><b>${esc(q.title||'Задание')}</b><br>${qText(q)}${qReady(q)?' · <span style="color:var(--ok)">готово</span>':''}</div>`).join(''):'<div class="dim">Нет заданий. Их дают в гильдии и горожане со знаком «!»</div>';
  const a=$('#cq'),b=$('#dq');if(a)a.innerHTML=h;if(b)b.innerHTML=S.quests.length?'<div class="sec" style="font-size:14px">Задания</div>'+h:''}
 function qReward(q){sfx('quest');S.quests.splice(S.quests.indexOf(q),1);if(q.t==='bring')S.store[q.k]-=q.n;S.store.gold=gold()+q.gold;heroXP(q.xp);if(q.src==='guild')S.guild.rep++;const n=qSeals(q);addSeals(n);toast(`Награда: ${q.gold} золота, ${q.xp} опыта и ${n} ${plS(n)}`);renderQ();save()}
 
@@ -5590,9 +5593,17 @@ function dayNight(sc){if(!sc)return;const u=sc.userData;if(!u.dn){u.dn={L:[],bg:
  const ph=(Date.now()/1000%1200)/1200,sun=Math.sin(ph*PI*2),k=SET.daynight?Math.max(.44,Math.min(1,.62+sun*.6)):1;if(u.lm){const n=Math.max(0,Math.min(1,(.86-k)/.36)),T=u.inn&&u.lmI||u.lm;LMU.a.value=n;LMU.w.value=0;LMU.map.value=T;LMU.rc.value.fromArray(T.userData.rc);u.hal.visible=n>.01;u.hal.material.color.setScalar(n)}else LMU.a.value=0;
  if(Math.abs((u.dn.k||0)-k)<.004)return;u.dn.k=k;const nk=1-(k-.44)/.56;for(const[o,i,c]of u.dn.L){o.intensity=i*k*(1+nk*.12);o.color.copy(c).lerp(MOON,nk*.62)}const night=new THREE.Color(0x141a34);if(u.dn.bg){sc.background.copy(u.dn.bg).lerp(night,nk)}if(u.dn.fog){sc.fog.color.copy(u.dn.fog).lerp(night,nk)}}
 const TIPS=['Печати очага общие для всех ваших героев. За них покупают постройки во дворе.','Хранительница Веста у южных ворот каждый день даёт поручение за три печати.','Свиток возврата вернёт героя домой вместе с добычей. Его продаёт лавочница Ута.','Редис растёт две с половиной минуты. Им можно накормить и себя, и зверей.','Блюдо из быстрого слота съедается сразу, и его сила держится весь поход.','Золото из копилки может взять любой ваш герой.','Сытый герой бьёт сильнее. Еду готовят у костра.','Выйти из подземелья можно через портал на пятом этаже или после победы над боссом.','Погибший герой теряет добычу похода, но сумку иногда присылают по почте.','Задания дают жители со знаком «!» и доска гильдии.','Профессиям учат мастера в столице.','Звери в загоне едят сами, пока в кормушке есть корм.','Ненужную добычу купят торговцы у фонтана.','Перед сильным ударом враг замахивается. Успейте отскочить.','Удар в прыжке приходит в землю и ранит всех вокруг.','Удар сразу после рывка всегда критический.','Воин, паладин и ассасин с разбега делают выпад: он достаёт дальше.','Держите атаку: удары идут серией, и последний самый сильный.','Все приёмы вашего класса с живым показом есть в окне героя, вкладка «Приёмы».'];
-let LDN=0;const SEEN={};
+let LDN=0,LDT=0,LDH=0;const SEEN={}; // LDN: идёт загрузка, 3: самый первый экран; LDH: мир стоит и ждёт видеокарту
 // новое место собирается не сразу: сначала показываем экран загрузки, потом строим
-function loadS(t,fn){if(LDN)return;LDN=1;const L=$('#load');L.querySelector('h2').textContent=t;L.querySelector('span').textContent=pick(TIPS);L.classList.add('on');P.hold=false;const end=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{L.classList.remove('on');LDN=0}));requestAnimationFrame(()=>setTimeout(()=>{try{fn()}finally{end()}},50))}
+function loadS(t,fn){if(LDN&&LDN!==3)return;LDN=1;LDH=0;const my=++LDT;loadOn(t);P.hold=false;requestAnimationFrame(()=>setTimeout(()=>{try{fn()}finally{loadEnd(my,20000)}},50))}
+function loadOn(t){const L=$('#load');L.querySelector('h2').textContent=t;L.querySelector('span').textContent=pick(TIPS);L.classList.add('on')}
+// Экран загрузки уходит, когда видеокарта в самом деле дорисовала первые кадры, а не когда игра их заказала:
+// на слабом телефоне между этими моментами проходит несколько секунд, и новое место было бы чёрным
+function loadEnd(my,max){const fr=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(my===LDT)f()}));
+ fr(()=>{LDH=1;gpuDone(max,()=>{if(my!==LDT)return;LDH=0;fr(()=>{$('#load').classList.remove('on');LDN=0})})})}
+function gpuDone(max,fn){const gl=R.getContext(),t0=performance.now();let f=null;
+ try{if(gl.fenceSync)f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);else gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.flush()}catch(e){}
+ const look=()=>{let w=false;try{w=!!f&&gl.clientWaitSync(f,0,0)===gl.TIMEOUT_EXPIRED}catch(e){}if(w&&performance.now()-t0<max){setTimeout(look,40);return}try{if(f)gl.deleteSync(f)}catch(e){}fn()};look()}
 function goL(v,arg){const t=v==='dungeon'?`${biome(arg).n}: этаж ${arg}`:v==='city'?'Столица Арвендел':'Ваш дом';if(v!=='dungeon'&&SEEN[v])go(v,arg);else loadS(t,()=>{SEEN[v]=1;go(v,arg)})}
 function dungeonGate(){const b=MP.friends().filter(p=>p.v==='dungeon'&&!p.aw).map(p=>[`К другу: ${esc(p.nm)} · ${MP.where(p)}${p.md?p.md>1?' · эпохальный':' · героический':''}`,()=>MP.follow(p)]);BIO.forEach((bi,d)=>{const f0=d*10+1,open=d===0||(S.best||0)>=d*10;if(!open)return;b.push([`${bi.n} · этажи ${f0}–${f0+9}`,()=>runGo(()=>{HEROIC=false;EPIC=false;goL('dungeon',f0)}),d?'ghost':''])});BIO.forEach((bi,d)=>{if(!(S.bossK||[]).includes(bi.n))return;const f0=d*10+1;b.push([`Героический (5 игроков): ${bi.n}`,()=>runGo(()=>{HEROIC=true;EPIC=false;goL('dungeon',f0)}),'bad'])});BIO.forEach((bi,d)=>{if(!(S.bossK||[]).includes(bi.n)||!((S.st&&S.st.hboss)>0))return;const f0=d*10+1;b.push([`Эпохальный (10 игроков): ${bi.n}`,()=>runGo(()=>{HEROIC=true;EPIC=true;goL('dungeon',f0)}),'bad'])});
   if(!MP.lan&&MP.canLan)b.push(['Играть вместе с друзьями',()=>MP.together(),'ghost']);b.push(['Отмена',null,'ghost']);
@@ -5622,7 +5633,7 @@ function fsAim(){if(!fsOn()||!cur||!cur.walk||cur===views.dungeon)return null;co
 function fsEnd(){if(DB.acc.fs){toast('Первые шаги пройдены');return}DB.acc.fs=1;addSeals(10,'первые шаги пройдены')}
 function fsTick(dt){const el=$('#fsb');if(!el)return;FST-=dt;
  if(FST<=0){FST=.25;if(cur&&cur.walk&&S&&S.fs>=0&&S.fs<FSL.length){let n=S.fs;while(n<FSL.length&&FSL[n].ok())n++;if(n!==S.fs){S.fs=n;if(!S.fsh)sfx('quest');if(n>=FSL.length)fsEnd();save()}}
-  const on=fsOn()&&!!cur&&!!cur.walk&&cur!==views.dungeon,q=on?FSL[S.fs]:null,k=on?S.fs+q.d:'';if(k!==FSK){FSK=k;el.hidden=!on;document.body.classList.toggle('fson',on);if(on){el.innerHTML=`<b>Первые шаги<span>${S.fs+1} из ${FSL.length}</span></b><p>${q.t}</p><i>${q.d}</i><div>${FSL.map((_,i)=>`<u class="${i<S.fs?'ok':i===S.fs?'on':''}"></u>`).join('')}</div><button aria-label="Скрыть подсказки">✕</button>`;el.classList.remove('nw');void el.offsetWidth;el.classList.add('nw');
+  const on=fsOn()&&!!cur&&!!cur.walk&&cur!==views.dungeon,q=on?FSL[S.fs]:null,k=on?S.fs+q.d:'';if(k!==FSK){FSK=k;el.hidden=!on;document.body.classList.toggle('fson',on);if(on){el.innerHTML=`<b>Первые шаги<span>${S.fs+1} из ${FSL.length}</span></b><p>${q.t}</p><i>${q.d}</i><div>${FSL.map((_,i)=>`<u class="${i<S.fs?'ok':i===S.fs?'on':''}"></u>`).join('')}</div><button aria-label="Скрыть подсказки">✕</button>`;el.classList.remove('nw');document.body.style.setProperty('--fsh',el.offsetHeight+'px');el.classList.add('nw');
     el.querySelector('button').onclick=()=>modal('Скрыть подсказки?','<p>Вернуть их можно у хранительницы Весты: она стоит у южных ворот столицы.</p>',[['Скрыть',()=>{S.fsh=1;save();FST=0}],['Оставить',null,'ghost']])}}
   FSA=on?fsAim():null;FSW=FSA&&cur.way?cur.way(FSA):null}
  fsArrow(dt)}
@@ -5847,11 +5858,14 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
 try{applySet()}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)try{save()}catch(e){}});
 const clock=new THREE.Clock();let UIT=0,CMPV=null;
-(function loop(){requestAnimationFrame(loop);const RAW=clock.getDelta();let dt=Math.min(RAW,.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(P.rune&&P.rune.t>0)P.rune.t-=dt;if(cur===views.dungeon&&!P.dead){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
+(function loop(){requestAnimationFrame(loop);const RAW=clock.getDelta();let dt=Math.min(RAW,.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(P.rune&&P.rune.t>0)P.rune.t-=dt;if(cur===views.dungeon&&!P.dead&&!LDH){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
+if(LDH){try{MP.tick(dt)}catch(e){}return}
 if(cur&&!cur.nogl){cur.update(dt);try{MP.tick(dt)}catch(e){}try{QB.tick(dt)}catch(e){}try{fsTick(dt)}catch(e){console.warn(e)}if(cur===views.city||cur===views.home)dayNight(cur.sc);else if(cur===views.dungeon)cur.light();else LMU.a.value=0;if(cur.walk&&!paused&&cur!==views.dungeon){hungerTick(dt);if(S&&P.max&&!P.dead){const fed=(S.hunger??100)>=50;if(fed&&P.hp<P.max)P.hp=Math.min(P.max,P.hp+dt*P.max*.02);if(P.mp<P.mmax)P.mp=Math.min(P.mmax,P.mp+dt*P.mmax*(fed?.03:.015))}}if((UIT-=dt)<=0||UIT0){UIT=.2;UIT0=0;updUnit();purse();updUtil()}renderGMap(dt);updLowHP(dt);SFX.tick(dt,cur===views.city?'city':cur===views.home?'home':cur===views.dungeon?'dungeon':'',cur===views.dungeon&&cur.mapInfo?(()=>{const I=cur.mapInfo();if(!I)return 0;let n=0;for(const e of I.foes)if(e.hp>0&&e.st==='chase')n++;return Math.min(1,n/4+(I.boss&&!I.boss.dead&&I.boss.agg?.8:0))})():0);if(cur.walk&&!paused)updParts(dt);arTick(RAW);if(cur!==CMPV){CMPV=cur;try{R.compile(cur.sc,cur.cam)}catch(e){}}R.render(cur.sc,cur.cam);updFl(dt)}})();
 if(DB.cur>=0&&DB.chars[DB.cur])useChar(DB.cur);else DB.cur=-1;
 renderWho();
 go(S?bootView():DB.chars.length?'chars':'create');
+// самый первый экран тоже показываем только готовым
+LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);
 }
 </script>
 </body>
