@@ -1,0 +1,23 @@
+// ---- значки карты: свои рисунки 12 на 12 вместо цветных смайлов, поэтому на всех устройствах выглядят одинаково ----
+const MIP={
+gavel:[["....ww......","...wwlw.....","..gwwwlw....","..wgwwwlw...","...wgwwwww..","....wgwwg...",".....wwgnn..","......w.nnn.",".........nnn","..........nn","NNNNNNN.....",".nnnnn......"],{w:0xa8703c,l:0xd8a066,g:0xf0c050,n:0xc08850,N:0x8a5a30}],
+tulip:[["...r..r..r..","...rr.r.rr..","...rrrrrrr..","...rprrrrr..","...rprrrrr..","....rrrrr...",".....rrr....",".g....g....g",".gg...g...gg","..gg..g..gg.","...gggggg...",".....gg....."],{r:0xf0567a,p:0xffb0c4,g:0x5ab04a}],
+basket:[["............","...yyy.yyy..","..yYyyyyYyy.",".yyyYyyYyyy.","wwwwwwwwwwww",".nwnwnwnwnw.",".wnwnwnwnwn.",".nwnwnwnwnw.","..nwnwnwnw..","..wwwwwwww..","............","............"],{y:0xf0b858,Y:0xffe0a0,w:0xb07c44,n:0x8a5c30}],
+helm:[["......rrr...","....rrrrrr..","...ssssss.r.","..slssssss..",".sllsssssss.",".slssssssss.",".gggggggggg.",".skkkggkkks.",".sskkggkkss.","..ssk..kss..","..ss....ss..","............"],{s:0xaab4c4,l:0xe8eef6,r:0xe0483a,g:0xf0c050,k:0x3a3440}],
+sword:[["..........ll",".........lls","........lls.",".......lls..","......lls...",".....lls....","....lls.....",".gglls......","..ggs.......","..wgg.......",".ww.g.......","gg.........."],{l:0xf4f8fc,s:0xaab6c8,g:0xf0c050,w:0xa8703c}],
+anvil:[["............","....oooo....","...oyyyyo...","llllllllllll",".ssssssssss.","...ssssss...",".....ss.....",".....ss.....","....ssss....","..ssssssss..","..ssssssss..","............"],{o:0xff8a3a,y:0xffd870,l:0xdfe6f0,s:0x8e98aa}],
+bone:[["........ww..","........www.",".......wwwww","......wwwwww",".....www.ww.","....www.....","...www......",".ww.w.......","wwwww.......",".wwww.......","..ww........","............"],{w:0xf4ecd8}],
+drop:[[".....bb.....",".....bb.....","....bbbb....","...bbbbbb...","..bbbbbbbb..",".bbbbbbbbbb.",".bwbbbbbbbb.",".bwbbbbbbbb.",".bbwwbbbbbb.","..bbbbbbbb..","...bbbbbb...","............"],{b:0x4aaef0,w:0xe0f6ff}],
+gate:[["...ssssss...","..ssssssss..",".sssnnnnsss.",".ssnnnnnnss.",".ssnNnnNnss.",".ssnNnnNnss.",".ssnNngNnss.",".ssnNnnNnss.",".ssnNnnNnss.",".ssnNnnNnss.",".ssnnnnnnss.","............"],{s:0xb0a8a0,n:0x9a6a3a,N:0x7a4e28,g:0xf0c050}],
+fire:[[".....r......",".....rr.....","..r..rrr....","..rr.rrrr.r.",".rrrrrorrrr.",".rroroorrrr.",".rrooooorrr.",".rrooyyoorr.",".rroyyyyorr.","..rroyyorr..","...rrrrrr...","............"],{r:0xf0532a,o:0xffa03a,y:0xffe890}],
+bow:[["..wwwww...ss","...k...ww.ss","....k....nw.",".....k..n.w.","......kn..w.","......nk...w",".....n..k..w","....n....k.w","...n......kw",".rn........w","rnr.........","rr.........."],{w:0xb5753c,k:0xf0e8d8,n:0xe0b878,s:0xe8eef6,r:0xe0483a}],
+bear:[[".nn......nn.","nNnn....nnNn","nnnnnnnnnnnn",".nnnnnnnnnn.",".nnnnnnnnnn.",".nnknnnnknn.",".nnnnnnnnnn.",".nnnlkklnnn.",".nnnllllnnn.","..nnnllnnn..","...nnnnnn...","............"],{n:0x9a6a42,N:0xd8a880,k:0x241a20,l:0xe0c09a}],
+wolf:[["s..........s","ss........ss","sls......sls","sssssssssss.",".ssssssssss.",".skssssssks.",".ssssssssss.","..sslllssl..","..slllllls..","...sllkls...","....slls....","............"],{s:0x9aa4b4,l:0xeef2f8,k:0x241a20}]},
+ MIK={auction:'gavel',bank:'coins',tavern:'mug',goods:'bag',flowers:'tulip',grocer:'basket',alch:'flask',ench:'gem',healer:'heart',barracks:'helm',armor:'shield',weapon:'sword',guild:'guild',forge:'anvil',fruit:'fruit',seeds:'sprout',buyer:'bone',reag:'shroom',butcher:'meat',ore:'pick',
+ cls_warrior:'axe',cls_paladin:'hammer',cls_mage:'crystal',cls_priest:'orb',cls_hunter:'bow',cls_druid:'tree',cls_rogue:'mask',cls_bard:'note',castle:'crown',fountain:'drop',gate:'gate',hearth:'fire'},MICV={};
+// 14 на 14: рисунок и тёмный кант вокруг него
+function micoCv(id){const k=MIK[id]||id;if(MICV[k])return MICV[k];const q=MIP[k];if(!q)return null;const cv=document.createElement('canvas');cv.width=cv.height=14;const x=cv.getContext&&cv.getContext('2d');if(!x)return null;const f=new Set();
+ q[0].forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='.')return;x.fillStyle=hexs(q[1][c]);x.fillRect(i+1,j+1,1,1);f.add(i+1+(j+1)*14)}));x.fillStyle='#140e16';
+ for(let j=0;j<14;j++)for(let i=0;i<14;i++)if(!f.has(i+j*14)&&(i&&f.has(i-1+j*14)||i<13&&f.has(i+1+j*14)||f.has(i+(j-1)*14)||f.has(i+(j+1)*14)))x.fillRect(i,j,1,1);return MICV[k]=cv}
+const mico=id=>{const c=micoCv(id);if(!c)return'';if(c._u==null)try{c._u=c.toDataURL()}catch(e){c._u=''}return c._u?`<img class="pix mi" alt="" src="${c._u}">`:''};
+function miDraw(x,id,px,py,s){const c=micoCv(id);if(!c)return;x.imageSmoothingEnabled=false;x.drawImage(c,Math.round(px-s/2),Math.round(py-s/2),s,s);x.imageSmoothingEnabled=true}
