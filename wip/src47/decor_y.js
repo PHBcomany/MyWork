@@ -42,17 +42,17 @@
   for(const t of DIT)if(t.q!==skip&&!!t.D.up===!!D.up&&rHit(F,t.F,.03))return`Мешает: ${t.D.n.toLowerCase()}`;return''}
  // проходы: с дорожки у крыльца должны остаться доступны все дела, вход в дом и сам герой
  const FGX=-26.25,FGZ=-11.75,FGW=211,FGH=165,FGB=new Uint8Array(FGW*FGH),FGQ=new Int32Array(FGW*FGH);
- function decFlood(rs,skip){FGB.fill(0);for(let i=0;i<FGW;i++)FGB[i]=FGB[(FGH-1)*FGW+i]=1;for(let j=0;j<FGH;j++)FGB[j*FGW]=FGB[j*FGW+FGW-1]=1;
+ function decFlood(rs,skip,fu){FGB.fill(0);for(let i=0;i<FGW;i++)FGB[i]=FGB[(FGH-1)*FGW+i]=1;for(let j=0;j<FGH;j++)FGB[j*FGW]=FGB[j*FGW+FGW-1]=1;
   const put=w=>{const a=Math.max(0,Math.floor((w[0]-.3-FGX)*4)+1),b=Math.min(FGW-1,Math.ceil((w[1]+.3-FGX)*4)-1),c=Math.max(0,Math.floor((w[2]-.3-FGZ)*4)+1),d=Math.min(FGH-1,Math.ceil((w[3]+.3-FGZ)*4)-1);for(let j=c;j<=d;j++)for(let i=a;i<=b;i++)FGB[j*FGW+i]=1};
-  for(const w of WLB)put(w);for(const t of DIT)if(t.q!==skip)for(const w of t.B)put(w);for(const w of rs)put(w);
+  for(const w of WLB)put(w);if(fu)for(const n of LK)if(!own(n))for(const w of LOT[n].wl)put(w);for(const t of DIT)if(t.q!==skip)for(const w of t.B)put(w);for(const w of rs)put(w);
   const s=75*FGW+105;if(FGB[s])return false;let n=0,e=0;FGQ[e++]=s;FGB[s]=2;while(n<e){const c=FGQ[n++];for(const d of[1,-1,FGW,-FGW])if(!FGB[c+d]){FGB[c+d]=2;FGQ[e++]=c+d}}return true}
  const decSee=(x,z,r)=>{const R2=r*r;for(let j=Math.max(0,Math.ceil((z-r-FGZ)*4));j<=Math.min(FGH-1,(z+r-FGZ)*4);j++)for(let i=Math.max(0,Math.ceil((x-r-FGX)*4));i<=Math.min(FGW-1,(x+r-FGX)*4);i++)if(FGB[j*FGW+i]===2&&(FGX+i/4-x)**2+(FGZ+j/4-z)**2<R2)return true;return false};
  const decR=D=>Math.max(D.w,D.d)+.75;
- function decWay(k,x,z,r,skip){const D=DECO[k],rs=decRs(D,x,z,r),nm=it=>it.lot?HOMEB[it.lot][0]:it.dec?it.dec.D.n:String(it.label).split(/[:(·.]/)[0].trim();if(!rs.length)return'';if(!decFlood(rs,skip))return'Закроет выход из дома';
+ function decWay(k,x,z,r,skip,fu){const D=DECO[k],rs=decRs(D,x,z,r),nm=it=>it.lot?HOMEB[it.lot][0]:it.dec?it.dec.D.n:String(it.label).split(/[:(·.]/)[0].trim();if(!rs.length)return'';if(!decFlood(rs,skip,fu))return'Закроет выход из дома';
   const bad=[];if(!decSee(0,1,.4))bad.push([0,1,.4,'вход в дом']);for(const it of inter)if(!(it.dq&&it.dq===skip)&&!decSee(it.p.x,it.p.z,it.r-.12))bad.push([it.p.x,it.p.z,it.r-.12,nm(it).toLowerCase()]);
-  if(D.a&&!decSee(x,z,decR(D)-.12))return'К этой вещи не подойти';
-  {const i=Math.round((P.pos.x-FGX)*4),j=Math.round((P.pos.z-FGZ)*4);if(FGB[j*FGW+i]===0&&!P.seat)return'Герой окажется взаперти'}
-  if(bad.length){decFlood([],skip);const w=bad.find(b=>decSee(b[0],b[1],b[2]));if(w)return`Закроет проход: ${w[3]}`}return''}
+  if(D.a&&!decSee(x,z,decR(D)-.12)){if(!fu)return'К этой вещи не подойти';decFlood([],skip);if(decSee(x,z,decR(D)-.12))return'Когда рядом появится постройка, сюда не пройти'}
+  {const i=Math.round((P.pos.x-FGX)*4),j=Math.round((P.pos.z-FGZ)*4);if(!fu&&FGB[j*FGW+i]===0&&!P.seat)return'Герой окажется взаперти'}
+  if(bad.length){decFlood([],skip,fu);const w=bad.find(b=>decSee(b[0],b[1],b[2]));if(w)return(fu?'Когда построите всё, закроет проход: ':'Закроет проход: ')+w[3]}return''}
  // герой внутри только что поставленной вещи: отпрыгивает на свободное место
  function decHop(){if(P.seat||!blocked(P.pos.x,P.pos.z))return;let b=null;for(let r=.3;r<7&&!b;r+=.25)for(let i=0;i<20;i++){const a=PI/2+(i%2?1:-1)*(i>>1)*PI/10,x=P.pos.x+Math.cos(a)*r,z=P.pos.z+Math.sin(a)*r;if(!blocked(x,z)){b=[x,z];break}}if(b)HOPA={x0:P.pos.x,z0:P.pos.z,x1:b[0],z1:b[1],t:0}}
  // ---- расстановка: призрак вещи под мышкой, под пальцем или перед героем, внизу кнопки ----
@@ -67,7 +67,7 @@
  function decCan(){if(!DM)return;sfx('click');if(DM.src&&DM.ed)decMode(null,{ed:1});else decOff()}
  const decPay=()=>DM&&DM.k&&!DM.src&&!DM.st?DECO[DM.k].c:0,decIn=()=>!!(DM&&DM.k&&DECO[DM.k].in&&Math.abs(P.pos.x)<16&&P.pos.z>-14&&P.pos.z<16);
  function decPut(){if(!DM)return;const A=DB.acc;if(!DM.k){const t=DM.hv;if(!t){toast('Подойдите к вещи, которую хотите переставить');return}decMode(t.k,{src:t.q,ed:1});return}
-  if(DM.x==null)return;if(DM.why){sfx('click');toast(DM.why);return}const k=DM.k,D=DECO[k],c=decPay();if(c>A.seals){toast(`Не хватает: ${c-A.seals} ${plS(c-A.seals)}`);return}
+  if(DM.x==null)return;if(DM.fu>0)decFut();if(DM.why){sfx('click');toast(DM.why);return}const k=DM.k,D=DECO[k],c=decPay();if(c>A.seals){toast(`Не хватает: ${c-A.seals} ${plS(c-A.seals)}`);return}
   const{ed,src,st}=DM,now=Math.floor(Date.now()/1000);let q=src;if(src){src[1]=DM.x;src[2]=DM.z;src[3]=DM.r}else{if(A.dec.length>=DECMX){toast(`Во дворе и в доме помещается ${DECMX} украшений`);return}if(st){A.decS[k]--;if(!(A.decS[k]>0))delete A.decS[k]}else A.seals-=c;q=[k,DM.x,DM.z,DM.r,k==='appl'?(st?now:now-APLH):0];A.dec.push(q)}CZV=-1;
   const i=DIT.findIndex(t=>t.q===src);if(src&&i>=0){DIT[i].g.parent.remove(DIT[i].g);DIT.splice(i,1)}decAdd(q,1);decDone();P.h.userData.cs=.32;decHop();save();homeSub();
   const more=!src&&D.c<=4&&A.dec.length<DECMX&&(st?decSt(k)>0:A.seals>=D.c&&decAll(k)<(D.mx||6));if(more){DM.key='';DM.pin=null;decBar()}else if(ed)decMode(null,{ed:1});else decOff();
@@ -90,9 +90,13 @@
  function decAimTick(dt){if(!DM)return;if(DM.src&&!DB.acc.dec.includes(DM.src)){decOff();return}decAim();
   if(!DM.k){const t=DM.hv;DGS.visible=!!t;DGN.visible=false;if(t){DGG.position.set(t.x,0,t.z);DGS.position.set(0,t.y+.1,0);DGS.scale.set(t.F[1]-t.F[0]+.16,t.F[3]-t.F[2]+.16,1);DGS.material.color.setHex(0xffd76a);DGS.material.opacity=.34+Math.sin(DTT*5)*.12}const n=t?t.q:null;if(DM.key!==n){DM.key=n;decBar()}return}
   if(DM.x==null)return;const D=DECO[DM.k],y=D.in?.125:homeGH(DM.x,DM.z)||DGY,key=DM.x+','+DM.z+','+DM.r;DGS.visible=DGN.visible=true;
-  if(DM.key!==key){DM.key=key;const w=DM.why=decWhy(DM.k,DM.x,DM.z,DM.r,DM.src)||decWay(DM.k,DM.x,DM.z,DM.r,DM.src),m=PRG[w?1:0];if(DM.t)DM.t.g.traverse(o=>{if(o.isMesh)o.material=m});DGS.material.color.setHex(w?0xff5a4a:0x7aff8a);decBar()}
+  if(DM.key!==key){DM.key=key;decCol(decWhy(DM.k,DM.x,DM.z,DM.r,DM.src)||decWay(DM.k,DM.x,DM.z,DM.r,DM.src));DM.fu=DM.why?0:.16}
+  else if(DM.fu>0&&(DM.fu-=dt)<=0)decFut();
   const F=decFp(D,0,0,DM.r),g=DGG.position,k=Math.min(1,dt*22);if(Math.abs(g.x-DM.x)>3||Math.abs(g.z-DM.z)>3||g.y)g.set(DM.x,0,DM.z);g.x=lerp(g.x,DM.x,k);g.z=lerp(g.z,DM.z,k);DGS.position.set(0,y+.07,0);DGS.scale.set(F[1]-F[0],F[3]-F[2],1);DGS.material.opacity=.34;DGN.position.set(Math.round(g.x*2)/2-g.x,y+.05,Math.round(g.z*2)/2-g.z);
   if(DM.t){decAnim(DM.t,dt);const a=DM.t.g;a.position.y=y+.03+Math.abs(Math.sin(DTT*3))*.05;let d=DM.r*PI/2-a.rotation.y;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;a.rotation.y+=d*Math.min(1,dt*16)}}
+ // цвет призрака по причине отказа. Когда он постоял на месте, смотрим вперёд: не закроет ли вещь проход, когда хозяин построит остальное
+ function decCol(w){DM.why=w;const m=PRG[w?1:0];if(DM.t)DM.t.g.traverse(o=>{if(o.isMesh)o.material=m});DGS.material.color.setHex(w?0xff5a4a:0x7aff8a);decBar()}
+ function decFut(){DM.fu=0;if(LK.every(own))return;const w=decWay(DM.k,DM.x,DM.z,DM.r,DM.src,1);if(w)decCol(w)}
  // значки кнопок на телефоне: там место дороже слов
  const DIC={'Повернуть':'<path d="M19.5 12a7.500 7.500 0 1 1-2.300-5.400"/><path d="M19.800 2.800v5h-5"/>','На склад':'<path d="M3.500 9.500L6 4.500h12l2.500 5v10h-17zM3.500 9.500h17M9.500 9.500v3.500h5V9.500"/>','Отмена':'<path d="M8 4.500L3 9.500l5 5"/><path d="M3 9.500h11a5.200 5.200 0 0 1 0 10.400H9"/>','Готово':'<path d="M4.500 12.500l5 5L19.500 7"/>'};
  function decBar(){if(!DM)return;const t=isTouch(),D=DM.k&&DECO[DM.k],c=decPay(),st=DM.k&&!DM.src?decSt(DM.k):0,B=[];

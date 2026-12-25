@@ -62,4 +62,34 @@ rep("o.userData.dyn=1;banner.userData.mut=1;","o.userData.dyn=1;")
 rep("banner.color.setHex(C.col);","for(const m of WBN){m.material=PRM;m.geometry=decG('wban',C.col)}")
 rep("sg.position.set(6.2,DGY,18.6);sg.rotation.y=-.22;for(const o of[im,sg]){","sg.position.set(6.2,DGY,18.6);sg.rotation.y=-.22;const yd=new THREE.Mesh(decJoin([['well',10.4,.6,-3.5,0],['hayb',7.6,DGY,-.17,0],['wcart',9.6,DGY,1.8,-.2]]),PRM),bs=new THREE.Mesh(decG('brls'),PRM);bs.position.set(-7.22,DGY,-3.55);for(const o of[im,sg,yd,bs]){")
 rep("// часть из ровных брусков любого размера: стрелки и маятник.","// несколько неподвижных вещей одной сеткой. L: [вид,x,y,z,поворот]\nfunction decJoin(L){const A={position:[],normal:[],color:[]},I=[];let o=0;for(const[k,x,y,z,r]of L){const g=decG(k),c=Math.cos(r),s=Math.sin(r);for(const n in A){const a=g.attributes[n],q=a.array,w=a.itemSize,f=a.normalized?1/(2**(q.BYTES_PER_ELEMENT*8-(q instanceof Uint8Array||q instanceof Uint16Array?0:1))-1):1,O=A[n],p=n==='position'?1:0;for(let i=0;i<q.length;i+=w){const X=q[i]*f,Y=q[i+1]*f,Z=q[i+2]*f;if(n==='color')O.push(X,Y,Z,w>3?q[i+3]*f:1);else O.push(X*c+Z*s+p*x,Y+p*y,Z*c-X*s+p*z)}}for(const i of g.index.array)I.push(i+o);o+=g.attributes.position.count}const G=new THREE.BufferGeometry();for(const n in A)G.setAttribute(n,new THREE.Float32BufferAttribute(A[n],n==='color'?4:3));G.setIndex(I);G.computeBoundingSphere();G.userData.keep=1;return G}\n// часть из ровных брусков любого размера: стрелки и маятник.")
+# ---- слабые устройства: травы во дворе меньше, цветы из слитых граней ----
+rep("const fg=vgeo(VB().b(0,0,0,1,4,1,0x4a8a3a)","const fg=fgeo(VB().b(0,0,0,1,4,1,0x4a8a3a)")
+rep("groundH=decGH;litMk();","groundH=decGH;litMk();LITT[0].im.count=Math.ceil(LITT[0].n*(GFXT==='low'?.6:1));")
+# ---- сборка сеток быстрее вдвое: тот же результат до байта (проверяет geohash.js) ----
+i=s.index("function vgeoM(v,s){const L=[...v.m.values()],lo=[1e9,1e9,1e9]");e="G.setIndex(I);G.computeBoundingSphere();return G}\n";j=s.index(e,i)+len(e);assert j-i<4600,j-i
+s=s[:i]+'''function vgeoM(v,s){const L=[...v.m.values()],nq=L.length,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],X=[0,1,2].map(a=>{const o=new Int32Array(nq);let l=1e9,h=-1e9;for(let i=0;i<nq;i++){const t=o[i]=Math.round(L[i][a]);if(t<l)l=t;if(t>h)h=t}lo[a]=l;hi[a]=h;return o});
+ const n=[0,1,2].map(a=>hi[a]-lo[a]+3),S=[n[1]*n[2],n[2],1],B=new Int32Array(n[0]*S[0]).fill(-1),A=new Int32Array(nq);for(let i=0;i<nq;i++){const t=A[i]=(X[0][i]-lo[0]+1)*S[0]+(X[1][i]-lo[1]+1)*S[1]+X[2][i]-lo[2]+1;B[t]=Math.floor(L[i][3])}
+ const K=B.slice(),NB=[];for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const d=Math.abs(x)+Math.abs(y)+Math.abs(z);if(d===1||d===2)NB.push(x*S[0]+y*S[1]+z)}
+ const near=(a,b)=>Math.abs((a>>16&255)-(b>>16&255))+Math.abs((a>>8&255)-(b>>8&255))+Math.abs((a&255)-(b&255))<84,T=new Int32Array(18),N=new Int32Array(18);
+ for(let p=0;p<nq;p++){const i=A[p],c=B[i];let own=0,o=0;for(let d=0;d<18;d++){const e=B[i+NB[d]];if(e<0)o++;else if(e===c)own++}if(!o||own>2)continue;let k=0;for(let d=0;d<18;d++){const e=B[i+NB[d]];if(e<0)continue;let j=0;while(j<k&&T[j]!==e)j++;if(j===k){T[k]=e;N[k++]=0}N[j]++}let m=0;for(let j=1;j<k;j++)if(N[j]>N[m])m=j;if(k&&N[m]>=4&&near(c,T[m]))K[i]=T[m]}
+ const P=[],Q=[],C=[],I=[],e=.012;
+ // по каждой оси кубики разложены по слоям: слой без граней не просматривается, маска просматривается только там, где грани есть
+ for(let a=0;a<3;a++){const u=(a+1)%3,w=(a+2)%3,W=n[u],H=n[w],M=new Int32Array(W*H),Xa=X[a],Xu=X[u],Xw=X[w],at=new Int32Array(n[a]+1),od=new Int32Array(nq);for(let i=0;i<nq;i++)at[Xa[i]-lo[a]+2]++;for(let k=1;k<=n[a];k++)at[k]+=at[k-1];{const q=at.slice();for(let i=0;i<nq;i++)od[q[Xa[i]-lo[a]+1]++]=i}
+  for(const g of[1,-1]){const sh=a===0?.85:a===1?(g>0?.99:.6):g>0?.93:.79,dg=g*S[a];
+  for(let k=1;k<n[a]-1;k++){let i0=1e9,i1=0,j0=1e9,j1=0;for(let t=at[k];t<at[k+1];t++){const q=od[t],r=A[q];if(B[r+dg]>=0)continue;const i=Xu[q]-lo[u]+1,j=Xw[q]-lo[w]+1;M[j*W+i]=K[r]+1;if(i<i0)i0=i;if(i>i1)i1=i;if(j<j0)j0=j;if(j>j1)j1=j}
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;){const c=M[j*W+i];if(!c){i++;continue}let x=1;while(M[j*W+i+x]===c)x++;let y=1;for(;j+y<=j1;y++){let f=0;while(f<x&&M[(j+y)*W+i+f]===c)f++;if(f<x)break}for(let q=0;q<y;q++)M.fill(0,(j+q)*W+i,(j+q)*W+i+x);
+    const b=P.length/3,z=c-1,h=(k-1+lo[a]+(g>0?1:0))*s,u0=(i-1+lo[u]-e)*s,u1=(i-1+lo[u]+x+e)*s,w0=(j-1+lo[w]-e)*s,w1=(j-1+lo[w]+y+e)*s,R=Math.min(1,(z>>16&255)/255*sh),G=Math.min(1,(z>>8&255)/255*sh),L2=Math.min(1,(z&255)/255*sh),p1=g>0?u1:u0,r1=g>0?w0:w1,p3=g>0?u0:u1,r3=g>0?w1:w0;
+    if(a===0){P.push(h,u0,w0,h,p1,r1,h,u1,w1,h,p3,r3);Q.push(g,0,0,g,0,0,g,0,0,g,0,0)}else if(a===1){P.push(w0,h,u0,r1,h,p1,w1,h,u1,r3,h,p3);Q.push(0,g,0,0,g,0,0,g,0,0,g,0)}else{P.push(u0,w0,h,p1,r1,h,u1,w1,h,p3,r3,h);Q.push(0,0,g,0,0,g,0,0,g,0,0,g)}
+    C.push(R,G,L2,R,G,L2,R,G,L2,R,G,L2);I.push(b,b+1,b+2,b,b+2,b+3);i+=x}}}}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(Q,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.setIndex(I);G.computeBoundingSphere();return G}
+'''+s[j:]
+i=s.index("function noPlus(L){const has=");e="v.s(x+u[0]*i,Y,z+u[2]*i+w[2]*i*d,k)}}}}\n";j=s.index(e,i)+len(e);assert j-i<1400,j-i
+s=s[:i]+'''function noPlus(L){let x0=1e9,y0=1e9,z0=1e9,x1=-1e9,y1=-1e9,z1=-1e9;const rn=Math.round;for(const[v]of L)for(const q of v.m.values()){const x=rn(q[0]),y=rn(q[1]),z=rn(q[2]);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}if(x0>x1)return;
+ const D=z1-z0+5,SX=(y1-y0+5)*D,ix=(x,y,z)=>(rn(x)-x0+2)*SX+(rn(y)-y0+2)*D+rn(z)-z0+2,B=new Uint8Array((x1-x0+5)*SX);for(const[v]of L)for(const q of v.m.values())B[ix(q[0],q[1],q[2])]=1;
+ for(const[a,b,c]of PLD){const u=a?[0,0,1]:[1,0,0],w=b?[0,0,1]:[0,1,0],n=a*SX+b*D+c,p=u[0]*SX+u[2],t=w[1]*D+w[2],A=[];
+  for(const[v]of L)for(const q of v.m.values()){const i=ix(q[0],q[1],q[2]);if(B[i+n]||!B[i+p]||!B[i-p]||!B[i+t]||!B[i-t]||B[i+p+n]||B[i-p+n]||B[i+t+n]||B[i-t+n]||B[i+p+t]||B[i+p-t]||B[i-p+t]||B[i-p-t])continue;A.push([v,q[0],q[1],q[2],q[3]])}
+  for(const[v,x,y,z,k]of A){const d=(x+y+z)&1?1:-1;for(const i of[1,-1]){const X=x+u[0]*i,Y=y+w[1]*i*d,Z=z+u[2]*i+w[2]*i*d;if(Y>=0){v.s(X,Y,Z,k);B[ix(X,Y,Z)]=1}}}}}
+'''+s[j:]
+rep("const no=cut||((n,x,y)=>n[1]<-.5&&y<.002);","")
+rep("if(no([w[a],w[a+1],w[a+2]],(p[a]+p[b]+p[d])/3,(p[a+1]+p[b+1]+p[d+1])/3,(p[a+2]+p[b+2]+p[d+2])/3))continue;","if(cut?cut([w[a],w[a+1],w[a+2]],(p[a]+p[b]+p[d])/3,(p[a+1]+p[b+1]+p[d+1])/3,(p[a+2]+p[b+2]+p[d+2])/3):w[a+1]<-.5&&(p[a+1]+p[b+1]+p[d+1])/3<.002)continue;")
 open(sys.argv[2],'w',encoding='utf-8').write(s);print('p5 ok',len(s.encode()))
