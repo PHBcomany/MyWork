@@ -50,9 +50,9 @@
  const decR=D=>Math.max(D.w,D.d)+.75;
  function decWay(k,x,z,r,skip,fu){const D=DECO[k],rs=decRs(D,x,z,r),nm=it=>it.lot?HOMEB[it.lot][0]:it.dec?it.dec.D.n:String(it.label).split(/[:(·.]/)[0].trim();if(!rs.length)return'';if(!decFlood(rs,skip,fu))return'Закроет выход из дома';
   const bad=[];if(!decSee(0,1,.4))bad.push([0,1,.4,'вход в дом']);const IL=fu?inter.concat(...LK.filter(n=>!own(n)).map(n=>LOTI[n]||[])):inter;for(const it of IL)if(!(it.dq&&it.dq===skip)&&!decSee(it.p.x,it.p.z,it.r-.12))bad.push([it.p.x,it.p.z,it.r-.12,nm(it).toLowerCase()]);
-  if(D.a&&!decSee(x,z,decR(D)-.12)){if(!fu)return'К этой вещи не подойти';decFlood([],skip);if(decSee(x,z,decR(D)-.12))return'Когда рядом появится постройка, сюда не пройти'}
+  if(D.a&&!decSee(x,z,decR(D)-.12)){if(!fu)return'К этой вещи не подойти';decFlood([],skip);if(decSee(x,z,decR(D)-.12))return'Будущая постройка закроет подход'}
   {const i=Math.round((P.pos.x-FGX)*4),j=Math.round((P.pos.z-FGZ)*4);if(!fu&&FGB[j*FGW+i]===0&&!P.seat)return'Герой окажется взаперти'}
-  if(bad.length){decFlood([],skip,fu);const w=bad.find(b=>decSee(b[0],b[1],b[2]));if(w)return(fu?'Когда построите всё, закроет проход: ':'Закроет проход: ')+w[3]}return''}
+  if(bad.length){decFlood([],skip,fu);const w=bad.find(b=>decSee(b[0],b[1],b[2]));if(w)return(fu?'Закроет будущий проход: ':'Закроет проход: ')+w[3]}return''}
  // герой внутри только что поставленной вещи: отпрыгивает на свободное место
  function decHop(){if(P.seat||!blocked(P.pos.x,P.pos.z))return;let b=null;for(let r=.3;r<7&&!b;r+=.25)for(let i=0;i<20;i++){const a=PI/2+(i%2?1:-1)*(i>>1)*PI/10,x=P.pos.x+Math.cos(a)*r,z=P.pos.z+Math.sin(a)*r;if(!blocked(x,z)){b=[x,z];break}}if(b)HOPA={x0:P.pos.x,z0:P.pos.z,x1:b[0],z1:b[1],t:0}}
  // ---- расстановка: призрак вещи под мышкой, под пальцем или перед героем, внизу кнопки ----

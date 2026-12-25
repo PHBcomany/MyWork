@@ -60,7 +60,7 @@ rep(" const banner=M(0xaa3333);banner.userData.mut=1;for(const x of[-1.95,1.95])
 rep("const rb=at(box(.9,1.3,.05,banner),1.72,2.2,-4.76);ROOM.add(rb,at(box(1.1,.08,.08,M(GOLD)),1.72,2.88,-4.74))}","ROOM.add(WBN[2])}")
 rep("o.userData.dyn=1;banner.userData.mut=1;","o.userData.dyn=1;")
 rep("banner.color.setHex(C.col);","for(const m of WBN){m.material=PRM;m.geometry=decG('wban',C.col)}")
-rep("sg.position.set(6.2,DGY,18.6);sg.rotation.y=-.22;for(const o of[im,sg]){","sg.position.set(6.2,DGY,18.6);sg.rotation.y=-.22;const yd=new THREE.Mesh(decJoin([['well',10.4,.6,-3.5,0],['hayb',7.6,DGY,-.17,0],['wcart',9.6,DGY,1.8,-.2]]),PRM),bs=new THREE.Mesh(decG('brls'),PRM);bs.position.set(-7.22,DGY,-3.55);for(const o of[im,sg,yd,bs]){")
+rep("sg.position.set(6.2,DGY,18.6);sg.rotation.y=-.22;for(const o of[im,sg]){","sg.position.set(6.2,DGY,18.6);sg.rotation.y=-.22;const yd=new THREE.Mesh(decJoin([['well',10.4,.6,-3.5,0],['hayb',7.6,DGY,-.17,0],['wcart',9.6,DGY,1.8,-.2]]),PRM),bs=new THREE.Mesh(decG('brls'),PRM);bs.position.set(-7.22,DGY,-3.55);{const rm=new THREE.Mesh(decJoin([['rfern',-.37,2.475,-4.56,.4],['rjar',.47,2.475,-4.54,0],['rhour',4.37,2.18,-4.23,.3],['rbask',-5.58,2.205,-3.06,PI/2],['rplai',-5.58,2.205,-2.32,PI/2]]),PRM);rm.castShadow=rm.receiveShadow=true;rm.userData.dyn=rm.userData.keep=1;ROOM.add(rm)}for(const o of[im,sg,yd,bs]){")
 rep("// часть из ровных брусков любого размера: стрелки и маятник.","// несколько неподвижных вещей одной сеткой. L: [вид,x,y,z,поворот]\nfunction decJoin(L){const A={position:[],normal:[],color:[]},I=[];let o=0;for(const[k,x,y,z,r]of L){const g=decG(k),c=Math.cos(r),s=Math.sin(r);for(const n in A){const a=g.attributes[n],q=a.array,w=a.itemSize,f=a.normalized?1/(2**(q.BYTES_PER_ELEMENT*8-(q instanceof Uint8Array||q instanceof Uint16Array?0:1))-1):1,O=A[n],p=n==='position'?1:0;for(let i=0;i<q.length;i+=w){const X=q[i]*f,Y=q[i+1]*f,Z=q[i+2]*f;if(n==='color')O.push(X,Y,Z,w>3?q[i+3]*f:1);else O.push(X*c+Z*s+p*x,Y+p*y,Z*c-X*s+p*z)}}for(const i of g.index.array)I.push(i+o);o+=g.attributes.position.count}const G=new THREE.BufferGeometry();for(const n in A)G.setAttribute(n,new THREE.Float32BufferAttribute(A[n],n==='color'?4:3));G.setIndex(I);G.computeBoundingSphere();G.userData.keep=1;return G}\n// часть из ровных брусков любого размера: стрелки и маятник.")
 # ---- слабые устройства: травы во дворе меньше, цветы из слитых граней ----
 rep("const fg=vgeo(VB().b(0,0,0,1,4,1,0x4a8a3a)","const fg=fgeo(VB().b(0,0,0,1,4,1,0x4a8a3a)")
@@ -92,4 +92,10 @@ s=s[:i]+'''function noPlus(L){let x0=1e9,y0=1e9,z0=1e9,x1=-1e9,y1=-1e9,z1=-1e9;c
 '''+s[j:]
 rep("const no=cut||((n,x,y)=>n[1]<-.5&&y<.002);","")
 rep("if(no([w[a],w[a+1],w[a+2]],(p[a]+p[b]+p[d])/3,(p[a+1]+p[b+1]+p[d+1])/3,(p[a+2]+p[b+2]+p[d+2])/3))continue;","if(cut?cut([w[a],w[a+1],w[a+2]],(p[a]+p[b]+p[d])/3,(p[a+1]+p[b+1]+p[d+1])/3,(p[a+2]+p[b+2]+p[d+2])/3):w[a+1]<-.5&&(p[a+1]+p[b+1]+p[d+1])/3<.002)continue;")
+# вместо цветных коробочек на шкафах и камине настоящие мелочи из кубиков
+rep("b(x-.02,F+2.2,z+.3,.5,.24,.4,0xc8a878,3);b(x,F+2.16,z-.35,.4,.16,.4,0x8a5a34,2)}","}")
+rep("b(x-.4,F+2.45,z,.3,.2,.26,0xb8643a,4);b(x-.4,F+2.62,z,.36,.18,.34,LF,4);b(x+.4,F+2.42,z,.26,.16,.26,0x3a6a9a,4)}","}")
+rep("b(x+.62,F+2.17,z+.22,.26,.22,.2,0x4a8a9a,4);","")
+# пирог на огне: полоски теста в одну сторону, без перекрестий
+rep("if(R<5.9&&(R>4.4||x%3===0||z%3===0))","if(R<5.9&&(R>4.4||(x+z&3)===0))")
 open(sys.argv[2],'w',encoding='utf-8').write(s);print('p5 ok',len(s.encode()))
