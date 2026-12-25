@@ -1,0 +1,7 @@
+// Maven Central иногда отвечает облачным машинам «слишком много запросов» (429), и сборка останавливается.
+// Сначала те же библиотеки спрашиваем у зеркала Google, а если там их нет, то как обычно.
+def central = 'https://maven-central.storage-download.googleapis.com/maven2/'
+allprojects {
+    buildscript { repositories { maven { url central } } }
+    repositories { maven { url central } }
+}
