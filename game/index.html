@@ -1035,7 +1035,10 @@ function renderWho(){const ch=DB.chars[DB.cur];$('#who').innerHTML=ch?`<i style=
 function updDot(){$$('.dot').forEach(d=>d.classList.toggle('on',!!S&&talFree()>0))}
 function avFix(S){if(!S||S.av)return;S.av=44;const a=S.app=S.app||{},c=(CL[S.c]||CL[0]).id,D=HAIR[c]||HAIR.warrior,sq=typeof SET!=='undefined'&&SET.head==='square';if(sq){if(!a.h)a.h=D[1];if(a.b==null)a.b=D[2];if(a.hc==null)a.hc=D[0];if(a.ec==null)a.ec=EYEC[c];if(a.sk==null)a.sk=1}else{a.h='short';a.b=0;if(a.hc==null)a.hc=0x221d22;if(a.ec==null)a.ec=0x3a8ad8;if(a.sk==null)a.sk=0}}
 function useChar(i){PGLD=PSEA=null;UIT0=1;if(DB.cur!==i&&typeof P!=='undefined'){P.hp=0;P.mp=undefined;P.dead=false}DB.cur=i;const ch=DB.chars[i];S=ch?ch.S:null;avFix(S);if(S){if(!S.prof){S.prof={cook:1};(S.order||[]).forEach(k=>{if(PROFS[k])S.prof[k]=1});if(!S.order||!S.order.length){S.prof.mine=1;S.prof.herb=1}}S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};S.bedK=S.bedK||[];(S.beds||[]).forEach((t,i)=>{if(t>=0&&!PLANTS[S.bedK[i]])S.bedK[i]='carrot'});for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.tamed=(S.tamed||[]).filter(t=>t);for(const t of S.tamed)if(t.k&&!FARM[t.k])t.k='hen';S.order=(S.order||[]).filter(k=>PROFS[k]&&S.prof[k]);if(!S.v||S.v<3){S.v=3;S.store.meat=(S.store.meat||0)+2}if(S.v===4){S.v=5;S.store.seed_carrot=(S.store.seed_carrot||0)+3;S.store.seed_wheat=(S.store.seed_wheat||0)+3;S.store.seed_potato=(S.store.seed_potato||0)+2;S.bedK=S.bedK||[]}if(S.v<4){S.v=4;S.eq=S.eq||starter(CL[S.c].id);S.inv=S.inv||[];S.stash=S.stash||[];S.lv=S.lv||1;S.hxp=S.hxp||0;S.tal=S.tal||{};S.feeder=S.feeder||0;(S.items||[]).forEach(i=>{const it=makeItem(i.k==='w'?'weapon':'chest',10,Math.max(2,['Обычное','Необычное','Редкое','Эпическое','Легендарное'].indexOf(i.r)),CL[S.c].id);S.stash.push(it)});S.items=[];S.tamed.forEach(t=>{t.food=100;t.st=0})}C=CL[S.c]||CL[0]}CVOX=ch&&ch.vox||null;renderWho();save()}
-setInterval(save,5000);for(const n of['keydown','pointerdown'])addEventListener(n,()=>{if(S&&cur&&cur.walk)PLAYT=Date.now()},{passive:true,capture:true});
+setInterval(save,5000);
+// героем управляют: ходят, бьют, работают. Кнопки меню и окна не в счёт, иначе игра, которую оставили открытой,
+// считала бы своего героя новее того, которым играли на другом устройстве
+for(const n of['keydown','pointerdown'])addEventListener(n,e=>{const t=e.target;if(S&&cur&&cur.walk&&!paused&&(e.code?!/^(Escape|Enter|Tab|Backquote|F\d+|Key[BCIJKMOPT])$/.test(e.code):t===cv||t.closest&&t.closest('#jz,.mb,.hint')))PLAYT=Date.now()},{passive:true,capture:true});
 
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,flatShading:true,roughness:.8,metalness:0},o||{}));
 const G=(c,i=1.6)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i,flatShading:true});
@@ -7961,7 +7964,7 @@ const XF=(()=>{
   await Promise.race([Promise.resolve(stop()),W1(1500)]);if(MP.lan)await Promise.race([MP.closeLan(),W1(1500)]).catch(()=>{});location.reload()}
 
  // ---- связь: каждое устройство открывает маленькую комнату и ищет чужую. Хватит, если пройти получится хотя бы в одну сторону ----
- let view='',K='',T=0,gen=0,mode='',links=[],own1=null,hostOn=0,snd=null,got=null,pk=null,rows=[],ac=null,twin='',finding=0,findT=0,seq=0,sentT=0,sendT=0,err='',sig='',autoT=-1e9,downT=0;
+ let view='',K='',T=0,gen=0,mode='',links=[],own1=null,hostOn=0,snd=null,got=null,pk=null,rows=[],ac=null,twin='',finding=0,findT=0,seq=0,sentT=0,sendT=0,err='',sig='',autoT=-1e9,downT=0,gone=0;
  const sum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return h>>>0},asc=t=>t.replace(/[\u007f-\uffff]/g,c=>'\\u'+('0000'+c.charCodeAt(0).toString(16)).slice(-4));
  const cut1=l=>{const i=links.indexOf(l);if(i>=0)links.splice(i,1)};
  function connect(url,hand){if(links.length>7||links.some(l=>l.url===url))return;const l={url,g:null,me:'',P:new Map()};links.push(l);
@@ -7979,7 +7982,7 @@ const XF=(()=>{
    if(typeof r.st==='string'){if(r.q===snd.sq)return;snd.sq=r.q;snd.st=r.st;if(r.st==='ok')sent(r);return}
    const i=r.need|0;if(i<0||i>=snd.parts.length)return;snd.st='go';snd.i=i;snd.q.push({l,p,i});pump();return}
   if(got&&!got.ok&&r.r==='s'&&got.l===l&&got.p===p&&r.to===l.me&&r.id===got.id&&r.i===got.parts.length&&typeof r.x==='string'){got.parts.push(r.x);got.t0=performance.now();if(got.parts.length>=got.n)full();else ask()}}
- function sent(r){const ids=Array.isArray(r.ids)?r.ids.map(String):[],L=[];for(const c of DB.chars)if(ids.includes(c.id)){c.away={t:Date.now(),d:snd.w.d};L.push(c.name)}if(r.ac)L.push('двор и печати');snd.fin=L;save();sfx('quest')}
+ function sent(r){const ids=Array.isArray(r.ids)?r.ids.map(String):[],L=[];for(const c of DB.chars)if(ids.includes(c.id)){c.away={t:Date.now(),d:snd.w.d};L.push(c.name)}if(r.ac)L.push('двор и печати');snd.fin=L;const h=DB.chars[DB.cur];gone=cur&&cur.walk&&h&&h.away?1:0;save();sfx('quest')}
  function ask(){got.t=performance.now();got.l.g.presence({mv:1,r:'r',d:dev(),to:got.p,id:got.id,need:got.parts.length,q:++seq})}
  function reply(st,x){if(got&&got.l&&got.l.g)got.l.g.presence(Object.assign({mv:1,r:'r',d:dev(),to:got.p,id:got.id,st,q:++seq},x))}
  function lost(){got=null;err='Связь прервалась. Попробуйте ещё раз';toast(err);view='recv';draw()}
@@ -7989,7 +7992,8 @@ const XF=(()=>{
  async function host(){const g=++gen,h=DB.chars[DB.cur]||DB.chars[0];own1=null;hostOn=1;try{const r=await MP.L0().open(`${MK}${mode}|${phone()?'т':'к'}|${h?h.name:''}`.slice(0,24));if(g!==gen)return;own1={ips:r.ips||[],port:r.port,win:!!r.win};connect('ws://127.0.0.1:'+r.port)}catch(e){if(g===gen)own1={ips:[],err:1}}draw()}
  function stop(){clearInterval(T);T=0;gen++;const L=links,h=hostOn;links=[];hostOn=0;own1=null;snd=null;got=null;mode='';twin='';err='';clearTimeout(sendT);sendT=0;for(const l of L)if(l.g)l.g.leave().catch(()=>{});
   if(h&&!(MP.lan&&MP.lan.host))try{return Promise.resolve(MP.L0().close()).catch(()=>{})}catch(e){}}
- function tick(){if(!$('#xf')||!$('#modal').classList.contains('on')){stop();view='';return}const n=performance.now();
+ // герой, которым здесь играют, ушёл на другое устройство: после окна открываем список героев, чтобы не продолжить старую копию
+ function tick(){if(!$('#xf')||!$('#modal').classList.contains('on')){stop();view='';if(gone){gone=0;if(cur&&cur.walk)go('chars')}return}const n=performance.now();
   if(got&&!got.ok&&n-got.t>900){if(n-got.t0>12000)lost();else ask()}
   if(mode&&!got&&!(snd&&snd.st&&snd.st!=='no')&&!finding&&n>findT)look();draw()}
  function begin(m){const was=stop();mode=m;view=m==='s'?'send':'recv';K='';
@@ -7999,7 +8003,9 @@ const XF=(()=>{
  function want(id){const o=offers().find(o=>o.r.id===id);if(!o||got)return;const r=o.r,n=r.n|0;if((r.v|0)>GAMEV){toast(`На том устройстве версия ${r.v|0}, а здесь ${GAMEV}. Сначала обновите игру`);return}if(n<1||n>900)return;err='';got={l:o.l,p:o.p,id:r.id,n,len:r.len|0,sum:r.sum>>>0,d:String(r.d||'').slice(0,12),parts:[],t:0,t0:performance.now(),ok:0};ask();draw()}
 
  // ---- что из пришедшего взять ----
- function show(q){pk=q;const one=!DB.chars.length;rows=q.chars.map(c=>{const o=DB.chars.find(h=>h.id===c.id)||null,eq=!!o&&JSON.stringify(clean(o.S,0))===JSON.stringify(c.S)&&o.name===c.name;const home=eq&&!!o.away;return{c,o,home,eq:eq&&!home,old:!!o&&!eq&&(o.at||0)>(c.at||0),on:home||!eq&&!(o&&(o.at||0)>(c.at||0))}});
+ // здешний герой новее. Отданного отсюда и сыгранного там не сравниваем: продолжение у того, кто пришёл
+ const late=(o,c)=>(o.at||0)>(c.at||0)&&!(o.away&&(c.at||0)>=o.away.t);
+ function show(q){pk=q;const one=!DB.chars.length;rows=q.chars.map(c=>{const o=DB.chars.find(h=>h.id===c.id)||null,eq=!!o&&JSON.stringify(clean(o.S,0))===JSON.stringify(c.S)&&o.name===c.name;const home=eq&&!!o.away;return{c,o,home,eq:eq&&!home,old:!!o&&!eq&&late(o,c),on:home||!eq&&!(o&&late(o,c))}});
   ac=null;if(q.acc){const A=DB.acc,same=!!A.id&&A.id===q.acc.id,eq=same&&JSON.stringify(clean(A,0))===JSON.stringify(q.acc);ac={eq,same,old:same&&!eq&&(DB.pt||0)>q.pt,on:!eq&&(one||(same?q.pt>=(DB.pt||0):worth(q.acc)>worth(A)))}}
   // мест для героев четыре: лишние новые отметки снимаем сами
   let free=4-DB.chars.length;for(const r of rows)if(r.on&&!r.o&&free--<=0)r.on=false;view='pick';K='';draw()}
