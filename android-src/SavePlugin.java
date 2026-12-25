@@ -1,8 +1,20 @@
 package com.phb.dungeons;
 
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.Intent;
+import android.net.Uri;
 import android.webkit.JavascriptInterface;
 
+import androidx.activity.result.ActivityResult;
+import androidx.core.content.FileProvider;
+
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONException;
@@ -14,6 +26,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -23,6 +36,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Вторая копия сохранения: обычный файл в памяти игры. Страница видит её как window.dgSave, так же как в программе для Windows.
  * Если память страницы пропадёт или испортится, герои вернутся из файла. Прошлая сессия лежит рядом, в dungeons.prev.json.
+ * Ещё умеет сохранить героев в файл, который выберет игрок, и отправить такой файл через другую программу.
  */
 @CapacitorPlugin(name = "Save")
 public class SavePlugin extends Plugin {
@@ -38,6 +52,7 @@ public class SavePlugin extends Plugin {
     private boolean planned;
     private boolean kept;      // копия прошлой сессии уже отложена
     private volatile boolean away;
+    private volatile String outgoing; // ждёт, пока игрок выбирает, куда сохранить файл
 
     /** Объект должен появиться до загрузки страницы: игра читает сохранение самым первым делом. */
     @Override
@@ -77,6 +92,88 @@ public class SavePlugin extends Plugin {
             }
             return true;
         }
+    }
+
+    /** Герои в обычном файле. Папку и название выбирает игрок в окне Android. Ответ ok: false значит, что он передумал. */
+    @PluginMethod
+    public void file(PluginCall call) {
+        String name = call.getString("name", ""), t = call.getString("text", "");
+        if (!fits(name, t)) {
+            call.reject("нечего сохранять");
+            return;
+        }
+        call.getData().remove("text"); // пока открыто чужое окно, Android хранит вызов у себя, а длинный текст туда не помещается
+        outgoing = t;
+        Intent pick = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("application/json")
+            .putExtra(Intent.EXTRA_TITLE, name);
+        try {
+            startActivityForResult(call, pick, "filePicked");
+        } catch (ActivityNotFoundException e) {
+            outgoing = null;
+            call.reject("на телефоне нет окна для выбора папки. Нажмите «Отправить файл»");
+        }
+    }
+
+    @ActivityCallback
+    private void filePicked(PluginCall call, ActivityResult result) {
+        Intent data = result.getData();
+        Uri to = result.getResultCode() == Activity.RESULT_OK && data != null ? data.getData() : null;
+        String t = outgoing;
+        outgoing = null;
+        if (to == null) {
+            if (call != null) call.resolve(new JSObject().put("ok", false));
+            return;
+        }
+        new Thread(() -> {
+            String all = t;
+            if (all == null) { // телефон закрыл игру, пока игрок выбирал папку: берём героев из копии сохранения
+                synchronized (disk) {
+                    all = read(now);
+                }
+            }
+            try (OutputStream out = getContext().getContentResolver().openOutputStream(to)) {
+                if (out == null || all == null) throw new IOException();
+                out.write(all.getBytes(StandardCharsets.UTF_8));
+            } catch (IOException | SecurityException e) {
+                if (call != null) call.reject("в эту папку записать нельзя, выберите другую");
+                return;
+            }
+            if (call != null) call.resolve(new JSObject().put("ok", true));
+        }, "save-file").start();
+    }
+
+    /** Тот же файл сразу в мессенджер, почту или на диск: программу выбирает игрок. */
+    @PluginMethod
+    public void share(PluginCall call) {
+        String name = call.getString("name", ""), t = call.getString("text", "");
+        if (!fits(name, t)) {
+            call.reject("нечего отправлять");
+            return;
+        }
+        try {
+            File dir = new File(getContext().getCacheDir(), "send");
+            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException();
+            File f = new File(dir, name);
+            store(f, t);
+            Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent send = new Intent(Intent.ACTION_SEND)
+                .setType("application/json")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            send.setClipData(ClipData.newRawUri(name, uri));
+            getActivity().startActivity(Intent.createChooser(send, "Отправить героев"));
+            call.resolve(new JSObject().put("ok", true));
+        } catch (IOException e) {
+            call.reject("память телефона заполнена");
+        } catch (ActivityNotFoundException e) {
+            call.reject("на телефоне нет программы, которая отправляет файлы");
+        }
+    }
+
+    private static boolean fits(String name, String t) {
+        return name != null && name.matches("[\\w-]{1,60}\\.json") && t != null && t.startsWith("{") && t.length() <= 12_000_000;
     }
 
     /** Игру свернули: система может закрыть её в любой момент, поэтому пишем сразу. */

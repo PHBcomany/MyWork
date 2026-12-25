@@ -19,7 +19,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", CSC_IDENTITY_AUTO_DISCOVERY: "false" }
         run: |
           mkdir shots | Out-Null
-          # only.txt: какие шаги нужны (coop save crash one portable), пусто значит все
+          # only.txt: какие шаги нужны (coop xfer save crash one portable), пусто значит все
           $only = if (Test-Path wip/win/only.txt) { (Get-Content wip/win/only.txt -Raw) } else { '' }
           "ONLY=$("$only".Trim())" | Add-Content $env:GITHUB_ENV
           $tag = (Get-Content wip/win/tag.txt).Trim()
@@ -40,6 +40,13 @@ jobs:
         timeout-minutes: 14
         shell: pwsh
         run: node wip/win/coop.js (Get-Content exe.txt).Trim()
+      - name: Перенос героев
+        if: always() && (env.ONLY == '' || contains(env.ONLY, 'xfer'))
+        timeout-minutes: 11
+        shell: pwsh
+        run: |
+          Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
+          node wip/win/xfer.js (Get-Content exe.txt).Trim()
       - name: Копия сохранения
         if: always() && (env.ONLY == '' || contains(env.ONLY, 'save'))
         timeout-minutes: 8

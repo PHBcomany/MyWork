@@ -52,8 +52,15 @@ config() {
   timeout 420 node wip/emu/config.js "без исправления" old
   adb install -r Dungeons-android.apk
 }
-# only.txt со словами drive, gms, twice, crash, black и config: только эти проверки, без всего сценария
-if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in drive) adb shell am start -W -n com.phb.dungeons/.MainActivity; timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt;; gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
+# перенос героев: окно файлов Android, «Отправить файл», Wi‑Fi между телефоном и программой для ПК
+xfer() {
+  adb install -r Dungeons-android.apk
+  adb shell pm clear com.phb.dungeons; sleep 6
+  (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
+  DISPLAY=:77 timeout 860 node wip/emu/xfer.js
+}
+# only.txt со словами xfer, drive, gms, twice, crash, black и config: только эти проверки, без всего сценария
+if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in xfer) xfer;; drive) adb shell am start -W -n com.phb.dungeons/.MainActivity; timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt;; gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity
@@ -71,6 +78,7 @@ adb shell pm clear com.phb.dungeons; sleep 6
 (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
 DISPLAY=:77 timeout 1200 node wip/emu/coop.js
 adb logcat -d -v time | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL|dungeons" | tail -400 > shots/logcat.txt
+xfer
 crash
 fonts
 exit 0

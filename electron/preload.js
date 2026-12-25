@@ -1,4 +1,5 @@
-// Игра получает только эти действия: открыть игру для друзей, закрыть её, найти игры рядом, прочитать и записать копию сохранения
+// Игра получает только эти действия: открыть игру для друзей, закрыть её, найти игры рядом,
+// прочитать и записать копию сохранения, сохранить героев в файл, который выберет игрок
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('dgLan', {
   open: name => ipcRenderer.invoke('lan:open', String(name || '').slice(0, 24)),
@@ -7,5 +8,6 @@ contextBridge.exposeInMainWorld('dgLan', {
 });
 contextBridge.exposeInMainWorld('dgSave', {
   get: () => ipcRenderer.sendSync('save:get'),
-  put: text => ipcRenderer.send('save:put', String(text))
+  put: text => ipcRenderer.send('save:put', String(text)),
+  file: (name, text) => ipcRenderer.invoke('save:file', String(name), String(text))
 });

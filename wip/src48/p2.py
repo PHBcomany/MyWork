@@ -6,10 +6,10 @@ def rep(a,b,n=1):
     assert s.count(a)==n,(a[:90],s.count(a));s=s.replace(a,b)
 rd=lambda n:open(os.path.join(D,n),encoding='utf-8').read()
 rep("// ===== Быстрая панель: еда и зелья без сумки =====",rd('xf.js').rstrip()+"\n\n// ===== Быстрая панель: еда и зелья без сумки =====")
-i=s.index('</style>');s=s[:i]+rd('xf.css').rstrip()+'\n'+s[i:]
+i=s.index('</style>');s=s[:i]+rd('xf.css').rstrip()+'\n'+rd('xfpic.css').rstrip()+'\n'+s[i:]
 # список героев: портреты, кнопка переноса, отметка «на телефоне»
-rep("""<span class="av">${svg(k.ic)}</span><div><b>${esc(h.name)}</b><span>${k.n}</span></div><em>${h.S.lv||1}</em>""","""<span class="av" data-fc="${i}">${svg(k.ic)}</span><div><b>${esc(h.name)}</b><span>${k.n}${XF.badge(h)}</span></div><em>${h.S.lv||1}</em>""")
-rep("""  <div class="row"><button class="btn ghost" data-vox="${chSel}" ""","""  <button class="btn ghost" id="chxf">${XFI}Перенести на другое устройство</button><div class="row"><button class="btn ghost" data-vox="${chSel}" """)
+rep("""<span class="av">${svg(k.ic)}</span><div><b>${esc(h.name)}</b><span>${k.n}</span></div><em>${h.S.lv||1}</em>""","""${faceAv(h,i)}<div><b>${esc(h.name)}</b><span>${k.n}${XF.badge(h)}</span></div><em>${h.S.lv||1}</em>""")
+rep("""  <div class="row"><button class="btn ghost" data-vox="${chSel}" ""","""  <button class="btn ghost" id="chxf">${XFI}Перенести героев</button><div class="row"><button class="btn ghost" data-vox="${chSel}" """)
 rep("let chSel=-1,chShow=null;","let chSel=-1,chShow=null;const XFI='<svg viewBox=\"0 0 24 24\"><path d=\"M15 3l6 5-6 5v-3.500H4v-3h11zM9 11l-6 5 6 5v-3.500h11v-3H9z\"/></svg>';\nfunction chPlay(i){const c=DB.chars[i],f=()=>{useChar(i);runBack();goL(bootView())};if(c.away)XF.ask(c,f);else f()}")
 rep("b.ondblclick=()=>{useChar(+b.dataset.sel);runBack();goL(bootView())}","b.ondblclick=()=>chPlay(+b.dataset.sel)")
 rep("b.onclick=()=>{useChar(+b.dataset.play);runBack();goL(bootView())}","b.onclick=()=>chPlay(+b.dataset.play)")

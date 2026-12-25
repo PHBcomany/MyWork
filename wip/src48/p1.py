@@ -24,11 +24,12 @@ s=s[:a]+"""// снимок лица героя. ok: видеокарта дей�
 function faceShot(h,col){"""+body+tail+""";return{u:c2.toDataURL(),ok}}
 let portKey=null,portN=0;function makePortrait(){const U=P.h&&P.h.userData,key=U&&U.key&&U.key+'|'+(U.wear&&U.wear.head?U.wear.head.k:'');if(!key||key===portKey)return;portKey=key;try{if(typeof R==='undefined'||!R.setRenderTarget||!R.readRenderTargetPixels)return;const q=faceShot(P.h,C.col);if(q.ok)portN=0;else if(++portN<6)portKey=null;$('#upor').style.backgroundImage=`url(${q.u})`}catch(e){console.warn(e)}}
 // портреты всех героев для списка: модель строится на миг, снимок остаётся
-const HFACE=new Map();
-function heroFace(ch){const s=ch.S,k=JSON.stringify([s.c,s.app,s.look&&s.look.head,s.eq&&s.eq.head,s.eq&&s.eq.chest,ch.vox&&[ch.vox.id,ch.vox.flip],SET.head]);if(HFACE.has(k))return HFACE.get(k);const S0=S,C0=C,V0=CVOX,H0=HAPP;let u='';
+const HFACE=new Map(),faceKey=ch=>{const s=ch.S;return JSON.stringify([s.c,s.app,s.look&&s.look.head,s.eq&&s.eq.head,s.eq&&s.eq.chest,ch.vox&&[ch.vox.id,ch.vox.flip],SET.head])};
+function heroFace(ch){const s=ch.S,k=faceKey(ch);if(HFACE.has(k))return HFACE.get(k);const S0=S,C0=C,V0=CVOX,H0=HAPP;let u='';
  try{S=JSON.parse(JSON.stringify(s));avFix(S);C=CL[s.c];CVOX=ch.vox||null;HAPP=null;const h=hero(C,CVOX);dressHero(h);const q=faceShot(h,C.col);if(q.ok)u=q.u;h3Drop(h);if(CVOX)h.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}catch(e){console.warn(e)}finally{S=S0;C=C0;CVOX=V0;HAPP=H0}
  if(u){if(HFACE.size>16)HFACE.clear();HFACE.set(k,u)}return u}
 // портреты появляются по одному, чтобы список открывался сразу
+function faceAv(ch,i){const u=HFACE.get(faceKey(ch));return`<span class="av${u?' fc':''}" ${u?`style="background-image:url(${u})"`:`data-fc="${i}"`}>${svg(CL[ch.S.c].ic)}</span>`}
 function faceFill(el,get){const L=[...el.querySelectorAll('[data-fc]')],next=()=>{const b=L.shift();if(!b)return;if(b.isConnected){const c=get(+b.dataset.fc),u=c&&heroFace(c);if(u){b.style.backgroundImage=`url(${u})`;b.classList.add('fc')}}if(L.length)setTimeout(next,16)};next()}
 """+s[b:]
 open(f if len(sys.argv)<3 else sys.argv[2],'w',encoding='utf-8').write(s);print('p1 ok',len(s))
