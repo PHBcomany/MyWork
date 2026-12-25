@@ -20,7 +20,7 @@ function shade2(){const C=TN(0x54438a),D=TN(0x2c2348),K=TN(0x1a1530),A=TN(0x8a62
 // Парящее око: веки с шипами, стебельки с малыми глазами, щупальца с присосками
 function eye2(){const R=RIG('float'),s=HZ,{bd,u}=R,J=(p,x,y,z)=>R.j(p,x*s,y*s,z*s),dr=FPT(R,s),P=TN(0x8d4ea8),L=TN(0xd8a0e0),D=TN(0x562e72),B0=10.6;u.tt=[];
  dr(bd,(v,g)=>{for(let x=-12;x<12;x++)for(let y=-12;y<12;y++)for(let z=-12;z<12;z++){const X=x+.5,Y=y+.5,Z=z+.5,r=Math.hypot(X,Y,Z);if(r>B0)continue;const o=(X/8.6)**2+(Y/6.6)**2;if(Z>2&&o<1){const q=Math.hypot(X,Y),a=Math.atan2(Y,X);
-    v.s(x,y,z,q<5.4&&Math.abs(X)<1.9*(1-Math.abs(Y)/6)?0x170b18:q<3?0xffe27a:q<4.4?(HN(Math.round(a*7),1,2)<.4?0xffb83a:0xffd05a):q<5.4?(HN(Math.round(a*7),2,2)<.4?0xe07a24:0xf49a30):q<6.2?0x7a3018:HN(Math.round(a*5.5),3,1)<.26&&q>6.6?0xe0685c:q>7.6?0xe8c8c0:0xfaf0e2);continue}
+    v.s(x,y,z,q<5.4&&Math.abs(X)<(Math.abs(Y)<3?2:1)?0x170b18:q<3?0xffe27a:q<4.4?(HN(Math.round(a*7),1,2)<.4?0xffb83a:0xffd05a):q<5.4?(HN(Math.round(a*7),2,2)<.4?0xe07a24:0xf49a30):q<6.2?0x7a3018:HN(Math.round(a*5.5),3,1)<.26&&q>6.6?0xe0685c:q>7.6?0xe8c8c0:0xfaf0e2);continue}
    if(Z>1&&o<1.42){v.s(x,y,z,Y>0?P.d:D.b);continue}v.s(x,y,z,y<-6?D.l:HN(x>>1,y>>1,z>>1)<.15?P.s:HN(x>>1,y>>1,z>>1)>.9?P.l:P.b)}
   // веки валиком, сверху тяжелее, на них шипы
   for(let i=0;i<=60;i++){const a=i/60*PI*2,up=Math.sin(a)>0,X=Math.cos(a)*9,Y=Math.sin(a)*(up?6:7.2),Z=Math.sqrt(Math.max(0,B0*B0-X*X-Y*Y));ELL(v,X,Y,Z,up?1.9:1.5,up?1.9:1.4,1.7,(x,y,z)=>up?(y>Y+.4?P.h:P.l):P.s)}
@@ -30,7 +30,7 @@ function eye2(){const R=RIG('float'),s=HZ,{bd,u}=R,J=(p,x,y,z)=>R.j(p,x*s,y*s,z*
  // щупальца
  for(const[x,z,n,b]of[[-5,-1.6,13,-1],[5,-1.6,13,1],[0,-5.4,15,0],[-2.6,3.4,10,-.5],[2.8,3.4,10,.5]]){const t=J(bd,x,-8.4,z);dr(t,v=>{LCK(v,[[0,1,0],[b*1.4,-n*.35,.6],[b*2.6,-n*.7,-.4],[b*1.6,-n,1.6]],2.2,.7,(q,X,y,Z)=>q>.85?L.b:((y%3)+3)%3===0?P.s:P.b);for(let y=-1;y>-n+2;y-=2){let Z=4;while(Z>-4&&!v.has(Math.round(b*1.6*-y/n*1.6-.5),y,Z))Z--;if(Z>-4)v.s(Math.round(b*1.6*-y/n*1.6-.5),y,Z+1,L.l)}});u.tt.push(t)}
  // стебельки с малыми глазами
- for(const[x,z,h,b]of[[-7,-2,7,-3],[-2.6,-4,9,-1],[3,-4.6,8,1.4],[7.2,-1,6,3]]){const y=Math.sqrt(Math.max(0,B0*B0-x*x-z*z))-1,t=J(bd,x,y,z);dr(t,(v,g)=>{LCK(v,[[0,0,0],[b*.5,h*.5,-.6],[b,h,.4]],1.5,1.1,(q,X,Y)=>((Y%3)+3)%3===0?P.s:P.l);const X=Math.floor(b);ELL(v,X,h+2,1,2.95,2.95,2.95,(x,y,Z)=>y>h+3?(y>h+4?P.l:P.b):y<h?0xd8c8c0:0xf6ecdc);let Z=8;while(Z>-3&&!v.has(X,Math.floor(h+2),Z))Z--;for(const[i,j]of[[-1,0],[0,0],[-1,1],[0,1]])g.s(X+i,Math.floor(h+1)+j,Z+1,j?0xffd84a:0xff9a2a)});u.tt.push(t)}
+ for(const[x,z,h,b]of[[-7,-2,7,-3],[-2.6,-4,9,-1],[3,-4.6,8,1.4],[7.2,-1,6,3]]){const y=Math.sqrt(Math.max(0,B0*B0-x*x-z*z))-1,t=J(bd,x,y,z);dr(t,(v,g)=>{LCK(v,[[0,0,0],[b*.5,h*.5,-.6],[b,h,.4]],1.5,1.1,(q,X,Y)=>((Y%3)+3)%3===0?P.s:P.l);const X=Math.floor(b);ELL(v,X,h+2,1,3.32,3.32,3.32,(x,y,Z)=>y>h+3?(y>h+4?P.l:P.b):y<h?0xd8c8c0:0xf6ecdc);let Z=8;while(Z>-3&&!v.has(X,Math.floor(h+2),Z))Z--;for(const[i,j]of[[-1,0],[0,0],[-1,1],[0,1]])g.s(X+i,Math.floor(h+1)+j,Z+1,j?0xffd84a:0xff9a2a)});u.tt.push(t)}
  u.fy=1.15;return R.g}
 
 // Древень: кора с бороздами, крона шапками, дупло со светом, грибы и плющ

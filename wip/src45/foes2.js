@@ -1,3 +1,5 @@
+// ножки насекомых: по n с каждой стороны, у каждой свой угол и своя фаза шага
+const BUGL=(R,n,x,y,z0,dz,sp,lv,s)=>{const legs=R.u.legs=[];for(const k of[1,-1])for(let i=0;i<n;i++){const q=R.j(R.bd,k*x*s,y*s,(z0-i*dz)*s);R.m(q,k>0?lv:mirX(lv),s);q.rotation.y=(i-(n-1)/2)*sp*k;q.userData.b=q.rotation.y;q.userData.ph=i*1.6+(k>0?0:PI);legs.push(q)}};
 // точки, ровно разложенные по шару, и плиты между ними: [расстояние до шва, номер плиты]
 const SPH=(n,q=1)=>Array.from({length:n},(_,i)=>{const y=1-(i+.5)*2/n,r=Math.sqrt(1-y*y),a=i*2.39996+q*1.7+HN(i,q,3)*.9;return[Math.cos(a)*r,y+(HN(i,q,7)-.5)*.2,Math.sin(a)*r]});
 const PLT=(P,cx,cy,cz,rx,ry,rz)=>(x,y,z)=>{let X=(x+.5-cx)/rx,Y=(y+.5-cy)/ry,Z=(z+.5-cz)/rz;const l=Math.hypot(X,Y,Z)||1;X/=l;Y/=l;Z/=l;let a=9,b=9,k=0;P.forEach((p,i)=>{const d=Math.hypot(X-p[0],Y-p[1],Z-p[2]);if(d<a){b=a;a=d;k=i}else if(d<b)b=d});return[b-a,k]};

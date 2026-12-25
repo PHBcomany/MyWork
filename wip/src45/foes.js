@@ -5,8 +5,8 @@ function LAZ(v,z0,z1,q,f){for(let z=z0;z<=z1;z++){const[cx,cy,a,b,e=2.5]=q(z);if
 // таблица сечений вдоль z: [z,cy,полуширина,полувысота]
 const PZ=(R,e=2.5)=>z=>{let i=0;while(i<R.length-2&&z>R[i+1][0])i++;const A=R[i],B=R[i+1]||A,k=B===A?0:Math.max(0,Math.min(1,(z-A[0])/(B[0]-A[0]))),l=j=>A[j]+(B[j]-A[j])*k;return[0,l(1),l(2),l(3),e]};
 // части врага: v обычные кубики, g светящиеся. Для правой стороны рисунок зеркалится
-const FPT=(R,s)=>(p,f,k,e)=>{const v=VB(),g=VB();f(v,g,k||1);for(const q of g.m.values())v.s(q[0],q[1],q[2],null);if(v.m.size){hEdge(v,e==null?.12:e);if(k<0)hMir(v,-1);const m=new THREE.Mesh(vgeo(v,s,.035),R.mat);m.castShadow=m.receiveShadow=true;p.add(m)}
- if(g.m.size){if(k<0)hMir(g,-1);p.add(new THREE.Mesh(vgeo(g,s,0),MGL))}return p};
+const FPT=(R,s)=>(p,f,k,e)=>{const v=VB(),g=VB();f(v,g,k||1);for(const q of g.m.values())v.s(q[0],q[1],q[2],null);if(v.m.size){hEdge(v,e==null?.12:e);if(k<0)hMir(v,-1);const m=new THREE.Mesh(fgeo(v,s,.035),R.mat);m.castShadow=m.receiveShadow=true;p.add(m)}
+ if(g.m.size){if(k<0)hMir(g,-1);p.add(new THREE.Mesh(fgeo(g,s,0),MGL))}return p};
 // враг на двух ногах с коленями и локтями
 function FBI(o){const R=RIG('bi',o.mo),s=o.s||HZ,{bd,u}=R,P=o.P,J=(p,x,y,z)=>R.j(p,x*s,y*s,(z||0)*s),dr=FPT(R,s);u.hip=P.hip*s;
  for(const k of[-1,1]){const S=k<0?'R':'L',l=u['l'+S]=J(bd,P.lx*k,P.hip,P.lz||0),n=u['k'+S]=J(l,0,-P.th,0),a=u['a'+S]=J(bd,P.ax*k,P.sh,P.az||0),e=u['e'+S]=J(a,0,-P.ua,0);dr(l,o.legU,k);dr(n,o.legS,k);dr(a,o.armU,k);dr(e,o.armF,k)}
@@ -100,13 +100,13 @@ function goblin2(){const K=TN(0x7db043),LT=TN(0x6e4a2c),LD=TN(0x46301f),CP=TN(0x
 
 // оболочка меха поверх тела: задний край идёт ровными зубцами. zz число зубцов по кругу, dl их длина
 const FFR=(v,z0,z1,q,o,zz,dl,f)=>LAZ(v,z0-dl,z1,z=>{const p=q(z);return[p[0],p[1],p[2]+o,p[3]+o,p[4]]},(x,y,z,X,Y)=>{const p=q(z),a=Math.atan2(x+.5-p[0],y+.5-p[1])/PI,t=Math.abs(((a*zz/2+40.5)%1)*2-1);return z<z0-dl*(1-t)?null:f(x,y,z,X,Y)});
-function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,X={}){const F=TN(c),D=TN(dk),L=TN(lt),R=RIG('beast'),s=HZ,{bd,u}=R,J=(p,x,y,z)=>R.j(p,x*s,y*s,z*s),dr=FPT(R,s);u.legs4=[];
+function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,X={}){const XP=X.pet,F=TN(c),D=TN(dk),L=TN(lt),R=RIG('beast'),s=HZ,{bd,u}=R,J=(p,x,y,z)=>R.j(p,x*s,y*s,z*s),dr=FPT(R,s);u.legs4=[];
  // три тона без ряби: спина тёмная, бока основные, брюхо светлое, граница чуть неровная
  const fur=(x,y,z,X,Y)=>{const w=Y+(HN(x>>1,3,z>>1)-.5)*.22;return w>.6?D.b:w>.42?D.l:w<-.5?L.b:w<-.32?L.s:HN(x>>1,y>>1,z>>2)<.14?F.s:F.b},
   pl=(T,n=.12)=>(x,y,z)=>HN(x>>1,y>>1,z>>1)<n?T.s:T.b,
   B=PZ([[-13,16.4,2.6,2.6],[-11,16,4,4],[-8,15.2,4.8,4.9],[-4,15.2,4.3,4.2],[0,15.2,4.7,4.9],[4,15,5.4,5.8],[8,15.8,5,5.6],[11,18,4.2,4.8]]);
  dr(bd,(v,g)=>{LAZ(v,-13,11,B,fur);
-  FFR(v,3,11,B,1.15,14,5,(x,y,z,X,Y)=>Y>.5?(z<1?D.s:D.b):Y<-.42?(z<2?L.s:L.b):z<1?F.s:F.l);FFR(v,7,12,B,2,12,4,(x,y,z,X,Y)=>Y>.42?D.b:Y<-.3?L.l:z<5?F.b:F.l);
+  FFR(v,3,11,B,1.15,14,5,(x,y,z,X,Y)=>Y>.5?(z<1?D.s:D.b):Y<-.42?(z<2?L.s:L.b):z<1?F.s:F.l);if(!XP)FFR(v,7,12,B,2,12,4,(x,y,z,X,Y)=>Y>.42?D.b:Y<-.3?L.l:z<5?F.b:F.l);
   // хребет: ровный ряд зубцов
   for(let i=0;i<5;i++){const z=1-i*3,y=Math.round(20.4-i*.3);hB(v,-1,y,z-3,2,1,4,D.s);hB(v,-1,y+1,z-3,2,1,2,D.b)}
   // нагрудник тремя прядями вниз
@@ -118,14 +118,14 @@ function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,X={}){const F=TN(
   // морда: короткая, светлая снизу, линия рта и два клыка
   LAZ(v,6,12,PZ([[6,-.4,3.4,2.9],[9,-.7,2.8,2.4],[12,-.8,2.3,1.9]],3),(x,y,z,X,Y)=>Y>.35?F.b:Y>-.25?F.l:L.b);LAZ(v,5,10,PZ([[5,-3.3,2.7,1.1],[10,-3.1,1.9,.9]],3),(x,y,z)=>L.s);
   for(let z=7;z<=12;z++)for(const k of[0,1])for(let x=5;x>1;x--)if(v.has(k?x:-x-1,-2,z)){v.s(k?x:-x-1,-2,z,0x33181f);break}for(const x of[-2,-1,0,1])hFr(v,x,-2,0x33181f);
-  for(const x of[-3,2])v.s(x,-2,11,0xfbf5e4).s(x,-3,11,0xefe6cc);
+  if(XP){hB(v,-1,-3,11,2,1,3,0xe07a86);hB(v,-1,-6,13,2,3,1,0xf09aa2)}else for(const x of[-3,2])v.s(x,-2,11,0xfbf5e4).s(x,-3,11,0xefe6cc);
   hB(v,-2,0,12,4,2,2,0x1c1822);hB(v,-1,1,13,2,1,1,0x4a4658);v.s(-2,0,13,0x0e0b12).s(1,0,13,0x0e0b12);
   // глаза под тёмными бровями
-  for(const k of[0,1]){const X=q=>k?q:-q-1;for(const[x,y]of[[1,3],[2,3],[3,3],[4,3],[1,4],[2,4],[3,4],[4,4],[5,4],[3,5],[4,5],[5,5]])hFr(v,X(x),y,0x1b1520);
-   for(const[x,y,q]of[[2,3,sd(eye,.86)],[3,3,eye],[2,4,eye],[3,4,hMix(eye,0xffffff,.6)],[4,4,eye]]){let z=16;while(!v.has(X(x),y,z))z--;g.s(X(x),y,z,q)}
-   for(const[x,y]of[[1,5],[2,5],[3,6],[4,6],[5,6],[1,4]])hFr(v,X(x),y,D.s,1);
+  for(const k of[0,1]){const X=q=>k?q:-q-1;if(XP)for(let x=1;x<6;x++)for(let y=2;y<7;y++)hFr(v,X(x),y,y>5?F.b:F.l);else for(const[x,y]of[[1,3],[2,3],[3,3],[4,3],[1,4],[2,4],[3,4],[4,4],[5,4],[3,5],[4,5],[5,5]])hFr(v,X(x),y,0x1b1520);
+   for(const[x,y,q]of XP?[[2,3,0x5a341e],[3,3,0x5a341e],[2,4,0x1c100c],[3,4,0x1c100c],[2,5,0xffffff],[3,5,0x1c100c]]:[[2,3,sd(eye,.86)],[3,3,eye],[2,4,eye],[3,4,hMix(eye,0xffffff,.6)],[4,4,eye]]){let z=16;while(!v.has(X(x),y,z))z--;(XP?v:g).s(X(x),y,z,q)}
+   if(!XP)for(const[x,y]of[[1,5],[2,5],[3,6],[4,6],[5,6],[1,4]])hFr(v,X(x),y,D.s,1);
    // уши: широкий треугольник, внутри розовое
-   for(let j=0;j<7;j++){const w=[5,5,4,4,3,2,1][j],x0=[1,1,2,2,3,3,4][j];for(let i=0;i<w;i++){v.s(X(x0+i),5+j,0,i>0&&i<w-1&&j<5?hMix(lt,0xd0827c,.62):D.b);v.s(X(x0+i),5+j,-1,D.s);if(j<3)v.s(X(x0+i),5+j,-2,D.s)}}}
+   if(XP){for(let j=0;j<8;j++){const w=[3,4,4,4,4,4,3,2][j];hB(v,k?4:-5,6,-2,1,1,3,D.b);for(let i=0;i<w;i++)for(let q=0;q<2;q++)v.s(X(5+q),6-j,-3+i,q?D.b:i===0||j>6?D.s:D.l)}}else for(let j=0;j<7;j++){const w=[5,5,4,4,3,2,1][j],x0=[1,1,2,2,3,3,4][j];for(let i=0;i<w;i++){v.s(X(x0+i),5+j,0,i>0&&i<w-1&&j<5?hMix(lt,0xd0827c,.62):D.b);v.s(X(x0+i),5+j,-1,D.s);if(j<3)v.s(X(x0+i),5+j,-2,D.s)}}}
   hB(v,-1,6,0,2,1,4,D.b);X.h&&X.h(v,g)},1,.07);
  // лапы: передние прямые, задние с изломом
  const paw=(v,y,z)=>{LAY(v,y,y+1,q=>[0,z+.9,2.7,3.3-(q-y)*.5,3],(x,Y,Z)=>Y===y?D.b:F.l);for(const x of[-1,0])v.s(x,y+1,Math.floor(z+3.4),null);for(const x of[-2,1])v.s(x,y,Math.floor(z+4.2),0x2a2630)},
@@ -134,3 +134,5 @@ function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,X={}){const F=TN(
  for(const[x,z]of[[3.7,6.4],[-3.7,6.4],[3.3,-8.4],[-3.3,-8.4]]){const l=J(bd,x,13,z);dr(l,(v,g)=>{(z>0?fl:bl)(v);X.l&&X.l(v,g)},x<0?-1:1,.07);u.legs4.push(l)}
  const t=u.tail=J(bd,0,17.4,-12.4),TL=PZ([[-16,3.4,1,1],[-13,2,2.4,2.4],[-9,.2,3.3,3.3],[-5,-.6,2.7,2.7],[-1,0,1.7,1.8],[2,0,1.5,1.6]],2.4);
  dr(t,(v,g)=>{LAZ(v,-16,2,TL,(x,y,z,X,Y)=>z<-12+((x&1)?1:0)?L.b:Y>.3?D.b:Y<-.4?F.l:F.b);FFR(v,-7,-4,TL,.9,10,3,(x,y,z,X,Y)=>Y>.2?D.b:F.b);X.t&&X.t(v,g)},1,.07);t.rotation.x=.55;u.fire=X.fire||0;return R.g}
+// пёс-питомец: та же порода, висячие уши, тёплые глаза, ошейник с жетоном
+function hdog(){const C=TN(0xc03a3a),G=TN(0xe0b040);return wolf2(0xb39874,0x7e6248,0xefe4d0,0,{pet:1,b:v=>{LAZ(v,9,10,()=>[0,17,6.7,7.2,2.6],(x,y,z,X,Y)=>Y>.5?C.l:Y<-.5?C.s:C.b);hB(v,-2,8,11,4,3,1,G.b);hB(v,-2,10,11,4,1,1,G.h)}})}

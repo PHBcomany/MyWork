@@ -27,7 +27,7 @@ function shaman2(){const RB=TN(0x7a4aa6),R2=TN(0x4a2c70),SK=TN(0xb0804e),TR=TN(0
    for(const k of[-1,1])LCK(v,[[6*k,0,5],[8*k,1,7],[8.6*k,4,8.4]],1.2,.7,(t)=>t>.7?0xfffaf0:BN.b);
    // венец: пять перьев, у каждого светлая ость и тёмный кончик
    LAY(v,10,12,PF([[10,7.9,7],[12,7.3,6.4]],2.8),(x,y)=>y===11?TR.b:LT.b,1.4);for(const[a,h,c,b]of[[0,12,TR,-1.6],[-.42,11,TL,-1.8],[.42,11,TL,-1.8],[-.84,9,RD,-2],[.84,9,RD,-2]])for(let i=0;i<=h;i++){const t=i/h,w=t<.2?1:t>.86?1:2-(t>.7?1:0),X=Math.sin(a)*(5+i*.95),Y=11+Math.cos(a)*i*.96,Z=-1+b*t*t*1.8;for(let q=-w;q<=w;q++)v.s(Math.floor(X+q*Math.cos(a)),Math.floor(Y-q*Math.sin(a)*.8-Math.abs(q)*.7),Math.floor(Z),t>.86?c.d:q===0?c.h:q<0?c.b:c.s)}},
-  extra:(R,s,J,dr)=>{R.u.el=[-1.15,-1.05];const a=R.u.stf=J(R.u.eR,0,-8,.8);a.rotation.x=2.1;dr(a,v=>{LCK(v,[[0,-15,0],[.4,-4,.3],[-.3,8,0],[0,19,0]],1.15,1.05,(t,x,y,z)=>HN(x,y>>1,z)<.2?WD.s:WD.b);for(const y of[-3,0,3])LAY(v,y,y,()=>[0,0,1.9,1.9,2.4],y?RD.b:TR.b);
+  extra:(R,s,J,dr)=>{R.u.el=[-1.15,-1.05];const a=R.u.stf=J(R.u.eR,0,-8,.8);a.rotation.x=2.1;dr(a,v=>{LCK(v,[[0,-11,0],[.4,-4,.3],[-.3,8,0],[0,19,0]],1.15,1.05,(t,x,y,z)=>HN(x,y>>1,z)<.2?WD.s:WD.b);for(const y of[-3,0,3])LAY(v,y,y,()=>[0,0,1.9,1.9,2.4],y?RD.b:TR.b);
     for(const k of[-1,1])LCK(v,[[0,17,0],[3.4*k,19,0],[5*k,23,0],[2.6*k,27.4,0]],1.4,.7,(t)=>t>.8?WD.l:WD.b);for(const[x,y,c]of[[-3,14,RD],[-2,12,TL],[2,13,TL],[3,15,RD]])hB(v,x,y,0,1,4,1,(X,Y)=>Y===y?c.d:c.b);hB(v,-2,16,1,4,3,2,(x,y)=>y===16&&(x&1)?0x3a2430:BN.b);for(const x of[-2,1])v.s(x,18,2,0x3a2430)});
    const o=R.u.orb=J(a,0,23,0);dr(o,(v,g)=>ELL(g,0,0,0,3.1,3.1,3.1,(x,y,z,q)=>q<.32?0xf0fff4:HN(x,y,z)<.3?0x9affc0:0x5cf09a))}})}
 
