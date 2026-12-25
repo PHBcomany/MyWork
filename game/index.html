@@ -71,6 +71,12 @@ nav button.on{background:#2a2135;color:var(--ink)}
 .pas-row .ic:hover::after{opacity:1}
 .side{position:absolute;right:12px;top:12px;width:250px;padding:12px 14px;font-size:14px;max-height:calc(100% - 150px);overflow:auto}
 .side h3{font-size:18px;color:var(--gold)}
+#bag{display:flex;flex-wrap:wrap;gap:3px}
+#bag li{position:relative;display:grid;place-items:center;width:33px;height:34px;padding:0;border:1px solid #6a5130;border-radius:8px;background:#0006}
+#bag li img{width:25px;height:25px;margin:0;image-rendering:pixelated}
+#bag li b{position:absolute;right:3px;bottom:0;font:600 11px/14px Rubik,sans-serif;color:#fff3dc;text-shadow:0 1px 2px #000,0 0 3px #000}
+#bag li.it{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}#bag li.nw{animation:pop .35s ease-out}
+#bag li.no{width:auto;height:auto;border:0;background:none}
 .side ul{list-style:none;margin:6px 0 0;padding:0}
 .side li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .side li i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:8px}
@@ -147,7 +153,7 @@ body:not(.touch) #ui-dungeon.bossing #bossbar{top:12px}
 #bintro b{display:block;font:700 48px Philosopher,Georgia,serif;color:#fff3dc;letter-spacing:2px;line-height:1.1;text-shadow:0 0 26px var(--bc),0 3px 0 #2a1208,0 6px 18px #000}
 #bintro span{display:block;margin-top:2px;font:600 15px Rubik,sans-serif;color:#f4dcb4;letter-spacing:3px;text-transform:uppercase;text-shadow:0 2px 6px #000,0 0 2px #000}
 #bintro i{display:block;height:3px;width:min(440px,70vw);margin:9px auto;background:linear-gradient(90deg,transparent,var(--bc),transparent);box-shadow:0 0 12px -2px var(--bc)}
-body.touch #bintro{top:60%}body.touch #bintro b{font-size:28px}body.touch #bintro span{font-size:11px;letter-spacing:2px}body.touch #bintro i{margin:5px auto;height:2px}
+body.touch #bintro{top:60%}body.touch #bintro b{font-size:28px}body.touch #bintro span{font-size:11px;letter-spacing:2px}body.touch #bintro i{margin:5px auto;height:2px}@media(max-width:1100px){body:not(.touch) #bintro b{font-size:34px}}@media(max-width:760px){body.touch #bintro{top:53%}body.touch #bintro b{font-size:23px;letter-spacing:1px}body.touch #bintro i{width:230px;margin:3px auto}}
 @keyframes bin{0%{opacity:0;transform:translateX(-50%) scale(.84)}12%{opacity:1;transform:translateX(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.05)}}
 .fl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;z-index:3}
 .fl span{display:block;font:700 19px Rubik,sans-serif;color:#fff;text-shadow:0 2px 4px #000;animation:pop .35s ease-out}
@@ -378,7 +384,7 @@ body.touch #gmap{width:130px;height:130px;right:8px;top:8px}body.touch:has(#gmap
 #cmap{cursor:pointer}#bigmap{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);z-index:30;display:none;padding:12px 16px;max-width:calc(100% - 20px);max-height:calc(100% - 20px);overflow:auto}#bigmap.on{display:block}#bigmap h2{margin:0 0 8px;font-size:18px}
 .bmw{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.bmw canvas{border-radius:8px;border:2px solid #e9b96155}.bleg{font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px;flex:1 1 0;min-width:190px}.bleg div{margin-bottom:8px}.bmh{float:right;font:400 13px Rubik,sans-serif;margin:4px 0 0 24px}.bmw{flex-wrap:nowrap}@media(max-width:760px){.bmw{flex-wrap:wrap}}.bleg b{display:block;color:var(--gold);margin-bottom:3px}.bleg span{display:block;line-height:1.5}.bleg span.me{color:var(--gold);font-weight:600}.pix.mi{width:18px;height:18px;vertical-align:-4px;margin-right:6px;filter:none}
 body:has(#inv.on) #cmap,body:has(#inv.on) #gmap,body:has(#craft.on) #cmap,body:has(#craft.on) #gmap,body:has(#vend.on) #cmap,body:has(#vend.on) #gmap,body:has(#modal.on) #cmap,body:has(#modal.on) #gmap,body:has(#bigmap.on) #cmap{display:none!important}
-.cell.resc.loot{box-shadow:inset 0 0 0 2px #ffb05088}
+.cell.resc.gain{box-shadow:inset 0 0 0 2px #ffb05088}
 .tbar{height:6px;border-radius:4px;background:#0006;margin-top:8px;overflow:hidden;max-width:360px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#c98d34,#f0c46e)}
 .pts{text-align:right}
 .tal .br{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 22%,#1b1424),#140f1a 70%);border:1px solid var(--ln);border-radius:16px;padding:12px 12px 14px;box-shadow:inset 0 1px 0 #ffffff10}
@@ -553,9 +559,12 @@ body:not(.touch) #micro button{width:42px;height:42px}
 #chgo{left:calc(50% + (min(196px,25vw) - min(300px,37vw))/2);bottom:10px;min-width:0;width:calc(100% - min(196px,25vw) - min(300px,37vw) - 40px);font-size:18px;padding:11px 8px}}
 @media(min-width:821px) and (min-height:521px){#chname,#chgo{left:calc(50% - 35px)}}
 @media(max-height:520px) and (max-width:880px) and (orientation:landscape){#cnew .wd{display:none}}
-/* боковое меню на ноутбуке: все кнопки в один столбик, на совсем низком окне в два ровных */
+/* боковое меню на ноутбуке в два ровных столбика, на большом экране в один. Списки под картой кончаются над ним */
 @media(max-height:760px){body:not(.touch) #micro button{width:36px;height:36px}body:not(.touch) #micro svg{width:20px;height:20px}}
-@media(max-height:665px){body:not(.touch) #micro.on{display:grid;grid-template-columns:auto auto;max-height:none}}
+@media(max-height:900px){body:not(.touch) #micro.on{display:grid;grid-template-columns:auto auto;max-height:none}body:not(.touch) #micro button:last-child{grid-column:1/-1;width:auto}}
+body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 654px)}
+@media(max-height:900px){body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 470px)}}
+@media(max-height:760px){body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 440px)}}
 body.touch #ui-city .side{max-height:calc(100% - 256px)}
 #load{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 44%,#2c2140 0,#15101d 58%,#0a080e 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
 #load.on{opacity:1;visibility:visible;pointer-events:auto;transition:none}
@@ -1998,6 +2007,7 @@ const PX16={};function px16(t,a,o={}){const key=t+'|'+a+'|'+(o.c||'')+'|'+(o.d||
 const pxImg=(t,a,o)=>`<img class="pix" alt="" src="${px16(t,a,o)}">`;
 // ---- значки карты: свои рисунки 12 на 12 вместо цветных смайлов, поэтому на всех устройствах выглядят одинаково ----
 const MIP={
+piglet:[["............",".dd......dd.",".dbd....dbd.",".dbbbbbbbbd.",".bbbbbbbbbb.",".bkbbbbbbkb.",".bbbppppbbb.",".bbppppppbb.",".bbpkppkpbb.","..bppppppb..","...bbbbbb...","............"],{b:0x9a6a44,d:0x6a4428,p:0xe8a898,k:0x2a1a14}],
 gavel:[["....ww......","...wwlw.....","..gwwwlw....","..wgwwwlw...","...wgwwwww..","....wgwwg...",".....wwgnn..","......w.nnn.",".........nnn","..........nn","NNNNNNN.....",".nnnnn......"],{w:0xa8703c,l:0xd8a066,g:0xf0c050,n:0xc08850,N:0x8a5a30}],
 tulip:[["...r..r..r..","...rr.r.rr..","...rrrrrrr..","...rprrrrr..","...rprrrrr..","....rrrrr...",".....rrr....",".g....g....g",".gg...g...gg","..gg..g..gg.","...gggggg...",".....gg....."],{r:0xf0567a,p:0xffb0c4,g:0x5ab04a}],
 basket:[["............","...yyy.yyy..","..yYyyyyYyy.",".yyyYyyYyyy.","wwwwwwwwwwww",".nwnwnwnwnw.",".wnwnwnwnwn.",".nwnwnwnwnw.","..nwnwnwnw..","..wwwwwwww..","............","............"],{y:0xf0b858,Y:0xffe0a0,w:0xb07c44,n:0x8a5c30}],
@@ -2150,7 +2160,7 @@ function renderInv(){const el=$('#invb'),t=gstats();
  const it=selItem();
  el.innerHTML=`<div class="invg bagonly"><div class="doll"><h3>Экипировка</h3><div class="slots">${SLOTS.map(([k,n,ic])=>{const x=S.eq[k];return `<div class="sl"><span class="sm dim">${n}</span>${x?cellHtml(x,'eq',k):`<button class="cell empty" data-dsrc="eq" data-di="${k}">${svg(ic)}</button>`}</div>`}).join('')}</div>
   <div class="stats"><div>Урон <b>+${t.dmg}</b></div><div>Броня <b>${t.arm}</b></div><div>Здоровье <b>+${t.hp}</b></div><div>Крит <b>${10+t.crit+tal('crit')}%</b></div><div>Скорость <b>+${t.spd}%</b></div><div>Уровень <b>${S.lv}</b></div></div></div>
-  <div class="bagc"><h3>Сумка <span class="sm dim">вещи ${S.inv.length}/${BAGN} · ресурсы лежат здесь же · вещи можно перетаскивать</span></h3><div class="grid6">${Array.from({length:BAGN},(_,i)=>cellHtml(S.inv[i],'inv',i)).join('')}${(()=>{const all={};for(const[k,v]of Object.entries(S.store))if(v>0&&RES[k])all[k]=[v,0];for(const[k,v]of Object.entries(S.bag||{}))if(v>0&&RES[k]){all[k]=all[k]||[0,0];all[k][1]=v}return Object.entries(all).map(([k,[a2,b2]])=>`<div class="cell resc${b2?' loot':''}" data-res="${k}" data-rsrc="bag" title="${rname(k)}: ${a2+b2}${b2?` (из них ${b2} добыто в этом походе)`:''}">${resPix(k)}<b>${a2+b2}</b><i>${rname(k)}</i></div>`).join('')})()}${dGroups().map(({k,d,c})=>`<div class="cell resc dish${S.qf===k?' on':''}" role="button" tabindex="0" title="${esc(d.n)}${d.q?' · '+esc(d.q):''}: ${foodTxt(d)}, сытость +${dHun(d)}${S.qf===k?' · в быстром слоте':''}"><span class="fdi" style="--c:${hx(EFC[d.eff]||0x7a5a2a)}">${dishIc(d.n)}</span><b>${c}</b><i>${esc(d.n)}</i></div>`).join('')}</div>
+  <div class="bagc"><h3>Сумка <span class="sm dim">вещи ${S.inv.length}/${BAGN} · ресурсы лежат здесь же · вещи можно перетаскивать</span></h3><div class="grid6">${Array.from({length:BAGN},(_,i)=>cellHtml(S.inv[i],'inv',i)).join('')}${(()=>{const all={};for(const[k,v]of Object.entries(S.store))if(v>0&&RES[k])all[k]=[v,0];for(const[k,v]of Object.entries(S.bag||{}))if(v>0&&RES[k]){all[k]=all[k]||[0,0];all[k][1]=v}return Object.entries(all).map(([k,[a2,b2]])=>`<div class="cell resc${b2?' gain':''}" data-res="${k}" data-rsrc="bag" title="${rname(k)}: ${a2+b2}${b2?` (из них ${b2} добыто в этом походе)`:''}">${resPix(k)}<b>${a2+b2}</b><i>${rname(k)}</i></div>`).join('')})()}${dGroups().map(({k,d,c})=>`<div class="cell resc dish${S.qf===k?' on':''}" role="button" tabindex="0" title="${esc(d.n)}${d.q?' · '+esc(d.q):''}: ${foodTxt(d)}, сытость +${dHun(d)}${S.qf===k?' · в быстром слоте':''}"><span class="fdi" style="--c:${hx(EFC[d.eff]||0x7a5a2a)}">${dishIc(d.n)}</span><b>${c}</b><i>${esc(d.n)}</i></div>`).join('')}</div>
   ${invMode==='stash'?`<h3 style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">Сундук дома <span class="sm dim">${S.stash.length}/${STASHN}</span><button class="btn ghost sm" id="stAll">Сложить всё в сундук</button><button class="btn ghost sm" id="stTake">Забрать всё</button></h3><div class="grid6 st" data-chest="1">${Array.from({length:Math.max(18,Math.ceil((S.stash.length+1)/6)*6)},(_,i)=>cellHtml(S.stash[i],'stash',i)).join('')}${Object.entries(S.cres||{}).filter(([k,v])=>v>0&&RES[k]).map(([k,v])=>`<div class="cell resc" data-res="${k}" data-rsrc="chest" title="${rname(k)}: ${v}">${resPix(k)}<b>${v}</b><i>${rname(k)}</i></div>`).join('')}</div>`:`<p class="sm dim">Ненужные вещи можно сложить в сундук дома или разобрать на ресурсы.</p>`}</div>
   <div class="det">${it?itemCard(it,invSel.src):'<p class="dim">Нажмите на вещь, чтобы увидеть её свойства.</p><p class="sm dim">Чем выше уровень вещи, тем она сильнее. Редкость добавляет до +75%. Вещи с иконкой огонька найдены в текущем походе.</p>'}</div></div>`;
  el.querySelectorAll('.cell[data-src]').forEach(b=>b.addEventListener('pointerdown',e=>dragStart(e,b)));
@@ -4116,7 +4126,7 @@ CO.hs=[P];
  const pigGo=(o,w,g)=>{const u=o.userData;u.am=(u.am||0)+(g-(u.am||0))*.2;legRun(u,w,.6*u.am);u.tail.rotation.y=Math.sin(w*1.3)*.5;u.hd.rotation.x=Math.sin(w*2)*.06*u.am;u.hd.rotation.y=Math.sin(w*.35)*.35*(1-u.am)};
  function addBabe(p){const o=beastOf('piglet',1.12);o.scale.setScalar(.72);o.position.copy(p);lvl.add(o);const it={p:p.clone(),r:1.7,o,dir:0,hop:0,label:'Приручить детёныша кабана (шанс 35%)',act(){if(it.off)return;it.off=1;P.h.userData.cs=.32;
   if(Math.random()<.35){toast('Детёныш кабана приручён! Он пойдёт за вами');P.pet=it;S.rp=1;floater(P.pos,'Приручён!','heal');burst(lvl,it.p.clone().setY(.6),0xff7aa0,16,2,3,.1,.8);renderBag()}else{toast('Детёныш испугался и убежал');it.run=1;burst(lvl,it.p.clone().setY(.3),0x9a8a78,10,1.5,1.5,.1,.5)}}};babe=it;inter.push(it)}
- function renderBag(){const e=Object.entries(S.bag||{}).filter(x=>x[1]>0);const ri=S.inv.filter(i=>i.run);$('#bag').innerHTML=e.length||ri.length||P.pet?e.map(([k,v])=>`<li style="--c:${hx(RES[k][1])}"><span>${resPix(k)}${rname(k)}</span><b>${v}</b></li>`).join('')+ri.map(i=>`<li><span style="color:${RAR[i.r][1]}">${esc(i.n)}</span><b>${i.l}</b></li>`).join('')+(P.pet?'<li><span>Детёныш кабана</span></li>':''):'<li class="dim">Пока пусто</li>'}
+ let BAGO={};function renderBag(){const e=Object.entries(S.bag||{}).filter(x=>x[1]>0);const ri=S.inv.filter(i=>i.run);$('#bag').innerHTML=e.length||ri.length||P.pet?e.map(([k,v])=>`<li${v>(BAGO[k]||0)?' class="nw"':''} title="${rname(k)}: ${v}">${resPix(k)}<b>${v>9999?Math.floor(v/1000)+' т':v}</b></li>`).join('')+ri.map((i,n)=>`<li class="it${n>=(BAGO.it||0)?' nw':''}" style="--c:${RAR[i.r][1]}" title="${esc(i.n)}, ${i.l} ур. · ${RAR[i.r][0].toLowerCase()}">${itemPix(i)}<b>${i.l}</b></li>`).join('')+(P.pet?`<li${BAGO.pet?'':' class="nw"'} title="Детёныш кабана">${mico('piglet')}</li>`:''):'<li class="no dim">Пока пусто</li>';BAGO=Object.assign({},S.bag,{it:ri.length,pet:!!P.pet})}
  let lastReady=[];
  let HE=null;const setP=(s,v)=>{const q=v>0?Math.round(v*100)/100:0;if(s._p!==q){s._p=q;s.style.setProperty('--p',q)}};
  function hud(){{const c=S&&S.cpet,el=$('#cph');if(el){el.hidden=!c;if(c){const t=`${c.n} · ${Math.max(0,Math.round(c.hp))}/${Math.round(c.max)}`;if(el._t!==t+c.k){el._t=t+c.k;$('#cpn').innerHTML=mico(c.k==='bear'?'bear':'wolf')+esc(t)}$('#cpb').style.width=Math.max(0,c.hp/c.max*100)+'%'}}}$('#hpb').style.width=Math.max(0,P.hp/P.max*100)+'%';$('#xpb').style.width=(S.hxp/needXP(S.lv)*100)+'%';if(boss)$('#bhp').style.width=Math.max(0,boss.hp/boss.max*100)+'%';
