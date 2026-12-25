@@ -40,16 +40,16 @@
    const h=homeGH(x,z);for(const a of[0,1])for(const b of[2,3])if(Math.abs(homeGH(F[a],F[b])-h)>.01)return'Место неровное'}
   if(!D.up){for(const n of LK){const L=LOT[n];if(rHit(F,[L.x0,L.x1,L.z0,L.z1],0))return own(n)?`Мешает: ${HOMEB[n][0].toLowerCase()}`:`Место для постройки: ${HOMEB[n][0].toLowerCase()}`}for(const w of walls)if(rHit(F,w,.02))return'Здесь уже что-то стоит'}
   for(const t of DIT)if(t.q!==skip&&!!t.D.up===!!D.up&&rHit(F,t.F,.03))return`Мешает: ${t.D.n.toLowerCase()}`;return''}
- // проходы: с дорожки у крыльца должны остаться доступны все дела, вход в дом и сам герой
+ // проходы: с дорожки у крыльца должны остаться доступны все дела, вход в дом и сам герой. Герой шириной .6, проход нужен чуть просторнее: .72
  const FGX=-26.25,FGZ=-11.75,FGW=211,FGH=165,FGB=new Uint8Array(FGW*FGH),FGQ=new Int32Array(FGW*FGH);
  function decFlood(rs,skip,fu){FGB.fill(0);for(let i=0;i<FGW;i++)FGB[i]=FGB[(FGH-1)*FGW+i]=1;for(let j=0;j<FGH;j++)FGB[j*FGW]=FGB[j*FGW+FGW-1]=1;
-  const put=w=>{const a=Math.max(0,Math.floor((w[0]-.3-FGX)*4)+1),b=Math.min(FGW-1,Math.ceil((w[1]+.3-FGX)*4)-1),c=Math.max(0,Math.floor((w[2]-.3-FGZ)*4)+1),d=Math.min(FGH-1,Math.ceil((w[3]+.3-FGZ)*4)-1);for(let j=c;j<=d;j++)for(let i=a;i<=b;i++)FGB[j*FGW+i]=1};
+  const put=w=>{const a=Math.max(0,Math.floor((w[0]-.36-FGX)*4)+1),b=Math.min(FGW-1,Math.ceil((w[1]+.36-FGX)*4)-1),c=Math.max(0,Math.floor((w[2]-.36-FGZ)*4)+1),d=Math.min(FGH-1,Math.ceil((w[3]+.36-FGZ)*4)-1);for(let j=c;j<=d;j++)for(let i=a;i<=b;i++)FGB[j*FGW+i]=1};
   for(const w of WLB)put(w);if(fu)for(const n of LK)if(!own(n))for(const w of LOT[n].wl)put(w);for(const t of DIT)if(t.q!==skip)for(const w of t.B)put(w);for(const w of rs)put(w);
   const s=75*FGW+105;if(FGB[s])return false;let n=0,e=0;FGQ[e++]=s;FGB[s]=2;while(n<e){const c=FGQ[n++];for(const d of[1,-1,FGW,-FGW])if(!FGB[c+d]){FGB[c+d]=2;FGQ[e++]=c+d}}return true}
  const decSee=(x,z,r)=>{const R2=r*r;for(let j=Math.max(0,Math.ceil((z-r-FGZ)*4));j<=Math.min(FGH-1,(z+r-FGZ)*4);j++)for(let i=Math.max(0,Math.ceil((x-r-FGX)*4));i<=Math.min(FGW-1,(x+r-FGX)*4);i++)if(FGB[j*FGW+i]===2&&(FGX+i/4-x)**2+(FGZ+j/4-z)**2<R2)return true;return false};
  const decR=D=>Math.max(D.w,D.d)+.75;
  function decWay(k,x,z,r,skip,fu){const D=DECO[k],rs=decRs(D,x,z,r),nm=it=>it.lot?HOMEB[it.lot][0]:it.dec?it.dec.D.n:String(it.label).split(/[:(·.]/)[0].trim();if(!rs.length)return'';if(!decFlood(rs,skip,fu))return'Закроет выход из дома';
-  const bad=[];if(!decSee(0,1,.4))bad.push([0,1,.4,'вход в дом']);for(const it of inter)if(!(it.dq&&it.dq===skip)&&!decSee(it.p.x,it.p.z,it.r-.12))bad.push([it.p.x,it.p.z,it.r-.12,nm(it).toLowerCase()]);
+  const bad=[];if(!decSee(0,1,.4))bad.push([0,1,.4,'вход в дом']);const IL=fu?inter.concat(...LK.filter(n=>!own(n)).map(n=>LOTI[n]||[])):inter;for(const it of IL)if(!(it.dq&&it.dq===skip)&&!decSee(it.p.x,it.p.z,it.r-.12))bad.push([it.p.x,it.p.z,it.r-.12,nm(it).toLowerCase()]);
   if(D.a&&!decSee(x,z,decR(D)-.12)){if(!fu)return'К этой вещи не подойти';decFlood([],skip);if(decSee(x,z,decR(D)-.12))return'Когда рядом появится постройка, сюда не пройти'}
   {const i=Math.round((P.pos.x-FGX)*4),j=Math.round((P.pos.z-FGZ)*4);if(!fu&&FGB[j*FGW+i]===0&&!P.seat)return'Герой окажется взаперти'}
   if(bad.length){decFlood([],skip,fu);const w=bad.find(b=>decSee(b[0],b[1],b[2]));if(w)return(fu?'Когда построите всё, закроет проход: ':'Закроет проход: ')+w[3]}return''}
