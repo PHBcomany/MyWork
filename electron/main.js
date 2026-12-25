@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, shell, ipcMain } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain, dialog } = require('electron');
 const path = require('path');
 const host = require('./host');
 const { createStore } = require('./save');
@@ -6,7 +6,7 @@ const { createStore } = require('./save');
 // на ноутбуках с двумя видеокартами берём быструю
 app.commandLine.appendSwitch('force_high_performance_gpu');
 
-let win = null;
+let win = null, falls = [];
 function create() {
   win = new BrowserWindow({
     width: 1400, height: 860, minWidth: 960, minHeight: 600, show: false,
@@ -20,6 +20,15 @@ function create() {
   win.webContents.on('before-input-event', (e, i) => {
     if (i.type !== 'keyDown') return;
     if (i.key === 'F11' || (i.key === 'Enter' && i.alt)) win.setFullScreen(!win.isFullScreen());
+  });
+  // страница игры упала (не хватило памяти, сбой драйвера): открываем её заново, а не оставляем пустое окно
+  win.webContents.on('render-process-gone', (e, d) => {
+    if (d.reason === 'clean-exit' || !win) return;
+    const now = Date.now();
+    falls = falls.filter(t => now - t < 120000).concat(now);
+    if (falls.length < 4) return win.webContents.reload();
+    dialog.showErrorBox('Данженс', 'Игра несколько раз подряд не смогла продолжить работу. Герой сохранён. Закройте лишние программы и откройте игру ещё раз.');
+    app.quit();
   });
   win.on('close', () => saves.flush());
   win.on('closed', () => { win = null; });

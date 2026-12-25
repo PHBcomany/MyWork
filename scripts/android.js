@@ -30,9 +30,11 @@ edit(path.join(main, 'AndroidManifest.xml'), [
   // игра вместе идёт по домашней сети без шифрования: сервер стоит на телефоне или компьютере друга
   ['<application', '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>\n\n    <application\n        android:appCategory="game"\n        android:usesCleartextTraffic="true"'],
   ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"'],
-  // подключили клавиатуру или геймпад, сменили размер шрифта: игра не перезапускается
-  ['smallestScreenSize|screenLayout|uiMode', 'smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection']
+  // подключили клавиатуру, сменили размер шрифта или обои, включилась SIM-карта: игра не перезапускается ни от каких изменений системы.
+  // Число -1 значит «все изменения, и те, у которых нет имени»: из-за одного такого, смены темы и обоев, окно игры создавалось дважды
+  ['android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"', 'android:configChanges="@integer/all_changes"']
 ]);
+fs.writeFileSync(path.join(res, 'values', 'integers.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <integer name="all_changes">-1</integer>\n</resources>\n');
 edit(path.join(root, 'android', 'app', 'build.gradle'), [
   ['versionCode 1', `versionCode ${major * 10000 + minor * 100 + patch}`],
   ['versionName "1.0"', `versionName "${minor}${patch ? '.' + patch : ''}"`],

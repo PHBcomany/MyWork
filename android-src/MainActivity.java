@@ -3,7 +3,9 @@ package com.phb.dungeons;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -12,10 +14,14 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
-/** Игра на весь экран, экран не гаснет, кнопка «Назад» сначала закрывает окна в игре. */
+/** Игра на весь экран, экран не гаснет, кнопка «Назад» сначала закрывает окна в игре, пропавшая страница открывается заново. */
 public class MainActivity extends BridgeActivity {
-    private static boolean fontsAsked;
+    private static volatile int fontsRound;
+    private static final long[] falls = new long[3];
+    private static int fallCount;
+    private boolean pageGone, shown;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -25,6 +31,7 @@ public class MainActivity extends BridgeActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         hideBars();
         letFontsGo();
+        watchPage();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -60,17 +67,67 @@ public class MainActivity extends BridgeActivity {
      * Если сервисы в это время перезапустятся, Android закроет вместе с ними и игру. Поэтому первую минуту убираем мусор сами.
      */
     private static void letFontsGo() {
-        if (fontsAsked) return;
-        fontsAsked = true;
+        final int round = ++fontsRound;
         Thread t = new Thread(() -> {
             for (long pause : new long[] { 1200, 1300, 2000, 3000, 5000, 9000, 15000, 24000 }) {
                 SystemClock.sleep(pause);
+                if (round != fontsRound) return;
                 Runtime.getRuntime().gc();
                 System.runFinalization();
             }
         }, "fonts");
         t.setDaemon(true);
         t.start();
+    }
+
+    /**
+     * Телефону не хватило памяти, и он закрыл страницу игры. Без нашего ответа Android закрыл бы вместе с ней и игру.
+     * Открываем её заново: сразу, если игра на экране, иначе когда игрок в неё вернётся. Четвёртый раз за две минуты уже не пробуем.
+     */
+    private void watchPage() {
+        if (getBridge() == null) return;
+        getBridge().addWebViewListener(new WebViewListener() {
+            @Override
+            public boolean onRenderProcessGone(WebView web, RenderProcessGoneDetail detail) {
+                int i = fallCount++ % falls.length;
+                long now = SystemClock.elapsedRealtime(), old = falls[i];
+                falls[i] = now;
+                if (old > 0 && now - old < 120000) return false;
+                pageGone = true;
+                if (shown) recreate();
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        shown = true;
+        if (pageGone) recreate();
+    }
+
+    @Override
+    public void onStop() {
+        shown = false;
+        super.onStop();
+    }
+
+    @Override
+    public void onDestroy() {
+        WebView web = getBridge() == null ? null : getBridge().getWebView();
+        super.onDestroy();
+        closePage(web);
+    }
+
+    /**
+     * Capacitor закрывает страницу, когда её окно уходит с экрана. Если система пересоздала окно раньше первого кадра,
+     * прежняя страница оставалась работать невидимой рядом с новой и занимала память и видеокарту.
+     */
+    private static void closePage(WebView web) {
+        if (web == null) return;
+        if (web.getParent() instanceof ViewGroup) ((ViewGroup) web.getParent()).removeView(web);
+        web.destroy();
     }
 
     private void hideBars() {
