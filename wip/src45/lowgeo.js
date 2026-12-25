@@ -12,4 +12,4 @@ function vgeoM(v,s){const L=[...v.m.values()],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e
     for(const[p,r]of g>0?[[u0,w0],[u1,w0],[u1,w1],[u0,w1]]:[[u0,w0],[u0,w1],[u1,w1],[u1,w0]]){const t=[0,0,0],m=[0,0,0];t[a]=A*s;t[u]=p*s;t[w]=r*s;m[a]=g;P.push(...t);Q.push(...m);C.push(R,G,L2)}I.push(b,b+1,b+2,b,b+2,b+3);i+=x}}}}
  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(Q,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.setIndex(I);G.computeBoundingSphere();return G}
 // враги: на слабых и средних настройках склеенная сетка, на высоких полная, с тенями в углах
-const fgeo=(v,s,j)=>GFXT==='high'?vgeo(v,s,j):vgeoM(v,s);
+const fgeo=(v,s,j,na)=>GFXT==='high'?vgeo(v,s,j,na):vgeoM(v,s);

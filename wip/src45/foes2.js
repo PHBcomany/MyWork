@@ -11,7 +11,7 @@ const FAN=(v,F,M,B,sc=3)=>{const m=Math.ceil(Math.max(...F.map(f=>f[1])))+1;for(
  for(const[q,l]of F){const d=Math.abs(Math.sin(a-q))*r;if(d<.62&&r<l+.4&&Math.cos(a-q)>0){v.s(x,0,z,r>l-2?B.l:B.b)}}}return v};
 
 // слизень: прозрачное желе, внутри ядро и проглоченные вещи. Взрывной покрыт корой, под ней жар
-function slime2(col,bomb){const R=RIG('hop',{transparent:true,opacity:bomb?.98:.66,roughness:.2}),s=HZ,T=TN(col),O=VM({roughness:.3}),bd=R.bd,put=(v,m,na)=>{const G=vgeo(v,s,na?0:.03,na),q=new THREE.Mesh(G,m);if(m!==MGL)q.castShadow=q.receiveShadow=true;bd.add(q);return G};
+function slime2(col,bomb){const R=RIG('hop',{transparent:true,opacity:bomb?.98:.66,roughness:.2}),s=HZ,T=TN(col),O=VM({roughness:.3}),bd=R.bd,put=(v,m,na)=>{const G=fgeo(v,s,na?0:.03,na),q=new THREE.Mesh(G,m);if(m!==MGL)q.castShadow=q.receiveShadow=true;bd.add(q);return G};
  const PR=y=>13.4*Math.pow(Math.max(0,1-Math.pow(Math.max(0,y-1)/19.6,2.5)),.46),J=VB(),F=VB(),G=VB(),C=VB(),K0=VB(),pl=PLT(SPH(20,3),0,7,0,13,14,13);
  for(let y=0;y<=20;y++)for(let x=-16;x<16;x++)for(let z=-16;z<16;z++){const a=Math.atan2(z+.5,x+.5),r=Math.hypot(x+.5,z+.5),R0=PR(y)*(1+(y<4?(4-y)*.018:0)*Math.sin(a*5+1));if(r>R0)continue;
   if(bomb){if(r<R0-1.6&&y<18)continue;const q=z>0?((x+.5)/7.8)**2+((y-9)/5.6)**2:9;let[d,k]=pl(x,y,z);if(q<1.32){d=q<1?1:.02;k=3}if(d<.082)G.s(x,y,z,d<.04?0xffd66a:0xff8a2a);J.s(x,y,z,d<.082?0:HN(k,1,2)<.3?0x5a3634:HN(x>>1,y>>1,z>>1)<.2?0x34201f:0x45292a)}
