@@ -46,7 +46,7 @@ const XF=(()=>{
   await Promise.race([Promise.resolve(stop()),W1(1500)]);if(MP.lan)await Promise.race([MP.closeLan(),W1(1500)]).catch(()=>{});location.reload()}
 
  // ---- связь: каждое устройство открывает маленькую комнату и ищет чужую. Хватит, если пройти получится хотя бы в одну сторону ----
- let view='',K='',T=0,gen=0,mode='',links=[],own1=null,hostOn=0,snd=null,got=null,pk=null,rows=[],ac=null,twin='',finding=0,findT=0,seq=0,sentT=0,sendT=0,err='',sig='',autoT=-1e9,downT=0;
+ let view='',K='',T=0,gen=0,mode='',links=[],own1=null,hostOn=0,snd=null,got=null,pk=null,rows=[],ac=null,twin='',finding=0,findT=0,seq=0,sentT=0,sendT=0,err='',sig='',autoT=-1e9,downT=0,gone=0;
  const sum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return h>>>0},asc=t=>t.replace(/[\u007f-\uffff]/g,c=>'\\u'+('0000'+c.charCodeAt(0).toString(16)).slice(-4));
  const cut1=l=>{const i=links.indexOf(l);if(i>=0)links.splice(i,1)};
  function connect(url,hand){if(links.length>7||links.some(l=>l.url===url))return;const l={url,g:null,me:'',P:new Map()};links.push(l);
@@ -64,7 +64,7 @@ const XF=(()=>{
    if(typeof r.st==='string'){if(r.q===snd.sq)return;snd.sq=r.q;snd.st=r.st;if(r.st==='ok')sent(r);return}
    const i=r.need|0;if(i<0||i>=snd.parts.length)return;snd.st='go';snd.i=i;snd.q.push({l,p,i});pump();return}
   if(got&&!got.ok&&r.r==='s'&&got.l===l&&got.p===p&&r.to===l.me&&r.id===got.id&&r.i===got.parts.length&&typeof r.x==='string'){got.parts.push(r.x);got.t0=performance.now();if(got.parts.length>=got.n)full();else ask()}}
- function sent(r){const ids=Array.isArray(r.ids)?r.ids.map(String):[],L=[];for(const c of DB.chars)if(ids.includes(c.id)){c.away={t:Date.now(),d:snd.w.d};L.push(c.name)}if(r.ac)L.push('двор и печати');snd.fin=L;save();sfx('quest')}
+ function sent(r){const ids=Array.isArray(r.ids)?r.ids.map(String):[],L=[];for(const c of DB.chars)if(ids.includes(c.id)){c.away={t:Date.now(),d:snd.w.d};L.push(c.name)}if(r.ac)L.push('двор и печати');snd.fin=L;const h=DB.chars[DB.cur];gone=cur&&cur.walk&&h&&h.away?1:0;save();sfx('quest')}
  function ask(){got.t=performance.now();got.l.g.presence({mv:1,r:'r',d:dev(),to:got.p,id:got.id,need:got.parts.length,q:++seq})}
  function reply(st,x){if(got&&got.l&&got.l.g)got.l.g.presence(Object.assign({mv:1,r:'r',d:dev(),to:got.p,id:got.id,st,q:++seq},x))}
  function lost(){got=null;err='Связь прервалась. Попробуйте ещё раз';toast(err);view='recv';draw()}
@@ -74,7 +74,8 @@ const XF=(()=>{
  async function host(){const g=++gen,h=DB.chars[DB.cur]||DB.chars[0];own1=null;hostOn=1;try{const r=await MP.L0().open(`${MK}${mode}|${phone()?'т':'к'}|${h?h.name:''}`.slice(0,24));if(g!==gen)return;own1={ips:r.ips||[],port:r.port,win:!!r.win};connect('ws://127.0.0.1:'+r.port)}catch(e){if(g===gen)own1={ips:[],err:1}}draw()}
  function stop(){clearInterval(T);T=0;gen++;const L=links,h=hostOn;links=[];hostOn=0;own1=null;snd=null;got=null;mode='';twin='';err='';clearTimeout(sendT);sendT=0;for(const l of L)if(l.g)l.g.leave().catch(()=>{});
   if(h&&!(MP.lan&&MP.lan.host))try{return Promise.resolve(MP.L0().close()).catch(()=>{})}catch(e){}}
- function tick(){if(!$('#xf')||!$('#modal').classList.contains('on')){stop();view='';return}const n=performance.now();
+ // герой, которым здесь играют, ушёл на другое устройство: после окна открываем список героев, чтобы не продолжить старую копию
+ function tick(){if(!$('#xf')||!$('#modal').classList.contains('on')){stop();view='';if(gone){gone=0;if(cur&&cur.walk)go('chars')}return}const n=performance.now();
   if(got&&!got.ok&&n-got.t>900){if(n-got.t0>12000)lost();else ask()}
   if(mode&&!got&&!(snd&&snd.st&&snd.st!=='no')&&!finding&&n>findT)look();draw()}
  function begin(m){const was=stop();mode=m;view=m==='s'?'send':'recv';K='';
@@ -84,7 +85,9 @@ const XF=(()=>{
  function want(id){const o=offers().find(o=>o.r.id===id);if(!o||got)return;const r=o.r,n=r.n|0;if((r.v|0)>GAMEV){toast(`На том устройстве версия ${r.v|0}, а здесь ${GAMEV}. Сначала обновите игру`);return}if(n<1||n>900)return;err='';got={l:o.l,p:o.p,id:r.id,n,len:r.len|0,sum:r.sum>>>0,d:String(r.d||'').slice(0,12),parts:[],t:0,t0:performance.now(),ok:0};ask();draw()}
 
  // ---- что из пришедшего взять ----
- function show(q){pk=q;const one=!DB.chars.length;rows=q.chars.map(c=>{const o=DB.chars.find(h=>h.id===c.id)||null,eq=!!o&&JSON.stringify(clean(o.S,0))===JSON.stringify(c.S)&&o.name===c.name;const home=eq&&!!o.away;return{c,o,home,eq:eq&&!home,old:!!o&&!eq&&(o.at||0)>(c.at||0),on:home||!eq&&!(o&&(o.at||0)>(c.at||0))}});
+ // здешний герой новее. Отданного отсюда и сыгранного там не сравниваем: продолжение у того, кто пришёл
+ const late=(o,c)=>(o.at||0)>(c.at||0)&&!(o.away&&(c.at||0)>=o.away.t);
+ function show(q){pk=q;const one=!DB.chars.length;rows=q.chars.map(c=>{const o=DB.chars.find(h=>h.id===c.id)||null,eq=!!o&&JSON.stringify(clean(o.S,0))===JSON.stringify(c.S)&&o.name===c.name;const home=eq&&!!o.away;return{c,o,home,eq:eq&&!home,old:!!o&&!eq&&late(o,c),on:home||!eq&&!(o&&late(o,c))}});
   ac=null;if(q.acc){const A=DB.acc,same=!!A.id&&A.id===q.acc.id,eq=same&&JSON.stringify(clean(A,0))===JSON.stringify(q.acc);ac={eq,same,old:same&&!eq&&(DB.pt||0)>q.pt,on:!eq&&(one||(same?q.pt>=(DB.pt||0):worth(q.acc)>worth(A)))}}
   // мест для героев четыре: лишние новые отметки снимаем сами
   let free=4-DB.chars.length;for(const r of rows)if(r.on&&!r.o&&free--<=0)r.on=false;view='pick';K='';draw()}

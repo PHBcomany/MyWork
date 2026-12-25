@@ -5,11 +5,14 @@ def rep(a,b,n=1):
     global s
     assert s.count(a)==n,(a[:90],s.count(a));s=s.replace(a,b)
 rep("const GAMEV=47;","const GAMEV=48;")
-# номер героя и двора: по нему перенос узнаёт того же героя на другом устройстве. PLAYT: когда игрок в последний раз что-то нажимал
+# номер героя и двора: по нему перенос узнаёт того же героя на другом устройстве. PLAYT: когда героем в последний раз управляли
 rep("let DB={chars:[],cur:-1};","let DB={chars:[],cur:-1},PLAYT=0;\nconst rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);")
 rep("decNorm(a);DB.acc=a}\naccNorm();","decNorm(a);if(!a.id)a.id=rid();DB.acc=a;DB.pt=DB.pt||DB.at||0;for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&!c.id){c.id=rid();c.at=DB.at||0}}\naccNorm();")
 rep("function save(){if(READONLY||!DB.chars.length&&!DB.del)return;DB.at=Date.now();","function save(){if(READONLY||!DB.chars.length&&!DB.del)return;const h=DB.chars[DB.cur];if(h&&S===h.S&&PLAYT>(h.at||0))h.at=DB.pt=PLAYT;DB.at=Date.now();")
-rep("setInterval(save,5000);","setInterval(save,5000);for(const n of['keydown','pointerdown'])addEventListener(n,()=>{if(S&&cur&&cur.walk)PLAYT=Date.now()},{passive:true,capture:true});")
+rep("setInterval(save,5000);","""setInterval(save,5000);
+// героем управляют: ходят, бьют, работают. Кнопки меню и окна не в счёт, иначе игра, которую оставили открытой,
+// считала бы своего героя новее того, которым играли на другом устройстве
+for(const n of['keydown','pointerdown'])addEventListener(n,e=>{const t=e.target;if(S&&cur&&cur.walk&&!paused&&(e.code?!/^(Escape|Enter|Tab|Backquote|F\\d+|Key[BCIJKMOPT])$/.test(e.code):t===cv||t.closest&&t.closest('#jz,.mb,.hint')))PLAYT=Date.now()},{passive:true,capture:true});""")
 rep("DB.chars.push({name,S:Object.assign(newState(createC)","DB.chars.push({id:rid(),at:Date.now(),name,S:Object.assign(newState(createC)")
 # у грядок из самых первых версий нет названия растения: на них росла морковь
 rep("S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};","S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};S.bedK=S.bedK||[];(S.beds||[]).forEach((t,i)=>{if(t>=0&&!PLANTS[S.bedK[i]])S.bedK[i]='carrot'});")
