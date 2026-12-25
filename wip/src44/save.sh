@@ -1,0 +1,13 @@
+#!/bin/bash
+# сохранить исходники и проверки в ветку dungeons-wip: save.sh "сообщение"
+cd /home/user/build || exit 1
+mkdir -p wip/src43 wip/tests
+cp /tmp/qa/town/src43/*.* wip/src43/; cp /tmp/qa/town/build43.sh wip/src43/; cp /tmp/qa/town/*.js /tmp/qa/town/*.py wip/tests/
+if [ -d /tmp/qa/town/src44 ]; then mkdir -p wip/src44; cp /tmp/qa/town/src44/*.* /tmp/qa/town/build44.sh /tmp/qa/t.sh /tmp/qa/save.sh wip/src44/; fi
+rm -f wip/tests/chk*.js; rm -rf wip/src44/__pycache__ wip/src43/__pycache__ wip/tests/__pycache__
+git add -A
+if git ls-files | grep -iE "keystore|jks|\.pem"; then echo "КЛЮЧ В ВЕТКЕ, СТОП"; exit 1; fi
+git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "$1
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HtVgyQzB5w9NUhCjGMce5V" && git push origin dungeons-wip 2>&1 | tail -1

@@ -113,7 +113,7 @@ const HARM={
   o.staff()}};
 function weapon(c,u){const f=HARM[c.id];if(!f)return;const R=Math.min(4,u.wr|0),W=new THREE.Group(),o={R,K:u.wk|0,u,G:u,W,v:VB(),gl:VB(),ST:TN([0xbcc5d1,0xc6cfdb,0xc9d5e8,0xd3d3ee,0xeadfcd][R]),GD:TN(R?0xe0a83a:0xb98a48),gem:R?RTRIM[R]:HGEM[c.id]};
  // посох стоит у руки чуть наклонно, дальше его держит прямо анимация
- o.staff=()=>{if(R)for(const y of[7])for(const[x,z]of[[-1,1],[0,1],[-1,-2],[0,-2]])o.gl.s(x,y,z,o.gem);if(R>2)for(const y of[10,12,-5,-8])for(const[x,z]of[[0,1],[-1,-2]])if(o.v.has(x,y,z>0?0:-1))o.gl.s(x,y,z>0?0:-1,o.gem),o.v.s(x,y,z>0?0:-1,null);W.rotation.set(.22,0,.14);W.position.set(-.4*HZ,-HZ,1.4*HZ)};
+ o.staff=()=>{if(R)for(const y of[7])for(const[x,z]of[[-1,1],[0,1],[-1,-2],[0,-2]])o.gl.s(x,y,z,o.gem);if(R>2)for(const y of[10,12,-5,-8])for(const[x,z]of[[0,1],[-1,-2]])if(o.v.has(x,y,z>0?0:-1))o.gl.s(x,y,z>0?0:-1,o.gem),o.v.s(x,y,z>0?0:-1,null);W.rotation.set(.22,0,.26);W.position.set(-1*HZ,-HZ,1.4*HZ)};
  o.shield=k=>{const S=new THREE.Group();S.add(hShield(k,Math.min(4,u.or|0)));S.rotation.y=PI/2-.3;S.position.set(4.6*HZ,1.5*HZ,HZ);u.hL.add(S);u.OH=[S]};
  f(o);if(o.v.m.size){for(const q of o.gl.m.values())o.v.s(q[0],q[1],q[2],null);W.add(hMesh(hEdge(o.v,.06)))}hGlow(W,o.gl,R>2?RTRIM[R]:o.gem,u);u.hR.add(W);u.W=W}
 function rebuildWeapon(u,wk,wr,or){if(!u||!u.hL||!u.hR||!u.cls)return;const c=CL.find(x=>x.id===u.cls);if(!c)return;if(u.sheath)sheathe(u,false);
