@@ -3,6 +3,7 @@ package com.phb.dungeons;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.WebView;
 
@@ -15,7 +16,7 @@ import com.getcapacitor.BridgeActivity;
 
 /** Игра на весь экран, экран не гаснет, кнопка «Назад» сначала закрывает окна в игре. */
 public class MainActivity extends BridgeActivity {
-    private static boolean fontsAsked;
+    private static volatile int fontsRound;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -60,17 +61,34 @@ public class MainActivity extends BridgeActivity {
      * Если сервисы в это время перезапустятся, Android закроет вместе с ними и игру. Поэтому первую минуту убираем мусор сами.
      */
     private static void letFontsGo() {
-        if (fontsAsked) return;
-        fontsAsked = true;
+        final int round = ++fontsRound;
         Thread t = new Thread(() -> {
             for (long pause : new long[] { 1200, 1300, 2000, 3000, 5000, 9000, 15000, 24000 }) {
                 SystemClock.sleep(pause);
+                if (round != fontsRound) return;
                 Runtime.getRuntime().gc();
                 System.runFinalization();
             }
         }, "fonts");
         t.setDaemon(true);
         t.start();
+    }
+
+    @Override
+    public void onDestroy() {
+        WebView web = getBridge() == null ? null : getBridge().getWebView();
+        super.onDestroy();
+        closePage(web);
+    }
+
+    /**
+     * Capacitor закрывает страницу, когда её окно уходит с экрана. Если система пересоздала окно раньше первого кадра,
+     * прежняя страница оставалась работать невидимой и мешала новой: вместо героя был чёрный экран.
+     */
+    private static void closePage(WebView web) {
+        if (web == null) return;
+        if (web.getParent() instanceof ViewGroup) ((ViewGroup) web.getParent()).removeView(web);
+        web.destroy();
     }
 
     private void hideBars() {

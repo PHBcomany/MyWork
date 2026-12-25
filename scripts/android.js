@@ -30,8 +30,8 @@ edit(path.join(main, 'AndroidManifest.xml'), [
   // игра вместе идёт по домашней сети без шифрования: сервер стоит на телефоне или компьютере друга
   ['<application', '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>\n\n    <application\n        android:appCategory="game"\n        android:usesCleartextTraffic="true"'],
   ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"'],
-  // подключили клавиатуру или геймпад, сменили размер шрифта: игра не перезапускается
-  ['smallestScreenSize|screenLayout|uiMode', 'smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection']
+  // подключили клавиатуру или геймпад, сменили размер шрифта, включилась SIM-карта: игра не перезапускается
+  ['smallestScreenSize|screenLayout|uiMode', 'smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection|mcc|mnc|colorMode|fontWeightAdjustment|grammaticalGender']
 ]);
 edit(path.join(root, 'android', 'app', 'build.gradle'), [
   ['versionCode 1', `versionCode ${major * 10000 + minor * 100 + patch}`],

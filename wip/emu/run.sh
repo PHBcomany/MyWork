@@ -6,6 +6,8 @@ adb shell wm density 210
 adb shell settings put system screen_off_timeout 1800000
 adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put secure immersive_mode_confirmations confirmed
+# окна «приложение не отвечает» от других программ эмулятора закрывали игру
+adb shell settings put global hide_error_dialogs 1
 sleep 3
 adb logcat -c
 adb install -r Dungeons-android.apk
@@ -16,8 +18,15 @@ fonts() {
   adb install -r old.apk
   timeout 200 node wip/emu/gms.js "без исправления"
 }
-# only.txt со словом gms: только эта проверка, без всего сценария
-if grep -qs gms wip/emu/only.txt; then fonts; exit 0; fi
+# система пересоздаёт окно игры при запуске: страница должна остаться одна, а герой виден
+twice() {
+  adb install -r old.apk
+  timeout 300 node wip/emu/twice.js "без исправления" old
+  adb install -r Dungeons-android.apk
+  timeout 300 node wip/emu/twice.js "с исправлением" new
+}
+# only.txt со словами gms и twice: только эти проверки, без всего сценария
+if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in gms) fonts;; twice) twice;; esac; done; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity
