@@ -12,6 +12,9 @@ rep("enter(){setHero(sc);groundH=homeGH;","enter(){window.__dbg={npcModel,VB,vge
 rep("views.city={sc,cam,ui:'#ui-city',","views.city={sc,cam,ui:'#ui-city',__hud:()=>hud,__gold:()=>gold,__vPay:(n)=>vPay(n),__qReward:(q)=>qReward(q),__openVendor:(v)=>openVendor(v),__off:off,__hides:h=>{cityGHs=cityGH(P.pos.x,P.pos.z);return hides(h)},__gh:cityGH,__blocked:blocked,__doorsL:()=>MAP,__npcs:()=>npcs,__inter:()=>inter,__houses:()=>houses,__doors:()=>typeof __DOORS!=='undefined'?__DOORS:null,__nodes:()=>({NODES,EDG}),")
 rep("views.dungeon={coop,","views.dungeon={__hurt:(d,q)=>hurtP(d,q),__hurtFoe:(e,d)=>hurtFoe(e,d),__hurtBoss:d=>hurtBoss(d),__descend:()=>descend(),__nodes:()=>nodes,__torches:()=>torches,__hud:()=>hud,obst:()=>obst,tl:()=>tl,LTS:()=>LTS,"+"coop,")
 rep("views.home={sc,cam,ui:'#ui-home',","views.home={__FM:()=>FM,__anim:()=>animals,sc,cam,ui:'#ui-home',")
-rep("function loadS(t,fn){if(LDN)return;","function loadS(t,fn){if(!window.__load){fn();return}if(LDN)return;")
+L0="function loadS(t,fn){if(LDN)return;"
+if L0 not in src: # с версии 43.1 экран загрузки есть и при запуске, проверкам он не нужен
+    L0="function loadS(t,fn){if(LDN&&LDN!==3)return;";rep("LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);","if(window.__load){LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000)}")
+rep(L0,L0.replace("{","{if(!window.__load){fn();return}",1))
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('ok',len(src))

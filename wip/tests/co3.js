@@ -7,7 +7,7 @@ const { T, W, till, relay, open, st, done } = require('./colib.js'); const page 
   let a = await st(A), c = await st(B); T('оба на этаже босса, ведёт первый', a.fk === c.fk && a.own && !c.own && a.n === 1, [a, c]);
   for (const p of both) await p.evaluate(() => { P.max = P.hp = 1e7; P.mmax = P.mp = 1e6; });
   // первый далеко, второй рядом: босс идёт ко второму
-  await A.evaluate(() => { P.pos.copy(V.boss.pos).x += 11; }); await B.evaluate(() => { P.pos.copy(V.boss.pos).x -= 5; }); await W(1200);
+  await B.evaluate(() => { P.pos.copy(V.boss.pos).x -= 5; }); await till(() => A.evaluate(() => Math.hypot(fr().tx - V.boss.pos.x, fr().tz - V.boss.pos.z) < 6 && fr().h && fr().h.position.distanceTo(V.boss.pos) < 6), 4000); await A.evaluate(() => { P.pos.copy(V.boss.pos).x += 11; }); await W(1200);
   let x = await bs(A), y = await bs(B); T('босс у обоих одинаковый', x && y && x.max === y.max && Math.hypot(x.x - y.x, x.z - y.z) < 1, [x, y]);
   const hurtB = await till(() => B.evaluate(() => P.hp < 1e7), 12000); T('босс бьёт второго игрока', hurtB, await B.evaluate(() => Math.round(1e7 - P.hp)));
   // урон второго

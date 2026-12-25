@@ -7,7 +7,7 @@ const EXTRA = process.platform === 'linux' ? ['--no-sandbox'] : [];
 EXTRA.push('--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding');
 setTimeout(() => { log('ВРЕМЯ ВЫШЛО', [...new Set(errs)].join('\n')); process.exit(1); }, 12 * 60000).unref();
 const run = (n, port) => spawn(EXE, [...(process.argv[3] ? [process.argv[3]] : []), '--remote-debugging-port=' + port, '--user-data-dir=' + path.join(os.tmpdir(), 'dg-' + n), ...EXTRA], { detached: true, stdio: 'ignore' }).unref();
-const QUICK = process.env.QUICK;
+const QUICK = process.env.QUICK || process.platform === 'win32'; // на машине проверки нет видеокарты: снимок двух игр сразу не укладывается и в минуту
 const shot = async (p, n) => { if (QUICK) return; try { await draw(p, true); await wait(3000); await p.screenshot({ path: `shots/coop_${n}.png`, timeout: 60000 }); log('снимок', n); } catch (e) { log('снимок не вышел', n, String(e).slice(0, 100)); } await draw(p, false).catch(() => { }); };
 (async () => {
   run('a', 9333); const A = (await attach(9333, errs, 'A')); run('b', 9334); const B = (await attach(9334, errs, 'B')); const a = A.p, b = B.p;

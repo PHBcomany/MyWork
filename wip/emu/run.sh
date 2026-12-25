@@ -11,6 +11,7 @@ adb logcat -c
 adb install -r Dungeons-android.apk
 adb shell am start -W -n com.phb.dungeons/.MainActivity
 timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt
+adb logcat -d -v time | grep -iE "Capacitor|AndroidRuntime|FATAL|ActivityTaskManager.*dungeons|ConfigurationChanged|Relaunch" | head -400 > shots/logcat1.txt
 # игра вместе: рядом с эмулятором запускаем настоящую программу для ПК
 adb shell pm clear com.phb.dungeons
 (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)

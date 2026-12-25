@@ -26,7 +26,7 @@ edit(path.join(root, 'android', 'app', 'build.gradle'), [
   ['versionName "1.0"', `versionName "${minor}${patch ? '.' + patch : ''}"`],
   ['dependencies {', "dependencies {\n    implementation 'org.java-websocket:Java-WebSocket:1.5.7'"]
 ]);
-for (const f of ['MainActivity.java', 'Lan.java', 'LanPlugin.java']) fs.copyFileSync(path.join(src, f), path.join(main, 'java', 'com', 'phb', 'dungeons', f));
+for (const f of ['MainActivity.java', 'Lan.java', 'LanPlugin.java', 'SavePlugin.java']) fs.copyFileSync(path.join(src, f), path.join(main, 'java', 'com', 'phb', 'dungeons', f));
 
 // значок: обычный, круглый и слоистый для новых телефонов
 fs.cpSync(path.join(src, 'res'), res, { recursive: true });

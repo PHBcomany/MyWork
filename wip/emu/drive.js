@@ -27,7 +27,7 @@ async function attach() {
 const cmd = (method, params) => new Promise((r, j) => { const n = ++id; const t = setTimeout(() => { wait4.delete(n); j(new Error('нет ответа: ' + method)); }, 60000); wait4.set(n, m => { clearTimeout(t); r(m); }); ws.send(JSON.stringify({ id: n, method, params: params || {} })); });
 const ev = async js => { const m = await cmd('Runtime.evaluate', { expression: `(()=>{${js}})()`, returnByValue: true, awaitPromise: true }); if (m.result.exceptionDetails) throw new Error('js: ' + JSON.stringify(m.result.exceptionDetails).slice(0, 300)); return m.result.result.value; };
 let nshot = 0;
-const shot = name => { const f = `shots/${String(++nshot).padStart(2, '0')}_${name}.png`; fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', f); };
+const shot = name => { const f = `shots/${String(++nshot).padStart(2, '0')}_${name}.png`; fs.writeFileSync(f, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', f, Math.round(fs.statSync(f).size / 1024) + ' КБ'); };
 const box = sel => ev(`const e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>{const r=x.getBoundingClientRect(),s=getComputedStyle(x);return r.width>2&&r.height>2&&s.visibility!=='hidden'&&s.display!=='none'});if(!e)return null;const r=e.getBoundingClientRect(),d=devicePixelRatio;return{x:(r.x+r.width/2)*d,y:(r.y+r.height/2)*d,t:e.textContent.trim().slice(0,60)}`);
 const tap = async sel => { const b = await box(sel); if (!b) { log('НЕТ КНОПКИ', sel); return false; } sh(`adb shell input tap ${Math.round(b.x)} ${Math.round(b.y)}`); log('касание', sel, b.t); await wait(900); return true; };
 const tapText = async (sel, txt) => { const b = await ev(`const e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(x=>x.textContent.includes(${JSON.stringify(txt)})&&x.getBoundingClientRect().width>2);if(!e)return null;const r=e.getBoundingClientRect(),d=devicePixelRatio;return{x:(r.x+r.width/2)*d,y:(r.y+r.height/2)*d}`); if (!b) { log('НЕТ КНОПКИ', txt); return false; } sh(`adb shell input tap ${Math.round(b.x)} ${Math.round(b.y)}`); log('касание', txt); await wait(900); return true; };
@@ -35,22 +35,25 @@ const back = async () => { sh('adb shell input keyevent KEYCODE_BACK'); log('н�
 const on = q => ev(`const e=document.querySelector(${JSON.stringify(q)});return !!e&&e.classList.contains('on')`);
 const fps = (s = 5) => ev(`return new Promise(r=>{let n=0;const t=performance.now();(function f(){n++;const d=performance.now()-t;d<${s * 1000}?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`);
 const stick = async (dx, dy, ms) => { const b = await box('#jb') || { x: 200, y: 560 }; sh(`adb shell input swipe ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x + dx)} ${Math.round(b.y + dy)} ${ms}`); await wait(300); };
+// экран загрузки ушёл: новое место видно
+const ready = async (ms = 90000) => { const t = Date.now(); while (Date.now() - t < ms && !await ev(`const l=[...document.querySelectorAll('#load')].pop();return !!l&&!l.classList.contains('on')`)) await wait(200); return ((Date.now() - t) / 1000).toFixed(1); };
+const tabs = async w => log('окно о другой вкладке,', w + ':', await ev(`return /другой вкладке/.test(document.querySelector('#modal').innerText)`) ? 'ЕСТЬ' : 'нет');
 const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity" || true').trim();
 (async () => {
-  await attach(); await wait(4000);
+  await attach(); log('первый экран открылся через', await ready(), 'с'); await wait(2500); await tabs('при запуске');
   log('страница', JSON.stringify(await ev(`const c=document.createElement('canvas').getContext('webgl2');return{w:innerWidth,h:innerHeight,d:devicePixelRatio,ua:navigator.userAgent,gl:c&&c.getParameter(c.VERSION),touch:document.body.classList.contains('touch'),has:CSS.supports('selector(:has(*))')}`)));
   shot('start');
   await tap('#cname'); await wait(2500); shot('keyboard'); sh('adb shell input text Tester'); await wait(1200); shot('typed'); await back(); await wait(1000);
-  log('имя', await ev(`return document.querySelector('#cname').value`)); shot('after_back');
-  await tapText('#cnew button', 'Создать'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-city')) await wait(300); log('столица открылась через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } await wait(9000); shot('city');
+  log('имя', await ev(`return document.querySelector('#cname').value`)); shot('after_back'); await tabs('перед созданием');
+  await tapText('#cnew button', 'Создать'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-city')) await wait(300); await ready(); log('столица открылась через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } shot('city_first'); await wait(5000); shot('city');
   log('кадров в секунду, столица', await fps());
   await back(); shot('back_toast'); log('подсказка', await ev(`return document.querySelector('#toast')?document.querySelector('#toast').textContent:''`)); await wait(3500);
   for (let i = 1; i < 4; i++) { await tap('#mtog'); await wait(1500); if (await box('#mbag')) break; log('меню не открылось, попытка', i); }
   shot('menu'); await tap('#mbag'); await wait(1500); log('окно героя открыто', await on('#inv')); shot('window'); await tapText('.tabs button', 'Приёмы'); await wait(2500); shot('moves1'); await tapText('.mvr', 'Удар в прыжке'); await wait(900); shot('moves2'); await back(); log('окно после «Назад»', await on('#inv'));
   const hint = () => ev(`return [...document.querySelectorAll('.hint.on')].map(e=>e.textContent.trim()).filter(Boolean).join(' | ')`);
   let h = ''; for (let i = 0; i < 9 && !/Портал/.test(h); i++) { await stick(130, 0, 900); await wait(500); h = await hint(); log('подсказка действия:', h); }
-  shot('portal'); await tap('.hint.on'); await wait(1800); log('окно портала:', await ev(`return document.querySelector('#modal').innerText.replace(/\\n+/g,' / ').slice(0,200)`)); await tapText('#modal button', 'подземелья'); await wait(1500); await tapText('#modal button', 'этажи 1'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-dungeon')) { await wait(400); if (Date.now() - t > 6000 && await on('#modal')) await tapText('#modal button', 'Войти'); } log('подземелье открылось через', ((Date.now() - t) / 1000).toFixed(1), 'с'); }
-  await wait(6000); shot('dungeon'); log('кадров в секунду, подземелье', await fps());
+  shot('portal'); await tap('.hint.on'); await wait(1800); log('окно портала:', await ev(`return document.querySelector('#modal').innerText.replace(/\\n+/g,' / ').slice(0,200)`)); await tapText('#modal button', 'подземелья'); await wait(1500); await tapText('#modal button', 'этажи 1'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-dungeon')) { await wait(400); if (Date.now() - t > 6000 && await on('#modal')) await tapText('#modal button', 'Войти'); } await ready(); log('подземелье открылось через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } shot('dungeon_first');
+  await wait(5000); shot('dungeon'); log('кадров в секунду, подземелье', await fps());
   // бой: удар держим пальцем, снимок посередине; потом способности, прыжок с ударом и рывок
   const holdA = async (sel, ms) => { const b = await box(sel); if (!b) { log('НЕТ КНОПКИ', sel); return; } sh(`adb shell "input swipe ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x)} ${Math.round(b.y)} ${ms} > /dev/null 2>&1 &"`); };
   for (let i = 0; i < 3; i++) await stick([130, 0, -130][i], [0, -130, 0][i], 1500);
@@ -59,9 +62,12 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   await tap('.mb.ut[data-x="j"]'); shot('jump'); await tap('.mb.ut[data-x="d"]'); await wait(800); log('герой', await ev(`return [document.querySelector('#floor').textContent,(document.querySelector('#ui-dungeon').innerText.match(/побеждено в походе: \\d+/)||[''])[0]].join(' · ')`)); shot('after_fight');
   sh('adb shell input keyevent KEYCODE_HOME'); await wait(2500); log('свёрнуто', top()); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(3500); shot('resumed');
   await back(); await wait(300); await back(); await wait(1500); log('после двух «Назад»', top());
-  sh('adb shell am force-stop com.phb.dungeons'); await wait(1500);
-  log('установка поверх:', sh('adb install -r Dungeons-android.apk').trim().split('\n').pop());
-  sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(5000); await attach(); await wait(7000); shot('after_update');
-  log('герой на месте', await ev(`return Object.keys(localStorage).map(k=>k+':'+localStorage.getItem(k).length).join(', ')+' имя: '+(document.body.innerText.includes('Tester')?'есть':'НЕТ')`));
+  // герой после обновления, а потом и после пропажи памяти страницы: тогда он возвращается из файла
+  const again = async (what, before) => { sh('adb shell am force-stop com.phb.dungeons'); await wait(1500); if (before) await before(); sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(4000); await attach(); await ready(); await wait(3000); await tabs(what);
+    log('герой на месте,', what + ':', await ev(`return Object.keys(localStorage).map(k=>k+':'+localStorage.getItem(k).length).join(', ')+' имя: '+(document.body.innerText.includes('Tester')?'есть':'НЕТ')`)); };
+  const files = () => sh('adb shell run-as com.phb.dungeons ls -la files | grep dungeons || true').trim().replace(/\n/g, ' ; ');
+  log('вторая копия, файлы:', files());
+  await again('установка поверх', async () => log('установка поверх:', sh('adb install -r Dungeons-android.apk').trim().split('\n').pop())); shot('after_update');
+  await ev(`localStorage.removeItem('dungeons.v2')`); await wait(8000); log('память страницы стёрта:', await ev(`return localStorage.getItem('dungeons.v2')===null`)); await again('память страницы стёрта'); shot('after_loss'); log('вторая копия, файлы:', files());
   log('ошибки страницы', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
 })().catch(e => { log('СБОЙ', e.stack || e); try { shot('fail'); } catch (_) { } log('ошибки', [...new Set(errs)].join('\n')); }).finally(() => process.exit(0));
