@@ -20,6 +20,8 @@ for n in 1 2; do
   mkdir -p shots/try1 && mv shots/*.png shots/*.txt shots/try1/
   adb shell pm clear com.phb.dungeons; adb logcat -c; sleep 5
 done
+# держит ли игра чужие службы: из-за них система может закрыть её вместе с сервисами Google
+timeout 120 node wip/emu/emoji.js
 # игра вместе: рядом с эмулятором запускаем настоящую программу для ПК
 adb shell pm clear com.phb.dungeons
 (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
