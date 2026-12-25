@@ -23,6 +23,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -133,7 +134,7 @@ public class SavePlugin extends Plugin {
                     all = read(now);
                 }
             }
-            try (OutputStream out = getContext().getContentResolver().openOutputStream(to)) {
+            try (OutputStream out = emptied(to)) {
                 if (out == null || all == null) throw new IOException();
                 out.write(all.getBytes(StandardCharsets.UTF_8));
             } catch (IOException | SecurityException e) {
@@ -142,6 +143,15 @@ public class SavePlugin extends Plugin {
             }
             if (call != null) call.resolve(new JSObject().put("ok", true));
         }, "save-file").start();
+    }
+
+    /** Игрок может выбрать прежний файл, а он мог быть длиннее. Без «t» от него остался бы хвост, и файл перестал бы открываться. */
+    private OutputStream emptied(Uri to) throws IOException {
+        try {
+            return getContext().getContentResolver().openOutputStream(to, "wt");
+        } catch (FileNotFoundException | IllegalArgumentException | UnsupportedOperationException e) {
+            return getContext().getContentResolver().openOutputStream(to);
+        }
     }
 
     /** Тот же файл сразу в мессенджер, почту или на диск: программу выбирает игрок. */
