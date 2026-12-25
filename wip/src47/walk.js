@@ -1,7 +1,7 @@
  // ===== Кто где может стоять: враги и питомец не остаются в стенах =====
  const inProp=(x,z,r)=>solid.some(o=>!(o[3]&&o[3].off)&&(x-o[0])**2+(z-o[1])**2<(o[2]+r)**2);
  // точка оказалась в стене или в колонне: сдвигаем на ближайшее свободное место. Ответ 1, если сдвинули
- function unwall(p){if(!grid||!blocked(p.x,p.z))return 0;for(let r=.1;r<7;r+=r<1.2?.1:.35){let b=null,bd=9;for(let i=0;i<24;i++){const a=i*PI/12,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;if(blocked(x,z))continue;const d=(inProp(x,z,.3)?2:0)+(cell(p.x+Math.cos(a)*r*.5,p.z+Math.sin(a)*r*.5)?0:1);if(d<bd){bd=d;b=[x,z]}}if(b){p.x=b[0];p.z=b[1];return 1}}return 0}
+ function unwall(p){if(!grid||Math.abs(p.x)>N*CS/2||Math.abs(p.z)>N*CS/2||!blocked(p.x,p.z))return 0;for(let r=.1;r<7;r+=r<1.2?.1:.35){let b=null,bd=9;for(let i=0;i<24;i++){const a=i*PI/12,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;if(blocked(x,z))continue;const d=(inProp(x,z,.3)?2:0)+(cell(p.x+Math.cos(a)*r*.5,p.z+Math.sin(a)*r*.5)?0:1);if(d<bd){bd=d;b=[x,z]}}if(b){p.x=b[0];p.z=b[1];return 1}}return 0}
  // сдвиг по каждой оси отдельно, чтобы скользить вдоль стен. Ответ 1, если упёрлись
  function slide(p,x,z){let b=0;if(x){if(blocked(p.x+x,p.z))b=1;else p.x+=x}if(z){if(blocked(p.x,p.z+z))b=1;else p.z+=z}return b}
  // крупные тела держатся от стены дальше, чем мелкие: плечи и крылья не уходят в камень. В узком проходе идут посередине

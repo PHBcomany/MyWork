@@ -81,9 +81,11 @@ const capF=t=>t[0].toUpperCase()+t.slice(1),mSvg=k=>`<svg viewBox="0 0 24 24"><p
 // ---- рисование меток: g 1 на большой карте, s размер ----
 function mDisc(x,X,Y,r,bg,rim,w){x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=bg;x.fill();if(rim){x.lineWidth=w||1.5;x.strokeStyle=rim;x.stroke()}}
 function mStar(x,X,Y,r){x.beginPath();for(let i=0;i<10;i++){const t=i*PI/5-PI/2,d=i%2?r*.46:r;x[i?'lineTo':'moveTo'](X+Math.cos(t)*d,Y+Math.sin(t)*d)}x.closePath();x.fillStyle='#ffe27a';x.strokeStyle='#5a2a00';x.lineWidth=2;x.stroke();x.fill()}
+// жёлтый кружок задания для мини-карты готовится один раз
+const MQS={};function mQst(s){const k=s+(document.fonts?document.fonts.status:'');if(MQS[k])return MQS[k];const c=MQS[k]=document.createElement('canvas');c.width=c.height=20;const x=c.getContext('2d');x.scale(2,2);mDisc(x,5,5,3.8,'#ffd040','#4a2a00',1);x.fillStyle='#2a1400';x.font='800 7px Rubik,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,5,5.5);return c}
 function mDraw(x,m,X,Y,g,s){const D='#1a1220ee';let r=4;switch(m.k){
  case'poi':r=(g?13:8.5)*s+(m.me?1.5:0);mDisc(x,X,Y,r,m.me?'#e9b961':D,g?m.me?'#fff3cf':'#b8873a':0);miDraw(x,m.id,X,Y,g?20*s:14);break;
- case'q':r=g?8.5*s:3.8;mDisc(x,X,Y,r,'#ffd040','#4a2a00',g?1.6:1);x.fillStyle='#2a1400';x.font=`800 ${g?13*s:7}px Rubik,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(m.s,X,Y+(g?.8:.5));break;
+ case'q':if(!g){r=3.8;x.drawImage(mQst(m.s),X-5,Y-5,10,10);break}r=8.5*s;mDisc(x,X,Y,r,'#ffd040','#4a2a00',1.6);x.fillStyle='#2a1400';x.font=`800 ${13*s}px Rubik,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(m.s,X,Y+.8);break;
  case'hm':case'lot':r=g?13*s:3.4;if(!g){mDisc(x,X,Y,r,m.gt?'#7ad0ff':m.k==='lot'?'#ff9a5a':'#ffd040','#20140acc',1);break}mDisc(x,X,Y,r,D,m.gt?'#7ad0ff':m.k==='lot'?'#ff9a5a':'#b8873a');if(m.ic)mPath(x,m.ic,X,Y,16*s,'#ffe2a8');else if(m.id)miDraw(x,m.id,X,Y,20*s);else mDisc(x,X,Y,4*s,'#ffd040');break;
  case'res':if(!g){r=3.7;mDisc(x,X,Y,r,MRES(m.r),'#0b0710',1.3);break}r=12*s;{const i=mResImg(m.r);mDisc(x,X,Y,r,D,MRES(m.r),1.8);if(i){x.imageSmoothingEnabled=false;x.drawImage(i,X-9*s,Y-9*s,18*s,18*s);x.imageSmoothingEnabled=true}else mDisc(x,X,Y,5*s,MRES(m.r))}break;
  case'st':r=g?14*s:7;mDisc(x,X,Y,r,'#3a1e08','#ffb050',g?2:1.4);mPath(x,'st',X,Y,r*1.35,'#ffd08a');break;
@@ -98,16 +100,20 @@ function mDraw(x,m,X,Y,g,s){const D='#1a1220ee';let r=4;switch(m.k){
 function mArrow(x,X,Y,s){x.save();x.translate(X,Y);x.rotate(-P.face+PI);x.scale(s,s);x.beginPath();x.moveTo(0,-7);x.lineTo(5,6);x.lineTo(0,3);x.lineTo(-5,6);x.closePath();x.lineJoin='round';x.strokeStyle='#120a04';x.lineWidth=2.4;x.stroke();x.fillStyle='#fff';x.fill();x.restore()}
 
 // ---- мини-карта: готовый план в своём масштабе и метки поверх. Колесо мыши над ней меняет масштаб ----
-const MBASE={};let homeMapN=0;
+// размер окна помним сами: спрашивать его у страницы каждый раз дорого, она заново раскладывает все надписи
+const MBASE={};let homeMapN=0,MSZ=0;addEventListener('resize',()=>MSZ++);
 function mBase(V,k){const o=MBASE[V.id]||(MBASE[V.id]={c:document.createElement('canvas')}),s=V.key()+'|'+k.toFixed(3);if(o.s===s)return o.c;const b=V.b,c=o.c;c.width=Math.ceil((b[1]-b[0])*k);c.height=Math.ceil((b[3]-b[2])*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.setTransform(k,0,0,k,-b[0]*k,-b[2]*k);V.paint(x,k);o.s=s;return c}
 function miniMap(el){const V=mView(),x=el&&el.getContext&&el.getContext('2d');if(!V||!x)return;if(!el._rd){el._rd=1;el._w=190;el.style.pointerEvents='auto';el.addEventListener('mousemove',e=>mapTip(el,e.clientX,e.clientY,6));el.addEventListener('mouseleave',()=>tipEl().classList.remove('on'));el.addEventListener('click',()=>bmOpen());el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();SET.mz=Math.max(.6,Math.min(2.4,(SET.mz||1)*(e.deltaY<0?1.2:1/1.2)));gmapT=0;saveSet()},{passive:false})}
- const sz=innerWidth+'|'+devicePixelRatio+isTouch();if(el._sz!==sz){el._sz=sz;const q=Math.max(1,Math.min(2,(el.clientWidth||190)*(devicePixelRatio||1)/190));el._q=q;el.width=el.height=Math.round(190*q)}
+ const sz=MSZ+'|'+devicePixelRatio+isTouch();if(el._sz!==sz){el._sz=sz;const q=Math.max(1,Math.min(2,(el.clientWidth||190)*(devicePixelRatio||1)/190));el._q=q;el.width=el.height=Math.round(190*q)}
  const q=el._q,W=190,c=95,k=V.k*(SET.mz||1),px=v=>c+(v-P.pos.x)*k,pz=v=>c+(v-P.pos.z)*k,pts=el._pts=[],rd=v=>Math.round(v*q)/q;x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,W);x.save();x.beginPath();x.arc(c,c,c-2,0,7);x.clip();x.fillStyle=V.bg;x.fillRect(0,0,W,W);
  if(V.ready()){const b=mBase(V,k*q),X=rd(px(V.b[0])),Z=rd(pz(V.b[2]));x.drawImage(b,X,Z,b.width/q,b.height/q);if(V.over){x.save();x.translate(px(0),pz(0));x.scale(k,k);V.over(x);x.restore()}
   const s=isTouch()?1.25:1;for(const m of V.marks()){let X=px(m.x),Z=pz(m.z);const d=Math.hypot(X-c,Z-c);if(d>c+8&&!m.edge)continue;if(m.it&&d<c-5)m.it.kn=1;if(m.edge&&d>c-10){X=c+(X-c)*(c-10)/d;Z=c+(Z-c)*(c-10)/d}const r=mDraw(x,m,X,Z,0,s);pts.push({x:X,y:Z,r,t:m.t})}}
  fsMark(x,px,pz,W,pts);mArrow(x,c,c,isTouch()?1.25:1);x.restore();
+ x.drawImage(mRing(el,(V===MPV.dungeon?V.t():V===MPV.home?'Двор':'Карта')+(isTouch()?'':' · M'),q),0,0,W,W)}
+// ободок, север и подпись меняются редко: рисуем их один раз на отдельный лист. Надписи на холсте дороги, в бою из-за них страница пересчитывалась восемь раз в секунду
+function mRing(el,t,q){const o=el._ov||(el._ov=document.createElement('canvas')),s=t+q+(document.fonts?document.fonts.status:'');if(o._s===s)return o;o._s=s;o.width=o.height=el.width;const W=190,c=95,x=o.getContext('2d');x.setTransform(q,0,0,q,0,0);
  x.strokeStyle='#e9b961';x.lineWidth=3;x.beginPath();x.arc(c,c,c-2,0,7);x.stroke();x.textAlign='center';x.textBaseline='middle';x.fillStyle='#e9b961';x.font='bold 12px Rubik,sans-serif';x.lineWidth=3;x.lineJoin='round';x.strokeStyle='#120d08';x.strokeText('С',c,11);x.fillText('С',c,11);
- const cap=V===MPV.dungeon?V.t():V===MPV.home?'Двор':'Карта',t=cap+(isTouch()?'':' · M');x.font=`600 ${isTouch()?14:11}px Rubik,sans-serif`;const w=x.measureText(t).width/2+6,h=isTouch()?18:15;x.fillStyle='#000b';x.fillRect(c-w,W-25-h/2+7,w*2,h);x.fillStyle='#f2e6c8';x.fillText(t,c,W-17);x.textAlign='start';x.textBaseline='alphabetic'}
+ x.font=`600 ${isTouch()?14:11}px Rubik,sans-serif`;const w=x.measureText(t).width/2+6,h=isTouch()?18:15;x.fillStyle='#000b';x.fillRect(c-w,W-25-h/2+7,w*2,h);x.fillStyle='#f2e6c8';x.fillText(t,c,W-17);return o}
 function renderGMap(dt){const el=$('#gmap');if(!el)return;const show=(cur===views.home||cur===views.dungeon)&&!!S;if(el.classList.contains('on')!==show){el.classList.toggle('on',show);gmapT=0}if(BM.on)bmTick(dt);if(!show)return;gmapT-=dt;if(gmapT>0||BM.on)return;gmapT=.12;miniMap(el)}
 
 // ---- большая карта: M, щелчок по мини-карте или касание. Колесо и два пальца меняют масштаб, карту можно тянуть ----
@@ -119,8 +125,8 @@ function bmOpen(){if(BM.on){bmClose();return}const V=mView();if(!V||paused||P.de
  BM.V=V;BM.on=1;BM.fl=BM.fx=BM.an=null;BM.pt.clear();BM.lk='';el.classList.add('on');el.className='pn on v-'+V.id;paused=true;P.hold=false;el.querySelector('h2').textContent=V.t();el.querySelector('.bmh').textContent=isTouch()?'Двумя пальцами: увеличить':'Колесо: увеличить · тяните мышью · M: закрыть';
  bmSize();const F=V===MPV.dungeon?bmSeen():V.b;const k=BM.zoom[V.id];if(k){BM.k=BM.kt=Math.max(BM.min,Math.min(V.max,k));BM.x0=P.pos.x;BM.z0=P.pos.z}else{const f=Math.min(BM.w/(F[1]-F[0]),BM.h/(F[3]-F[2]));BM.k=BM.kt=Math.max(BM.min,Math.min(V===MPV.dungeon?11:V.max,Math.max(f,V.lo)));if(f<V.lo){BM.x0=P.pos.x;BM.z0=P.pos.z}else{BM.x0=(F[0]+F[1])/2;BM.z0=(F[2]+F[3])/2}}
  bmClamp();bmLegend(1);bmDraw();sfx('click')}
-function bmClose(){if(!BM.on)return;BM.on=0;BM.el.classList.remove('on');BM.pt.clear();BM.cv.classList.remove('dr');paused=dwOn();tipEl().classList.remove('on');gmapT=0}
-const bmHide=()=>{if(BM.on){BM.on=0;BM.el.classList.remove('on');BM.pt.clear();tipEl().classList.remove('on')}},mSvgMe='<svg viewBox="0 0 24 24"><path d="M12 2.500l7.500 18.500L12 16.800 4.500 21z"/></svg>';
+function bmClose(){if(!BM.on)return;BM.on=0;BM.B=null;BM.el.classList.remove('on');BM.pt.clear();BM.cv.classList.remove('dr');paused=dwOn();tipEl().classList.remove('on');gmapT=0}
+const bmHide=()=>{if(BM.on){BM.on=0;BM.B=null;BM.el.classList.remove('on');BM.pt.clear();tipEl().classList.remove('on')}},mSvgMe='<svg viewBox="0 0 24 24"><path d="M12 2.500l7.500 18.500L12 16.800 4.500 21z"/></svg>';
 // открытая часть этажа с небольшим запасом
 function bmSeen(){const I=views.dungeon.mapInfo(),N=I.N,P0=v=>(v-N/2)*I.CS;let a=N,b=0,c=N,d=0;for(let k=0;k<N*N;k++)if(I.seen[k]&&I.grid[k]===1){const i=k%N,j=k/N|0;a=Math.min(a,i);b=Math.max(b,i);c=Math.min(c,j);d=Math.max(d,j)}return a>b?MPV.dungeon.b:[P0(a-3),P0(b+4),P0(c-3),P0(d+4)]}
 const bmB=()=>BM.V===MPV.dungeon?floorPlan(views.dungeon.mapInfo()).b:BM.V.b;
@@ -146,7 +152,13 @@ function bmTick(dt){if(BM.V!==mView()||P.dead){bmClose();return}dt=Math.min(.05,
  if(BM.fl){const dx=BM.fl.x-BM.x0,dz=BM.fl.z-BM.z0,ox=BM.x0,oz=BM.z0;BM.x0+=dx*a;BM.z0+=dz*a;bmClamp();if(Math.hypot(BM.x0-ox,BM.z0-oz)*BM.k<.05&&BM.k===BM.kt)BM.fl=null;BM.d=1}
  BM.t-=dt;if(BM.d||BM.t<=0){BM.t=.09;BM.d=0;bmDraw()}BM.lt-=dt;if(BM.lt<=0)bmLegend()}
 function bmLegend(f){BM.lt=.6;const V=BM.V,L=V.legend(BM.L=V.marks()),R=[];let h='';for(const g of L){h+=`<h4>${g.h}</h4>`;if(!g.rows.length)h+=`<p class="sm dim">${g.no}</p>`;for(const r of g.rows){h+=`<button class="bl${r.me?' me':''}${r.no?' no':''}" data-r="${R.length}">${r.ic}<span>${esc(r.t)}</span>${r.n?`<b>${r.n}</b>`:''}</button>`;R.push(r)}}BM.R=R;if(h!==BM.lk||f){BM.lk=h;const e=BM.el.querySelector('.bml'),y=e.scrollTop;e.innerHTML=h;e.scrollTop=f?0:y}BM.el.querySelector('.bms p').textContent=V.sub?V.sub():V===MPV.home?'Вид сверху, как сейчас':'Нажмите на место в списке, и карта покажет его'}
-function bmDraw(){const V=BM.V,x=BM.x,q=BM.q,w=BM.w,h=BM.h,k=BM.k,X=v=>w/2+(v-BM.x0)*k,Z=v=>h/2+(v-BM.z0)*k,t=performance.now(),pts=BM.cv._pts=[];x.setTransform(q,0,0,q,0,0);x.fillStyle=V.bg;x.fillRect(0,0,w,h);x.save();x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.translate(X(0),Z(0));x.scale(k,k);V.paint(x,k);if(V.over)V.over(x);x.restore();
+// план лежит на отдельном листе с запасом вокруг экрана. Обычно двигается готовая картинка, а сотни контуров рисуются заново, только когда сменился масштаб или близко край листа
+function bmBase(x,V,q,w,h,k){const B=BM.B||(BM.B={c:document.createElement('canvas')}),c=B.c,key=V.id+V.key(),hw=w/2/k,hh=h/2/k,b=V.b,x0=BM.x0,z0=BM.z0,r=k/(B.k||1e-9),
+  cov=B.key===key&&B.q===q&&Math.max(b[0],x0-hw)>=B.x-B.hw-.001&&Math.min(b[1],x0+hw)<=B.x+B.hw+.001&&Math.max(b[2],z0-hh)>=B.z-B.hh-.001&&Math.min(b[3],z0+hh)<=B.z+B.hh+.001;
+ if(!cov||(BM.k!==BM.kt?r>1.9||r<.6:Math.abs(r-1)>.001)){const y=c.getContext('2d'),K=k*q,W=Math.ceil(w*q*1.3),H=Math.ceil(h*q*1.3);if(c.width!==W||c.height!==H){c.width=W;c.height=H}Object.assign(B,{key,q,k,x:x0,z:z0,hw:W/2/K,hh:H/2/K});
+  y.setTransform(1,0,0,1,0,0);y.fillStyle=V.bg;y.fillRect(0,0,W,H);y.imageSmoothingEnabled=true;y.imageSmoothingQuality='high';y.setTransform(K,0,0,K,W/2-x0*K,H/2-z0*K);V.paint(y,k)}
+ const s=k/B.k,W=c.width*s,H=c.height*s,X=(w/2+(B.x-x0)*k)*q-W/2,Y=(h/2+(B.z-z0)*k)*q-H/2;x.save();x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=true;if(Math.abs(s-1)<.001)x.drawImage(c,Math.round(X),Math.round(Y));else x.drawImage(c,X,Y,W,H);x.restore()}
+function bmDraw(){const V=BM.V,x=BM.x,q=BM.q,w=BM.w,h=BM.h,k=BM.k,X=v=>w/2+(v-BM.x0)*k,Z=v=>h/2+(v-BM.z0)*k,t=performance.now(),pts=BM.cv._pts=[];x.setTransform(q,0,0,q,0,0);x.fillStyle=V.bg;x.fillRect(0,0,w,h);bmBase(x,V,q,w,h,k);if(V.over){x.save();x.translate(X(0),Z(0));x.scale(k,k);V.over(x);x.restore()}
  const s=Math.max(.66,Math.min(1.12,Math.pow(k/V.min0,.45)*(isTouch()?1.04:1))),L=BM.L=V.marks(),O={foe:0,res:1,pet:2,dot:2,lot:3,hm:3,poi:3,pw:4,ch:5,gt:5,st:5,q:6,bo:6,fr:7},A=L.filter(m=>(m.kn||!m.it)&&X(m.x)>-30&&X(m.x)<w+30&&Z(m.z)>-30&&Z(m.z)<h+30).sort((a,b)=>O[a.k]-O[b.k]);
  if(BM.fx){const e=(t-BM.fx.t)/2600;if(e>1)BM.fx.o=1;else{const r=14+((e*3)%1)*26;x.beginPath();x.arc(X(BM.fx.x),Z(BM.fx.z),r,0,7);x.strokeStyle=`rgba(255,215,122,${1-(e*3)%1})`;x.lineWidth=3.5;x.stroke();BM.t=Math.min(BM.t,.03)}}
  const bx=[];for(const m of A){const mx=X(m.x),my=Z(m.z)-(m.k==='q'?11*s:0),r=mDraw(x,m,mx,my,1,s);pts.unshift({x:mx,y:my,r,t:m.t});m._r=r;if(m.k==='poi'||m.k==='hm'||m.k==='lot')bx.push([mx-r,my-r,mx+r,my+r])}
