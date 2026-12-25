@@ -1,0 +1,6 @@
+boot|boot.js now47.html
+cover|cover.js now47.html mid
+ctxloss|ctxloss.js now47.html
+co6a|co6.js /tmp/qa/town/now47.html /tmp/qa/run47/co6a 1,2
+co6b|co6.js /tmp/qa/town/now47.html /tmp/qa/run47/co6b 3,4
+co6c|co6.js /tmp/qa/town/now47.html /tmp/qa/run47/co6c 5,6,7

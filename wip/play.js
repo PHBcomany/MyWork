@@ -61,15 +61,35 @@ const key = (p, code, type) => p.evaluate(([code, type]) => dispatchEvent(new Ke
 async function walk(p, code, re, ms = 120000) { await key(p, code, 'keydown'); const t = Date.now(); let h = ''; while (Date.now() - t < ms) { h = await hint(p); if (re.test(h)) break; await wait(150); } await key(p, code, 'keyup'); return h; }
 // окно может открыться только на следующем кадре, а кадр на машине проверки бывает дольше секунды: ждём кнопку, а не время
 const pick = async (p, sel, re, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await press(p, sel, re)) return true; await wait(250); } return false; };
+// портал столицы и кнопка what в его окне. Рядом стоит Веста: на медленной машине герой делает лишний шаг, и подсказка меняется. Тогда возвращаемся
+async function portal(p, log, what) {
+  for (let i = 0; i < 6; i++) {
+    log('портал в столице:', await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Портал/)); await wait(1500); const h = await hint(p); if (!/Портал/.test(h)) { log('прошёл мимо, рядом:', h || 'никого'); continue; }
+    await press(p, '.hint.on'); if (await pick(p, '#modal button', what, 6000)) return true; log('открылось другое окно:', (await text(p, '#modal')).slice(0, 80)); await press(p, '#modal .mx'); await wait(1000);
+  }
+  return false;
+}
+const at = (p, id) => p.evaluate(id => document.querySelector(id).classList.contains('on'), id);
+async function toHome(p, log) { if (!await at(p, '#ui-home')) await portal(p, log, 'Домой'); return !!await till(p, () => document.querySelector('#ui-home').classList.contains('on')); }
+// большая карта: что на ней написано
+const mapSay = p => p.evaluate(() => { const m = document.querySelector('#bigmap'); return m && m.classList.contains('on') ? 'открыта · ' + m.querySelector('.bms').innerText.replace(/\s*\n+\s*/g, ' / ').slice(0, 200) : 'ЗАКРЫТА'; });
+// что лежит в сохранении: печати, украшения во дворе и на складе
+const decSay = p => p.evaluate(() => { const a = JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}; return 'печатей ' + a.seals + ', стоит: ' + ((a.dec || []).map(d => d[0] + ' ' + d[1] + ':' + d[2]).join(', ') || 'ничего'); });
+// ставим вещь, которую уже ведём: если место занято, отходим и пробуем снова. Дешёвую вещь игра предлагает поставить ещё раз, поэтому смотрим на число вещей в сохранении и заканчиваем кнопкой «Готово»
+const decNum = p => p.evaluate(() => ((JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).dec || []).length);
+async function decPut(p, log) {
+  const n = await decNum(p);
+  for (let i = 0; i < 8; i++) {
+    await press(p, '#dbb [data-d="put"]'); if (await till(p, n => ((JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).dec || []).length > n, n, 2500)) { await wait(500); log('готово:', await press(p, '#dbb [data-d="no"]')); return !!await till(p, () => !document.body.classList.contains('dmode'), null, 5000); }
+    log('место не подошло:', await text(p, '#dbw')); const k = ['KeyS', 'KeyD', 'KeyA', 'KeyS'][i % 4]; await key(p, k, 'keydown'); await wait(900); await key(p, k, 'keyup'); await wait(400);
+  }
+  return false;
+}
 // из двора через столицу на первый этаж
 async function toDungeon(p, log) {
   if (!await p.evaluate(() => document.querySelector('#ui-city').classList.contains('on'))) { log('камень телепорта:', await walk(p, 'KeyS', /елепорт/)); await press(p, '.hint.on'); await till(p, () => document.querySelector('#ui-city').classList.contains('on')); } await wait(2500);
-  // рядом с порталом стоит Веста: на медленной машине герой делает лишний шаг, и подсказка меняется. Тогда возвращаемся
-  for (let i = 0, ok = false; i < 6 && !ok; i++) {
-    log('портал в столице:', await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Портал/)); await wait(1500); const h = await hint(p); if (!/Портал/.test(h)) { log('прошёл мимо, рядом:', h || 'никого'); continue; }
-    await press(p, '.hint.on'); ok = await pick(p, '#modal button', 'подземелья', 6000); if (!ok) { log('открылось другое окно:', (await text(p, '#modal')).slice(0, 80)); await press(p, '#modal .mx'); await wait(1000); }
-  }
+  await portal(p, log, 'подземелья');
   await till(p, () => /Войти на|К другу/.test(document.querySelector('#modal .mbtn').innerText), null, 15000); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
-module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, inDungeon };
+module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };

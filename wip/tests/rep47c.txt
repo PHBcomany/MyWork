@@ -1,0 +1,9 @@
+posehit|posehit.js /tmp/qa/town/now47.html
+mig|mig.js now.html now47.html /tmp/qa/run47/mig
+same|same.js /tmp/qa/town/now47.html
+full_home|full.js /tmp/qa/town/now47.html home
+full_city|full.js /tmp/qa/town/now47.html city
+full_dun1|full.js /tmp/qa/town/now47.html dun1
+full_death|full.js /tmp/qa/town/now47.html death
+full_save|full.js /tmp/qa/town/now47.html save
+first44|first44.js fin47.html 6

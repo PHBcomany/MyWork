@@ -1,0 +1,6 @@
+co7|co7.js /tmp/qa/town/now47.html
+runp|runp.js /tmp/qa/town/now47.html
+rew|rew.js now47.html /tmp/qa/run47/rew
+back|back.js /tmp/qa/town/now47.html
+money|money.js /tmp/qa/town/now47.html
+petw|petway.js /tmp/qa/town/now47.html 4,46 wolf 1 25

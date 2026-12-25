@@ -38,6 +38,8 @@ const stick = async (dx, dy, ms) => { const b = await box('#jb') || { x: 200, y:
 // экран загрузки ушёл: новое место видно
 const ready = async (ms = 90000) => { const t = Date.now(); while (Date.now() - t < ms && !await ev(`const l=[...document.querySelectorAll('#load')].pop();return !!l&&!l.classList.contains('on')`)) await wait(200); return ((Date.now() - t) / 1000).toFixed(1); };
 const tabs = async w => log('окно о другой вкладке,', w + ':', await ev(`return /другой вкладке/.test(document.querySelector('#modal').innerText)`) ? 'ЕСТЬ' : 'нет');
+// большая карта и украшения: что видно на экране и что записано в сохранении
+const mapSay = () => ev(`const m=document.querySelector('#bigmap');return m&&m.classList.contains('on')?'открыта · '+m.querySelector('.bms').innerText.replace(/\\s*\\n+\\s*/g,' / ').slice(0,160):'ЗАКРЫТА'`), decSay = () => ev(`const a=JSON.parse(localStorage.getItem('dungeons.v2')||'{}').acc||{};return 'печатей '+a.seals+', стоит: '+((a.dec||[]).map(d=>d[0]+' '+d[1]+':'+d[2]).join(', ')||'ничего')`);
 const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResumedActivity|topResumedActivity" || true').trim();
 (async () => {
   await attach(); log('первый экран открылся через', await ready(), 'с'); await wait(2500); await tabs('при запуске');
@@ -54,6 +56,7 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   let h = ''; for (let i = 0; i < 9 && !/Портал/.test(h); i++) { await stick(130, 0, 900); await wait(500); h = await hint(); log('подсказка действия:', h); }
   shot('portal'); await tap('.hint.on'); await wait(1800); log('окно портала:', await ev(`return document.querySelector('#modal').innerText.replace(/\\n+/g,' / ').slice(0,200)`)); await tapText('#modal button', 'подземелья'); await wait(1500); await tapText('#modal button', 'Войти на'); { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-dungeon')) { await wait(400); if (Date.now() - t > 6000 && await on('#modal')) await tapText('#modal button', 'Войти'); } await ready(); log('подземелье открылось через', ((Date.now() - t) / 1000).toFixed(1), 'с'); } shot('dungeon_first');
   await wait(5000); shot('dungeon'); log('кадров в секунду, подземелье', await fps());
+  await tap('#gmap'); await wait(2500); shot('map_dungeon'); log('карта этажа:', await mapSay()); await tap('#bigmap [data-z="1.6"]'); await wait(1500); shot('map_dungeon_in'); await back(); log('карта после «Назад»:', await mapSay());
   // бой: удар держим пальцем, снимок посередине; потом способности, прыжок с ударом и рывок
   const holdA = async (sel, ms) => { const b = await box(sel); if (!b) { log('НЕТ КНОПКИ', sel); return; } sh(`adb shell "input swipe ${Math.round(b.x)} ${Math.round(b.y)} ${Math.round(b.x)} ${Math.round(b.y)} ${ms} > /dev/null 2>&1 &"`); };
   for (let i = 0; i < 3; i++) await stick([130, 0, -130][i], [0, -130, 0][i], 1500);
@@ -69,5 +72,14 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   log('вторая копия, файлы:', files());
   await again('установка поверх', async () => log('установка поверх:', sh('adb install -r Dungeons-android.apk').trim().split('\n').pop())); shot('after_update');
   await ev(`localStorage.removeItem('dungeons.v2')`); await wait(8000); log('память страницы стёрта:', await ev(`return localStorage.getItem('dungeons.v2')===null`)); await again('память страницы стёрта'); shot('after_loss'); log('вторая копия, файлы:', files());
+  // двор: карта, каталог украшений, скамья настоящими касаниями
+  if (await box('.chrow')) { await tap('.chrow'); await tap('#chgo'); } { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-city') && !await on('#ui-home')) await wait(300); await ready(); await wait(2500); }
+  if (!await on('#ui-home')) { h = ''; for (let i = 0; i < 9 && !/Портал/.test(h); i++) { await stick(i % 6 < 4 ? 130 : -130, 0, 900); await wait(500); h = await hint(); } log('подсказка действия:', h); await tap('.hint.on'); await wait(1800); await tapText('#modal button', 'Домой'); const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-home')) await wait(300); await ready(); await wait(3000); }
+  log('герой дома:', await on('#ui-home')); shot('home'); log('до покупки:', await decSay()); await tap('#gmap'); await wait(2500); shot('map_home'); log('карта двора:', await mapSay()); await back(); await tap('.mb[data-x="b"]'); await wait(3500); log('каталог открыт:', await on('#dwin')); shot('decor'); await tap('.dwk[data-k="bench"]'); await tap('#dwa [data-a="put"]'); await wait(1500); shot('decor_ghost'); log('расстановка:', await ev(`return document.querySelector('#dbar').innerText.replace(/\\s+/g,' ')`));
+  // дешёвую вещь игра предлагает поставить ещё раз: смотрим на число вещей в сохранении и заканчиваем кнопкой «Готово»
+  const num = () => ev(`return((JSON.parse(localStorage.getItem('dungeons.v2')||'{}').acc||{}).dec||[]).length`), n0 = await num();
+  for (let i = 0; i < 6; i++) { await tap('#dbb [data-d="put"]'); await wait(1200); if (await num() > n0) break; log('место не подошло:', await ev(`return document.querySelector('#dbw').textContent`)); await stick([0, 130, -130][i % 3], [130, 0, 0][i % 3], 700); await wait(400); }
+  await tap('#dbb [data-d="no"]'); log('расстановка закрыта:', !await ev(`return document.body.classList.contains('dmode')`));
+  await wait(1500); shot('decor_done'); log('после покупки:', await decSay());
   log('ошибки страницы', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
 })().catch(e => { log('СБОЙ', e.stack || e); try { shot('fail'); } catch (_) { } log('ошибки', [...new Set(errs)].join('\n')); }).finally(() => process.exit(0));

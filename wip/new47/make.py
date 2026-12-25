@@ -22,15 +22,14 @@ for i,(n,t) in enumerate([('gw/pc_mid.png','Герой дошёл до 27-го �
     x=P+i*(w+G); im.paste(cut(V+n,(190,44,1090,676),w,h),(x,0))
 head('Подземелье вдвоём','друг видит приглашение, одинаковый выбор ведёт обоих в одно место',60)
 h=round(w*.462); im,d=strip(h+G)
-im.paste(cut(V+'co/c_call.png',(0,0,844,390),w,h),(P,0)); im.paste(cut(V+'co/c_pair.png',(0,0,1100,508),w,h),(P+w+G,0))
+im.paste(cut('/tmp/qa/run47/co6b_call.png',(0,0,844,390),w,h),(P,0)); im.paste(cut('/tmp/qa/run47/co6a_pair.png',(0,0,1100,508),w,h),(P+w+G,0)); note(im,P,0,h,'Лира вошла, Борис видит приглашение'); note(im,P+w+G,0,h,'Вдвоём на первом этаже')
 # 2. карта
-head('Большая карта','клавиша M или касание мини-карты, колесо и два пальца увеличивают',60)
+head('Большая карта','клавиша M или касание мини-карты. Собранная руда и травы исчезают с неё сразу',60)
 q=(W-2*P-2*G)//3; h=round(q*664/1260); im,d=strip(h+G)
 for i,(n,t) in enumerate([('map/pc_dun.png','Подземелье'),('map/pc_city.png','Столица'),('map/pc_home.png','Двор')]):
     x=P+i*(q+G); im.paste(cut(V+n,(53,13,1313,677),q,h),(x,0)); note(im,x,0,h,t)
-head('Собранная руда и травы исчезают с карты сразу',None,56)
 # 3. слизь
-head('Слизь больше не падает на спину','приседает и прыгает на героя',56)
+head('Слизь больше не падает на спину','приседает и прыгает вперёд, столбик стоит на месте героя',56)
 S=230; n=6; s=(W-2*P-(n-1)*G)//n
 for f,K,new in (('sl46g.png',(0,1,3,6,8,10),0),('sl47g.png',(1,3,5,6,7,11),1)):
     a=Image.open(V+'foes/'+f).convert('RGB'); im,d=strip(s*3//4+G)
@@ -44,7 +43,7 @@ for i,(c,r) in enumerate([(1,0),(1,1),(1,2),(1,3)]): im.paste(a.crop((c*440+60,r
 head('Украшения для дома','36 вещей, 8 трофеев и памятник герою за печати очага',60)
 h=round(w*.6); im,d=strip(h+G)
 for i,(n,t) in enumerate([('day_0.png','Двор днём'),('night_0.png','Тот же двор ночью')]): x=P+i*(w+G); im.paste(cut(D+n,(0,0,1200,750),w,h),(x,0)); note(im,x,0,h,t)
-im,d=strip(h+G); im.paste(cut(V+'w_1.png',(143,34,1223,734),w,h),(P,0)); im.paste(cut(D+'room_0.png',(120,40,1080,640),w,h),(P+w+G,0)); note(im,P+w+G,0,h,'Комната стала светлее, её тоже можно украсить')
+h=round(w*700/1080); im,d=strip(h+G); im.paste(cut(V+'w_1.png',(143,34,1223,734),w,h),(P,0)); im.paste(cut(D+'room_0.png',(120,20,1080,642),w,h),(P+w+G,0)); note(im,P+w+G,0,h,'Комната стала светлее, её тоже можно украсить')
 strip(10)
 H=sum(r.height for r in rows); out=Image.new('RGB',(W,H)); y=0
 for r in rows: out.paste(r,(0,y)); y+=r.height
