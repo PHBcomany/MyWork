@@ -21,3 +21,9 @@ e='if(DB.cur>=0&&DB.chars[DB.cur])useChar(DB.cur);else DB.cur=-1;\nrenderWho();'
 s=s.replace(e,g+'\n'+e).replace(d,'')
 open(f,'w',encoding='utf-8').write(s)
 P
+python3 - <<'P'
+f='/tmp/qa/town/now49.html';s=open(f,encoding='utf-8').read()
+a='off.y=14-.5*e;off.z=11+7*e;'
+if a in s:s=s.replace(a,'if(!window.__fix){off.y=14-.5*e;off.z=11+7*e}')
+open(f,'w',encoding='utf-8').write(s)
+P

@@ -1,8 +1,10 @@
 // node town.js <page> <outPrefix> <json list of [name,x,z,offx,offy,offz]> [w h dpr gfx]
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const [,, page, prefix, listJson, vw='1280', vh='720', dpr='1', gfx='high'] = process.argv;
+const NIGHT = !!process.env.NIGHT;
 const INIT = `(() => {
-  try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: '${gfx}', daynight:false })); } catch (e) {}
+  ${NIGHT ? 'const D0=Date.now;Date.now=()=>Math.floor(D0()/1200000)*1200000+(+(' + (process.env.NIGHT) + ')||900)*1000;' : ''}
+  try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: '${gfx}', daynight:${NIGHT} })); } catch (e) {}
   let T = 0; const q = []; let __s = 20241224; Math.random = () => { __s = (__s * 1664525 + 1013904223) >>> 0; return __s / 4294967296; };
   performance.now = () => T;
   window.requestAnimationFrame = (cb) => { q.push(cb); return q.length; };
@@ -26,8 +28,9 @@ const INIT = `(() => {
     const t0 = Date.now();
     await p.evaluate(() => { const D=window.__dbg; D.__rr=D.R.render.bind(D.R); D.R.render=()=>{}; D.go('city'); window.__step(3); });
     out.push({ enterMs: Date.now() - t0 });
+    if (process.env.NOUI) await p.addStyleTag({ content: '.ui,#chat,#chatb,#qbar,#toast,.toast,#fsteps,#pur,#mm,header,#mmenu,#dock,nav{visibility:hidden!important}' });
     for (const [name, x, z, ox, oy, oz] of list) {
-      const info = await p.evaluate(([x, z, a, b, c]) => { const D = window.__dbg; D.P.pos.set(+x, 0, +z); const off = D.views.city.__off; if (a !== undefined && a !== null) off.set(+a, +b, +c); else off.set(0, 14, 11); window.__step(150); D.R.render=(s,c)=>D.__rr(s,c); window.__step(1); D.R.getContext().finish(); D.R.render=()=>{}; const i = D.R.info.render; return { calls: i.calls, tris: i.triangles, px: +D.P.pos.x.toFixed(2), pz: +D.P.pos.z.toFixed(2), near: D.views.city.near && D.views.city.near.label }; }, [x, z, ox, oy, oz]);
+      const info = await p.evaluate(([x, z, a, b, c]) => { const D = window.__dbg; D.P.pos.set(+x, 0, +z); const off = D.views.city.__off; window.__fix = a !== undefined && a !== null; if (window.__fix) off.set(+a, +b, +c); else off.set(0, 14, 11); window.__step(150); D.R.render=(s,c)=>D.__rr(s,c); window.__step(1); D.R.getContext().finish(); D.R.render=()=>{}; const i = D.R.info.render; return { calls: i.calls, tris: i.triangles, px: +D.P.pos.x.toFixed(2), pz: +D.P.pos.z.toFixed(2), near: D.views.city.near && D.views.city.near.label }; }, [x, z, ox, oy, oz]);
       await p.screenshot({ path: `${prefix}_${name}.png`, timeout: 120000 });
       out.push({ name, ...info });
     }

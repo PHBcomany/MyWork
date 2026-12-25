@@ -27,7 +27,7 @@ rep("  if(q.barge!==0)for(const[r,d]of[[A,-1],[Z,1]])for(const g of[1,-1]){const
     // верх лежит одним пластом, рваный только край; на пласте несколько пологих наносов
     lay(A-.05,Z-A+.1,hi,L+.06,.17);if(!q.row)for(let i=0,n=Math.round((Z-A)*(L-hi)/9);i<n;i++){const w=rnd(.9,2.4),b=rnd(.5,1.3);const e=rnd(hi+.05,Math.max(hi+.06,L-b));lay(rnd(A+.1,Math.max(A+.2,Z-w-.1)),w,e,Math.min(L,e+b),.17+rnd(.025,.05))}
     for(let r=A-.05;r<Z+.04;){let w=rnd(.3,.75);if(Z+.05-r-w<.3)w=Z+.05-r;const x=r+w/2,t=Math.max(lo,(lo+hi)/2+(hi-lo)*(.34*Math.sin(x*.9+ph)+.2*Math.sin(x*2.3+ph*2)+rnd(-.16,.16)));if(t<hi-.02)lay(r,w,t,hi,.17);if(!q.row)lay(r,w,Math.min(t,hi)-rnd(.12,.26),Math.min(t,hi)+.02,.09);r+=w}
-    if(!q.row)for(let r=A+.2;r<Z-.1;r+=rnd(.24,.75))if(Math.random()<.62){const h=rnd(.16,.5),c=pt(r,g*(hw+ov+.02),y0-ov*s*.62-h/2-.03);B.box(c[0],c[1],c[2],.075,h,.075,0xc4e0f6,4,{m:15}).box(c[0],c[1]-h/2-.05,c[2],.04,.12,.04,0xd8edfb,4,{m:15})}}
+    if(!q.row&&g*K[2]>-.5&&GFXT!=='low')for(let r=A+.2;r<Z-.1;r+=rnd(.24,.75))if(Math.random()<.62){const h=rnd(.16,.5),c=pt(r,g*(hw+ov+.02),y0-ov*s*.62-h/2-.03);B.box(c[0],c[1],c[2],.075,h,.075,0xc4e0f6,4,{m:1}).box(c[0],c[1]-h/2-.05,c[2],.04,.12,.04,0xd8edfb,4,{m:1})}}
    for(let r=A-.07;r<Z+.06;){let w=rnd(.7,1.6);if(Z+.07-r-w<.6)w=Z+.07-r;const c=pt(r+w/2,0,yr+.36+rnd(0,.05));B.ob(c,R,Y,crs(R,Y),w,.16,.6,sd(c0,1+rnd(-.007,.007)),4,{m:31,ns:1});r+=w}}
   if(q.barge!==0)for(const[r,d]of[[A,-1],[Z,1]])for(const g of[1,-1]){const nn=""")
 # шатры и шпили: чем ближе к вершине, тем меньше черепицы видно
