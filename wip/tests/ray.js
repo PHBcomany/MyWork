@@ -1,27 +1,6 @@
-// ray.js <page> <out> : phone view of the street by night, finds neon green pixels and white balls and says what object is there
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
-const [,, page, out] = process.argv;
-(async () => {
-  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
-  try {
-    const c = await b.newContext({ viewport: { width: 915, height: 412 }, hasTouch: true, isMobile: true }); const p = await c.newPage(); p.on('pageerror', e => console.log('ERR', String(e).slice(0, 200)));
-    await p.addInitScript(() => { try { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); } catch (e) { } const n = Date.now(); window.__night = 0; Date.now = () => n + window.__night; const pn = performance.now.bind(performance); });
-    await p.goto('file://' + page); await p.waitForTimeout(1200);
-    await p.evaluate(() => { document.querySelector('#cname').value = 'Т'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(700);
-    await p.evaluate(() => __dbg.go('city')); await p.waitForTimeout(2200);
-    const spots = [[4.4, 50], [4.4, 46], [4.4, 42], [-52, 34]];
-    for (const [i, [x, z]] of spots.entries()) {
-      await p.evaluate(([x, z]) => { const P = __dbg.P; P.pos.set(x, 0, z); }, [x, z]); await p.waitForTimeout(900);
-      const f = `${out}_${i}.png`; await p.screenshot({ path: f });
-      const hits = await p.evaluate(() => {
-        const V = __dbg.views.city, cam = V.cam, R = new THREE.Raycaster(), res = [], seen = new Set(), gl = document.querySelector('#gl'), W = innerWidth, H = innerHeight;
-        const cv = document.createElement('canvas'); cv.width = 305; cv.height = 137; const g = cv.getContext('2d');
-        return new Promise(r => requestAnimationFrame(() => { __dbg.R && 0; g.drawImage(gl, 0, 0, 305, 137); const d = g.getImageData(0, 0, 305, 137).data; let any = 0;
-          for (let y = 0; y < 137; y += 2) for (let x = 0; x < 305; x += 2) { const k = (y * 305 + x) * 4, a = d[k], q = d[k + 1], c2 = d[k + 2]; if (a + q + c2) any++; const green = q > 170 && a < q * .72 && c2 < q * .72, white = a > 235 && q > 235 && c2 > 235; if (!green && !white) continue;
-            R.setFromCamera(new THREE.Vector2(x / 305 * 2 - 1, 1 - y / 137 * 2), cam); const h = R.intersectObjects(V.sc.children, true).filter(o => o.object.visible)[0]; if (!h) continue; const m = Array.isArray(h.object.material) ? h.object.material[0] : h.object.material; const key = (green ? 'зелёный ' : 'белый ') + h.point.x.toFixed(0) + ',' + h.point.y.toFixed(0) + ',' + h.point.z.toFixed(0) + ' ' + m.type + ' ' + (m.color ? m.color.getHexString() : '') + ' em ' + (m.emissive ? m.emissive.getHexString() + '*' + m.emissiveIntensity : '') + ' ' + (h.object.isSprite ? 'sprite' : '') + ' верш ' + (h.object.geometry.attributes.position.count); if (!seen.has(key)) { seen.add(key); res.push(key); } }
-          r({ any, res: res.slice(0, 12) }); }));
-      });
-      console.log(x, z, JSON.stringify(hits));
-    }
-  } finally { await b.close(); }
-})().catch(e => { console.error('FAILED', e.stack || e); process.exit(1); });
+// ray.js <страница> x y z [x y z …] : что стоит на луче от камеры к точке комнаты
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'); const [, , page, ...pts] = process.argv;
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); try { const p = await (await b.newContext({ viewport: { width: 900, height: 600 } })).newPage(); p.on('pageerror', e => console.log('ERR', String(e.stack || e).slice(0, 900)));
+  await p.addInitScript(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'high', daynight: false, autoq: false })); const Q = []; let t = 1000; window.requestAnimationFrame = cb => { Q.push(cb); return Q.length; }; performance.now = () => t; window.__on = 0; const G = WebGL2RenderingContext.prototype; for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { const o = G[k]; G[k] = function (...a) { if (window.__on) return o.apply(this, a) } } window.__adv = (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) { t += dt * 1000; const q = Q.splice(0); for (const c of q) c(t); } }; });
+  await p.goto('file://' + require('path').resolve(page), { waitUntil: 'load' }); await p.waitForSelector('#clist .cbtn'); await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Вид'; document.querySelector('#cnew').requestSubmit(); __adv(10); __dbg.S.fs = 9; __dbg.go('home'); __adv(5); __dbg.P.pos.set(0, 0, 1); __adv(60) });
+  for (let i = 0; i + 2 < pts.length; i += 3) { const r = await p.evaluate(([x, y, z]) => { const V = __dbg.views.home, T = __dbg.THREE || THREE, o = V.cam.position.clone(), d = new T.Vector3(x, y, z).sub(o).normalize(), R = new T.Raycaster(o, d, .1, 60); V.sc.updateMatrixWorld(true); const vis = m => { while (m) { if (!m.visible) return false; m = m.parent } return true }; return R.intersectObjects(V.sc.children, true).filter(h => vis(h.object)).slice(0, 7).map(h => { const g = h.object.geometry, m = h.object.material; return { d: +h.distance.toFixed(2), p: h.point.toArray().map(v => +v.toFixed(2)), n: h.face ? h.face.normal.toArray().map(v => +v.toFixed(2)) : 0, name: h.object.name || '', type: h.object.type, tris: (g.index ? g.index.count : g.attributes.position.count) / 3, mat: (Array.isArray(m) ? m : [m]).map(q => q.type + ' ' + (q.color ? q.color.getHexString() : '') + (q.transparent ? ' tr' : '') + ' side' + q.side + (q.emissive ? ' e' + q.emissive.getHexString() : '')).join('|'), par: h.object.parent && (h.object.parent.name || h.object.parent.type + ':' + h.object.parent.children.length) } }) }, [+pts[i], +pts[i + 1], +pts[i + 2]]); console.log(pts.slice(i, i + 3).join(' ')); for (const q of r) console.log('   ', JSON.stringify(q)) } } finally { await b.close() } })().catch(e => { console.log('СБОЙ', String(e.stack || e).slice(0, 900)); process.exit(1) });
