@@ -1,0 +1,3 @@
+const fs=require('fs');let s=fs.readFileSync('/tmp/qa/town/xfer.js','utf8');
+s=s.replace("await reloaded(B); const d = await db(B)","await W(200); console.log('перед', await B.evaluate(()=>({ls:Object.keys(localStorage),v:(localStorage.getItem('dungeons.v2')||'').length,view:__dbg.XF._().view}))); await W(6000); console.log('после', await B.evaluate(()=>({ls:Object.keys(localStorage),u:location.href,ready:document.readyState,dbg:!!window.__dbg,n:window.__dbg&&__dbg.DB.chars.length,html:document.querySelector('#toast')&&document.querySelector('#toast').innerText,ui:[...document.querySelectorAll('.ui')].filter(e=>e.offsetWidth).map(e=>e.id)}))); await reloaded(B); const d = await db(B)");
+fs.writeFileSync('/tmp/qa/town/_xd.js',s);
