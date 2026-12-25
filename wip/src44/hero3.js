@@ -19,6 +19,8 @@ function hero3(c,ap,mt){const P=H3,g=new THREE.Group(),root=new THREE.Group(),up
  for(const sg of[-1,1]){const S=sg<0?'R':'L',T=u['l'+S]=put(root,3.35*sg,P.hip,0,'l'+S),N=u['k'+S]=put(T,0,-P.th,0,'k'+S),U=u['a'+S]=put(up,P.ax*sg,P.sh,0,'a'+S),F=u['e'+S]=put(U,0,-P.ua,0,'e'+S);u['h'+S]=put(F,0,-7.6,0)}
  u.bd=put(up,0,0,0,'bd');u.hd=put(up,0,P.sh+2,.4,'hd');u.hd.scale.setScalar(P.hs);u.skF=put(up,0,0,0,'skF');u.skB=put(up,0,0,0,'skB');
  if(HV==='b'){M.kL.scale.y=M.kR.scale.y=(P.hip-P.th)/10;M.bd.scale.y=12.6/12}
+ // каждая деталь на волосок толще или тоньше соседней: стенки не совпадают и не мерцают на локтях, коленях и поясе
+ for(const S of['L','R'])for(const[k,q]of[['a',1.011],['l',.992],['k',S==='R'?.973:.978],['e',.984]])M[k+S].scale.x=M[k+S].scale.z=q;M.kR.scale.y*=.996;M.skF.scale.x=M.skF.scale.z=1.017;M.skB.scale.x=M.skB.scale.z=1.008;M.skB.scale.y=1.004;
  // плащ: четыре полосы, каждая висит на предыдущей
  const n=P.hip+P.sh-7,seg=Math.ceil((n+1)/4);let par=u.capeG=put(up,0,P.sh+1,-4.6);u.slg=new THREE.Group();par.add(u.slg);u.capeS=[];u.capeN=[n,seg];for(let i=0;i<4;i++){par=put(par,0,i?-seg:0,0,'c'+i);u.capeS.push(par)}
  Object.assign(u,{cape:u.capeS[0],ca:[0,0,0,0],cv:[0,0,0,0],t:0,run:0,sw:0,cs:0,hi:0,fl:0,air:0,land:0,mats:[mat],cls:c.id,naked:true,root,rb:0});g.userData=u;return g}

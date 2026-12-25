@@ -20,11 +20,15 @@ for n in 1 2; do
   mkdir -p shots/try1 && mv shots/*.png shots/*.txt shots/try1/
   adb shell pm clear com.phb.dungeons; adb logcat -c; sleep 5
 done
-# держит ли игра чужие службы: из-за них система может закрыть её вместе с сервисами Google
-timeout 120 node wip/emu/emoji.js
 # игра вместе: рядом с эмулятором запускаем настоящую программу для ПК
 adb shell pm clear com.phb.dungeons
 (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
 DISPLAY=:77 timeout 1200 node wip/emu/coop.js
 adb logcat -d -v time | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL|dungeons" | tail -400 > shots/logcat.txt
+# сервисы Google перезапускаются при открытой игре: прежняя сборка закрывалась вместе с ними, эта должна остаться
+adb root; sleep 6; adb wait-for-device
+timeout 150 node wip/emu/gms.js "эта сборка"
+curl -sSL -o old.apk https://github.com/PHBcomany/MyWork/releases/download/build-31/Dungeons-android.apk
+adb uninstall com.phb.dungeons; adb install -r old.apk
+timeout 150 node wip/emu/gms.js "44.0 без исправления"
 exit 0

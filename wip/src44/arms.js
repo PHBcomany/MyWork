@@ -1,7 +1,7 @@
 // ===== Оружие v44: один масштаб с героем, без гарды и крестовин. Кайма золотая, камни и руны цвета редкости =====
 const hWD=TN(0x7a4e2c),hLTH=TN(0x4e3020),hWHT=TN(0xf0e6cc),HWHT=0xf6fbff;
 const hGrip=(v,y0,y1,T)=>{T=T||hLTH;for(let y=y0;y<=y1;y++)for(let x=-1;x<=0;x++)for(let z=-1;z<=0;z++)v.s(x,y,z,((x+y+z)%3+3)%3?T.b:T.h)};
-const hPom=(v,y,T,r)=>LCK(v,[[0,y,0],[0,y-1.2,0]],r||1.7,(r||1.7)*.76,T.b);
+const hPom=(v,y,T,r)=>{if((r||1.7)<1.55)return LCK(v,[[0,y,0],[0,y-1.2,0]],r,r*.76,T.b);const t=Math.floor(y)+1;hB(v,-2,t-2,-2,4,3,4,(x,q)=>q===t?T.l:q===t-1?T.b:T.s);hB(v,-1,t-3,-1,2,1,2,T.s)};
 const hRng=(v,y0,y1,r,T)=>LAY(v,y0,y1,()=>[0,0,r,r,2.2],(x,y)=>y===y1?T.h:y===y0?T.s:T.b);
 // светящееся: у каждого кубика своя яркость, цвет не выгорает в белое. Свой цвет кубика важнее общего
 function hGlow(par,g,c,u){if(!g.m.size)return null;for(const q of g.m.values()){const b=q[3]||c,n=HN(q[0],q[1],q[2]),top=!g.has(q[0],q[1]+1,q[2]),big=g.has(q[0],q[1]-1,q[2])&&g.has(q[0],q[1]-2,q[2]);q[3]=top||n>.8?hMix(b,0xffffff,big?.5:.16):n<.3?sd(b,.84):hMix(b,0xffffff,.12)}
@@ -10,10 +10,12 @@ function hGlow(par,g,c,u){if(!g.m.size)return null;for(const q of g.m.values()){
 const hRod=(v,y0,y1,T,w)=>{for(let y=y0;y<=y1;y++){const x=w?Math.round(Math.sin(y*w[0])*w[1])-1:-1;for(let i=0;i<2;i++)for(let z=-1;z<=0;z++)v.s(x+i,y,z,HN(x+i,y>>1,z)<.25?T.s:i&&!z?T.l:T.b)}};
 // кристалл: гранёное веретено от точки p в сторону d
 const hShard=(g,p,d,l,r,c)=>{const m=Math.hypot(d[0],d[1],d[2]);for(let i=0;i<=l*1.5;i++){const t=i/(l*1.5),w=r*(t<.35?.62+t*1.08:(1-t)/.65),X=p[0]+d[0]/m*l*t,Y=p[1]+d[1]/m*l*t,Z=p[2]+d[2]/m*l*t,q=Math.ceil(w)+1;for(let x=Math.floor(X-q);x<=X+q;x++)for(let z=Math.floor(Z-q);z<=Z+q;z++)if(Math.abs(x+.5-X)+Math.abs(z+.5-Z)<=w+.35)g.s(x,Math.floor(Y),z,c||0)}};
-const hLeaf=(v,x,y,z,dx,dy,dz,c)=>{const T=TN(c||0x5f9a3c);LCK(v,[[x,y,z],[x+dx*.5,y+dy*.5+.4,z+dz*.5]],.35,1.25,T.b,1.7);LCK(v,[[x+dx*.5,y+dy*.5+.4,z+dz*.5],[x+dx,y+dy,z+dz]],1.25,.35,t=>t>.5?T.h:T.l,1.7)};
+// листик: две строчки кубиков наискось, к кончику одна. ax: в какую сторону он широкий (0 вбок, 1 вверх, 2 вглубь)
+const hLeaf=(v,x,y,z,dx,dy,dz,c,ax)=>{const T=TN(c||0x5f9a3c),n=Math.max(4,Math.round(Math.hypot(dx,dy,dz)*1.7));if(ax==null)ax=Math.abs(dx)>Math.abs(dy)?1:0;
+ for(let i=0;i<=n;i++){const t=i/n,X=Math.floor(x+dx*t),Y=Math.floor(y+dy*t+Math.sin(t*PI)*.6),Z=Math.floor(z+dz*t);v.s(X,Y,Z,t>.7?T.l:t<.2?T.s:T.b);if(t>.12&&t<.8)v.s(X+(ax===0),Y+(ax===1),Z+(ax===2),t>.5?T.h:T.l)}};
 // щиты: круглый у воина, каплей у паладина. Камень в середине показывает редкость щита
 function hShield(kind,OR){const q=VB(),GD=TN(OR?0xe0a83a:0xb98a48),ST=TN(0xb8c2ce),gm=OR?RTRIM[OR]:kind?0x5ab0ff:0xc8402e,put=(x,y,z,c)=>{q.s(x,y,z,c);if(!q.has(x,y,z-1))q.s(x,y,z-1,hWD.d)};
- if(!kind){const C1=TN(0x9c2f28),R=9.6;for(let x=-10;x<=9;x++)for(let y=-10;y<=9;y++){const r=Math.hypot(x+.5,y+.5);if(r>R)continue;const z=Math.round(2.6*(1-(r/R)**2)),a=Math.atan2(y+.5,x+.5),pl=((x%4)+4)%4===0,c=r>R-1.5?ST.b:r>R-2.4?ST.d:r<3.1?GD.b:r>5.6&&r<6.7?GD.b:pl?C1.d:r<5.7?C1.b:C1.s;put(x,y,z,c);if(r>R-1.5)q.s(x,y,z+1,Math.round(a*4)%2?ST.h:ST.l);if(r<3.1)q.s(x,y,z+1,r<1.6?GD.h:GD.l);if(r<1.7)q.s(x,y,z+2,OR?gm:GD.h)}}
+ if(!kind){const C1=TN(0x9c2f28),R=9.6;for(let x=-10;x<=9;x++)for(let y=-10;y<=9;y++){const r=Math.hypot(x+.5,y+.5);if(r>R)continue;const z=Math.round(2.6*(1-(r/R)**2)),a=Math.atan2(y+.5,x+.5),pl=((x%4)+4)%4===0,c=r>R-1.5?ST.b:r>R-2.4?ST.d:r<3.1?GD.b:r>5.6&&r<6.7?GD.b:pl?C1.d:r<5.7?C1.b:C1.s;put(x,y,z,c);if(r>R-1.5)q.s(x,y,z+1,Math.round(a*4)%2?ST.h:ST.l);if(r<3.1)q.s(x,y,z+1,r<1.6?GD.h:GD.l);if(x>=-2&&x<2&&y>=-2&&y<2)q.s(x,y,4,GD.b).s(x,y,5,OR?(x+y<-2?sd(gm,.82):x+y>0?hMix(gm,0xffffff,.3):gm):x+y>0?GD.h:GD.l)}}
  else{const E=TN(0xf2ecdf),B=TN(0x3f62a8);for(let y=-13;y<=9;y++){const w=y>=2?8.4-Math.max(0,y-7)*1.1:8.4*(1-((2-y)/15.6)**1.7);for(let x=-9;x<=8;x++){const s=Math.abs(x+.5);if(s>w)continue;const z=Math.round(2.4*(1-(s/9)**2)-Math.max(0,-y-6)*.12),ed=s>w-1.35||y===9||y<=-12,r=Math.hypot(x+.5,(y+1.5)),a=Math.atan2(y+1.5,x+.5);
     // солнце без креста: диск и двенадцать лучей-точек вокруг
     const ray=r>4.1&&r<6.2&&Math.abs(((a/(PI/6))%1+1)%1-.5)<.27;put(x,y,z,ed?GD.b:s>w-2.4?B.b:ray?GD.l:(y+x)%7===0?E.s:E.b);if(ed)q.s(x,y,z+1,y>0?GD.l:GD.b);if(r<3)q.s(x,y,z+1,r<1.5?gm:GD.l);if(r<1.5)q.s(x,y,z+2,OR?hMix(gm,0xffffff,.35):GD.h)}}}
@@ -48,12 +50,12 @@ const HARM={
    hRod(v,-6,12,hWD);hGrip(v,-5,1);hPom(v,-6.4,GD);hRng(v,3,3,1.9,GD);LAY(v,10,12,y=>[0,0,1.9+(y-10)*.5,1.9+(y-10)*.5,2.2],(x,y)=>y===12?GD.l:GD.b);
    for(let x=-5;x<=4;x++)for(let y=11;y<=21;y++)for(let z=-5;z<=4;z++)if(Math.hypot(x+.5,y+.5-16.5,z+.5)<=3.7)v.s(x,y,z,ST.d);
    for(let k=0;k<6;k++){const a=k*PI/3+PI/6;for(let y=12;y<=21;y++){const p=5.7*(1-((y-16.5)/7.4)**2)+.5;for(let r=2.5;r<=p;r+=.5){const q=[Math.floor(Math.cos(a)*r),y,Math.floor(Math.sin(a)*r)];v.s(q[0],q[1],q[2],r>p-.6?ST.h:r>p-1.6?GD.b:ST.b)}}}
-   LAY(v,21,23,y=>[0,0,2.2-(y-21)*.5,2.2-(y-21)*.5,2],(x,y)=>GD.b);for(let x=-1;x<=0;x++)for(let z=-1;z<=0;z++)gl.s(x,24,z,gem).s(x,25,z,gem);if(o.R>2)for(let k=0;k<6;k++){const a=k*PI/3;gl.s(Math.floor(Math.cos(a)*3.9),16,Math.floor(Math.sin(a)*3.9),0).s(Math.floor(Math.cos(a)*3.9),17,Math.floor(Math.sin(a)*3.9),0)}}
+   hB(v,-3,21,-3,6,1,6,GD.b);hB(v,-2,22,-2,4,2,4,(x,y)=>y===23?GD.l:GD.b);for(let x=-1;x<=0;x++)for(let z=-1;z<=0;z++)gl.s(x,24,z,gem).s(x,25,z,gem);if(o.R>2)for(let k=0;k<6;k++){const a=k*PI/3;gl.s(Math.floor(Math.cos(a)*3.9),16,Math.floor(Math.sin(a)*3.9),0).s(Math.floor(Math.cos(a)*3.9),17,Math.floor(Math.sin(a)*3.9),0)}}
   else{ // боевой молот: стальной боёк в золотых обручах, в середине круглый камень
    hRod(v,-7,14,hWD);hGrip(v,-5,1);hPom(v,-7.4,GD);hRng(v,3,3,1.9,GD);hRng(v,10,13,2.1,GD);
    for(let x=-8;x<=7;x++)for(let y=13;y<=22;y++)for(let z=-5;z<=4;z++){const s=Math.abs(x+.5),b=Math.abs(y+.5-18),d=Math.abs(z+.5),q=s>6?0:s>4.6?.5:-.5;if(b>4.5+q||d>4+q||b+d>7.1+q*1.5)continue;if(s<4&&b<3&&d<2.6)continue;v.s(x,y,z,s>7?ST.h:s>6?ST.l:s>4.6?GD.b:s<1.1&&(b>3.6||d>3.1)?GD.s:b>3.4?ST.l:HN(x,y,z)<.12?ST.s:ST.b)}
    for(const z of[4,-5])for(let x=-3;x<=2;x++)for(let y=15;y<=20;y++){const r=Math.hypot(x+.5,y+.5-18);if(r<1.5)gl.s(x,y,z>0?z:z,gem);else if(r<2.9)v.s(x,y,z,GD.l)}
-   LAY(v,23,24,y=>[0,0,2.4-(y-23)*.7,2.4-(y-23)*.7,2.4],(x,y)=>y===24?GD.h:GD.b);if(o.R>2)for(const s of[-1,1])for(const y of[16,17,18,19])gl.s(s>0?5:-6,y,4,0).s(s>0?5:-6,y,-5,0)}
+   hB(v,-2,23,-2,4,1,4,GD.b);hB(v,-1,24,-1,2,1,2,GD.h);if(o.R>2)for(const s of[-1,1])for(const y of[16,17,18,19])gl.s(s>0?5:-6,y,4,0).s(s>0?5:-6,y,-5,0)}
   o.shield(1)},
  rogue(o){const{K,ST,GD,gem,W,u,G}=o,T=TN(0x3a2a40),D=TN(hMix(ST.b,0x8088a4,.45)),mk=(v,gl)=>{
    if(K===1){ // серп: лезвие полумесяцем, острая внутренняя сторона
@@ -72,24 +74,24 @@ const HARM={
   else if(K===2){const T=TN(0x39425e),S2=TN(0xaebcd4);hRod(v,-15,18,T);hGrip(v,-3,3,TN(0x2a2f48));for(const y of[-15,-6,8,14])hRng(v,y,y,1.9,S2);LAY(v,17,20,y=>[0,0,1.8+(y-17)*.55,1.8+(y-17)*.55,2.2],(x,y,z)=>HN(x,y,z)<.3?S2.b:T.b);
    hShard(gl,[0,19,0],[0,1,0],15,2.5,0x58c8ff);for(const[a,l,t]of[[.4,8,.75],[2.5,9,.62],[4.4,7,.85]])hShard(gl,[Math.cos(a)*1.4,19.4,Math.sin(a)*1.4],[Math.cos(a)*t,1,Math.sin(a)*t],l,1.6,0x7ad8ff)}
   else{hRod(v,-15,20,hWD,[.32,.55]);for(const y of[-15,-14,-6,8,18])hRng(v,y,y,1.9,GD);hGrip(v,-3,3);
-   for(let a=-215;a<=35;a+=4){const r=a*PI/180,t=Math.abs(a+90)/125,cx=Math.cos(r)*5.4,cy=25+Math.sin(r)*5.2,w=1.5-t*.9;LCK(v,[[cx,cy,0],[cx,cy,.01]],w,w,t>.8?GD.h:t>.4?GD.l:GD.b)}LCK(v,[[0,20,0],[0,21,0]],2.2,1.6,GD.b);
-   for(let x=-3;x<=2;x++)for(let y=21;y<=30;y++)for(let z=-3;z<=2;z++)if(Math.abs(x+.5)*1.35+Math.abs(z+.5)*1.35+Math.abs(y+.5-26)*.72<=3.35)gl.s(x,y,z,0x3f9cff)}
+   for(let a=-215;a<=35;a+=4){const r=a*PI/180,t=Math.abs(a+90)/125,cx=Math.cos(r)*5.4,cy=25+Math.sin(r)*5.2,w=1.5-t*.9;LCK(v,[[cx,cy,0],[cx,cy,.01]],w,w,t>.8?GD.h:t>.4?GD.l:GD.b)}hB(v,-2,19,-2,4,2,4,(x,y)=>y===20?GD.l:GD.b);hB(v,-1,21,-1,2,1,2,GD.h);
+   for(let x=-2;x<=1;x++)for(let y=22;y<=29;y++)for(let z=-2;z<=1;z++){if(Math.abs(y+.5-26)<3||Math.max(Math.abs(x+.5),Math.abs(z+.5))<1)gl.s(x,y,z,0x3f9cff)}}
   o.staff()},
  priest(o){const{v,gl,K,GD}=o;
   if(K===1){hRod(v,-6,11,hWHT);hGrip(v,-3,3,TN(0xb8863a));hPom(v,-6.4,GD,1.6);for(const y of[4,9])hRng(v,y,y,1.8,GD);LAY(v,11,13,y=>[0,0,1.8+(y-11)*.5,1.8+(y-11)*.5,2.2],(x,y)=>y===13?GD.h:GD.b);
-   for(let k=0;k<5;k++){const a=k*PI*.4,q=(r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r];LCK(v,[q(2.4,13.5),q(3.3,16),q(2.5,18.6)],.9,.45,t=>t>.6?GD.h:GD.b)}for(let x=-3;x<=2;x++)for(let y=13;y<=19;y++)for(let z=-3;z<=2;z++)if(Math.hypot(x+.5,y+.5-16.2,z+.5)<=2.15)gl.s(x,y,z,0xffd870)}
-  else if(K===2){hRod(v,-15,17,hWHT);hGrip(v,-3,3,TN(0xb8863a));for(const y of[-15,-6,8,14])hRng(v,y,y,1.9,GD);LAY(v,16,18,()=>[0,0,2,1.8,2.2],GD.b);const cy=25.5;
-   for(let x=-10;x<=9;x++)for(let y=15;y<=36;y++){const r=Math.hypot(x+.5,y+.5-cy),a=Math.atan2(y+.5-cy,x+.5)+PI,k=a/(PI/6),f=Math.abs(k-Math.round(k)),lg=Math.round(k)%2?8.6:7.1;if(r<3.1)for(let z=-1;z<=0;z++)gl.s(x,y,z,r<1.7?0xffe9a0:0xffc850);else if(r<5.1)for(let z=-1;z<=0;z++)v.s(x,y,z,r<3.9?GD.s:r<4.6?GD.b:GD.l);else if(r<lg&&f*PI/6*r<.95*(lg-r)/(lg-5)+.25)for(let z=-1;z<=0;z++)v.s(x,y,z,r>lg-1.4?0xfff0c0:GD.l)}}
+   for(let k=0;k<5;k++){const a=k*PI*.4,q=(r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r];LCK(v,[q(2.4,13.5),q(3.3,16),q(2.5,18.6)],.9,.45,t=>t>.6?GD.h:GD.b)}for(let x=-3;x<=2;x++)for(let y=13;y<=18;y++)for(let z=-3;z<=2;z++)if(Math.hypot(x+.5,y+.5-16,z+.5)<=2.62)gl.s(x,y,z,0xffd870)}
+  else if(K===2){hRod(v,-15,17,hWHT);hGrip(v,-3,3,TN(0xb8863a));for(const y of[-15,-6,8,14])hRng(v,y,y,1.9,GD);LAY(v,16,18,()=>[0,0,2,1.8,2.2],GD.b);const cy=26;
+   for(let x=-10;x<=9;x++)for(let y=16;y<=36;y++){const r=Math.hypot(x+.5,y+.5-cy),a=Math.atan2(y+.5-cy,x+.5)+PI,k=a/(PI/6),f=Math.abs(k-Math.round(k)),lg=Math.round(k)%2?8.6:7.1;if(r<3.1)for(let z=-1;z<=0;z++)gl.s(x,y,z,r<2.2?0xffe9a0:0xffc850);else if(r<5.1)for(let z=-1;z<=0;z++)v.s(x,y,z,r<3.9?GD.s:r<4.6?GD.b:GD.l);else if(r<lg&&f*PI/6*r<.95*(lg-r)/(lg-5)+.25)for(let z=-1;z<=0;z++)v.s(x,y,z,r>lg-1.4?0xfff0c0:GD.l)}}
   else{hRod(v,-15,18,hWHT);hGrip(v,-3,3,TN(0xb8863a));for(const y of[-15,-6,8,14])hRng(v,y,y,1.9,GD);LAY(v,17,19,y=>[0,0,2.1-(y-17)*.2,1.9,2.2],GD.b);const cy=26;
    // светлый шар в кольце, два крыла раскрываются вверх
    for(let a=0;a<360;a+=6){const r=a*PI/180,x=Math.cos(r)*4.5,y=cy+Math.sin(r)*4.5;LCK(v,[[x,y,0],[x,y,.01]],.95,.95,a>40&&a<140?GD.h:a>200&&a<340?GD.s:GD.b)}
-   for(let x=-3;x<=2;x++)for(let y=22;y<=29;y++)for(let z=-3;z<=2;z++)if(Math.hypot(x+.5,y+.5-cy,z+.5)<=2.5)gl.s(x,y,z,0xffdc82);
+   for(let x=-3;x<=2;x++)for(let y=22;y<=29;y++)for(let z=-3;z<=2;z++)if(Math.hypot(x+.5,y+.5-cy,z+.5)<=2.62)gl.s(x,y,z,0xffdc82);
    for(const s of[-1,1])for(let i=0;i<3;i++)LCK(v,[[s*1.6,19+i*.4,0],[s*(6.6-i*.4),20+i*2.1,-.2],[s*(9.6-i*1.5),26+i*2.3,-.6]],1.15,.45,t=>t>.82?GD.l:t<.18?GD.b:i%2?0xefe4c8:0xfffaf0)}
   o.staff()},
  hunter(o){const{K,GD,gem,W,u,G,v,gl}=o,B=new THREE.Group(),r=o.R>2?gl:null;
   if(K===1)hBowMk(u,B,27,TN(0x4a3428),{G:TN(0xb6c0ce),tip:0xe8eef4,gem,gl:r});else if(K===2)hBowMk(u,B,15,TN(0x8a3a28),{G:GD,tip:0xf0e2c0,gem,e:1.7,gl:r});else hBowMk(u,B,21,TN(0x6a4226),{G:GD,tip:0xf0e2c0,gem,leaf:0x4f8a34,gl:r});
   if(r){hGlow(B,gl,RTRIM[o.R],u);gl.m.clear()}u.bz=5.2*HZ;B.position.z=-u.bz;G.hL.add(B);u.OH=[B];
-  const F=[[0xc8402e,0xf0e8d8],[0x3f6ab8,0xf0e8d8],[0xe0b040,0x3a3434]][K]||[0xc8402e,0xf0e8d8],ST=o.ST;for(let y=-5;y<=14;y++)v.s(0,y,0,0xa9814e);v.s(0,15,0,ST.l).s(0,16,0,ST.h).s(0,17,0,0xffffff).s(-1,15,0,ST.b).s(1,15,0,ST.b).s(0,15,1,ST.b).s(0,15,-1,ST.b);for(let y=-5;y<=-2;y++)v.s(-1,y,0,F[0]).s(1,y,0,F[0]).s(0,y,1,F[1]).s(0,y,-1,F[1]);W.rotation.x=PI/2;
+  const F=[[0xc8402e,0xf0e8d8],[0x3f6ab8,0xf0e8d8],[0xe0b040,0x3a3434]][K]||[0xc8402e,0xf0e8d8],ST=o.ST;for(let y=-5;y<=14;y++)v.s(0,y,0,0xa9814e);v.s(0,15,0,ST.l).s(0,16,0,ST.h).s(0,17,0,0xffffff).s(-1,15,0,ST.b).s(1,15,0,ST.b).s(-1,14,0,ST.s).s(1,14,0,ST.s);for(let y=-5;y<=-2;y++)v.s(-1,y,0,F[0]).s(1,y,0,F[0]);for(const x of[-1,1])v.s(x,-6,0,F[1]);W.rotation.x=PI/2;
   // колчан за спиной
   if(u.v3){const k=VB(),Q=TN(0x6a4226);LAY(k,-9,4,PF([[-9,2.2,1.9],[4,2.9,2.5]]),(x,y,z)=>y===4||y===3?GD.b:y===-9||y===-3?hLTH.d:HN(x,y,z)<.12?Q.s:Q.b);for(const[x,z,h,c]of[[-1,0,8,F[0]],[0,-1,9,F[1]],[1,0,7,F[0]],[0,1,8,F[0]],[-2,-1,7,F[1]]]){k.s(x,5,z,0xa9814e);for(let y=6;y<=h;y++)k.s(x,y,z,c).s(x,y,z-1,sd(c,.8))}
    const q=new THREE.Group();q.add(hMesh(hEdge(k,.08)));u.quiv=q;if(u.cz==null)u.cz=-5.4;hSlg(u,q,HQUI)}},
@@ -100,7 +102,7 @@ const HARM={
    const m=new THREE.Group();hGlow(m,g,c,u);m.position.y=-.4*HZ;m.rotation.set(.16,s*.6,s*.12);m.userData.w=s*(K===2?2.6:1.5);h.add(m);u.spn.push(m)}},
  druid(o){const{v,gl,K,GD}=o,T=TN(0x6e4a2c);
   if(K===1){hRod(v,-6,8,T,[.5,.4]);hGrip(v,-3,3,TN(0x4a5a2a));LCK(v,[[0,7,0],[-2.6,11,0],[-3.4,16.5,.6]],1.25,.5,(t,x,y,z)=>HN(x,y,z)<.3?T.s:T.b);LCK(v,[[0,7,0],[2.4,10.5,.6],[4.8,14,0]],1.15,.5,(t,x,y,z)=>HN(x,y,z)<.3?T.s:T.b);
-   for(const[x,y,z,a,b,c]of[[-3,13,.5,-4,1.6,.4],[-3.4,16.5,.6,-1,4.4,0],[-2.8,14,.4,2.6,2.8,.6],[4.8,14,0,3.4,2.4,0],[3.6,12,.4,1,3.8,.8],[2,10,.4,3.6,-.6,.8],[-1.4,9,0,-3.6,.2,-.6]])hLeaf(v,x,y,z,a,b,c);for(let x=-2;x<=1;x++)for(let y=10;y<=13;y++)for(let z=-2;z<=1;z++)if(Math.hypot(x+.5,y+.5-12,z+.5)<=1.75)gl.s(x,y,z,0xa8ff70)}
+   for(const[x,y,z,a,b,c]of[[-3,13,.5,-4,1.6,.4],[-3.4,16.5,.6,-1,4.4,0],[-2.8,14,.4,2.6,2.8,.6],[4.8,14,0,3.4,2.4,0],[3.6,12,.4,1,3.8,.8],[2,10,.4,3.6,-.6,.8],[-1.4,9,0,-3.6,.2,-.6]])hLeaf(v,x,y,z,a,b,c);for(let x=-3;x<=2;x++)for(let y=9;y<=14;y++)for(let z=-3;z<=2;z++)if(Math.hypot(x+.5,y+.5-12,z+.5)<=2.62)gl.s(x,y,z,0xa8ff70)}
   else if(K===2){ // тотем совы
    LAY(v,-14,10,()=>[0,0,1.75,1.75,2.4],(x,y,z)=>HN(x,y>>1,z)<.25?T.s:T.b);hGrip(v,-3,3,TN(0x8a3a28));for(const y of[-14,-7,8])hRng(v,y,y,2.2,TN(0x3f8a86));const Y=TN(0x8a6238);
    LAY(v,11,25,PF([[11,3.4,3.1],[14,4.4,3.9],[21,4.6,4],[25,3.7,3.3]],3.2),(x,y,z,dx,dz)=>y===11||y===25?0x3f8a86:y===12||y===24?0xc8502e:z>2&&y>=13&&y<=16?((x+y)%2?Y.h:Y.l):Math.abs(x+.5)>3.4?((y%3)?Y.s:Y.d):HN(x,y,z)<.16?Y.s:Y.b);
@@ -109,7 +111,7 @@ const HARM={
    for(let y=17;y<=19;y++)for(let x=-1;x<=0;x++)hFr(v,x,y,GD.b,y===17?1:y===18?1:0);hFr(v,-1,16,GD.s,1)}
   else{for(let y=-15;y<=17;y++){const x=Math.round(Math.sin(y*.36)*.95)-1;for(let i=0;i<2;i++)for(let z=-1;z<=0;z++)v.s(x+i,y,z,HN(x+i,y>>1,z)<.28?T.d:i&&!z?T.l:T.b);if(y%6===2)v.s(x+(y%4?2:-1),y,0,T.s);if((y+20)%7<2)v.s(x,y,1,0x6aa03e).s(x+1,y,1,0x82b84e)}hGrip(v,-3,3,TN(0x4a5a2a));
    for(let k=0;k<3;k++){const a=k*PI*2/3+.3,q=(r,y,d)=>[Math.cos(a+d)*r,y,Math.sin(a+d)*r];LCK(v,[[0,16,0],q(3.6,19.4,0),q(4.1,24,.7),q(2.4,28.6,1.5),q(.7,30.4,2.1)],1.25,.5,(t,x,y,z)=>HN(x,y,z)<.3?T.s:t>.7?T.l:T.b)}
-   for(let x=-3;x<=2;x++)for(let y=19;y<=28;y++)for(let z=-3;z<=2;z++)if(Math.hypot((x+.5)/2.1,(y+.5-23.6)/3.1,(z+.5)/2.1)<=1)gl.s(x,y,z,0x86ef52);for(const[x,y,z,a,b,c]of[[3.4,19,1,3.8,1.4,.8],[-3.4,20,-1,-3.6,2,-.6],[-1,16,1.6,-3,-1,2],[1,30,-.6,2.6,2.4,-.4],[.6,6,1,3,1.6,1]])hLeaf(v,x,y,z,a,b,c)}
+   for(let x=-2;x<=1;x++)for(let y=20;y<=27;y++)for(let z=-2;z<=1;z++)if(Math.abs(y+.5-24)<3||Math.max(Math.abs(x+.5),Math.abs(z+.5))<1)gl.s(x,y,z,0x86ef52);for(const[x,y,z,a,b,c]of[[3.4,19,1,3.8,1.4,.8],[-3.4,20,-1,-3.6,2,-.6],[-1,16,1.6,-3,-1,2],[1,30,-.6,2.6,2.4,-.4],[.6,6,1,3,1.6,1]])hLeaf(v,x,y,z,a,b,c)}
   o.staff()}};
 function weapon(c,u){const f=HARM[c.id];if(!f)return;const R=Math.min(4,u.wr|0),W=new THREE.Group(),o={R,K:u.wk|0,u,G:u,W,v:VB(),gl:VB(),ST:TN([0xbcc5d1,0xc6cfdb,0xc9d5e8,0xd3d3ee,0xeadfcd][R]),GD:TN(R?0xe0a83a:0xb98a48),gem:R?RTRIM[R]:HGEM[c.id]};
  // посох стоит у руки чуть наклонно, дальше его держит прямо анимация

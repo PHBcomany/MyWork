@@ -1,6 +1,7 @@
 package com.phb.dungeons;
 
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
@@ -14,6 +15,7 @@ import com.getcapacitor.BridgeActivity;
 
 /** Игра на весь экран, экран не гаснет, кнопка «Назад» сначала закрывает окна в игре. */
 public class MainActivity extends BridgeActivity {
+    private static boolean fontsAsked;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -22,6 +24,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         hideBars();
+        letFontsGo();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -50,6 +53,24 @@ public class MainActivity extends BridgeActivity {
         View top = getWindow().getDecorView();
         top.postDelayed(this::hideBars, 350);
         top.postDelayed(this::hideBars, 1500);
+    }
+
+    /**
+     * Системный браузер при запуске берёт у сервисов Google шрифты и держит эту связь до сборки мусора, иногда целую минуту.
+     * Если сервисы в это время перезапустятся, Android закроет вместе с ними и игру. Поэтому первую минуту убираем мусор сами.
+     */
+    private static void letFontsGo() {
+        if (fontsAsked) return;
+        fontsAsked = true;
+        Thread t = new Thread(() -> {
+            for (long pause : new long[] { 1200, 1300, 2000, 3000, 5000, 9000, 15000, 24000 }) {
+                SystemClock.sleep(pause);
+                Runtime.getRuntime().gc();
+                System.runFinalization();
+            }
+        }, "fonts");
+        t.setDaemon(true);
+        t.start();
     }
 
     private void hideBars() {
