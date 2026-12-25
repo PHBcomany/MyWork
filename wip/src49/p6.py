@@ -96,6 +96,15 @@ rep(" function music(k){const sc=SC[k];if(!sc)return;",""" // ---- музыка�
  function music(k){if(bx){if(k==='city'){boxTick();mNext=0;return}box(0)}const sc=SC[k];if(!sc)return;""")
 rep(" return{play,setAmb,tick,toggle,get on(){return on},"," return{play,box,get boxOn(){return!!bx},setAmb,tick,toggle,get on(){return on},")
 rep("if(master)master.gain.value=on?vol:0;if(on)wake();return on}","if(master)master.gain.value=on?vol:0;if(on)wake();else box(0);return on}")
+# --- на салют над столицей темнеет, залпы бросают на город мягкий цветной свет
+rep("Math.max(.44,Math.min(1,.62+sun*.6)):1;if(u.lm)","Math.max(.44,Math.min(1,.62+sun*.6)):1;if(NYDIM>0)k-=(k-Math.min(k,.47))*NYDIM;if(u.lm)")
+rep("sun=Math.sin(ph*PI*2),k=SET.daynight","sun=Math.sin(ph*PI*2);let k=SET.daynight")
+rep("if(Math.abs((u.dn.k||0)-k)<.004)return;","if(Math.abs((u.dn.k||0)-k)<.004&&!(NYF.v>0)&&!u.nf)return;u.nf=NYF.v>0;")
+rep("o.color.copy(c).lerp(MOON,nk*.62)}","o.color.copy(c).lerp(MOON,nk*.62);if(u.nf&&o.isHemisphereLight){o.intensity+=NYF.v*.55;o.color.lerp(NYF.c,Math.min(.6,NYF.v*1.3))}}")
+rep("m.position.addScaledVector(v,Math.min(l,n.sp*dt));m.rotation.y=lerpA(m.rotation.y,Math.atan2(v.x,v.z),dt*6);mv=.42}}}}","m.position.addScaledVector(v,Math.min(l,n.sp*dt));m.rotation.y=lerpA(m.rotation.y,Math.atan2(v.x,v.z),dt*6);mv=n.fast?.85:.42}}}}")
+# вывеска над ёлкой не закрывает звезду, когда герой рядом
+rep("mk(NYR?'Новогодняя ёлка':'Рынок','stall','#b03a3a',0,NYR?9.3:7.5,30);","mk(NYR?'Новогодняя ёлка':'Рынок','stall','#b03a3a',0,NYR?9.3:7.5,30);if(NYR)NYO.lb=LBL[LBL.length-1];")
+rep("l.visible=SET.labels&&d<40&&d>3&&l.position.z<P.pos.z+4}","l.visible=SET.labels&&d<40&&d>3&&l.position.z<P.pos.z+4&&!(nyNear&&l===NYO.lb)}")
 # --- праздничные вечера чуть длиннее
 rep("Math.max(.44,Math.min(1,.62+sun*.6))","Math.max(.44,Math.min(1,(NYR?.52:.62)+sun*.6))")
 rep("</style>","""/* v49: праздник */
