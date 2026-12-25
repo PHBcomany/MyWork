@@ -13,6 +13,11 @@ rep(" const onLava=p=>{if(!lava)return false;",rd('walk.js')+" const onLava=p=>{
 # обход: клетки с колоннами и лестницей считаем один раз на этаж, а не на каждую волну
 rep("const obsAt=n=>{const p=cpos(n);return obst.some(o=>(p.x-o[0])**2+(p.z-o[1])**2<(o[2]+.35)**2)};const q=[k];","if(OBM.g!==grid||OBM.n!==obst.length){OBM.g=grid;OBM.n=obst.length;OBM.a=new Uint8Array(N*N);for(const o of obst){const R=o[2]+.35;for(let j=ci(o[1]-R);j<=ci(o[1]+R);j++)for(let i=ci(o[0]-R);i<=ci(o[0]+R);i++)if(i>=0&&j>=0&&i<N&&j<N&&(wx(i)-o[0])**2+(wx(j)-o[1])**2<R*R)OBM.a[j*N+i]=1}}const ob=OBM.a,obsAt=n=>ob[n];const q=[k];")
 rep(" function updFlow(H){"," const OBM={g:null,n:-1,a:null};function updFlow(H){")
+# туннель с крутым изгибом рвался на куски или уходил за край карты, и от этажа оставался один маленький грот. Теперь он сплошной
+rep("for(let t=0;t<=1;t+=.4/L){const o=Math.sin(t*PI*fq+ph)*Math.sin(t*PI)*amp;disc(a.x+dx*t+px*o,a.z+dz*t+pz*o,w*(.85+.3*Math.sin(t*9+ph)))}};","for(let t=0,q=.45/Math.hypot(L,amp*(fq+1)*PI);t<=1;t+=q){const o=Math.sin(t*PI*fq+ph)*Math.sin(t*PI)*amp;disc(inn(a.x+dx*t+px*o),inn(a.z+dz*t+pz*o),w*(.85+.3*Math.sin(t*9+ph)))}},inn=v=>Math.max(4,Math.min(N-5,v));")
+# и на всякий случай: слишком маленький этаж строится заново
+rep(" function gen(f){const g="," function gen(f,n){const g=")
+rep("  for(let k=0;k<N*N;k++)if(dist[k]<0)g[k]=0;\n","  if(f%10!==0&&q.length<560&&!(n>5))return gen(f,(n||0)+1);\n  for(let k=0;k<N*N;k++)if(dist[k]<0)g[k]=0;\n")
 # появление: никто не рождается в стене
 rep("e.id=++fid;o.position.copy(p);lvl.add(o);foes.push(e);return e}","e.id=++fid;if(unwall(e.pos))e.home.copy(e.pos);o.position.copy(e.pos);lvl.add(o);foes.push(e);return e}")
 rep("e.pos.set(o[0],0,o[1]).addScaledVector(v,o[2]+.45);e.home.copy(e.pos)}}groundH=GH;","e.pos.set(o[0],0,o[1]).addScaledVector(v,o[2]+.45);e.home.copy(e.pos)}}for(const e of foes)if(unwall(e.pos))e.home.copy(e.pos);groundH=GH;")
