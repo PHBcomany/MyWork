@@ -16,3 +16,5 @@
  // толпа не сливается в одного врага: соседи мягко расходятся
  function foesApart(dt){const L=[];for(const e of foes)if(e.hp>0&&e.st==='chase'&&!(e.dash>0)&&Math.abs(e.pos.x-P.pos.x)<16&&Math.abs(e.pos.z-P.pos.z)<12)L.push(e);
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],r=(bodyR(a)+bodyR(b))*.62;let x=b.pos.x-a.pos.x,z=b.pos.z-a.pos.z,d=x*x+z*z;if(d>=r*r)continue;d=Math.sqrt(d);if(d<.02){const q=(a.id*2.4)%6.28;x=Math.cos(q);z=Math.sin(q);d=1}const k=(r-Math.min(d,r))*Math.min(1,dt*5)*.5/d,m=a.wind>0?.3:1,n=b.wind>0?.3:1;slide(a.pos,-x*k*m,-z*k*m);slide(b.pos,x*k*n,z*k*n)}}
+ // страж не выходит из своего круглого зала: в узком коридоре он влезал плечами в стены
+ const HALL=13.6;function bossIn(p){const x=p.x-wx(N/2),z=p.z-wx(N/2),L=Math.hypot(x,z);if(L<=HALL)return 0;p.x=wx(N/2)+x*HALL/L;p.z=wx(N/2)+z*HALL/L;return 1}

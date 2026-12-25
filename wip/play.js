@@ -69,7 +69,7 @@ async function toDungeon(p, log) {
     log('портал в столице:', await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Портал/)); await wait(1500); const h = await hint(p); if (!/Портал/.test(h)) { log('прошёл мимо, рядом:', h || 'никого'); continue; }
     await press(p, '.hint.on'); ok = await pick(p, '#modal button', 'подземелья', 6000); if (!ok) { log('открылось другое окно:', (await text(p, '#modal')).slice(0, 80)); await press(p, '#modal .mx'); await wait(1000); }
   }
-  await till(p, () => /этажи/.test(document.querySelector('#modal .mbtn').innerText), null, 15000); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
+  await till(p, () => /Войти на|К другу/.test(document.querySelector('#modal .mbtn').innerText), null, 15000); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
 module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, inDungeon };

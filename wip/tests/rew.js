@@ -10,8 +10,8 @@ let bad = 0; const ok = (n, v, x) => { if (!v) bad++; console.log(v ? '  ok ' : 
   const seals = () => E(() => __dbg.DB.acc.seals), view = () => E(() => { const D = __dbg; return Object.keys(D.views).find(k => D.views[k] === D.cur) });
   await p.goto(U + page); await hero(0, 'Лира'); await E(() => { const S = __dbg.S; S.fs = 8; S.fsv = 1; S.fsh = 1; S.prof = { cook: 1, mine: 1 } });
   // свиток
-  await E(() => { const S = __dbg.S; S.store.scroll = 0; S.store.gold = 100; __dbg.dungeonGate() }); await press('Сумрачные'); let t = [await title(), await btns()]; ok('без свитка игра переспрашивает', /без свитка/.test(t[0]) && t[1].length === 3, t); await shot('scroll');
-  await press('Отмена'); ok('отмена оставляет в городе', await view() === 'city' && !(await btns()).length); await E(() => __dbg.dungeonGate()); await press('Сумрачные'); let s0 = await seals(); await press('Купить свиток'); await w(3800);
+  await E(() => { const S = __dbg.S; S.store.scroll = 0; S.store.gold = 100; __dbg.dungeonGate() }); await press('Войти на'); let t = [await title(), await btns()]; ok('без свитка игра переспрашивает', /без свитка/.test(t[0]) && t[1].length === 3, t); await shot('scroll');
+  await press('Отмена'); ok('отмена оставляет в городе', await view() === 'city' && !(await btns()).length); await E(() => __dbg.dungeonGate()); await press('Войти на'); let s0 = await seals(); await press('Купить свиток'); await w(3800);
   t = await E(() => ({ g: __dbg.S.store.gold, s: __dbg.S.store.scroll })); ok('свиток куплен по пути', t.g === 60 && t.s === 1 && await view() === 'dungeon', t); await w(900); ok('печать за новый этаж', await seals() === s0 + 1, [s0, await seals()]);
   await E(() => { __dbg.go('dungeon', 2) }); await w(2600); ok('печать за второй этаж', await seals() === s0 + 2); await E(() => __dbg.go('dungeon', 2)); await w(2300); ok('за тот же этаж печать не даётся', await seals() === s0 + 2);
   // босс

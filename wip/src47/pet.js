@@ -5,7 +5,7 @@
  // шаг к точке g: по прямой, если дорога открыта, иначе по клеткам в обход стен к герою или врагу H. Ответ: сколько прошёл
  function petStep(c,g,H,v,dt){const p=c.p;let x=g.x-p.x,z=g.z-p.z;const L=Math.hypot(x,z);if(L<.05)return 0;x/=L;z/=L;if(c.blk>0)c.blk-=dt;unwall(p);
   if(c.blk>0||!los(p,g)){const d=pathDir(c,H);if(d){x=d.x;z=d.z}}
-  const s=Math.min(v*dt,L),X=p.x,Z=p.z;if(slide(p,x*s,z*s))c.blk=.6;if(!(c.gst>0)){if(pushOut(p,.2,x*v,z*v,dt))c.blk=.6}else c.gst-=dt;
+  const s=Math.min(v*dt,L),X=p.x,Z=p.z;if(slide(p,x*s,z*s))c.blk=.6;if(!(c.gst>0)){if(pushOut(p,.2,x*v,z*v,dt))c.blk=.6}else{c.gst-=dt;pushOut(p,.2,x*v,z*v,dt,1)}
   // стоит на месте, хотя должен идти: сначала обход по клеткам, потом шаг сквозь куст или камень
   if(c.sx==null||Math.hypot(p.x-c.sx,p.z-c.sz)>.45){c.sx=p.x;c.sz=p.z;c.sk=0}else if((c.sk+=dt)>.45){c.blk=Math.max(c.blk||0,1.2);if(c.sk>1)c.gst=.6}
   const m=Math.hypot(p.x-X,p.z-Z);if(m>.001){const w=Math.atan2(p.x-X,p.z-Z);c.wy=c.wy==null?w:lerpA(c.wy,w,dt*14)}return m}
@@ -21,8 +21,8 @@
  function petCome(c){burst(lvl,c.p.clone().setY(.5),0xc8beb2,8,1.5,1.5,.1,.5);c.p.copy(heel(c));unwall(c.p);c.lost=c.sk=c.back=0;c.blk=0;c.tg=null;burst(lvl,c.p.clone().setY(.5),0xc8beb2,10,1.5,1.5,.1,.5)}
  function updCP(dt){updBuffs(dt);updDruid(dt);if(!S.cpet){CP=null;return}if(S.cpet.ko){if(Date.now()<S.cpet.ko){if(CP&&CP.lv===lvl)lvl.remove(CP.o);CP=null;return}S.cpet.ko=0;S.cpet.hp=S.cpet.max*.5;toast(`${S.cpet.n} снова рядом с вами`)}if(!CP||CP.lv!==lvl){spawnCP();}if(S.cpet.hp<S.cpet.max)S.cpet.hp=Math.min(S.cpet.max,S.cpet.hp+S.cpet.max*.008*dt);const c=CP,D=c.D;c.cd-=dt;c.rc-=dt;if(c.hit>0)c.hit-=dt;if(c.at>0)c.at-=dt;
   const dp=Math.hypot(P.pos.x-c.p.x,P.pos.z-c.p.z);if((c.mt-=dt)<=0){c.mt=.6;c.ms=5.6*mods().spd}
-  // далеко от героя питомец бросает драку и бежит обратно
-  if(dp>12.5)c.back=1;else if(dp<4)c.back=0;
+  // герой уходит: питомец бросает драку и бежит за ним. Если герой стреляет издалека, питомец остаётся драться
+  const aw=dp>5.5&&P.vel.x*(P.pos.x-c.p.x)+P.vel.z*(P.pos.z-c.p.z)>1.6*dp;c.aw=aw?(c.aw||0)+dt:Math.max(0,(c.aw||0)-dt*2);if(dp>12.5||c.aw>.5)c.back=1;else if(dp<3.4)c.back=0;
   let tg=c.tg;if(tg&&!(tg.hp>0&&(tg===boss?!boss.dead:foes.includes(tg))&&tg.pos.distanceTo(P.pos)<13))tg=null;
   if((c.tt-=dt)<=0){c.tt=.3;const b=petFoe(c);if(!tg||b&&b!==tg&&b.pos.distanceTo(c.p)+1.5<tg.pos.distanceTo(c.p))tg=b}
   if(P.dead||c.back)tg=null;if(tg!==c.tg){c.tg=tg;c.wt=0}

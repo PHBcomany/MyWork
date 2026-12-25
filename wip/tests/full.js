@@ -76,7 +76,7 @@ const INIT = `(() => {
       return res;
     });
     await run('король на крыльце', () => { const D = window.__dbg, V = D.views.city; const it = V.__inter().find(i => /орол/.test(i.label)); if (!it) return 'нет'; D.P.pos.set(it.p.x, 0, it.p.z + 1.2); window.__step(30); return [it.label, 'высота под ногами', V.__gh(D.P.pos.x, D.P.pos.z).toFixed(2), 'герой', D.P.h.position.y.toFixed(2), V.near === it ? 'рядом' : 'НЕ РЯДОМ']; });
-    await run('карта города', () => { window.__dbg.views.city.bigMap(); window.__step(3); const o = window.__open(); const x = document.querySelector('#bigmap'); const t = x ? x.innerText.slice(0, 80).replace(/\n/g, ' ') : ''; if (x) x.classList.remove('on'); return [o, t]; });
+    await run('карта города', () => { window.bmOpen_(); window.__step(3); const o = window.__open(); const x = document.querySelector('#bigmap'); const t = x ? x.innerText.slice(0, 80).replace(/\n/g, ' ') : ''; window.bmClose_(); return [o, t]; });
     await run('отрисовка города', () => { window.__draw(true); const D = window.__dbg, r = []; for (const [x, z] of [[0, 78], [0, 40], [0, 0], [-40, 0], [0, -60]]) { D.P.pos.set(x, 0, z); window.__step(3); r.push([D.R.info.render.calls, D.R.info.render.triangles]); } return r; });
   }
   if (part === 'dun1' || part === 'dun2') {

@@ -15,6 +15,6 @@ if(m0){r('в настройках видна версия',await p.evaluate(()=>
 if(await p.evaluate(()=>!!window.__dbg)){await p.evaluate(()=>{const D=__dbg;D.go('dungeon',1);__step(10);D.views.dungeon.__hurt(99999)});await p.waitForTimeout(1400);await p.evaluate(()=>__step(20));const d0=await on('#modal');const t=await p.evaluate(()=>document.querySelector('#modal h2').textContent);
  await p.keyboard.press('Escape');r('окно смерти ('+t+') не закрывается Escape',d0&&await on('#modal'));r('и кнопкой «Назад» тоже',await bk()===1&&await on('#modal'));
  await p.evaluate(()=>{document.querySelector('#modal .mbtn button').click();__step(20)});r('кнопка в окне смерти работает',!await on('#modal'));
- await p.evaluate(()=>{const D=__dbg;D.go('city');__step(10);D.cur.bigMap()});r('большая карта закрывается',await on('#bigmap')&&await bk()===1&&!await on('#bigmap'));
+ await p.evaluate(()=>{const D=__dbg;D.go('city');__step(10);bmOpen_()});r('большая карта закрывается',await on('#bigmap')&&await bk()===1&&!await on('#bigmap'));
  await p.evaluate(()=>{__dbg.go('prof');});r('из профессий назад домой',await bk()===1&&await p.evaluate(()=>__dbg.cur===__dbg.views.home))}
 console.log('ошибки:',errs.length?errs.join('\n'):'нет')}finally{await b.close()}})().catch(e=>{console.error('FAILED',e.stack||e);process.exit(1)});
