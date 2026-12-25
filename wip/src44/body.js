@@ -196,5 +196,5 @@ HZA.cloth={
 };
 // плащ: складки, кайма, знак посередине; полосы делит сборка
 function hCape(v,L,n){const B=TN(L.base),D=TN(L.dk),G=TN(L.tr);for(let y=-n;y<=0;y++){const t=-y/n,w=6.4+t*3.4-(y===-n?1:0);for(let x=-Math.ceil(w);x<w;x++){const s=Math.abs(x+.5);if(s>w)continue;const zc=-Math.round(.6*Math.cos(x*1.15)*t+t*.6)+(s>w-2?1:0),f=((x%3)+3)%3;const e=y<=-n+1||s>w-1;for(let q=0;q<2;q++)v.s(x,y,zc-q,e?(y===-n?G.b:G.s):y<=-n+3?D.b:f===0?B.s:f===1&&t<.8?B.l:B.b)}}
- if(L.D>=1)for(let y=-12;y<=-4;y++)for(let x=-4;x<=3;x++){const r=Math.abs(x+.5)+Math.abs(y+8);if(r<=4.01)hBk(v,x,y,r>=3.4?G.l:r<1.6?(L.D>=2?L.gem:G.b):D.b,0)}
+ if(L.D>=1)for(let y=-12;y<=-5;y++)for(let x=-4;x<=3;x++){const r=Math.abs(x+.5)+Math.abs(y+8.5);if(r<=4.01)hBk(v,x,y,r>3.01?G.l:r<=1.01?(L.D>=2?L.gem:G.h):D.b,0)}
  for(const s of[-1,1])hB(v,s>0?4:-6,0,-1,2,2,3,G.l)}

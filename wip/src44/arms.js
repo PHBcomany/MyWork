@@ -4,7 +4,7 @@ const hGrip=(v,y0,y1,T)=>{T=T||hLTH;for(let y=y0;y<=y1;y++)for(let x=-1;x<=0;x++
 const hPom=(v,y,T,r)=>LCK(v,[[0,y,0],[0,y-1.2,0]],r||1.7,(r||1.7)*.76,T.b);
 const hRng=(v,y0,y1,r,T)=>LAY(v,y0,y1,()=>[0,0,r,r,2.2],(x,y)=>y===y1?T.h:y===y0?T.s:T.b);
 // светящееся: у каждого кубика своя яркость, цвет не выгорает в белое. Свой цвет кубика важнее общего
-function hGlow(par,g,c,u){if(!g.m.size)return null;for(const q of g.m.values()){const b=q[3]||c,n=HN(q[0],q[1],q[2]),top=!g.has(q[0],q[1]+1,q[2]);q[3]=top||n>.8?hMix(b,0xffffff,.55):n<.3?sd(b,.84):hMix(b,0xffffff,.14)}
+function hGlow(par,g,c,u){if(!g.m.size)return null;for(const q of g.m.values()){const b=q[3]||c,n=HN(q[0],q[1],q[2]),top=!g.has(q[0],q[1]+1,q[2]);big=g.has(q[0],q[1]-1,q[2])&&g.has(q[0],q[1]-2,q[2]);q[3]=top||n>.8?hMix(b,0xffffff,big?.5:.16):n<.3?sd(b,.84):hMix(b,0xffffff,.12)}
  const mt=new THREE.MeshBasicMaterial({vertexColors:true}),m=new THREE.Mesh(vgeo(g,HZ,.02),mt),p=u.orb;par.add(m);u.orb={set emissiveIntensity(v){mt.color.setScalar(.8+.11*v);if(p)p.emissiveIntensity=v}};return m}
 // древко: дерево с жилкой, может чуть гулять
 const hRod=(v,y0,y1,T,w)=>{for(let y=y0;y<=y1;y++){const x=w?Math.round(Math.sin(y*w[0])*w[1])-1:-1;for(let i=0;i<2;i++)for(let z=-1;z<=0;z++)v.s(x+i,y,z,HN(x+i,y>>1,z)<.25?T.s:i&&!z?T.l:T.b)}};
@@ -92,7 +92,7 @@ const HARM={
   const F=[[0xc8402e,0xf0e8d8],[0x3f6ab8,0xf0e8d8],[0xe0b040,0x3a3434]][K]||[0xc8402e,0xf0e8d8],ST=o.ST;for(let y=-5;y<=14;y++)v.s(0,y,0,0xa9814e);v.s(0,15,0,ST.l).s(0,16,0,ST.h).s(0,17,0,0xffffff).s(-1,15,0,ST.b).s(1,15,0,ST.b).s(0,15,1,ST.b).s(0,15,-1,ST.b);for(let y=-5;y<=-2;y++)v.s(-1,y,0,F[0]).s(1,y,0,F[0]).s(0,y,1,F[1]).s(0,y,-1,F[1]);W.rotation.x=PI/2;
   // колчан за спиной
   if(u.v3){const k=VB(),Q=TN(0x6a4226);LAY(k,-9,4,PF([[-9,2.2,1.9],[4,2.9,2.5]]),(x,y,z)=>y===4||y===3?GD.b:y===-9||y===-3?hLTH.d:HN(x,y,z)<.12?Q.s:Q.b);for(const[x,z,h,c]of[[-1,0,8,F[0]],[0,-1,9,F[1]],[1,0,7,F[0]],[0,1,8,F[0]],[-2,-1,7,F[1]]]){k.s(x,5,z,0xa9814e);for(let y=6;y<=h;y++)k.s(x,y,z,c).s(x,y,z-1,sd(c,.8))}
-   const q=new THREE.Group();q.add(hMesh(hEdge(k,.08)));q.position.set(-2.4*HZ,7*HZ,-7*HZ);q.rotation.z=.5;u.bd.add(q);u.quiv=q}},
+   const q=new THREE.Group();q.add(hMesh(hEdge(k,.08)));u.quiv=q;if(u.cz==null)u.cz=-5.4;hSlg(u,q,HQUI)}},
  bard(o){const{K,u,G,GD}=o,c=[0x6af0e0,0xff8a3a,0xb07bff][K]||0x6af0e0;u.spn=[];
   // руки свободны: вокруг каждой кисти кружит кольцо чар
   for(const[h,s]of[[G.hR,1],[G.hL,-1]]){const g=VB(),N=26;for(let i=0;i<N;i++){const a=i/N*PI*2;if(i%13===6)continue;g.s(Math.floor(Math.cos(a)*4.4),0,Math.floor(Math.sin(a)*4.4),i%2?c:sd(c,.8))}
@@ -118,5 +118,4 @@ function weapon(c,u){const f=HARM[c.id];if(!f)return;const R=Math.min(4,u.wr|0),
  f(o);if(o.v.m.size){for(const q of o.gl.m.values())o.v.s(q[0],q[1],q[2],null);W.add(hMesh(hEdge(o.v,.06)))}hGlow(W,o.gl,R>2?RTRIM[R]:o.gem,u);u.hR.add(W);u.W=W}
 function rebuildWeapon(u,wk,wr,or){if(!u||!u.hL||!u.hR||!u.cls)return;const c=CL.find(x=>x.id===u.cls);if(!c)return;if(u.sheath)sheathe(u,false);
  for(const h of[u.hL,u.hR])for(const m of h.children.slice()){h.remove(m);m.traverse(q=>{if(q.geometry)q.geometry.dispose()})}
- if(u.quiv){u.quiv.parent.remove(u.quiv);u.quiv.traverse(q=>{if(q.geometry)q.geometry.dispose()})}Object.assign(u,{quiv:null,spn:null,bowS:null,bz:null,W:null,OH:null,hold:null,sheath:undefined,orb:null,wk,wr,or});weapon(c,u);
- if(u.quiv&&u.cz)u.quiv.position.z=(u.cz-1.2)*HZ}
+ if(u.quiv){u.quiv.parent.remove(u.quiv);u.quiv.traverse(q=>{if(q.geometry)q.geometry.dispose()})}Object.assign(u,{quiv:null,spn:null,bowS:null,bz:null,W:null,OH:null,hold:null,sheath:undefined,orb:null,wk,wr,or});weapon(c,u);}

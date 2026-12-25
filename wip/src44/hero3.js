@@ -20,10 +20,10 @@ function hero3(c,ap,mt){const P=H3,g=new THREE.Group(),root=new THREE.Group(),up
  u.bd=put(up,0,0,0,'bd');u.hd=put(up,0,P.sh+2,.4,'hd');u.hd.scale.setScalar(P.hs);u.skF=put(up,0,0,0,'skF');u.skB=put(up,0,0,0,'skB');
  if(HV==='b'){M.kL.scale.y=M.kR.scale.y=(P.hip-P.th)/10;M.bd.scale.y=12.6/12}
  // плащ: четыре полосы, каждая висит на предыдущей
- const n=P.hip+P.sh-7,seg=Math.ceil((n+1)/4);let par=u.capeG=put(up,0,P.sh+1,-4.6);u.capeS=[];u.capeN=[n,seg];for(let i=0;i<4;i++){par=put(par,0,i?-seg:0,0,'c'+i);u.capeS.push(par)}
+ const n=P.hip+P.sh-7,seg=Math.ceil((n+1)/4);let par=u.capeG=put(up,0,P.sh+1,-4.6);u.slg=new THREE.Group();par.add(u.slg);u.capeS=[];u.capeN=[n,seg];for(let i=0;i<4;i++){par=put(par,0,i?-seg:0,0,'c'+i);u.capeS.push(par)}
  Object.assign(u,{cape:u.capeS[0],ca:[0,0,0,0],cv:[0,0,0,0],t:0,run:0,sw:0,cs:0,hi:0,fl:0,air:0,land:0,mats:[mat],cls:c.id,naked:true,root,rb:0});g.userData=u;return g}
 // под шлемом видна чёлка, под капюшоном и шляпой ещё и длинные волосы сзади
-function hUnder(v,o,L){const w=VB(),A=HZA[L.a],cut=A.cuts&&A.cuts[L.c]||A.cut;hHair(w,o);for(const[x,y,z,c]of w.m.values()){if(cut<0){if(z<4||y>12)continue}else if(cut){if(y>cut||L.a==='scarf'&&z<-1)continue}else if(L.a==='cloth'){if(y>13)continue}else if(L.a==='plate'){if(!(z>=5&&y<=10&&y>=6)&&!(y<0&&z<-3))continue}else if(z<3||y>13)continue;v.s(x,y,z,c)}}
+function hUnder(v,o,L){const w=VB(),A=HZA[L.a],cut=A.cuts&&A.cuts[L.c]||A.cut;hHair(w,o);for(const[x,y,z,c]of w.m.values()){if(cut<0){if(z<4||y>12)continue}else if(cut){if(y>cut||L.a==='scarf'&&z<-1)continue}else if(L.a==='cloth'){if(y>13)continue}else if(L.a==='plate'){if(!(z>=5&&y<=10&&y>=6)&&!(y<0&&z<-3))continue}else if(z<3||y>13||Math.abs(x+.5)>6.9-Math.max(0,y-8)*.75)continue;v.s(x,y,z,c)}}
 function hLegB(v,o){const w=VB();hLegS(w,o);for(const[x,y,z,c]of w.m.values())if(y<=-3)v.s(x,y,z,c)}
 // E: что надето, по местам. Собираются только те детали, у которых сменился ключ
 function h3Wear(u,E){const ap=u.ap,P=H3,L={},A={},K=s=>L[s]?L[s].k:'';for(const s of ARMSL){L[s]=E[s]?h3Look(E[s]):null;A[s]=L[s]&&s!=='back'?HZA[L[s].a]||null:null}
@@ -37,7 +37,7 @@ function h3Wear(u,E){const ap=u.ap,P=H3,L={},A={},K=s=>L[s]?L[s].k:'';for(const 
  h3Set(u,'hd',`h|${K('head')}|${ap.sk}|${ap.hc}|${ap.ec}|${ap.h}|${ap.b?1:0}|${ap.brow}`,v=>{hFace(v,ho);if(HD)hUnder(v,ho,L.head);else hHair(v,ho);if(ap.b)hBeard(v,ho);if(HD)HD.head(v,L.head,ho)});
  for(const f of[1,-1])h3Set(u,f>0?'skF':'skB',CH&&CH.skirt?`s${f}|${K('chest')}`:null,v=>CH.skirt(v,L.chest,ho,f));
  const[n,seg]=u.capeN;let w=null;for(let i=0;i<4;i++)h3Set(u,'c'+i,L.back?`c${i}|${K('back')}`:null,v=>{if(!w){w=VB();hCape(w,L.back,n)}for(const[x,y,z,c]of w.m.values())if(Math.max(0,Math.min(3,Math.floor(-y/seg)))===i)v.s(x,y+i*seg,z,c)});
- u.capeG.position.z=(CH?-6.2:-4.6)*HZ;u.cz=(L.back?CH?-9.3:-7.7:CH?-6.9:-5.4);if(u.quiv)u.quiv.position.z=(u.cz-1.2)*HZ;u.wear=L}
+ u.capeG.position.z=(CH?-6.2:-4.6)*HZ;u.cz=(L.back?CH?-9.3:-7.7:CH?-6.9:-5.4);u.wear=L;if(u.quiv)hSlg(u,u.quiv,HQUI);if(u.sheath&&u.hold){sheathe(u,false);sheathe(u,true)}}
 function hero(c,vox){if(vox&&vox.v&&vox.v.length)try{return heroFromVox(c,vox)}catch(e){console.warn(e)}
  const g=hero3(c,h3App(c,HAPP||(S&&S.app))),u=g.userData;h3Wear(u,{});weapon(c,u);return g}
 function dressHero(h,bare,noHd){if(!h||(!S&&!bare)||!window.THREE)return;const u=h.userData;if(!u||!u.bd)return;const we=bare?null:S.eq&&S.eq.weapon,of=bare?null:S.eq&&S.eq.off,wk=we?we.k|0:0,wr=we?we.r|0:0,or=of?of.r|0:0;
@@ -53,8 +53,10 @@ const SHTH={
  mage:[[[2.4,-1,-2,0,0,.42],[-6.6,0,0,PI+.25,0,.16],[2.4,-1,-2,0,0,.42]]],
  priest:[[[2.4,-1,-2,0,0,.42],[-6.6,0,0,PI+.25,0,.16],[2.4,-1,-2,0,0,.42]]],
  druid:[[[2.4,-1,-2,0,0,.42],[-6.6,0,0,PI+.25,0,.16],[2.4,-3,-3,0,0,.42]]]};
+// ремень за спиной: вещи висят поверх плаща и отходят от спины вместе с ним
+const HQUI=[-2.4,7,-1.2,0,0,.5],hSlg=(u,m,q)=>{u.slg.add(m);m.position.set(q[0]*HZ,(q[1]-H3.sh-1)*HZ,(u.cz+q[2])*HZ-u.capeG.position.z);m.rotation.set(q[3],q[4],q[5])};
 function sheathe(u,on){if(!u.W||!u.bd||u.sheath===on)return;if(!u.hold)u.hold=[u.W,...(u.OH||[])].map(m=>[m,m.parent,m.position.clone(),m.rotation.clone()]);u.sheath=on;
  if(!on){for(const[m,p,pos,rot]of u.hold){p.add(m);m.position.copy(pos);m.rotation.copy(rot);m.visible=!(u.noOH&&(u.OH||[]).includes(m))}return}
- const Q=SHTH[u.cls],belt=u.cls==='rogue',put=(m,q)=>{if(!m||!q)return;u.bd.add(m);const s=u.v3?HZ:.05;m.position.set(q[0]*s,q[1]*s,((Math.abs(q[0])>6?0:u.v3?u.cz:-5)+q[2])*s);m.rotation.set(q[3],q[4],q[5])};
+ const Q=SHTH[u.cls],belt=u.cls==='rogue',put=(m,q)=>{if(!m||!q)return;if(u.slg&&Math.abs(q[0])<=6)return hSlg(u,m,q);u.bd.add(m);const s=u.v3?HZ:.05;m.position.set(q[0]*s,q[1]*s,((Math.abs(q[0])>6?0:u.v3?u.cz:-5)+q[2])*s);m.rotation.set(q[3],q[4],q[5])};
  if(Q){put(u.W,Q[0]&&Q[0][u.wk|0]);put((u.OH||[])[0],Q[1]);if(u.cls==='hunter')u.W.visible=false}
  if(u.noOH)(u.OH||[]).forEach(m=>m.visible=false)}

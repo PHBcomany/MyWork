@@ -24,7 +24,7 @@ rep("const n=addN(k[1],k[2],k[3]||{},p,d.face,'shop');n.name=k[0];","const n=add
 rep("const n=addN(id,0,{armed:1},p,d.face,'shop');","const n=addN(mentor(id),p,d.face,'shop');")
 rep(";try{weapon(CL.find(x=>x.id===id),n.m.userData,PACKS[id][1])}catch(e){}}","}")
 for a in[",b:'hunter',h:.05,p:",",b:'druid',h:0,o:{tool:'basket'},p:",",b:'warrior',h:.1,o:{hat:'cap',hc:0xd8a030,tool:'hammer'},p:",",b:'bard',h:.05,o:{hat:'chef'},p:",",b:'mage',h:.1,o:{tool:'book'},p:"]:rep(a,",p:")
-rep("const n=addN(g2.b,g2.h,g2.o||{},new V3(g2.p[0],0,g2.p[1]),0,'quest');","const n=addN(g2.id==='hunter'?mentor('hunter'):folk(g2.id),new V3(g2.p[0],0,g2.p[1]),0,'quest');")
+rep("const n=addN(g2.b,g2.h,g2.o||{},new V3(g2.p[0],0,g2.p[1]),0,'quest');","const n=addN(g2.id==='hunter'?mentor('hunter',{h:'short',b:1,hc:0x3a2416}):folk(g2.id),new V3(g2.p[0],0,g2.p[1]),0,'quest');")
 rep("const king=addN('paladin',0,{hat:'crown',tool:'scepter',liv:'king'},new V3(","const king=addN(folk('king'),new V3(")
 rep("const n=addN('priest',0,{robe:0xc64a2a},new V3(","const n=addN(folk('hearth'),new V3(")
 open(sys.argv[2],'w',encoding='utf-8').write(s);print('p3 ok',len(s.encode()))

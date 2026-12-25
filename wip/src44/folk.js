@@ -91,10 +91,11 @@ const FKP={
  herbal:{ap:FKA('tail',0,0x3a2416,1),E:{chest:FKT('dress',0x3f7a66,{ap:0xe4ecd0})},tool:'basket',tc:[0x6ab04a,0x8ad05a,0xe8e07a]},
  miner:{ap:FKA('short',1,0x8a5a2e,2,{cs:0xb0a080}),E:{chest:FKT('apron',0x6a4e36,{pk:1}),head:FKT('miner',0xd8a030)},tool:'hammer'},
  cook:{ap:FKA('short',0,0x5a3a20,1,{cs:0xf6f2ea}),E:{chest:FKT('apron',0xf4efe4,{dk:0xc0483a}),head:FKT('chef',0xf6f2ea)}},
- scholar:{ap:FKA('fringe',0,0x6a7a8a,0,{ec:0x3a8ad8}),E:{chest:FKT('cloth',0x3f5a8a,{D:1,tr:0xe0c684,gem:0x5aa8ff})},tool:'book',tc:0x7a2e3a},
+ scholar:{ap:FKA('tail',0,0x7a4a2e,0,{ec:0x3a8ad8}),E:{chest:FKT('cloth',0x3f5a8a,{D:1,tr:0xe0c684,gem:0x5aa8ff})},tool:'book',tc:0x7a2e3a},
  king:{ap:FKA('long',1,0xd8d8d8,0,{ec:0x3a8ad8}),E:{head:FKT('crown',0xf0c050),chest:FKT('king',0x34479a,{D:2,tr:0xe8b84a,dk:0x8a2232,gem:0xe0344a}),back:FKT('cape',0x8a2030,{D:2,tr:0xe8b84a,gem:0xffd860}),hands:FKT('cloth',0xf0e6d0,{tr:0xe8b84a,dk:0x34479a}),legs:FKT('cloth',0x34479a),feet:FKT('cloth',0x8a2030,{tr:0xe8b84a})},tool:'scepter'},
  hearth:{ap:FKA('long',0,0xc85a2a,0,{ec:0xd0a030}),E:{chest:FKT('dress',0xc64a2a,{dk:0x7a2418,tr:0xffc24a,w:0xffe6c0}),back:FKT('cape',0xe0983a,{D:1,tr:0xffd88a,gem:0xff7a2a,dk:0xa8501e})}}};
 const folk=id=>{const q=FKP[id]||FKR[id]&&FKR[id]()||FKR['Горожанин']();return npcModel(q.ap?q:Object.assign({ap:fkAp(['short','fringe'],.3)},q))};
 // наставники классов: полный наряд своего класса и редкое оружие в руках
 const MCP={warrior:0,paladin:1,mage:1,priest:0,hunter:2,bard:0,rogue:0,druid:2},HKH={warrior:0,paladin:0,mage:1,priest:1,hunter:1,rogue:1,bard:1,druid:1};
-const mentor=id=>{const E={};for(const s of['chest','hands','legs','feet','back'])E[s]=s==='back'?'cape|3|'+MCP[id]+'|1':id+'|3|0|1';if(HKH[id])E.head=id+'|3|0|1';const c=CL.find(q=>q.id===id),g=npcModel({cls:id,wk:0,wr:3,E,ap:h3App(c,null)});g.userData.danger=1;return g};
+const MAP2={mage:{h:'long',b:0,hc:0xe4e4f2},priest:{h:'long',b:0,hc:0xd8b060},hunter:{h:'tail',b:1,hc:0xb85a2a},rogue:{h:'fringe',b:0,hc:0x2a2230}};
+const mentor=(id,o)=>{const E={};for(const s of['chest','hands','legs','feet','back'])E[s]=s==='back'?'cape|3|'+MCP[id]+'|1':id+'|3|0|1';if(HKH[id])E.head=id+'|3|0|1';const c=CL.find(q=>q.id===id),g=npcModel({cls:id,wk:0,wr:3,E,ap:h3App(c,o||MAP2[id])});g.userData.danger=1;return g};
