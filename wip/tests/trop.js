@@ -1,0 +1,16 @@
+// трофеи: босс каждого подземелья, пересчитанный в мелкие кубики. trop.js <страница> <куда.json> [высота] [ширина]
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const [page,out,H0,W0]=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:640,height:480}});p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.goto('file://'+page);await p.waitForFunction(()=>window.__hx&&window.__dbg&&window.__dbg.views.dungeon.golem,null,{timeout:60000});
+ const R=await p.evaluate(([H,W])=>{const D=__dbg.views.dungeon,T=THREE,res=[];
+  for(let i=0;i<8;i++){const g=D.golem(D.BOSSES[i]);g.position.set(0,0,0);g.rotation.set(0,0,0);g.updateMatrixWorld(true);const M=[],bb=new T.Box3();
+   g.traverse(m=>{if(!m.isMesh||!m.geometry||!m.geometry.attributes.position)return;let q=m,vis=1;while(q){if(!q.visible)vis=0;q=q.parent}const mt=Array.isArray(m.material)?m.material[0]:m.material;if(!vis||mt.transparent&&mt.opacity<.75||mt.blending===T.AdditiveBlending)return;M.push([m,mt]);m.geometry.computeBoundingBox();bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld))});
+   const sz=bb.getSize(new T.Vector3()),k=Math.min(H/sz.y,W/Math.max(sz.x,sz.z)),cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2,cells=new Map(),a=new T.Vector3(),c=new T.Vector3(),d=new T.Vector3(),n=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),pt=new T.Vector3();let tri=0;
+   for(const[m,mt]of M){const G=m.geometry,P=G.attributes.position,C=G.attributes.color,I=G.index?G.index.array:null,cnt=I?I.length:P.count,cm=mt.color||new T.Color(1,1,1),em=mt.emissive&&(mt.emissive.r+mt.emissive.g+mt.emissive.b)>.05&&mt.emissiveIntensity>.2||mt.isMeshBasicMaterial,ec=mt.emissive;
+    for(let t=0;t<cnt;t+=3){const x=I?I[t]:t,y=I?I[t+1]:t+1,z=I?I[t+2]:t+2;a.fromBufferAttribute(P,x).applyMatrix4(m.matrixWorld);c.fromBufferAttribute(P,y).applyMatrix4(m.matrixWorld);d.fromBufferAttribute(P,z).applyMatrix4(m.matrixWorld);for(const v of[a,c,d]){v.x=(v.x-cx)*k;v.z=(v.z-cz)*k;v.y=(v.y-bb.min.y)*k}e1.subVectors(c,a);e2.subVectors(d,a);n.crossVectors(e1,e2).normalize();const L=Math.max(e1.length(),e2.length(),e1.distanceTo(e2)),S=Math.max(1,Math.ceil(L/.42));tri++;
+     let cr=cm.r,cg=cm.g,cb=cm.b;if(C&&mt.vertexColors){cr*=C.getX(x);cg*=C.getY(x);cb*=C.getZ(x)}if(em&&ec&&!mt.isMeshBasicMaterial){cr=Math.min(1,Math.max(cr,ec.r));cg=Math.min(1,Math.max(cg,ec.g));cb=Math.min(1,Math.max(cb,ec.b))}
+     for(let u=0;u<=S;u++)for(let v=0;v<=S-u;v++){pt.copy(a).addScaledVector(e1,(u+.33)/(S+1)).addScaledVector(e2,(v+.33)/(S+1)).addScaledVector(n,-.3);const X=Math.floor(pt.x),Y=Math.floor(pt.y),Z=Math.floor(pt.z);if(Y<0)continue;const key=X+','+Y+','+Z;let q=cells.get(key);if(!q)cells.set(key,q=[X,Y,Z,0,0,0,0,0,0,0,0]);if(em){q[7]++;q[8]+=cr;q[9]+=cg;q[10]+=cb}else{q[3]+=cr;q[4]+=cg;q[5]+=cb;q[6]++}}}}
+   res.push({n:D.BOSSES[i].n,tri,sz:sz.toArray().map(v=>+v.toFixed(2)),cells:[...cells.values()].map(q=>{const t=q[6]+q[7],gl=q[7]/t>.3;return gl?[q[0],q[1],q[2],q[8]/q[7],q[9]/q[7],q[10]/q[7],1]:[q[0],q[1],q[2],q[3]/q[6],q[4]/q[6],q[5]/q[6],0]})})}
+  return res},[+(H0||30),+(W0||30)]);
+ await b.close();for(const r of R)console.log(r.n,r.tri,r.sz.join('x'),'кубиков',r.cells.length,'светится',r.cells.filter(c=>c[6]).length);
+ fs.writeFileSync(out,JSON.stringify(R))})();

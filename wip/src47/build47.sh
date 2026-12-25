@@ -8,7 +8,7 @@ python3 src47/p1.py /home/user/work46/index.html $OUT
 for n in 2 3 4 5 6 7 8 9; do if [ -f src47/p$n.py ]; then python3 src47/p$n.py $OUT $OUT; fi; done
 python3 chk.py $OUT chk47.js
 node --check chk47.js && echo syntax ok
-python3 mkdbg44.py $OUT now47.html
+python3 mkdbg47.py $OUT now47.html
 sed -i 's#__FM:()=>FM,#__roof:()=>HOP,#' now47.html
 sed -i "s#const ONLINE='';#const ONLINE='${ONLINE:-ws://127.0.0.1:8787}';#" now47.html
 sed -i 's#coop,art:WART,#coop,art:WART,blockedAt:(x,z)=>blocked(x,z),wayFrom:(x,z)=>typeof wayTo==="function"?wayTo(x,z):null,traps:()=>traps,solid:()=>solid,propM,propG:(...a)=>propG(...a),PROP,PSET,BIO,MAKE,golem,BOSSES,rigBake,rigCopy,addFoe,animFoe:(...a)=>animFoe(...a),dieFoe:(...a)=>dieFoe(...a),#' now47.html
