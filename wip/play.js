@@ -59,10 +59,17 @@ async function hero(p, name, cls) {
 const key = (p, code, type) => p.evaluate(([code, type]) => dispatchEvent(new KeyboardEvent(type, { code, key: code.replace('Key', '').toLowerCase(), bubbles: true })), [code, type]);
 // идём, пока не появится нужная подсказка действия
 async function walk(p, code, re, ms = 120000) { await key(p, code, 'keydown'); const t = Date.now(); let h = ''; while (Date.now() - t < ms) { h = await hint(p); if (re.test(h)) break; await wait(150); } await key(p, code, 'keyup'); return h; }
+// окно может открыться только на следующем кадре, а кадр на машине проверки бывает дольше секунды: ждём кнопку, а не время
+const pick = async (p, sel, re, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await press(p, sel, re)) return true; await wait(250); } return false; };
 // из двора через столицу на первый этаж
 async function toDungeon(p, log) {
   if (!await p.evaluate(() => document.querySelector('#ui-city').classList.contains('on'))) { log('камень телепорта:', await walk(p, 'KeyS', /елепорт/)); await press(p, '.hint.on'); await till(p, () => document.querySelector('#ui-city').classList.contains('on')); } await wait(2500);
-  log('портал в столице:', await walk(p, 'KeyD', /Портал/)); await press(p, '.hint.on'); await wait(700); await press(p, '#modal button', 'подземелья'); await wait(700); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
+  // рядом с порталом стоит Веста: на медленной машине герой делает лишний шаг, и подсказка меняется. Тогда возвращаемся
+  for (let i = 0, ok = false; i < 6 && !ok; i++) {
+    log('портал в столице:', await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Портал/)); await wait(1500); const h = await hint(p); if (!/Портал/.test(h)) { log('прошёл мимо, рядом:', h || 'никого'); continue; }
+    await press(p, '.hint.on'); ok = await pick(p, '#modal button', 'подземелья', 6000); if (!ok) { log('открылось другое окно:', (await text(p, '#modal')).slice(0, 80)); await press(p, '#modal .mx'); await wait(1000); }
+  }
+  await till(p, () => /этажи/.test(document.querySelector('#modal .mbtn').innerText), null, 15000); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
-module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, toDungeon, inDungeon };
+module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, inDungeon };
