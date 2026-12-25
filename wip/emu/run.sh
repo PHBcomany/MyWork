@@ -52,8 +52,8 @@ config() {
   timeout 420 node wip/emu/config.js "без исправления" old
   adb install -r Dungeons-android.apk
 }
-# only.txt со словами gms, twice, crash, black и config: только эти проверки, без всего сценария
-if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
+# only.txt со словами drive, gms, twice, crash, black и config: только эти проверки, без всего сценария
+if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in drive) adb shell am start -W -n com.phb.dungeons/.MainActivity; timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt;; gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity

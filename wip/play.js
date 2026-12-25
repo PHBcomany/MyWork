@@ -78,10 +78,11 @@ const decSay = p => p.evaluate(() => { const a = JSON.parse(localStorage.getItem
 // ставим вещь, которую уже ведём: если место занято, отходим и пробуем снова. Дешёвую вещь игра предлагает поставить ещё раз, поэтому смотрим на число вещей в сохранении и заканчиваем кнопкой «Готово»
 const decNum = p => p.evaluate(() => ((JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).dec || []).length);
 async function decPut(p, log) {
-  const n = await decNum(p);
+  // герой появляется в комнате, а скамья ставится во дворе: выходим на дорожку. Рисование на время выключаем, иначе он идёт минутами
+  const n = await decNum(p), go = async (k, ms) => { await key(p, k, 'keydown'); await wait(ms); await key(p, k, 'keyup'); await wait(500); }; await draw(p, false); await go('KeyS', 2500);
   for (let i = 0; i < 8; i++) {
     await press(p, '#dbb [data-d="put"]'); if (await till(p, n => ((JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).dec || []).length > n, n, 2500)) { await wait(500); log('готово:', await press(p, '#dbb [data-d="no"]')); return !!await till(p, () => !document.body.classList.contains('dmode'), null, 5000); }
-    log('место не подошло:', await text(p, '#dbw')); const k = ['KeyS', 'KeyD', 'KeyA', 'KeyS'][i % 4]; await key(p, k, 'keydown'); await wait(900); await key(p, k, 'keyup'); await wait(400);
+    log('место не подошло:', await text(p, '#dbw')); await go(['KeyS', 'KeyD', 'KeyS', 'KeyA'][i % 4], 1000);
   }
   return false;
 }

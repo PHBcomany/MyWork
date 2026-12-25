@@ -78,7 +78,9 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   log('герой дома:', await on('#ui-home')); shot('home'); log('до покупки:', await decSay()); await tap('#gmap'); await wait(2500); shot('map_home'); log('карта двора:', await mapSay()); await back(); await tap('.mb[data-x="b"]'); await wait(3500); log('каталог открыт:', await on('#dwin')); shot('decor'); await tap('.dwk[data-k="bench"]'); await tap('#dwa [data-a="put"]'); await wait(1500); shot('decor_ghost'); log('расстановка:', await ev(`return document.querySelector('#dbar').innerText.replace(/\\s+/g,' ')`));
   // дешёвую вещь игра предлагает поставить ещё раз: смотрим на число вещей в сохранении и заканчиваем кнопкой «Готово»
   const num = () => ev(`return((JSON.parse(localStorage.getItem('dungeons.v2')||'{}').acc||{}).dec||[]).length`), n0 = await num();
-  for (let i = 0; i < 6; i++) { await tap('#dbb [data-d="put"]'); await wait(1200); if (await num() > n0) break; log('место не подошло:', await ev(`return document.querySelector('#dbw').textContent`)); await stick([0, 130, -130][i % 3], [130, 0, 0][i % 3], 700); await wait(400); }
+  // герой появляется в комнате, а скамья ставится во дворе: сначала выходим на дорожку
+  for (let i = 0; i < 4; i++) await stick(0, 130, 2500); await wait(600); shot('decor_yard');
+  for (let i = 0; i < 7; i++) { await tap('#dbb [data-d="put"]'); await wait(1200); if (await num() > n0) break; log('место не подошло:', await ev(`return document.querySelector('#dbw').textContent`)); await stick([0, 130, 0, -130][i % 4], [130, 0, 130, 0][i % 4], 900); await wait(500); }
   await tap('#dbb [data-d="no"]'); log('расстановка закрыта:', !await ev(`return document.body.classList.contains('dmode')`));
   await wait(1500); shot('decor_done'); log('после покупки:', await decSay());
   log('ошибки страницы', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');

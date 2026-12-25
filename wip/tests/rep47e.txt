@@ -1,0 +1,9 @@
+uipc|ui44.js now47.html /tmp/qa/run47/uipc 1280 720
+uiph|ui44.js now47.html /tmp/qa/run47/uiph 915 412 touch
+touch42|touch42.js /tmp/qa/town/now47.html
+ph_city|phone43.js now47.html /tmp/qa/run47/ph1 город
+ph_dun|phone43.js now47.html /tmp/qa/run47/ph3 подземелье
+ph_win|phone43.js now47.html /tmp/qa/run47/ph4 окна
+phone3|phone3.js /tmp/qa/town/now47.html /tmp/qa/run47/ph_
+co7|co7.js /tmp/qa/town/now47.html
+glcity|gl44.js now47.html город

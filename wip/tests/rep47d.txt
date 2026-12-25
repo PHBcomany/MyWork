@@ -1,0 +1,3 @@
+boot|boot.js now47.html
+runp|runp.js /tmp/qa/town/now47.html
+mapact|mapact.js /tmp/qa/town/now47.html
