@@ -1,0 +1,47 @@
+ // ---- дела у украшений: посидеть, собрать яблоки, бросить монету, сменить огонь или позу ----
+ function decInter(){for(const t of DIT){const a=t.D.a;if(!a)continue;const o={p:new V3(t.x,0,t.z),r:decR(t.D),dq:t.q,dec:t,act(){DAC[a](t)}};Object.defineProperty(o,'label',{get(){return DLB[a](t)}});inter.push(o)}}
+ const dClk=()=>{const d=new Date();return`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`},dSun=()=>{const h=(Date.now()/1000%1200/1200*24+6)%24;return[h,`${Math.floor(h)}:${String(Math.floor(h%1*60)).padStart(2,'0')}`]},
+  dBoss=t=>BOSSES[t.D.bi],SPOSE=['стоит на страже','поднимает оружие','ведёт за собой','празднует победу'];
+ const DLB={sit:t=>t.k==='swing'?'Качели: покачаться':`${t.D.n}: посидеть`,lie:()=>'Гамак: прилечь',appl:t=>{const u=unRipe(t.q);return u>0?`Яблоня: новые яблоки через ${u>=3600?Math.ceil(u/3600)+' ч':Math.ceil(u/60)+' мин'}`:`Яблоня: собрать яблоки (${APN})`},
+  fount:()=>DB.acc.fc===dayKey()?'Фонтан: желание уже загадано, новое завтра':'Фонтан: загадать желание (10 золота)',braz:t=>`Жаровня: сменить цвет огня`,stat:()=>'Памятник: сменить позу',sund:()=>{const[h,s]=dSun();return`Солнечные часы: в Арвенделе ${s}, ${h>=5&&h<11?'утро':h>=11&&h<17?'день':h>=17&&h<22?'вечер':'ночь'}`},
+  clock:()=>`Часы: ${dClk()}`,elka:()=>DB.acc.el===dayKey()?'Ёлка: подарок на сегодня открыт':'Ёлка: открыть подарок',aqua:()=>'Аквариум: покормить рыбок',trophy:t=>`Трофей: ${dBoss(t).n}`};
+ const DAC={sit:t=>decSit(t),lie:t=>decSit(t),
+  appl(t){const u=unRipe(t.q);if(u>0){toast('Яблоки ещё зелёные');return}t.q[4]=Math.floor(Date.now()/1000);S.store.apple=(S.store.apple||0)+APN;P.h.userData.cs=.32;sfx('sow');for(let i=0;i<4;i++)burst(sc,new V3(t.x+rnd(-.9,.9),rnd(1.6,2.4),t.z+rnd(-.7,.9)),i%2?0xd83a38:0x62a94c,6,1.2,1.6,.09,.8,5);decBody(t,PRM);DSG='';decSync.k=1;toast(`Яблоки ×${APN} · травничество +${addXP('herb',10)}`);renderStore();save()},
+  fount(t){if(DB.acc.fc===dayKey()){sfx('drip');toast('Сегодня желание уже загадано. Приходите завтра');return}if(gold()<10){toast('Для желания нужно 10 золота');return}S.store.gold-=10;DB.acc.fc=dayKey();P.h.userData.cs=.32;sfx('coin');dThrow(P.pos.clone().setY(1.5),new V3(t.x,t.y+.45,t.z),0xffd04a,()=>{sfx('drip');for(let i=0;i<3;i++)burst(sc,new V3(t.x+rnd(-.4,.4),.6,t.z+rnd(-.4,.4)),i?0xbfeaff:0xffe08a,10,1.4,3,.08,.8,6);addSeals(1,'фонтан исполнил желание');renderStore()});save()},
+  braz(t){t.q[4]=((t.q[4]||0)+1)%4;decBody(t,PRM);DSG='';yardLight();const c=BRZ[t.q[4]];sfx('cast');burst(sc,new V3(t.x,1.3,t.z),c[1],16,1.4,2.6,.1,.7,-.6);toast(`Пламя теперь ${c[2]}`);save()},
+  stat(t){t.q[4]=((t.q[4]||0)+1)%4;decBody(t,PRM);DSG='';sfx('stone');for(let i=0;i<3;i++)burst(sc,new V3(t.x+rnd(-.4,.4),rnd(1.3,2.6),t.z+rnd(-.3,.3)),0xb8b0a2,7,1.2,1.2,.1,.6,4);toast(`Памятник ${SPOSE[t.q[4]]}`);save()},
+  sund(){const[h]=dSun(),n=h>=5&&h<18.5,m=((n?18.5:h<5?5:29)-h)/24*20;sfx('click');toast(`${n?'До темноты':'До рассвета'} примерно ${Math.max(1,Math.round(m))} мин`)},
+  clock(){sfx('chime');toast(`Сейчас ${dClk()}`)},
+  elka(t){if(DB.acc.el===dayKey()){toast('Новый подарок появится завтра');return}DB.acc.el=dayKey();const L=[['gold',40,'золото'],['meat',3],['berry',4],['seed_pumpkin',2],['apple',4],['potion',2],['ess',2]],g=pick(L);S.store[g[0]]=(S.store[g[0]]||0)+g[1];P.h.userData.cs=.32;sfx('seal');for(let i=0;i<5;i++)burst(sc,new V3(t.x+rnd(-.8,.8),rnd(.4,2.8),t.z+rnd(.2,1)),pick([0xff5a5a,0xffd25a,0x5ac8ff,0x7aff9a]),8,1.6,2.6,.09,.9,3);toast(`Подарок под ёлкой: ${g[2]||rname(g[0]).toLowerCase()} ×${g[1]}`);renderStore();save()},
+  aqua(t){t.fd=5;sfx('drip');P.h.userData.cs=.32;for(let i=0;i<6;i++)burst(sc,new V3(t.x+rnd(-.5,.5),t.y+1.72,t.z+rnd(-.1,.1)),0xe8b04a,1,.2,.1,.05,.8,1.6);toast('Рыбки плывут к корму')},
+  trophy(t){const b=dBoss(t);t.gl=1;sfx('growl');shake=Math.max(shake,.1);burst(sc,new V3(t.x,2,t.z),b.core,18,1.8,2.4,.1,.8,-.4);toast(`${b.n}: побеждён!`)}};
+ // брошенная вещь летит по дуге
+ const DFL2=[],dThrow=(a,b,c,fn)=>{const m=new THREE.Mesh(PGEO,new THREE.MeshBasicMaterial({color:c}));m.scale.set(.12,.12,.04);m.userData.dyn=1;sc.add(m);DFL2.push({m,a,b,t:0,fn})};
+ // ---- посидеть: герой запрыгивает на место, любое движение поднимает его ----
+ function decSit(t){if(P.seat||P.step||P.dead||HOPA||P.y>.02)return;const D=t.D,a=rot4(t.r,D.st[0],D.st[2]),f=t.r*PI/2;P.hold=false;P.gather=null;P.dodge=0;P.seat={t,x0:P.pos.x,z0:P.pos.z,x:t.x+a[0],z:t.z+a[1],y:t.y+D.st[1],f,q:0,lie:D.a==='lie',k:t.k,out:false,bl:blocked};sfx('jump')}
+ const SEATI={label:'Встать',act(){seatOut()}};
+ // после обычной позы: тело на высоте сиденья, на качелях герой летит вместе с ними
+ function decSeatPose(dt){const s=P.seat;if(!s)return;const h=P.h,e=ease(Math.max(0,Math.min(1,s.q))),u=h.userData,hp=(u.lL?u.lL.position.y:.9)*(h.scale.y||1),t=s.t;
+  if(s.lie){h.position.y=lerp(P.gh||0,s.y+.17,e)+P.y;h.rotation.y=lerpA(P.face,s.f+PI/2,e);h.rotation.x=-PI/2*e*.94;const c=Math.cos(s.f),q=.93*e;h.position.x+=c*q;h.position.z-=Math.sin(s.f)*q;const w=Math.sin(DTT*1.2)*.05*e;h.position.y+=Math.abs(w)*.3;return}
+  h.position.y=lerp(P.gh||0,s.y+.1-hp,e)+P.y;
+  if(t.sw){const a=t.sw.rotation.x*e,py=t.y+37/16-h.position.y,c=Math.cos(a),n=Math.sin(a),dy=py-py*c,dz=-py*n;h.position.y+=dy;h.position.x+=Math.sin(s.f)*dz;h.position.z+=Math.cos(s.f)*dz;h.rotation.x=a}}
+ // ---- жизнь: качели, огонь, рыбки, маятник, капли и лепестки. Далёкое стоит ----
+ let dSec=0,dWat=0,dCrk=0,dTik=0;
+ function decTick(dt){DTT+=dt;for(let i=DFL2.length-1;i>=0;i--){const f=DFL2[i];f.t+=dt*2.1;const q=Math.min(1,f.t);f.m.position.lerpVectors(f.a,f.b,q);f.m.position.y+=Math.sin(q*PI)*1.3;f.m.rotation.x+=dt*18;if(q>=1){sc.remove(f.m);f.m.material.dispose();DFL2.splice(i,1);f.fn()}}
+  dSec-=dt;const sec=dSec<=0;if(sec)dSec=1;let wat=99,fir=99,tik=99;const inn=sc.userData.inn;
+  for(const t of DIT){const g=t.g;
+   if(t.t<1){t.t=Math.min(1,t.t+dt*3);const q=t.t,a=q<.5?1-(q/.5)**2:0,b=q<.5?0:Math.sin((q-.5)*2*PI)*(1-q)*.5;g.position.y=t.y+a*1.6;g.scale.set(1+b*.4,1-b*.7,1+b*.4);if(q>=.5&&!t.hit){t.hit=1;sfx('build');shake=Math.max(shake,.09);for(let i=0;i<5;i++)burst(sc,new V3(rnd(t.F[0],t.F[1]),t.y+.1,rnd(t.F[2],t.F[3])),t.D.in?0xb89a78:0xa89878,3,1.4,1.2,.13,.5,3)}if(q>=1){g.position.y=t.y;g.scale.set(1,1,1)}}
+   const dx=t.x-P.pos.x,dz=t.z-P.pos.z;if(Math.abs(dx)>18||dz>9||dz<-17)continue;const d=Math.hypot(dx,dz),k=t.k,far=inn&&!t.D.in;
+   if(t.sw){const on=P.seat&&P.seat.t===t&&P.seat.q>.8&&!P.seat.out;t.am=lerp(t.am||.03,on?.34:.03,Math.min(1,dt*(on?.7:.9)));t.sw.rotation.x=Math.sin(DTT*1.9+t.ph)*t.am}
+   else if(t.fl){if(d<fir&&!far)fir=d;t.fl.forEach((f,i)=>{const s=f.userData.s,w=DTT*(9+i*2.3)+t.ph+i*2;f.scale.set(s*(1+Math.sin(w)*.07),s*(1+Math.sin(w*1.31)*.16),s*(1+Math.cos(w)*.07));f.rotation.y=Math.sin(DTT*(1.7+i)+i)*.5});if(Math.random()<dt*2.6)burst(sc,new V3(t.x+rnd(-.2,.2),1.5,t.z+rnd(-.2,.2)),BRZ[(t.q[4]||0)%4][1],1,.25,1.7,.05,1,-.7)}
+   else if(k==='pond'){t.fs.forEach((f,i)=>{const w=DTT*(.34+i*.07)*(i%2?-1:1)+t.ph+i*2.1,s=i%2?-1:1,rx=1.02-i*.16,rz=.66-i*.12;f.position.set(Math.cos(w)*rx,.128,Math.sin(w)*rz);f.rotation.y=Math.atan2(-Math.cos(w)*rz*s,-Math.sin(w)*rx*s)+Math.sin(DTT*7+i)*.12});if(Math.random()<dt*.35)burst(sc,new V3(t.x+rnd(-1,1),.18,t.z+rnd(-.6,.6)),0xcff2ff,3,.7,1.2,.05,.4,5);if(d<wat&&!far)wat=d+2.5}
+   else if(k==='fount'){if(d<wat&&!far)wat=d;for(let i=0;i<6;i++)if(Math.random()<dt*5){const a=i*1.047+.4-t.r*PI/2,q=Math.random();if(q<.6)burst(sc,new V3(t.x+Math.cos(a)*1.03,.52,t.z+Math.sin(a)*1.03),pick([0xe6faff,0xa4e2fa]),2,.7,1.5,.05,.38,7);else{const r=.62+q*.36;burst(sc,new V3(t.x+Math.cos(a)*r,1.75-(q-.6)*1.6,t.z+Math.sin(a)*r),0xd6f4ff,1,.2,.2,.05,.4,7)}}}
+   else if(k==='aqua'){t.fd=Math.max(0,(t.fd||0)-dt);t.fs.forEach((f,i)=>{const w=DTT*(.55+i*.16)+t.ph+i*2.4,x=Math.sin(w)*(.56-i*.05),dr=Math.cos(w)>0?0:PI;f.position.set(x,lerp(1.02+i*.17+Math.sin(DTT*.9+i*2)*.05,1.5-i*.06,Math.min(1,t.fd)),-.06+i*.08);let e=dr-f.rotation.y;f.rotation.y+=e*Math.min(1,dt*7)});if(Math.random()<dt*1.4)burst(sc,new V3(t.x+rnd(-.5,.5),t.y+1,t.z+.05),0xd8f4ff,1,.05,.7,.04,.7,-.5)}
+   else if(k==='clock'){t.pd.rotation.z=Math.sin(DTT*PI)*.17;if(sec||t.hr==null){t.hr=1;const n=new Date(),m=n.getMinutes()+n.getSeconds()/60;t.mh.rotation.z=-m/60*2*PI;t.hh.rotation.z=-(n.getHours()%12+m/60)/12*2*PI}if(inn&&d<tik)tik=d}
+   else if(k==='flag'){g.rotation.y=t.r*PI/2+Math.sin(DTT*1.1+t.ph)*.07}
+   else if(k==='cher'){if(Math.random()<dt*1.5)burst(sc,new V3(t.x+rnd(-1.3,1.3),rnd(1.7,2.8),t.z+rnd(-1,1.1)),pick([0xffc6dc,0xf7a6c6,0xffe4ee]),1,.45,.1,.07,2.1,.55)}
+   else if(k==='elka'){if(Math.random()<dt*3){const y=rnd(.7,3),r=(3.5-y)*.34;const a=rnd(0,6.28);burst(sc,new V3(t.x+Math.cos(a)*r,y,t.z+Math.sin(a)*r),pick([0xff7a7a,0xffe08a,0x7ad8ff,0xb0ffb8]),1,.1,.15,.06,.7,0)}}
+   else if(k==='appl'){if(sec&&!t.rp&&unRipe(t.q)<=0){decBody(t,PRM);burst(sc,new V3(t.x,2.2,t.z),0xf06a50,14,1.4,1.4,.09,.8,3)}}
+   else if(t.D.bi!=null&&t.gl>0){t.gl=Math.max(0,t.gl-dt*1.4);t.main.scale.setScalar(1+Math.sin(t.gl*PI)*.05)}}
+  if(!paused){dWat-=dt;if(wat<11&&dWat<=0){dWat=.55;sfx('water',{v:Math.max(.1,1-wat/11)})}dCrk-=dt;if(fir<9&&dCrk<=0){dCrk=rnd(.12,.6);sfx('crack')}dTik-=dt;if(tik<7&&dTik<=0){dTik=1;sfx('tick',{v:1-tik/8})}}}
+ const homeSub=()=>{const v=cozy(),L=CZL[czLv(v)];$('#hsub').textContent=`${C.n} · ${v?`${L[1].toLowerCase()}, уют ${v}${L[2]?`: опыт +${L[2]}%`:''}`:(n=>n<1?'двор ждёт хозяина':n<4?'двор понемногу оживает':n<8?'хозяйство растёт':n<12?'крепкое хозяйство':'настоящая усадьба')(HOMEK.filter(own).length)}`};
