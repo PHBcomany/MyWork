@@ -6,6 +6,8 @@ const { WebSocketServer } = require('ws');
 
 const PORT = 47800, FIND = 47801, PROTO = 1;
 const MAX_PLAYERS = 10, MAX_BYTES = 48 * 1024, MAX_RATE = 90, MAX_CHANNELS = 4;
+// метка этого запуска: по ней поиск узнаёт свою же открытую игру и не показывает одну игру дважды
+const ME = Math.random().toString(36).slice(2, 12);
 
 // адреса компьютера в домашней сети и адреса «всем сразу» для поиска
 function addresses() {
@@ -106,12 +108,15 @@ function answer(info, onReady) {
       const m = JSON.parse(b.toString('utf8'));
       if (m.g !== 'dungeons' || m.q !== 1) return;
       const o = info();
-      s.send(Buffer.from(JSON.stringify({ g: 'dungeons', p: PROTO, name: String(o.name || '').slice(0, 24), port: o.port, n: o.n })), from.port, from.address, () => { });
+      s.send(Buffer.from(JSON.stringify({ g: 'dungeons', p: PROTO, id: ME, name: String(o.name || '').slice(0, 24), port: o.port, n: o.n })), from.port, from.address, () => { });
     } catch (e) { }
   });
   s.bind(FIND, () => onReady && onReady());
   return () => { try { s.close(); } catch (e) { } };
 }
+
+// из нескольких адресов одного компьютера берём тот, до которого проще дойти
+const far = ip => ip === '127.0.0.1' ? 3 : ip.startsWith('192.168.') ? 0 : ip.startsWith('10.') ? 1 : 2;
 
 // поиск: спрашиваем всех в домашней сети три раза за секунду и собираем ответы
 function find(ms = 1300) {
@@ -129,16 +134,15 @@ function find(ms = 1300) {
       try {
         const m = JSON.parse(b.toString('utf8')), port = m.port | 0;
         if (m.g !== 'dungeons' || m.p !== PROTO || port < 1024 || port > 65535) return;
-        seen.set(from.address + ':' + port, { ip: from.address, port, name: String(m.name || 'Игра').slice(0, 24), n: Math.max(1, Math.min(MAX_PLAYERS, m.n | 0)) });
+        if (m.id === ME) return;
+        const k = typeof m.id === 'string' && m.id ? m.id.slice(0, 16) : from.address + ':' + port, was = seen.get(k);
+        if (was && far(was.ip) < far(from.address)) return;
+        seen.set(k, { ip: from.address, port, name: String(m.name || 'Игра').slice(0, 24), n: Math.max(1, Math.min(MAX_PLAYERS, m.n | 0)) });
       } catch (e) { }
     });
     const t = setInterval(ask, 400);
     s.bind(0, () => { try { s.setBroadcast(true); } catch (e) { } ask(); });
     setTimeout(stop, ms);
-  }).then(l => {
-    // своя открытая игра видна и по 127.0.0.1, и по домашнему адресу: оставляем одну строку
-    const mine = new Set(addresses().map(a => a.ip));
-    return l.filter(g => g.ip !== '127.0.0.1' || !l.some(o => o !== g && o.port === g.port && mine.has(o.ip)));
   });
 }
 
