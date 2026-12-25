@@ -93,4 +93,18 @@ async function toDungeon(p, log) {
   await till(p, () => /Войти на|К другу/.test(document.querySelector('#modal .mbtn').innerText), null, 15000); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
-module.exports = { attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+// клавиатура телефона: программа сообщает странице, какую долю экрана она закрыла, а страница поднимает поле. Видно ли его?
+const kbWatch = p => p.evaluate(() => { const f = window.dgKb; if (f && !f.w) { window.dgKb = k => { window.__k = k; f(k); }; window.dgKb.w = 1; } return !!f; });
+const kbSee = (p, sel) => p.evaluate(sel => { const a = document.querySelector(sel), r = a.getBoundingClientRect(), k = window.__k || 0, H = innerHeight * (1 - k), v = k > 0 && r.top >= 0 && r.bottom <= H + 1; return (v ? 'ВИДНО' : 'НЕ ВИДНО') + `, клавиатура закрыла ${Math.round(k * 100)}% экрана, поле ${Math.round(r.top)}..${Math.round(r.bottom)}, граница ${Math.round(H)}, размер страницы ${innerWidth}x${innerHeight}`; }, sel);
+// набираем текст настоящей клавиатурой: ждём, пока поле станет активным, и сверяем набранное
+async function typeIn(p, sel, txt, tap, sh, log) {
+  await kbWatch(p);
+  for (let i = 0; i < 4; i++) {
+    await tap(); if (!await till(p, q => document.activeElement === document.querySelector(q), sel, 15000)) { log('поле не стало активным:', sel); continue; }
+    await till(p, () => (window.__k || 0) > 0, null, 12000); await wait(700); sh(`adb shell input text ${txt}`);
+    if (await till(p, ([q, t]) => document.querySelector(q).value === t, [sel, txt], 15000)) return true;
+    log('в поле не то, что набрано:', JSON.stringify(await p.evaluate(q => { const e = document.querySelector(q), v = e.value; e.value = ''; return v; }, sel)));
+  }
+  return false;
+}
+module.exports = { kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };

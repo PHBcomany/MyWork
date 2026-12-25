@@ -44,8 +44,11 @@ jobs:
         if: always() && (env.ONLY == '' || contains(env.ONLY, 'xfer'))
         timeout-minutes: 11
         shell: pwsh
+        env: { LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
           Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
+          # журнал и снимки уходят в запасную ветку каждые 20 секунд: если машина пропадёт, будет видно, на чём
+          if ($env:ONLY -eq 'xfer') { Start-Process pwsh -WindowStyle Hidden -ArgumentList '-NoProfile','-File','wip/win/live.ps1' }
           node wip/win/xfer.js (Get-Content exe.txt).Trim()
       - name: Копия сохранения
         if: always() && (env.ONLY == '' || contains(env.ONLY, 'save'))

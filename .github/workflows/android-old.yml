@@ -8,7 +8,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -18,8 +18,30 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # готовый файл последней сборки: тот же, что уходит игроку, только без постоянной подписи
-      - run: git fetch -q --depth 1 origin dungeons-apk && git show FETCH_HEAD:Dungeons-android.apk > Dungeons-android.apk && ls -la Dungeons-android.apk
+      # build.txt со словом build: собираем игру из этой ветки. Иначе берём готовый файл последней сборки: тот же, что уходит игроку, только без постоянной подписи
+      - run: echo "OWN=$(tr -d '[:space:]' < wip/old/build.txt)" >> $GITHUB_ENV
+      - if: env.OWN != 'build'
+        run: git fetch -q --depth 1 origin dungeons-apk && git show FETCH_HEAD:Dungeons-android.apk > Dungeons-android.apk && ls -la Dungeons-android.apk
+      - if: env.OWN == 'build'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - if: env.OWN == 'build'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-1
+      - if: env.OWN == 'build'
+        run: |
+          npm install --no-audit --no-fund
+          npm run prep
+          npx cap add android
+          npx cap sync android
+          node scripts/android.js
+          cd android
+          for i in 1 2 3 4; do ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon && break; [ $i = 4 ] && exit 1; sleep $((i*40)); done
+          cp app/build/outputs/apk/debug/app-debug.apk ../Dungeons-android.apk
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
