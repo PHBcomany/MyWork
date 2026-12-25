@@ -1,0 +1,48 @@
+name: Проверка старых Android
+on:
+  push:
+    branches: [dungeons-wip]
+    paths: ['wip/old/**', '.github/workflows/android-old.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        api: [26, 30]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # готовый файл последней сборки: тот же, что уходит игроку, только без постоянной подписи
+      - run: git fetch -q --depth 1 origin dungeons-apk && git show FETCH_HEAD:Dungeons-android.apk > Dungeons-android.apk && ls -la Dungeons-android.apk
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 4
+          ram-size: 3072M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: node wip/old/old.js ${{ matrix.api }}
+      - name: Снимки в отдельную ветку
+        if: always()
+        run: |
+          mkdir -p shots
+          cd shots
+          git init -q
+          git checkout -q -b dungeons-shots-old-${{ matrix.api }}
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Снимки проверки старого Android"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-old-${{ matrix.api }}
