@@ -1,4 +1,5 @@
 const { app, BrowserWindow, Menu, shell, ipcMain, dialog } = require('electron');
+const fs = require('fs');
 const path = require('path');
 const host = require('./host');
 const { createStore } = require('./save');
@@ -42,6 +43,21 @@ const saves = createStore(path.join(app.getPath('userData'), 'saves'));
 ipcMain.on('save:get', e => { e.returnValue = own(e) ? saves.get() : null; });
 ipcMain.on('save:put', (e, text) => { if (own(e)) saves.put(text); });
 app.on('will-quit', () => saves.flush());
+
+// герои в обычном файле: его можно перенести на другое устройство или хранить как запасную копию.
+// Место выбирает игрок, ответ страницы: путь к файлу или пустая строка, если он передумал
+ipcMain.handle('save:file', async (e, name, text) => {
+  if (!own(e)) throw new Error('нет доступа');
+  if (!/^[\w-]{1,60}\.json$/.test(name) || typeof text !== 'string' || !text || text.length > 12e6) throw new Error('нечего сохранять');
+  const r = await dialog.showSaveDialog(win, {
+    title: 'Сохранить героев', buttonLabel: 'Сохранить',
+    defaultPath: path.join(app.getPath('downloads'), name),
+    filters: [{ name: 'Герои Данженса', extensions: ['json'] }]
+  });
+  if (r.canceled || !r.filePath) return '';
+  try { await fs.promises.writeFile(r.filePath, text, 'utf8'); } catch (err) { throw new Error(err.code === 'ENOSPC' ? 'на диске нет места' : 'в эту папку записать нельзя, выберите другую'); }
+  return r.filePath;
+});
 
 // игра вместе по домашней сети
 const lan = (name, f) => ipcMain.handle(name, (e, a) => {

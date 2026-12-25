@@ -1,5 +1,6 @@
 package com.phb.dungeons;
 
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
@@ -9,6 +10,7 @@ import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -22,6 +24,7 @@ public class MainActivity extends BridgeActivity {
     private static final long[] falls = new long[3];
     private static int fallCount;
     private boolean pageGone, shown;
+    private float keyboard;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -32,6 +35,7 @@ public class MainActivity extends BridgeActivity {
         hideBars();
         letFontsGo();
         watchPage();
+        watchKeyboard();
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -78,6 +82,39 @@ public class MainActivity extends BridgeActivity {
         }, "fonts");
         t.setDaemon(true);
         t.start();
+    }
+
+    /**
+     * Экранная клавиатура ложится поверх игры, и поле ввода оказывалось под ней. Говорим странице, какая доля её высоты
+     * снизу закрыта, и она сама поднимает поле над клавиатурой. Размер страницы при этом не меняется.
+     */
+    private void watchKeyboard() {
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        View top = getWindow().getDecorView();
+        ViewCompat.setOnApplyWindowInsetsListener(top, (v, insets) -> {
+            v.post(this::tellKeyboard);
+            return ViewCompat.onApplyWindowInsets(v, insets);
+        });
+        top.getViewTreeObserver().addOnGlobalLayoutListener(this::tellKeyboard);
+    }
+
+    private void tellKeyboard() {
+        WebView web = getBridge() == null ? null : getBridge().getWebView();
+        if (web == null || web.getHeight() == 0) return;
+        View top = getWindow().getDecorView();
+        Rect seen = new Rect();
+        int[] at = new int[2];
+        top.getWindowVisibleDisplayFrame(seen);
+        top.getLocationOnScreen(at);
+        int free = seen.bottom - at[1];
+        WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(top);
+        if (insets != null) free = Math.min(free, top.getHeight() - insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
+        web.getLocationInWindow(at);
+        float part = Math.max(0, at[1] + web.getHeight() - free) / (float) web.getHeight();
+        if (part < 0.12f || part >= 1) part = 0; // узкая полоса внизу: это кнопки телефона, а не клавиатура
+        if (Math.abs(part - keyboard) < 0.005f) return;
+        keyboard = part;
+        web.evaluateJavascript("window.dgKb&&dgKb(" + part + ")", null);
     }
 
     /**
