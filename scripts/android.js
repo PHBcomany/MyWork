@@ -15,6 +15,18 @@ const edit = (file, pairs) => {
 const DARK = '#0e0b14';
 
 edit(path.join(main, 'AndroidManifest.xml'), [
+  // Шрифт смайликов библиотека берёт у сервисов Google. Игре он не нужен, а когда сервисы перезапускались, система закрывала и игру
+  ['<manifest', '<manifest xmlns:tools="http://schemas.android.com/tools"'],
+  ['</application>', `    <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="\${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>`],
   // игра вместе идёт по домашней сети без шифрования: сервер стоит на телефоне или компьютере друга
   ['<application', '<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>\n\n    <application\n        android:appCategory="game"\n        android:usesCleartextTraffic="true"'],
   ['<activity', '<activity\n            android:screenOrientation="sensorLandscape"'],

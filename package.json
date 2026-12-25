@@ -1,7 +1,7 @@
 {
   "name": "dungeons-game",
   "productName": "Dungeons",
-  "version": "1.43.1",
+  "version": "1.43.2",
   "description": "Данженс: воксельная кооп-игра",
   "main": "electron/main.js",
   "private": true,
