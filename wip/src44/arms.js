@@ -4,7 +4,7 @@ const hGrip=(v,y0,y1,T)=>{T=T||hLTH;for(let y=y0;y<=y1;y++)for(let x=-1;x<=0;x++
 const hPom=(v,y,T,r)=>LCK(v,[[0,y,0],[0,y-1.2,0]],r||1.7,(r||1.7)*.76,T.b);
 const hRng=(v,y0,y1,r,T)=>LAY(v,y0,y1,()=>[0,0,r,r,2.2],(x,y)=>y===y1?T.h:y===y0?T.s:T.b);
 // светящееся: у каждого кубика своя яркость, цвет не выгорает в белое. Свой цвет кубика важнее общего
-function hGlow(par,g,c,u){if(!g.m.size)return null;for(const q of g.m.values()){const b=q[3]||c,n=HN(q[0],q[1],q[2]),top=!g.has(q[0],q[1]+1,q[2]);big=g.has(q[0],q[1]-1,q[2])&&g.has(q[0],q[1]-2,q[2]);q[3]=top||n>.8?hMix(b,0xffffff,big?.5:.16):n<.3?sd(b,.84):hMix(b,0xffffff,.12)}
+function hGlow(par,g,c,u){if(!g.m.size)return null;for(const q of g.m.values()){const b=q[3]||c,n=HN(q[0],q[1],q[2]),top=!g.has(q[0],q[1]+1,q[2]),big=g.has(q[0],q[1]-1,q[2])&&g.has(q[0],q[1]-2,q[2]);q[3]=top||n>.8?hMix(b,0xffffff,big?.5:.16):n<.3?sd(b,.84):hMix(b,0xffffff,.12)}
  const mt=new THREE.MeshBasicMaterial({vertexColors:true}),m=new THREE.Mesh(vgeo(g,HZ,.02),mt),p=u.orb;par.add(m);u.orb={set emissiveIntensity(v){mt.color.setScalar(.8+.11*v);if(p)p.emissiveIntensity=v}};return m}
 // древко: дерево с жилкой, может чуть гулять
 const hRod=(v,y0,y1,T,w)=>{for(let y=y0;y<=y1;y++){const x=w?Math.round(Math.sin(y*w[0])*w[1])-1:-1;for(let i=0;i<2;i++)for(let z=-1;z<=0;z++)v.s(x+i,y,z,HN(x+i,y>>1,z)<.25?T.s:i&&!z?T.l:T.b)}};
