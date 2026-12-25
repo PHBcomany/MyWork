@@ -25,7 +25,6 @@ nav button.on{background:#2a2135;color:var(--ink)}
 #who span{color:var(--dim);font-size:13px}
 #stage{position:relative;height:calc(100vh - 56px);height:calc(100dvh - 56px);overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)}
 .ui{position:absolute;inset:0;pointer-events:none;display:none}
 .ui.on{display:block}
 .p{pointer-events:auto}
@@ -563,11 +562,12 @@ body.touch #ui-city .side{max-height:calc(100% - 256px)}
 #load div{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 24px}
 #load i{width:68px;height:68px;margin-bottom:8px;border-radius:50%;border:4px solid #3a2a40;border-top-color:#ffd070;border-right-color:#b06aff;animation:ldr 1s linear infinite;will-change:transform}
 #load h2{font-size:30px;color:#f2e6c8;margin:0}#load span{font-size:15px;color:var(--dim);max-width:440px}
+#load.bad{cursor:pointer}#load.bad i{animation:none;border-color:#c0503a}
 @keyframes ldr{to{transform:rotate(360deg)}}
 .hbt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:250px;margin:0 auto}.hbt .btn{flex:1 1 auto;padding:8px 9px;font-size:13px;white-space:nowrap}.hside .aprow{margin:0 0 9px}
 </style>
 </head>
-<body>
+<body class="nohdr">
 <div id="devtag">тест-режим: `</div>
 <header>
   <div class="brand">Данженс</div>
@@ -583,7 +583,6 @@ body.touch #ui-city .side{max-height:calc(100% - 256px)}
 </header>
 <main id="stage">
   <canvas id="gl"></canvas>
-  <div id="load">Загружаю 3D…</div>
   <section id="ui-chars" class="ui"></section>
   <section id="ui-create" class="ui">
     <div id="clist" class="pn p"></div>
@@ -617,7 +616,7 @@ body.touch #ui-city .side{max-height:calc(100% - 256px)}
   <div id="unit" class="pn"><div id="upor"><span id="ulv">1</span></div><div class="ub"><div class="un"><b id="uname"></b><span id="ucls" class="dim"></span></div><div class="ubar hp" title="Здоровье"><i id="uhp"></i><s id="uhpt"></s></div><div class="ubar mp" title="Мана: тратится на способности"><i id="ump"></i><s id="umpt"></s></div><div class="ubar fd" title="Сытость: голодный герой слабее"><i id="ufd"></i><s id="ufdt"></s></div><div class="ubar xp" title="Опыт"><i id="uxp"></i></div></div></div>
   <div id="fsb" class="pn p" hidden></div>
   <div id="pur"><span title="Золото героя"><i class="coin"></i><b id="pgold">0</b></span><span title="Печати очага: на них обустраивают дом. Общие для всех героев"><i class="seal"></i><b id="pseal">0</b></span></div>
-  <div id="load"><div><i></i><h2></h2><span></span></div></div><button id="mtog" class="p" aria-label="Меню"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="2.6" rx="1.3"/><rect x="4" y="10.7" width="16" height="2.6" rx="1.3"/><rect x="4" y="16.4" width="16" height="2.6" rx="1.3"/></svg></button><div id="micro" class="pn hbtn"><button data-inv="eq" title="Герой и снаряжение (C)" id="mbag"></button><button data-inv="tal" title="Таланты (T)" id="mtal"><i class="dot"></i></button><button id="meat" title="Перекусить из запасов (H)"></button><button id="mprof" title="Профессии (P)"></button><button id="mjour" title="Журнал: ежедневное и достижения (J)"><i class="dot" id="jdot"></i></button><button id="mfr" title="Играть вместе (O)" aria-label="Играть вместе"></button><button id="mset" title="Настройки"></button><button id="mmenu" title="Меню героев"></button><button id="msnd" title="Звук вкл/выкл"></button></div><canvas id="gmap" width="190" height="190"></canvas><div id="lowhp"></div><div id="fallen" class="pn"></div>
+  <div id="load" class="on"><div><i></i><h2>Данженс</h2><span>Открываю игру…</span></div></div><button id="mtog" class="p" aria-label="Меню"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="2.6" rx="1.3"/><rect x="4" y="10.7" width="16" height="2.6" rx="1.3"/><rect x="4" y="16.4" width="16" height="2.6" rx="1.3"/></svg></button><div id="micro" class="pn hbtn"><button data-inv="eq" title="Герой и снаряжение (C)" id="mbag"></button><button data-inv="tal" title="Таланты (T)" id="mtal"><i class="dot"></i></button><button id="meat" title="Перекусить из запасов (H)"></button><button id="mprof" title="Профессии (P)"></button><button id="mjour" title="Журнал: ежедневное и достижения (J)"><i class="dot" id="jdot"></i></button><button id="mfr" title="Играть вместе (O)" aria-label="Играть вместе"></button><button id="mset" title="Настройки"></button><button id="mmenu" title="Меню героев"></button><button id="msnd" title="Звук вкл/выкл"></button></div><canvas id="gmap" width="190" height="190"></canvas><div id="lowhp"></div><div id="fallen" class="pn"></div>
   <div id="mob">
     <div id="jz"><div id="jb"><div id="jk"></div></div></div>
     <div id="ms"></div>
@@ -629,6 +628,13 @@ body.touch #ui-city .side{max-height:calc(100% - 256px)}
   <div id="modal"></div>
   <div id="vend"></div>
 </main>
+<script>
+// игра не смогла открыться: говорим об этом, а не крутим загрузку без конца
+addEventListener('error',e=>{const L=document.getElementById('load'),t=e.target,net=!!t&&t.tagName==='SCRIPT';if(window.dgOn||!L||!net&&t!==window)return;
+ L.querySelector('h2').textContent='Игра не открылась';
+ L.querySelector('span').textContent=net?'Не загрузилась часть игры. Проверьте Интернет и нажмите на экран.':/WebGL/.test(e.message)?'Видеокарта не включила 3D. Закройте другие игры или обновите драйвер видеокарты и нажмите на экран.':'Закройте лишние программы и нажмите на экран. Герой сохранён.';
+ L.classList.add('on','bad');L.onclick=()=>location.reload()},true);
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -642,7 +648,6 @@ const GFX0=LOWGFX?'low':(/Intel(?!.*Arc)/i.test(GPUNAME)||(navigator.hardwareCon
 let GFXT=GFX0;
 R.setPixelRatio(Math.min(devicePixelRatio,LOWGFX?1:1.5));
 R.shadowMap.enabled=GFXT!=='low';R.shadowMap.type=GFXT==='high'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
-$('#load').remove();
 
 const IP={home:'M12 2.500L1.500 11.500H4.500V21.500H19.500V11.500H22.500zM12 10.500c2.300 1.900 3.200 3.300 3.200 5 0 1.800-1.400 3.100-3.200 3.100s-3.200-1.300-3.200-3.100c0-1.100.5-2 1.300-2.700.2.800.6 1.200 1.100 1.400 0-1.300.1-2.500.8-3.700z',helm:'M12 2C7 2 4 5.5 4 10v10h5v-5.5H7V11h4v11h2V11h4v3.5h-2V20h5V10c0-4.5-3-8-8-8z',glove:'M6 22v-6L3 11.5 5 10l2.500 2.500V4H10v7h1V2.500h2.500V11h1V3.500H17V12h1V6.500h2.500V16L18 19v3z',legs:'M6 2h12l1.500 20H14L12.700 9h-1.400L10 22H4.500z',boot:'M7 2h7v10.500l6.500 3.500c1 .6 1.500 1.500 1.500 2.600V22H6z',
 heal:'M4 20c0-9 5-14 16-16-1 11-6 16-15 16-.5 0-1 0-1 0zM4 20l8-8',
@@ -2898,8 +2903,22 @@ function inscStart(r){if(!S)return;if(canMake(r)<1){toast('Не хватает �
  miniGame('runes','Начертание: '+r.n,q=>{if(canMake(r)<1)return;for(const k in r.need)S.store[k]-=r.need[k];const n=q>=.9?2:1;S.store[r.out]=(S.store[r.out]||0)+n;const x=addXP('insc',Math.round(25*(.5+q)));toast(`${r.n} ×${n} · опыт +${x}`);save();renderCraft();if(window.renderStoreG)renderStoreG()})}
 function enchStart(r){if(!S)return;const it=S.eq&&S.eq[r.slot];if(!it){toast('Сначала наденьте предмет для этих чар');return}if(it.ench===r.ench){toast('На этом предмете такие чары уже есть');return}if(canMake(r)<1){toast('Не хватает материалов');return}
  miniGame('runes','Чары: '+r.n,q=>{if(canMake(r)<1)return;for(const k in r.need)S.store[k]-=r.need[k];it.ench=r.ench;const x=addXP('ench',Math.round(30*(.5+q)));toast(`${it.n}: ${r.n.toLowerCase()} · опыт +${x}`);save();renderCraft();if(window.renderStoreG)renderStoreG()})}
+// добыча похода переезжает на склад: портал, свиток возврата или игра закрылась посреди похода
+function bagHome(){const n=Object.values(S.bag).reduce((a,b)=>a+b,0);for(const k in S.bag)S.store[k]=(S.store[k]||0)+S.bag[k];S.bag={};S.inv.forEach(i=>delete i.run);if(P.pet||S.rp){S.tamed.push({n:'Детёныш кабана',g:5,food:100,st:0});P.pet=null}S.rp=0;return n}
+// сумка осталась в подземелье: иногда её находят и присылают по почте
+function bagLost(f){const lost=Object.entries(S.bag).filter(e=>e[1]>0),li=S.inv.filter(i=>i.run);
+ if(Math.random()<.45&&(lost.length||li.length)){const half={};lost.forEach(([k,v])=>{half[k]=Math.ceil(v/2)});S.mail.push({from:pick(['Бродяга Ойген','Гномка Тиль','Старый рудокоп Брам']),text:`Нашёл вашу сумку у костей на ${f} этаже. Что смог, донёс. Остальное, увы, растащили крысы.`,bag:half,items:li.map(i=>Object.assign({},i,{run:0}))})}
+ S.inv=S.inv.filter(i=>!i.run);S.bag={};P.pet=null;S.rp=0;return[lost,li]}
+// Игра закрылась посреди похода: сел телефон, не хватило памяти, позвонили. Добыча не пропадает, она уже дома.
+// Но если герой пал или едва стоял, а враги гнались за ним, закрыть игру не выход: сумка остаётся там, как после гибели
+function runRisk(){const I=S&&cur===views.dungeon&&cur.mapInfo();if(!I)return 0;
+ return P.dead||P.hp<P.max*.35&&(I.boss&&!I.boss.dead&&I.boss.agg||I.foes.some(e=>e.hp>0&&e.st==='chase'&&e.pos.distanceTo(P.pos)<16))?I.F:0}
+function runBack(){if(!S)return;const f=S.esc||0,L=Object.entries(S.bag).filter(e=>e[1]>0),li=S.inv.filter(i=>i.run),pet=!!S.rp;S.esc=0;if(!L.length&&!li.length&&!pet)return;
+ const ul=`<ul class="dim">${L.map(([k,v])=>`<li>${rname(k)}: ${v}</li>`).join('')}${li.map(i=>`<li>${esc(i.n)}</li>`).join('')}${pet?'<li>Детёныш кабана</li>':''}</ul>`;
+ if(f)bagLost(f);else bagHome();save();
+ const t=()=>LDN||paused?setTimeout(t,300):modal(f?'Сумка осталась в подземелье':'Поход прервался',f?`<p>Игра закрылась, когда герой едва держался на ногах. Он выбрался с ${f}\u00a0этажа, но сумка осталась там:</p>${ul}<p>Есть шанс, что кто-то найдёт её и пришлёт по почте.</p>`:`<p>Игра закрылась посреди похода. Герой вернулся, и вся добыча уже на складе:</p>${ul}`,[['Хорошо',null]]);setTimeout(t,300)}
 // свиток возврата: как выход из подземелья, но герой попадает домой
-function scrollHome(){const n=Object.values(S.bag).reduce((a,b)=>a+b,0);for(const k in S.bag)S.store[k]=(S.store[k]||0)+S.bag[k];S.bag={};S.inv.forEach(i=>delete i.run);if(P.pet){S.tamed.push({n:'Детёныш кабана',g:5,food:100,st:0});P.pet=null}
+function scrollHome(){const n=bagHome();
  toast(`Свиток возврата: добыча ${n} шт. на складе · поход ${fmtRun()}`);save();go('home','tp')}
 function useScroll(){if(!S||!((S.store.scroll||0)>0)){toast('Свитка возврата нет: его пишут у пюпитра писца');return}S.store.scroll--;scrollHome()}
 function useRune(){if(!S||!((S.store.rune||0)>0)){toast('Руны силы нет: её пишут у пюпитра писца');return}S.store.rune--;P.rune={t:60,m:1.25};toast('Руна силы: +25% к урону на 60 секунд');save();if(cur&&cur.renderStore)cur.renderStore()}
@@ -3131,8 +3150,8 @@ function renderChars(){const el=$('#ui-chars');if(!DB.chars.length){go('create')
   ${DB.chars.length<4?`<button class="chrow new" id="newc">Создать героя · свободно ${4-DB.chars.length}</button>`:''}
   <div class="row"><button class="btn ghost" data-vox="${chSel}" title="Своя модель .vox">${svg('cube')} Модель</button><button class="btn bad" data-del="${chSel}">Удалить</button></div></div>
  <button class="btn p" id="chgo" data-play="${chSel}">Войти в мир</button>`;
- el.querySelectorAll('[data-sel]').forEach(b=>{b.onclick=()=>{chSel=+b.dataset.sel;renderChars()};b.ondblclick=()=>{useChar(+b.dataset.sel);goL(bootView())}});
- el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{useChar(+b.dataset.play);goL(bootView())});
+ el.querySelectorAll('[data-sel]').forEach(b=>{b.onclick=()=>{chSel=+b.dataset.sel;renderChars()};b.ondblclick=()=>{useChar(+b.dataset.sel);runBack();goL(bootView())}});
+ el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{useChar(+b.dataset.play);runBack();goL(bootView())});
  el.querySelectorAll('[data-vox]').forEach(b=>b.onclick=()=>{const i=+b.dataset.vox,ch=DB.chars[i];modal('Модель героя',`<p>Загрузите файл MagicaVoxel (.vox). Лучше всего подходят пропорции Minecraft: ноги 12 вокселей, корпус 12, голова 8, руки по бокам корпуса.</p><p class="dim">Шаблон своего класса можно скачать и доработать.</p>`,
   [['Загрузить .vox',()=>pickVox(X=>{ch.vox=X;if(i===DB.cur)CVOX=X;save();renderChars()})],['Скачать шаблон',()=>saveFile(`dungeons-${CL[ch.S.c].id}.vox`,writeVox(heroVoxels(CL[ch.S.c]))),'ghost'],...(ch.vox?[['Развернуть',()=>{ch.vox.flip=!ch.vox.flip;save();renderChars()},'ghost'],['Вернуть стандартную',()=>{delete ch.vox;if(i===DB.cur)CVOX=null;save();renderChars()},'bad']]:[]),['Закрыть',null,'ghost']])});
  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=+b.dataset.del,ch=DB.chars[i];const last=DB.chars.length===1,del=all=>()=>{DB.chars.splice(i,1);DB.del=1;if(DB.cur===i){DB.cur=-1;S=null}else if(DB.cur>i)DB.cur--;if(all){DB.acc=null;accNorm()}save();renderWho();renderChars()};modal('Удалить героя?',`<p>${esc(ch.name)} исчезнет навсегда вместе с вещами, складом, грядками и зверями.</p><p>Постройки во дворе, печати очага и копилка общие: они останутся вашим героям.</p>${last?'<p class="sm dim">Это ваш последний герой. Можно начать игру заново: тогда пропадут и постройки, и печати, и копилка.</p>':''}`,[['Удалить героя',del(0),'bad'],...(last?[['Удалить и начать заново',del(1),'bad']]:[]),['Отмена',null,'ghost']])});
@@ -4096,7 +4115,7 @@ CO.hs=[P];
   for(const o of foes)if(o!==e&&o.st!=='chase'&&o.alertT<=0&&o.pos.distanceTo(e.pos)<9){o.alertT=rnd(.2,.6)}}
  const pigGo=(o,w,g)=>{const u=o.userData;u.am=(u.am||0)+(g-(u.am||0))*.2;legRun(u,w,.6*u.am);u.tail.rotation.y=Math.sin(w*1.3)*.5;u.hd.rotation.x=Math.sin(w*2)*.06*u.am;u.hd.rotation.y=Math.sin(w*.35)*.35*(1-u.am)};
  function addBabe(p){const o=beastOf('piglet',1.12);o.scale.setScalar(.72);o.position.copy(p);lvl.add(o);const it={p:p.clone(),r:1.7,o,dir:0,hop:0,label:'Приручить детёныша кабана (шанс 35%)',act(){if(it.off)return;it.off=1;P.h.userData.cs=.32;
-  if(Math.random()<.35){toast('Детёныш кабана приручён! Он пойдёт за вами');P.pet=it;floater(P.pos,'Приручён!','heal');burst(lvl,it.p.clone().setY(.6),0xff7aa0,16,2,3,.1,.8);renderBag()}else{toast('Детёныш испугался и убежал');it.run=1;burst(lvl,it.p.clone().setY(.3),0x9a8a78,10,1.5,1.5,.1,.5)}}};babe=it;inter.push(it)}
+  if(Math.random()<.35){toast('Детёныш кабана приручён! Он пойдёт за вами');P.pet=it;S.rp=1;floater(P.pos,'Приручён!','heal');burst(lvl,it.p.clone().setY(.6),0xff7aa0,16,2,3,.1,.8);renderBag()}else{toast('Детёныш испугался и убежал');it.run=1;burst(lvl,it.p.clone().setY(.3),0x9a8a78,10,1.5,1.5,.1,.5)}}};babe=it;inter.push(it)}
  function renderBag(){const e=Object.entries(S.bag||{}).filter(x=>x[1]>0);const ri=S.inv.filter(i=>i.run);$('#bag').innerHTML=e.length||ri.length||P.pet?e.map(([k,v])=>`<li style="--c:${hx(RES[k][1])}"><span>${resPix(k)}${rname(k)}</span><b>${v}</b></li>`).join('')+ri.map(i=>`<li><span style="color:${RAR[i.r][1]}">${esc(i.n)}</span><b>${i.l}</b></li>`).join('')+(P.pet?'<li><span>Детёныш кабана</span></li>':''):'<li class="dim">Пока пусто</li>'}
  let lastReady=[];
  let HE=null;const setP=(s,v)=>{const q=v>0?Math.round(v*100)/100:0;if(s._p!==q){s._p=q;s.style.setProperty('--p',q)}};
@@ -4580,12 +4599,10 @@ CO.hs=[P];
  const evade=()=>P.y>.45?'Прыжок!':P.inv>0?'Уклонение':null;
  function die(){P.dead=true;sfx('die');P.hp=0;P.gather=null;P.hold=false;P.dodge=0;CO.now=1;burst(lvl,P.pos.clone().setY(1),0x8a1a1a,20,2,3,.12,1);if(CO.list.some(H=>!H.dead)){CO.wait=1;CO.wt=0;fallen(1)}else dieEnd()}
  // друзей рядом нет или игрок сам решил очнуться: поход закончен. now: окно показываем сразу
- function dieEnd(now){CO.wait=0;fallen(0);const lost=Object.entries(S.bag).filter(e=>e[1]>0),li=S.inv.filter(i=>i.run);
-  const found=Math.random()<.45&&(lost.length||li.length);if(found){const half={};lost.forEach(([k,v])=>{half[k]=Math.ceil(v/2)});S.mail.push({from:pick(['Бродяга Ойген','Гномка Тиль','Старый рудокоп Брам']),text:`Нашёл вашу сумку у костей на ${F} этаже. Что смог, донёс. Остальное, увы, растащили крысы.`,bag:half,items:li.map(i=>Object.assign({},i,{run:0}))})}
-  S.inv=S.inv.filter(i=>!i.run);S.bag={};const pet=P.pet;P.pet=null;save();
+ function dieEnd(now){CO.wait=0;fallen(0);const pet=P.pet,[lost,li]=bagLost(F);save();
   setTimeout(()=>modal('Вы пали',`<p>Этаж ${F}. Поход длился ${fmtRun()}, побеждено врагов: ${RUNK}. Всё, что вы взяли в этом походе, осталось в подземелье:</p><ul class="dim">${lost.map(([k,v])=>`<li>${rname(k)}: ${v}</li>`).join('')}${li.map(i=>`<li>${i.n}</li>`).join('')}${pet?'<li>Детёныш кабана</li>':''}${!lost.length&&!li.length&&!pet?'<li>Ничего ценного</li>':''}</ul><p>Есть шанс, что кто-то найдёт вашу сумку и пришлёт её по почте.</p>`,[['Очнуться в городе',()=>goL('city','tp')]]),now?0:1100)}
  function descend(){loadS(`${biome(F+1).n}: этаж ${F+1}`,()=>{const b0=B;build(F+1);toast(B!==b0?`Этаж ${F}: ${B.n}`:`Этаж ${F}: враги стали сильнее`)})}
- function portalHome(){const n=Object.values(S.bag).reduce((a,b)=>a+b,0);for(const k in S.bag)S.store[k]=(S.store[k]||0)+S.bag[k];S.bag={};S.inv.forEach(i=>delete i.run);if(P.pet){S.tamed.push({n:'Детёныш кабана',g:5,food:100,st:0});P.pet=null}
+ function portalHome(){const n=bagHome();
   toast(`Добыча перенесена на склад: ${n} шт. · поход ${fmtRun()}, побеждено врагов: ${RUNK}`);save();goL('city','tp')}
  // quiet: босса победили до нашего прихода, остаётся только портал. Награда за босса одна, даже если уйти и вернуться к другу
  const bossWon=new Set();
@@ -4910,7 +4927,7 @@ CO.hs=[P];
   dcullT-=dt;if(dcullT<=0&&lvl){dcullT=.3;const px=P.pos.x,pz=P.pos.z;for(const o of lvl.children){const u=o.userData;if(u._cr==null){if(o.isLight||o.isInstancedMesh){u._cr=1e9;if(o.isInstancedMesh)o.frustumCulled=false}else{_dcb.setFromObject(o);if(_dcb.isEmpty()){u._cr=1e9}else{_dcb.getBoundingSphere(_dcs);u._cr=_dcs.radius;u._cx=_dcs.center.x-o.position.x;u._cz=_dcs.center.z-o.position.z}}}if(o.isInstancedMesh){imCull(o,px,pz);continue}if(u._cr>40)continue;const dx=o.position.x+u._cx-px,dz=o.position.z+u._cz-pz,far=dx*dx+dz*dz>(30+u._cr)*(30+u._cr);if(far){if(o.visible){o.visible=false;u._cull=1}}else if(u._cull){o.visible=true;u._cull=0}}}
   BL.begin();BL.put(P.pos.x,P.gh||0,P.pos.z,1.5*Math.max(.45,1-P.y*.3));for(const H of CO.list)if(H.h&&H.h.parent)BL.put(H.pos.x,H.gh||0,H.pos.z,1.5*Math.max(.45,1-H.y*.3));for(const e of foes)if(e.hp>0&&Math.abs(e.pos.x-P.pos.x)<20&&Math.abs(e.pos.z-P.pos.z)<16&&e.o.visible)BL.put(e.pos.x,GH(e.pos.x,e.pos.z),e.pos.z,blobR(e.o));if(boss&&!boss.dead)BL.put(boss.pos.x,0,boss.pos.z,4.6);if(P.pet)BL.put(P.pet.p.x,GH(P.pet.p.x,P.pet.p.z),P.pet.p.z,.9);if(CP&&CP.p)BL.put(CP.p.x,GH(CP.p.x,CP.p.z),CP.p.z,1.2);if(babe&&!babe.off)BL.put(babe.p.x,GH(babe.p.x,babe.p.z),babe.p.z,.9);if(cub&&!cub.off&&cub.p)BL.put(cub.p.x,GH(cub.p.x,cub.p.z),cub.p.z,1.1);BL.end();
   const n=nearest(inter);this.near=P.dead?null:n;showHint($('#dhint'),this.near,P.gather?`${P.gather.it.rv?'Поднимаю':'Собираю'}… ${Math.round(P.gather.t/P.gather.d*100)}%`:null);hud()}
- views.dungeon={coop,art:WART,light:dlight,sc,cam,ui:'#ui-dungeon',walk:1,ms:1,inter:()=>inter,mapInfo,maxHP,cast,attack,potion,feedPet,food:()=>pasRow(),get CP(){return CP},get cub(){return cub},get F(){return F},get foes(){return foes},get B(){return B},get boss(){return boss},get zones(){return zones},map(){return{w:water?[...water]:null,g:[...grid],N,P:[ci(P.pos.x),ci(P.pos.z)],f:foes.map(e=>[ci(e.pos.x),ci(e.pos.z),e.st,e.el?1:0]),t:traps.map(t=>[ci(t.p.x),ci(t.p.z)]),r:rooms.map(r=>r.ks)}},dbg(){return{floors:grid?grid.reduce((a,b)=>a+b,0):0,rooms:rooms.length,traps:traps.length}},onInv(){const r=P.hp/P.max;P.max=maxHP();P.hp=Math.max(1,P.max*r);renderBag()},enter(f){SEED=CO.want?CO.want.sd:1+(Math.random()*2e9|0);S.runs=(S.runs||0)+1;RUNT=0;RUNK=0;RUNS=-1;setHero(sc);fxWarm();P.max=maxHP();P.mmax=maxMP();P.mp=P.mmax;P.hp=P.max;P.revived=0;P.cd=[0,0,0,0,0];P.acd=0;P.dcd=0;P.hold=false;P.pet=null;CP=null;trees=[];thz=[];P.bf={};P.petBuff=S.petBuff||null;if(S.petBuff&&S.cpet)toast(`Питомец сыт: ${S.petBuff.n}`);S.petBuff=null;P.aura=null;S.bag={};S.inv=S.inv.filter(i=>!i.run);lastReady=[];
+ views.dungeon={coop,art:WART,light:dlight,sc,cam,ui:'#ui-dungeon',walk:1,ms:1,inter:()=>inter,mapInfo,maxHP,cast,attack,potion,feedPet,food:()=>pasRow(),get CP(){return CP},get cub(){return cub},get F(){return F},get foes(){return foes},get B(){return B},get boss(){return boss},get zones(){return zones},map(){return{w:water?[...water]:null,g:[...grid],N,P:[ci(P.pos.x),ci(P.pos.z)],f:foes.map(e=>[ci(e.pos.x),ci(e.pos.z),e.st,e.el?1:0]),t:traps.map(t=>[ci(t.p.x),ci(t.p.z)]),r:rooms.map(r=>r.ks)}},dbg(){return{floors:grid?grid.reduce((a,b)=>a+b,0):0,rooms:rooms.length,traps:traps.length}},onInv(){const r=P.hp/P.max;P.max=maxHP();P.hp=Math.max(1,P.max*r);renderBag()},enter(f){SEED=CO.want?CO.want.sd:1+(Math.random()*2e9|0);S.runs=(S.runs||0)+1;RUNT=0;RUNK=0;RUNS=-1;setHero(sc);fxWarm();P.max=maxHP();P.mmax=maxMP();P.mp=P.mmax;P.hp=P.max;P.revived=0;P.cd=[0,0,0,0,0];P.acd=0;P.dcd=0;P.hold=false;P.pet=null;CP=null;trees=[];thz=[];P.bf={};P.petBuff=S.petBuff||null;if(S.petBuff&&S.cpet)toast(`Питомец сыт: ${S.petBuff.n}`);S.petBuff=null;P.aura=null;S.bag={};S.rp=S.esc=0;S.inv=S.inv.filter(i=>!i.run);lastReady=[];
   P.food=S.food||null;if(S.food){toast(`Сытный поход: ${S.food.n}`);S.food=null}
   $('#dpor').style.setProperty('--c',hx(C.col));buildBar();build(f||1);fxFirst()},update:upd};
 })();
@@ -5985,6 +6002,15 @@ function loadEnd(my,max){const fr=f=>requestAnimationFrame(()=>requestAnimationF
 function gpuDone(max,fn){const gl=R.getContext(),t0=performance.now();let f=null;
  try{if(gl.fenceSync)f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);else gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.flush()}catch(e){}
  const look=()=>{let w=false;try{w=!!f&&gl.clientWaitSync(f,0,0)===gl.TIMEOUT_EXPIRED}catch(e){}if(w&&performance.now()-t0<max){setTimeout(look,40);return}try{if(f)gl.deleteSync(f)}catch(e){}fn()};look()}
+// Видеокарта забрала память у свёрнутой игры или перезапустилась. Мир ждёт под экраном загрузки, обычно картинка возвращается сама.
+// Если за шесть секунд не вернулась, игра сохраняется и открывается заново: чёрный экран не остаётся
+{const el=R.domElement;let t=0,id=0;
+ el.addEventListener('webglcontextlost',()=>{try{save()}catch(e){}LDN=1;LDT++;LDH=1;loadOn('Возвращаю картинку');t=0;clearInterval(id);id=setInterval(()=>{if(document.hidden||(t+=.5)<6)return;clearInterval(id);glAgain()},500)});
+ el.addEventListener('webglcontextrestored',()=>{clearInterval(id);LDH=0;LDN=1;loadEnd(++LDT,12000)})}
+function glAgain(){const now=Date.now();let a=[];try{a=JSON.parse(sessionStorage.getItem('dgGl')||'[]').filter(x=>now-x<180000)}catch(e){}
+ if(S&&cur===views.dungeon&&!P.dead)bagHome();try{save()}catch(e){}
+ if(a.length>1){const L=$('#load');L.querySelector('h2').textContent='Картинка не вернулась';L.querySelector('span').textContent='Закройте лишние программы и нажмите на экран. Герой и добыча сохранены.';L.classList.add('bad');L.onclick=()=>location.reload();return}
+ a.push(now);try{sessionStorage.setItem('dgGl',JSON.stringify(a));sessionStorage.setItem('dgSay','Видеокарта перезапустилась, игра открылась заново')}catch(e){}location.reload()}
 function goL(v,arg){const t=v==='dungeon'?`${biome(arg).n}: этаж ${arg}`:v==='city'?'Столица Арвендел':'Ваш дом';if(v!=='dungeon'&&SEEN[v])go(v,arg);else loadS(t,()=>{SEEN[v]=1;go(v,arg)})}
 function dungeonGate(){const b=MP.friends().filter(p=>p.v==='dungeon'&&!p.aw).map(p=>[`К другу: ${esc(p.nm)} · ${MP.where(p)}${p.md?p.md>1?' · эпохальный':' · героический':''}`,()=>MP.follow(p)]);BIO.forEach((bi,d)=>{const f0=d*10+1,open=d===0||(S.best||0)>=d*10;if(!open)return;b.push([`${bi.n} · этажи ${f0}–${f0+9}`,()=>runGo(()=>{HEROIC=false;EPIC=false;goL('dungeon',f0)}),d?'ghost':''])});BIO.forEach((bi,d)=>{if(!(S.bossK||[]).includes(bi.n))return;const f0=d*10+1;b.push([`Героический (5 игроков): ${bi.n}`,()=>runGo(()=>{HEROIC=true;EPIC=false;goL('dungeon',f0)}),'bad'])});BIO.forEach((bi,d)=>{if(!(S.bossK||[]).includes(bi.n)||!((S.st&&S.st.hboss)>0))return;const f0=d*10+1;b.push([`Эпохальный (10 игроков): ${bi.n}`,()=>runGo(()=>{HEROIC=true;EPIC=true;goL('dungeon',f0)}),'bad'])});
   if(!MP.lan&&MP.canLan)b.push(['Играть вместе с друзьями',()=>MP.together(),'ghost']);b.push(['Отмена',null,'ghost']);
@@ -6237,16 +6263,20 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   function tick(dt){t-=dt;if(t<=0){t=.4;render()}}
   return{tick,render,use}})();
 try{applySet()}catch(e){}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)try{save()}catch(e){}});
+{const f=()=>{if(S)try{S.esc=document.hidden?runRisk():0;if(document.hidden)save()}catch(e){}};document.addEventListener('visibilitychange',f);
+ addEventListener('pagehide',()=>{if(S)try{S.esc=runRisk();save()}catch(e){}})}
 const clock=new THREE.Clock();let UIT=0,CMPV=null;
 (function loop(){requestAnimationFrame(loop);const RAW=clock.getDelta();let dt=Math.min(RAW,.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(P.rune&&P.rune.t>0)P.rune.t-=dt;if(cur===views.dungeon&&!P.dead&&!LDH){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
 if(LDH){try{MP.tick(dt)}catch(e){}return}
 if(cur&&!cur.nogl){cur.update(dt);try{MP.tick(dt)}catch(e){}try{QB.tick(dt)}catch(e){}try{fsTick(dt)}catch(e){console.warn(e)}if(cur===views.city||cur===views.home)dayNight(cur.sc);else if(cur===views.dungeon)cur.light();else LMU.a.value=0;if(cur.walk&&!paused&&cur!==views.dungeon){hungerTick(dt);if(S&&P.max&&!P.dead){const fed=(S.hunger??100)>=50;if(fed&&P.hp<P.max)P.hp=Math.min(P.max,P.hp+dt*P.max*.02);if(P.mp<P.mmax)P.mp=Math.min(P.mmax,P.mp+dt*P.mmax*(fed?.03:.015))}}if((UIT-=dt)<=0||UIT0){UIT=.2;UIT0=0;updUnit();purse();updUtil()}renderGMap(dt);updLowHP(dt);SFX.tick(dt,cur===views.city?'city':cur===views.home?'home':cur===views.dungeon?'dungeon':'',cur===views.dungeon&&cur.mapInfo?(()=>{const I=cur.mapInfo();if(!I)return 0;let n=0;for(const e of I.foes)if(e.hp>0&&e.st==='chase')n++;return Math.min(1,n/4+(I.boss&&!I.boss.dead&&I.boss.agg?.8:0))})():0);if(cur.walk&&!paused)updParts(dt);arTick(RAW);if(cur!==CMPV){CMPV=cur;try{R.compile(cur.sc,cur.cam)}catch(e){}}R.render(cur.sc,cur.cam);updFl(dt)}})();
 if(DB.cur>=0&&DB.chars[DB.cur])useChar(DB.cur);else DB.cur=-1;
 renderWho();
+runBack();
 go(S?bootView():DB.chars.length?'chars':'create');
 // самый первый экран тоже показываем только готовым
 LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);
+window.dgOn=1;
+try{const q=sessionStorage.getItem('dgSay');sessionStorage.removeItem('dgSay');if(q){const f=()=>LDN?setTimeout(f,300):toast(q,6000);setTimeout(f,300)}}catch(e){}
 }
 </script>
 </body>

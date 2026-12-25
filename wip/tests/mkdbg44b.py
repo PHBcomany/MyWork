@@ -14,7 +14,7 @@ rep("views.dungeon={coop,","views.dungeon={__hurt:(d,q)=>hurtP(d,q),__hurtFoe:(e
 rep("views.home={sc,cam,ui:'#ui-home',","views.home={__FM:()=>FM,__anim:()=>animals,sc,cam,ui:'#ui-home',")
 L0="function loadS(t,fn){if(LDN)return;"
 if L0 not in src: # с версии 43.1 экран загрузки есть и при запуске, проверкам он не нужен
-    L0="function loadS(t,fn){if(LDN&&LDN!==3)return;";rep("LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);","if(window.__load){LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000)}")
+    L0="function loadS(t,fn){if(LDN&&LDN!==3)return;";rep("LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);","if(window.__load){LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000)}else $('#load').classList.remove('on');")
 rep(L0,L0.replace("{","{if(!window.__load){fn();return}",1))
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('ok',len(src))

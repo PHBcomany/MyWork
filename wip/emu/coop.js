@@ -8,9 +8,9 @@ const tap = async (p, sel, re) => { const b = await p.evaluate(([sel, re]) => { 
 setTimeout(() => { log('ВРЕМЯ ВЫШЛО', [...new Set(errs)].join('\n')); process.exit(1); }, 15 * 60000).unref();
 const fl = p => p.evaluate(() => [document.querySelector('#floor').textContent, (document.querySelector('#ui-dungeon').innerText.match(/врагов на этаже: \d+/) || [''])[0]].join(' · '));
 (async () => {
-  sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(4000); sh('adb forward tcp:47810 tcp:47800');
-  const P = (await attachPhone(async () => { sh('adb forward tcp:9333 localabstract:webview_devtools_remote_' + sh('adb shell pidof com.phb.dungeons').trim()); return (await fetch('http://127.0.0.1:9333/json')).json(); }, errs, 'телефон')).p;
-  spawn('npx', ['electron', '.', '--no-sandbox', '--remote-debugging-port=9334', '--user-data-dir=' + path.join(os.tmpdir(), 'dg-pc')], { detached: true, stdio: 'ignore' }).unref(); const C = (await attach(9334, errs, 'компьютер')).p;
+  sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(9000); sh('adb forward tcp:47810 tcp:47800');
+  const P = (await attachPhone(async () => { sh('adb forward tcp:9333 localabstract:webview_devtools_remote_' + sh('adb shell pidof com.phb.dungeons').trim()); return (await fetch('http://127.0.0.1:9333/json')).json(); }, errs, 'телефон')).p; log('телефон на связи');
+  spawn('npx', ['electron', '.', '--no-sandbox', '--remote-debugging-port=9334', '--user-data-dir=' + path.join(os.tmpdir(), 'dg-pc')], { detached: true, stdio: 'ignore' }).unref(); const C = (await attach(9334, errs, 'компьютер')).p; log('компьютер на связи');
   log('двор: телефон', await hero(P, 'Лира', 0), 'компьютер', await hero(C, 'Борис', 2));
   // телефон открывает игру настоящими касаниями и рисует всё время, компьютер рисует только для снимка
   await draw(P, true); await wait(3000);

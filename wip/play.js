@@ -38,7 +38,7 @@ async function attachPhone(list, errs, nm, tries = 60) {
     if (m.error) throw new Error(m.error.message); const d = m.result.exceptionDetails; if (d) throw new Error('страница: ' + ((d.exception && d.exception.description) || d.text).slice(0, 300));
     return m.result.result.value;
   };
-  return { p: { evaluate } };
+  return { p: { evaluate }, cmd };
 }
 const till = async (p, f, arg, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { const v = await p.evaluate(f, arg).catch(() => null); if (v) return v; await wait(300); } return null; };
 const text = (p, q) => p.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText.replace(/\s*\n+\s*/g, ' / ').trim() : 'НЕТ'; }, q);

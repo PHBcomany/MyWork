@@ -25,8 +25,16 @@ twice() {
   adb install -r Dungeons-android.apk
   timeout 300 node wip/emu/twice.js "с исправлением" new
 }
-# only.txt со словами gms и twice: только эти проверки, без всего сценария
-if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in gms) fonts;; twice) twice;; esac; done; exit 0; fi
+# телефон закрыл страницу игры из-за нехватки памяти: игра открывает её заново сама, старая сборка закрывалась целиком
+crash() {
+  adb install -r Dungeons-android.apk
+  timeout 300 node wip/emu/crash.js "с исправлением" new
+  adb install -r old.apk
+  timeout 300 node wip/emu/crash.js "без исправления" old
+  adb install -r Dungeons-android.apk
+}
+# only.txt со словами gms, twice и crash: только эти проверки, без всего сценария
+if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in gms) fonts;; twice) twice;; crash) crash;; esac; done; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity
@@ -38,10 +46,12 @@ for n in 1 2; do
   mkdir -p shots/try1 && mv shots/*.png shots/*.txt shots/try1/
   adb shell pm clear com.phb.dungeons; adb logcat -c; sleep 5
 done
-# игра вместе: рядом с эмулятором запускаем настоящую программу для ПК
-adb shell pm clear com.phb.dungeons
+# игра вместе: рядом с эмулятором запускаем настоящую программу для ПК.
+# После pm clear система ещё секунду закрывает прежнее окно и заодно убивает игру, запущенную слишком рано: ждём
+adb shell pm clear com.phb.dungeons; sleep 6
 (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
 DISPLAY=:77 timeout 1200 node wip/emu/coop.js
 adb logcat -d -v time | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL|dungeons" | tail -400 > shots/logcat.txt
+crash
 fonts
 exit 0
