@@ -23,7 +23,7 @@ open(f,'w',encoding='utf-8').write(s)
 P
 python3 - <<'P'
 f='/tmp/qa/town/now49.html';s=open(f,encoding='utf-8').read()
-a='off.y=14-.5*e;off.z=11+7*e;'
-if a in s:s=s.replace(a,'if(!window.__fix){off.y=14-.5*e;off.z=11+7*e}')
+a='{const w=1+.24*NYO.cam*e;off.y=.8+(13.2-.5*e)*w;off.z=(11+7*e)*w}'
+if a in s:s=s.replace(a,'if(!window.__fix)'+a)
 open(f,'w',encoding='utf-8').write(s)
 P

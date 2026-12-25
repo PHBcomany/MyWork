@@ -32,3 +32,5 @@ let NYE=null,NYL9=-1;function nyBig(t,ms,c){let e=NYE;if(!e){e=NYE=document.crea
 function nyClock(){if(!cur||!cur.walk||!S)return;const d=new Date(),m=d.getMonth(),n=d.getDate(),l=m===11&&n===31?86400-d.getHours()*3600-d.getMinutes()*60-d.getSeconds():0;
  if(l>0&&l<=10){if(l!==NYL9){NYL9=l;nyBig(l,950,'n');sfx('chime1')}}else if(NYL9>0){NYL9=-1;if(m===0&&n===1){nyBig(`С Новым ${d.getFullYear()} годом!`,7000);sfx('bells');if(cur===views.city)cur.nyMid()}}}
 if(NYR)setInterval(nyClock,200);
+// последняя точка мыши и последнее событие для друзей: номер, вид (0 снежок, 1 салют), куда
+let NYMS=null,NYEV=null,NYET=0,NYEN=Math.random()*1e6|0;const nyEv=(k,x,z)=>{NYEV=[++NYEN,k,r2(x),r2(z)];NYET=performance.now()},nyNet=()=>NYEV&&performance.now()-NYET<2500?NYEV:null;

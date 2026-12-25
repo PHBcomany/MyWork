@@ -28,6 +28,7 @@ const INIT = `(() => {
     const t0 = Date.now();
     await p.evaluate(() => { const D=window.__dbg; D.__rr=D.R.render.bind(D.R); D.R.render=()=>{}; D.go('city'); window.__step(3); });
     out.push({ enterMs: Date.now() - t0 });
+    await p.addStyleTag({ content: '*{transition:none!important}' }); // надписи гаснут по настоящему времени, на снимке ждать нечего
     if (process.env.NOUI === '2') await p.addStyleTag({ content: '#stage>*:not(canvas),body>*:not(#stage):not(canvas){visibility:hidden!important}#stage>*:not(canvas) *{visibility:hidden!important}' }); else if (process.env.NOUI) await p.addStyleTag({ content: '.ui,#chat,#chatb,#qbar,#toast,.toast,#fsteps,#pur,#mm,header,#mmenu,#dock,nav{visibility:hidden!important}' });
     if (process.env.NONPC) await p.evaluate(() => { window.__nonpc = 1 });
     for (const [name, x, z, ox, oy, oz] of list) {
