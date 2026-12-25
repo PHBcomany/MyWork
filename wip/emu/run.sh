@@ -42,6 +42,7 @@ black() {
   adb install -r Dungeons-android.apk
   timeout 420 node wip/emu/black.js "готовая сборка" new twice 8
   timeout 420 node wip/emu/black.js "готовая сборка, окно закрыто в фоне" back finish 14
+  timeout 420 node wip/emu/black.js "готовая сборка, свернули и вернулись" home home 12
 }
 # система меняет обои, шрифт, язык, размер экрана при открытой игре: игра не должна открываться заново
 config() {

@@ -1,5 +1,5 @@
-// node wip/emu/black.js <название сборки> <метка> <twice|finish> <сколько раз> : второе окно в той же программе иногда показывало чёрный мир вместо картинки.
-// twice: система пересоздаёт окно при запуске. finish: система закрывает окно свёрнутой игры, а программа остаётся в памяти. Считаем чёрные случаи и пробуем вернуть картинку
+// node wip/emu/black.js <название сборки> <метка> <twice|finish|home> <сколько раз> : второе окно в той же программе иногда показывало чёрный мир вместо картинки.
+// twice: система пересоздаёт окно при запуске. finish: система закрывает окно свёрнутой игры, а программа остаётся в памяти. home: игрок просто свернул игру и вернулся. Считаем чёрные случаи и пробуем вернуть картинку
 const { execSync, spawn } = require('child_process'), fs = require('fs');
 const { attachPhone, wait, till } = require('../play.js');
 const sh = c => { try { return execSync(c, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 30000, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return String((e && e.stdout) || ''); } };
@@ -16,7 +16,7 @@ const look = async (i, what) => { let P; try { P = await page(); if (!await read
   dark++; cap(i + '_0'); await wait(4000); const k2 = black(); if (k2 < 60) { log(`${i}. ${what}: была чёрной, через 4 с появилась сама (${k2}%)`); return; } await P.p.evaluate(() => { const c = document.querySelector('#gl'), w = c.width; c.width = w + 2; c.width = w; }).catch(() => { }); await wait(1500); log(`${i}. ${what}: ЧЁРНАЯ (${k2}%), после замены буферов ${black()}%`); cap(i + '_1'); };
 (async () => {
   sh('adb shell settings put global hide_error_dialogs 1'); sh(`adb shell settings put global always_finish_activities ${mode === 'finish' ? 1 : 0}`);
-  if (mode === 'finish') { sh('adb shell am force-stop com.phb.dungeons'); sh('adb shell pm clear com.phb.dungeons'); await wait(5000); sh('adb logcat -c'); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(4000); await look(0, 'первый запуск');
+  if (mode !== 'twice') { sh('adb shell am force-stop com.phb.dungeons'); sh('adb shell pm clear com.phb.dungeons'); await wait(5000); sh('adb logcat -c'); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(4000); await look(0, 'первый запуск');
     for (let i = 1; i <= N && Date.now() - t0 < 6 * 60000; i++) { const a = pid(), m = made(); sh('adb shell input keyevent KEYCODE_HOME'); await wait([1200, 2500, 400][i % 3]); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(2500); await look(i, `вернулись, окон создано ${made() - m}, программа ${pid() === a ? 'та же' : 'новая'}`); } sh('adb shell settings put global always_finish_activities 0'); }
   else for (let i = 1; i <= N && Date.now() - t0 < 6 * 60000; i++) { const ms = [500, 900, 1500, 700, 1200][i % 5]; sh('adb shell am force-stop com.phb.dungeons'); sh('adb shell pm clear com.phb.dungeons'); await wait(2500); sh('adb logcat -c'); spawn('adb', ['shell', 'am', 'start', '-n', 'com.phb.dungeons/.MainActivity'], { stdio: 'ignore' }); await wait(ms); sh(`adb shell cmd overlay enable-exclusive --category ${NAV[i % 2]}`); await wait(4000); await look(i, `смена через ${ms} мс, окон создано ${made()}`); }
   log(`ИТОГ: чёрных ${dark} из ${done}${mute ? `, не ответили ${mute}` : ''}`, errs.length ? '\n' + [...new Set(errs)].slice(0, 5).join('\n') : '');
