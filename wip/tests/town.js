@@ -28,9 +28,10 @@ const INIT = `(() => {
     const t0 = Date.now();
     await p.evaluate(() => { const D=window.__dbg; D.__rr=D.R.render.bind(D.R); D.R.render=()=>{}; D.go('city'); window.__step(3); });
     out.push({ enterMs: Date.now() - t0 });
-    if (process.env.NOUI) await p.addStyleTag({ content: '.ui,#chat,#chatb,#qbar,#toast,.toast,#fsteps,#pur,#mm,header,#mmenu,#dock,nav{visibility:hidden!important}' });
+    if (process.env.NOUI === '2') await p.addStyleTag({ content: '#stage>*:not(canvas),body>*:not(#stage):not(canvas){visibility:hidden!important}#stage>*:not(canvas) *{visibility:hidden!important}' }); else if (process.env.NOUI) await p.addStyleTag({ content: '.ui,#chat,#chatb,#qbar,#toast,.toast,#fsteps,#pur,#mm,header,#mmenu,#dock,nav{visibility:hidden!important}' });
+    if (process.env.NONPC) await p.evaluate(() => { window.__nonpc = 1 });
     for (const [name, x, z, ox, oy, oz] of list) {
-      const info = await p.evaluate(([x, z, a, b, c]) => { const D = window.__dbg; D.P.pos.set(+x, 0, +z); const off = D.views.city.__off; window.__fix = a !== undefined && a !== null; if (window.__fix) off.set(+a, +b, +c); else off.set(0, 14, 11); window.__step(150); D.R.render=(s,c)=>D.__rr(s,c); window.__step(1); D.R.getContext().finish(); D.R.render=()=>{}; const i = D.R.info.render; return { calls: i.calls, tris: i.triangles, px: +D.P.pos.x.toFixed(2), pz: +D.P.pos.z.toFixed(2), near: D.views.city.near && D.views.city.near.label }; }, [x, z, ox, oy, oz]);
+      const info = await p.evaluate(([x, z, a, b, c]) => { const D = window.__dbg; D.P.pos.set(+x, 0, +z); const off = D.views.city.__off; window.__fix = a !== undefined && a !== null; if (window.__fix) off.set(+a, +b, +c); else off.set(0, 14, 11); window.__step(150); D.R.render=(s,c)=>{if(window.__nonpc){for(const n of D.views.city.info().npcs)n.m.visible=false;D.P.h.visible=false;s.traverse(o=>{if(o.isPoints)o.visible=false})}D.__rr(s,c)}; window.__step(1); D.R.getContext().finish(); D.R.render=()=>{}; const i = D.R.info.render; return { calls: i.calls, tris: i.triangles, px: +D.P.pos.x.toFixed(2), pz: +D.P.pos.z.toFixed(2), near: D.views.city.near && D.views.city.near.label }; }, [x, z, ox, oy, oz]);
       await p.screenshot({ path: `${prefix}_${name}.png`, timeout: 120000 });
       out.push({ name, ...info });
     }
