@@ -29,7 +29,8 @@ rep("@media(max-height:665px){body:not(.touch) #micro.on{display:grid;grid-templ
 body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 654px)}
 @media(max-height:900px){body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 470px)}}
 @media(max-height:760px){body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 440px)}}
+@media(max-height:640px){body:not(.touch) #ui-dungeon .side:has(#bag li:not(.no)) h3+.sm{display:none}}
 """)
 # имя босса на маленьком телефоне не ложится на кнопки
-rep("body.touch #bintro i{margin:5px auto;height:2px}","body.touch #bintro i{margin:5px auto;height:2px}@media(max-width:1100px){body:not(.touch) #bintro b{font-size:34px}}@media(max-width:760px){body.touch #bintro{top:53%}body.touch #bintro b{font-size:23px;letter-spacing:1px}body.touch #bintro i{width:230px;margin:3px auto}}")
+rep("body.touch #bintro i{margin:5px auto;height:2px}","body.touch #bintro i{margin:5px auto;height:2px}@media(max-width:1100px){body:not(.touch) #bintro b{font-size:34px}}@media(max-width:760px){body.touch #bintro{top:55%;display:flex;flex-direction:column}body.touch #bintro b{order:1;font-size:19px;letter-spacing:.5px}body.touch #bintro span{font-size:10px;letter-spacing:1px;margin-top:0}body.touch #bintro i{width:220px;margin:3px auto}body.touch #bintro i:last-child{order:2}}")
 open(sys.argv[2],'w',encoding='utf-8').write(s);print('p8 ok',len(s.encode()))

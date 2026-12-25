@@ -39,7 +39,7 @@ jobs:
         run: |
           f=$(grep -rl "letFontsGo();" app/src/main/java | head -1)
           sed -i 's#^\( *\)letFontsGo();#\1// letFontsGo();#; s#^\( *\)closePage(web);#\1// closePage(web);#; s#^\( *\)watchPage();#\1// watchPage();#' "$f"
-          sed -i 's#|mcc|mnc|colorMode|fontWeightAdjustment|grammaticalGender##' app/src/main/AndroidManifest.xml
+          sed -i 's#@integer/all_changes#orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection#' app/src/main/AndroidManifest.xml
           grep -n "letFontsGo\|closePage\|watchPage" "$f"; grep -n "configChanges" app/src/main/AndroidManifest.xml
           ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../old.apk

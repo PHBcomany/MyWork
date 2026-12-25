@@ -7,7 +7,8 @@ const where = p => till(p, () => ['#ui-home', '#ui-city'].some(q => document.que
 (async () => {
   const c = spawn(EXE, [...(process.argv[3] ? [process.argv[3]] : []), '--remote-debugging-port=' + PORT, '--user-data-dir=' + dir, ...EXTRA], { stdio: 'ignore' }); let out = false; c.on('exit', () => { out = true; });
   let { p } = await attach(PORT, errs, 'игра'); log('герой создан:', !!await hero(p, 'Искра', 0), await where(p)); await wait(1500);
-  for (const n of [1, 2, 3]) {
+  // двух раз достаточно: отладочная команда иногда повторяется сама и роняет страницу дважды подряд, а на четвёртом падении за две минуты программа показывает сообщение и закрывается
+  for (const n of [1, 2]) {
     await p.evaluate(() => { window.__mark = 1; }); const s = await p.context().newCDPSession(p), t = Date.now(); s.send('Page.crash').catch(() => { }); await wait(1500);
     if (out) { log(`падение ${n}: ПРОГРАММА ЗАКРЫЛАСЬ`); return; }
     ({ p } = await attach(PORT, errs, 'игра', 30)); const w = await where(p), fresh = await p.evaluate(() => window.__mark === undefined); log(`падение ${n}: ${w && fresh ? 'игра открылась заново' : 'СБОЙ'} через ${((Date.now() - t) / 1000).toFixed(1)} с, ${w}`);

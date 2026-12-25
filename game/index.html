@@ -153,7 +153,7 @@ body:not(.touch) #ui-dungeon.bossing #bossbar{top:12px}
 #bintro b{display:block;font:700 48px Philosopher,Georgia,serif;color:#fff3dc;letter-spacing:2px;line-height:1.1;text-shadow:0 0 26px var(--bc),0 3px 0 #2a1208,0 6px 18px #000}
 #bintro span{display:block;margin-top:2px;font:600 15px Rubik,sans-serif;color:#f4dcb4;letter-spacing:3px;text-transform:uppercase;text-shadow:0 2px 6px #000,0 0 2px #000}
 #bintro i{display:block;height:3px;width:min(440px,70vw);margin:9px auto;background:linear-gradient(90deg,transparent,var(--bc),transparent);box-shadow:0 0 12px -2px var(--bc)}
-body.touch #bintro{top:60%}body.touch #bintro b{font-size:28px}body.touch #bintro span{font-size:11px;letter-spacing:2px}body.touch #bintro i{margin:5px auto;height:2px}@media(max-width:1100px){body:not(.touch) #bintro b{font-size:34px}}@media(max-width:760px){body.touch #bintro{top:53%}body.touch #bintro b{font-size:23px;letter-spacing:1px}body.touch #bintro i{width:230px;margin:3px auto}}
+body.touch #bintro{top:60%}body.touch #bintro b{font-size:28px}body.touch #bintro span{font-size:11px;letter-spacing:2px}body.touch #bintro i{margin:5px auto;height:2px}@media(max-width:1100px){body:not(.touch) #bintro b{font-size:34px}}@media(max-width:760px){body.touch #bintro{top:55%;display:flex;flex-direction:column}body.touch #bintro b{order:1;font-size:19px;letter-spacing:.5px}body.touch #bintro span{font-size:10px;letter-spacing:1px;margin-top:0}body.touch #bintro i{width:220px;margin:3px auto}body.touch #bintro i:last-child{order:2}}
 @keyframes bin{0%{opacity:0;transform:translateX(-50%) scale(.84)}12%{opacity:1;transform:translateX(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.05)}}
 .fl{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;z-index:3}
 .fl span{display:block;font:700 19px Rubik,sans-serif;color:#fff;text-shadow:0 2px 4px #000;animation:pop .35s ease-out}
@@ -565,6 +565,7 @@ body:not(.touch) #micro button{width:42px;height:42px}
 body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 654px)}
 @media(max-height:900px){body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 470px)}}
 @media(max-height:760px){body:not(.touch):has(#gmap.on) #ui-dungeon .side,body:not(.touch) #ui-city .side{max-height:calc(100% - 440px)}}
+@media(max-height:640px){body:not(.touch) #ui-dungeon .side:has(#bag li:not(.no)) h3+.sm{display:none}}
 body.touch #ui-city .side{max-height:calc(100% - 256px)}
 #load{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 44%,#2c2140 0,#15101d 58%,#0a080e 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
 #load.on{opacity:1;visibility:visible;pointer-events:auto;transition:none}

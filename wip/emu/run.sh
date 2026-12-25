@@ -38,8 +38,16 @@ black() {
   adb install -r Dungeons-android.apk
   timeout 900 node wip/emu/black.js
 }
-# only.txt со словами gms, twice, crash и black: только эти проверки, без всего сценария
-if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in gms) fonts;; twice) twice;; crash) crash;; black) black;; esac; done; exit 0; fi
+# система меняет обои, шрифт, язык, размер экрана при открытой игре: игра не должна открываться заново
+config() {
+  adb install -r Dungeons-android.apk
+  timeout 420 node wip/emu/config.js "с исправлением" new
+  adb install -r old.apk
+  timeout 420 node wip/emu/config.js "без исправления" old
+  adb install -r Dungeons-android.apk
+}
+# only.txt со словами gms, twice, crash, black и config: только эти проверки, без всего сценария
+if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity
