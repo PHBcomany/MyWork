@@ -33,10 +33,15 @@ crash() {
   timeout 300 node wip/emu/crash.js "без исправления" old
   adb install -r Dungeons-android.apk
 }
-# после пересоздания окна картинка иногда чёрная: ищем причину
+# второе окно в той же программе иногда показывало чёрный мир: сравниваем три сборки
 black() {
+  adb install -r old.apk
+  timeout 420 node wip/emu/black.js "без исправления" old twice 12
+  adb install -r mid.apk
+  timeout 420 node wip/emu/black.js "свежие буферы" mid twice 14
   adb install -r Dungeons-android.apk
-  timeout 900 node wip/emu/black.js
+  timeout 420 node wip/emu/black.js "готовая сборка" new twice 8
+  timeout 420 node wip/emu/black.js "готовая сборка, окно закрыто в фоне" back finish 14
 }
 # система меняет обои, шрифт, язык, размер экрана при открытой игре: игра не должна открываться заново
 config() {

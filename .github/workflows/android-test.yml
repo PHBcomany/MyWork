@@ -33,14 +33,18 @@ jobs:
         working-directory: android
         run: for i in 1 2 3 4; do ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon && break; [ $i = 4 ] && exit 1; sleep $((i*40)); done
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Dungeons-android.apk
-      # для сравнения та же игра без исправлений: шрифты Google (wip/emu/gms.js) и пересозданное окно (wip/emu/twice.js)
+      # для сравнения: mid.apk это готовая игра, но система может пересоздавать её окно, old.apk ещё и без остальных исправлений (wip/emu/gms.js, twice.js, black.js, config.js)
       - name: APK без исправлений
         working-directory: android
         run: |
-          f=$(grep -rl "letFontsGo();" app/src/main/java | head -1)
-          sed -i 's#^\( *\)letFontsGo();#\1// letFontsGo();#; s#^\( *\)closePage(web);#\1// closePage(web);#; s#^\( *\)watchPage();#\1// watchPage();#' "$f"
+          f=$(grep -rl "letFontsGo();" app/src/main/java | head -1); w=app/src/main/assets/public/index.html
           sed -i 's#@integer/all_changes#orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|touchscreen|density|fontScale|layoutDirection#' app/src/main/AndroidManifest.xml
-          grep -n "letFontsGo\|closePage\|watchPage" "$f"; grep -n "configChanges" app/src/main/AndroidManifest.xml
+          grep -n "configChanges" app/src/main/AndroidManifest.xml
+          ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../mid.apk
+          sed -i 's#^\( *\)letFontsGo();#\1// letFontsGo();#; s#^\( *\)closePage(web);#\1// closePage(web);#; s#^\( *\)watchPage();#\1// watchPage();#' "$f"
+          grep -c "LDH=0;glFresh();fr(" $w; sed -i 's#LDH=0;glFresh();fr(#LDH=0;fr(#' $w; grep -c "LDH=0;fr(" $w
+          grep -n "letFontsGo\|closePage\|watchPage" "$f"
           ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../old.apk
       - name: KVM

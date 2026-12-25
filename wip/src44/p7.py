@@ -19,7 +19,7 @@ rep('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min
 // игра не смогла открыться: говорим об этом, а не крутим загрузку без конца
 addEventListener('error',e=>{const L=document.getElementById('load'),t=e.target,net=!!t&&t.tagName==='SCRIPT';if(window.dgOn||!L||!net&&t!==window)return;
  L.querySelector('h2').textContent='Игра не открылась';
- L.querySelector('span').textContent=net?'Не загрузилась часть игры. Проверьте Интернет и нажмите на экран.':/WebGL/.test(e.message)?'Видеокарта не включила 3D. Закройте другие игры или обновите драйвер видеокарты и нажмите на экран.':'Закройте лишние программы и нажмите на экран. Герой сохранён.';
+ L.querySelector('span').textContent=net?'Не загрузилась часть игры. Проверьте Интернет и нажмите на экран.':/WebGL/.test(e.message)?/Android/.test(navigator.userAgent)?'Телефон не включил 3D. Закройте лишние программы, обновите в Google Play «Android System WebView» и нажмите на экран.':'Видеокарта не включила 3D. Закройте другие игры или обновите драйвер видеокарты и нажмите на экран.':'Закройте лишние программы и нажмите на экран. Герой сохранён.';
  L.classList.add('on','bad');L.onclick=()=>location.reload()},true);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -29,6 +29,8 @@ rep("@keyframes ldr{to{transform:rotate(360deg)}}","#load.bad{cursor:pointer}#lo
 # ---- видеокарта перезапустилась ----
 i=s.index("function gpuDone(max,fn){");j=s.index("\nfunction goL(v,arg){",i)
 s=s[:j]+"""
+// На телефоне первые буферы картинки иногда остаются от прежнего окна: игра рисует, а мир на экране чёрный. Свежие буферы это исправляют, под экраном загрузки замена не видна
+function glFresh(){const c=R.domElement,w=c.width;if(!w||R.getContext().isContextLost())return;c.width=w+2;c.width=w}
 // Видеокарта забрала память у свёрнутой игры или перезапустилась. Мир ждёт под экраном загрузки, обычно картинка возвращается сама.
 // Если за шесть секунд не вернулась, игра сохраняется и открывается заново: чёрный экран не остаётся
 {const el=R.domElement;let t=0,id=0;
@@ -36,8 +38,10 @@ s=s[:j]+"""
  el.addEventListener('webglcontextrestored',()=>{clearInterval(id);LDH=0;LDN=1;loadEnd(++LDT,12000)})}
 function glAgain(){const now=Date.now();let a=[];try{a=JSON.parse(sessionStorage.getItem('dgGl')||'[]').filter(x=>now-x<180000)}catch(e){}
  if(S&&cur===views.dungeon&&!P.dead)bagHome();try{save()}catch(e){}
- if(a.length>1){const L=$('#load');L.querySelector('h2').textContent='Картинка не вернулась';L.querySelector('span').textContent='Закройте лишние программы и нажмите на экран. Герой и добыча сохранены.';L.classList.add('bad');L.onclick=()=>location.reload();return}
+ if(a.length>1){const L=$('#load');L.querySelector('h2').textContent='Картинка не вернулась';L.querySelector('span').textContent='Закройте лишние программы и нажмите на экран. '+(/Android/.test(navigator.userAgent)?'Если не поможет, обновите в Google Play «Android System WebView». ':'')+'Герой и добыча сохранены.';L.classList.add('bad');L.onclick=()=>location.reload();return}
  a.push(now);try{sessionStorage.setItem('dgGl',JSON.stringify(a));sessionStorage.setItem('dgSay','Видеокарта перезапустилась, игра открылась заново')}catch(e){}location.reload()}"""+s[j:]
+
+rep("fr(()=>{LDH=1;gpuDone(max,()=>{if(my!==LDT)return;LDH=0;fr(","fr(()=>{LDH=1;gpuDone(max,()=>{if(my!==LDT)return;LDH=0;glFresh();fr(")
 
 # ---- добыча похода ----
 H="const n=Object.values(S.bag).reduce((a,b)=>a+b,0);for(const k in S.bag)S.store[k]=(S.store[k]||0)+S.bag[k];S.bag={};S.inv.forEach(i=>delete i.run);if(P.pet){S.tamed.push({n:'Детёныш кабана',g:5,food:100,st:0});P.pet=null}"

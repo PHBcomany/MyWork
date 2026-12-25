@@ -642,7 +642,7 @@ body.touch #ui-city .side{max-height:calc(100% - 256px)}
 // игра не смогла открыться: говорим об этом, а не крутим загрузку без конца
 addEventListener('error',e=>{const L=document.getElementById('load'),t=e.target,net=!!t&&t.tagName==='SCRIPT';if(window.dgOn||!L||!net&&t!==window)return;
  L.querySelector('h2').textContent='Игра не открылась';
- L.querySelector('span').textContent=net?'Не загрузилась часть игры. Проверьте Интернет и нажмите на экран.':/WebGL/.test(e.message)?'Видеокарта не включила 3D. Закройте другие игры или обновите драйвер видеокарты и нажмите на экран.':'Закройте лишние программы и нажмите на экран. Герой сохранён.';
+ L.querySelector('span').textContent=net?'Не загрузилась часть игры. Проверьте Интернет и нажмите на экран.':/WebGL/.test(e.message)?/Android/.test(navigator.userAgent)?'Телефон не включил 3D. Закройте лишние программы, обновите в Google Play «Android System WebView» и нажмите на экран.':'Видеокарта не включила 3D. Закройте другие игры или обновите драйвер видеокарты и нажмите на экран.':'Закройте лишние программы и нажмите на экран. Герой сохранён.';
  L.classList.add('on','bad');L.onclick=()=>location.reload()},true);
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -6009,10 +6009,12 @@ function loadOn(t){const L=$('#load');L.querySelector('h2').textContent=t;L.quer
 // Экран загрузки уходит, когда видеокарта в самом деле дорисовала первые кадры, а не когда игра их заказала:
 // на слабом телефоне между этими моментами проходит несколько секунд, и новое место было бы чёрным
 function loadEnd(my,max){const fr=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(my===LDT)f()}));
- fr(()=>{LDH=1;gpuDone(max,()=>{if(my!==LDT)return;LDH=0;fr(()=>{$('#load').classList.remove('on');LDN=0})})})}
+ fr(()=>{LDH=1;gpuDone(max,()=>{if(my!==LDT)return;LDH=0;glFresh();fr(()=>{$('#load').classList.remove('on');LDN=0})})})}
 function gpuDone(max,fn){const gl=R.getContext(),t0=performance.now();let f=null;
  try{if(gl.fenceSync)f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);else gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));gl.flush()}catch(e){}
  const look=()=>{let w=false;try{w=!!f&&gl.clientWaitSync(f,0,0)===gl.TIMEOUT_EXPIRED}catch(e){}if(w&&performance.now()-t0<max){setTimeout(look,40);return}try{if(f)gl.deleteSync(f)}catch(e){}fn()};look()}
+// На телефоне первые буферы картинки иногда остаются от прежнего окна: игра рисует, а мир на экране чёрный. Свежие буферы это исправляют, под экраном загрузки замена не видна
+function glFresh(){const c=R.domElement,w=c.width;if(!w||R.getContext().isContextLost())return;c.width=w+2;c.width=w}
 // Видеокарта забрала память у свёрнутой игры или перезапустилась. Мир ждёт под экраном загрузки, обычно картинка возвращается сама.
 // Если за шесть секунд не вернулась, игра сохраняется и открывается заново: чёрный экран не остаётся
 {const el=R.domElement;let t=0,id=0;
@@ -6020,7 +6022,7 @@ function gpuDone(max,fn){const gl=R.getContext(),t0=performance.now();let f=null
  el.addEventListener('webglcontextrestored',()=>{clearInterval(id);LDH=0;LDN=1;loadEnd(++LDT,12000)})}
 function glAgain(){const now=Date.now();let a=[];try{a=JSON.parse(sessionStorage.getItem('dgGl')||'[]').filter(x=>now-x<180000)}catch(e){}
  if(S&&cur===views.dungeon&&!P.dead)bagHome();try{save()}catch(e){}
- if(a.length>1){const L=$('#load');L.querySelector('h2').textContent='Картинка не вернулась';L.querySelector('span').textContent='Закройте лишние программы и нажмите на экран. Герой и добыча сохранены.';L.classList.add('bad');L.onclick=()=>location.reload();return}
+ if(a.length>1){const L=$('#load');L.querySelector('h2').textContent='Картинка не вернулась';L.querySelector('span').textContent='Закройте лишние программы и нажмите на экран. '+(/Android/.test(navigator.userAgent)?'Если не поможет, обновите в Google Play «Android System WebView». ':'')+'Герой и добыча сохранены.';L.classList.add('bad');L.onclick=()=>location.reload();return}
  a.push(now);try{sessionStorage.setItem('dgGl',JSON.stringify(a));sessionStorage.setItem('dgSay','Видеокарта перезапустилась, игра открылась заново')}catch(e){}location.reload()}
 function goL(v,arg){const t=v==='dungeon'?`${biome(arg).n}: этаж ${arg}`:v==='city'?'Столица Арвендел':'Ваш дом';if(v!=='dungeon'&&SEEN[v])go(v,arg);else loadS(t,()=>{SEEN[v]=1;go(v,arg)})}
 function dungeonGate(){const b=MP.friends().filter(p=>p.v==='dungeon'&&!p.aw).map(p=>[`К другу: ${esc(p.nm)} · ${MP.where(p)}${p.md?p.md>1?' · эпохальный':' · героический':''}`,()=>MP.follow(p)]);BIO.forEach((bi,d)=>{const f0=d*10+1,open=d===0||(S.best||0)>=d*10;if(!open)return;b.push([`${bi.n} · этажи ${f0}–${f0+9}`,()=>runGo(()=>{HEROIC=false;EPIC=false;goL('dungeon',f0)}),d?'ghost':''])});BIO.forEach((bi,d)=>{if(!(S.bossK||[]).includes(bi.n))return;const f0=d*10+1;b.push([`Героический (5 игроков): ${bi.n}`,()=>runGo(()=>{HEROIC=true;EPIC=false;goL('dungeon',f0)}),'bad'])});BIO.forEach((bi,d)=>{if(!(S.bossK||[]).includes(bi.n)||!((S.st&&S.st.hboss)>0))return;const f0=d*10+1;b.push([`Эпохальный (10 игроков): ${bi.n}`,()=>runGo(()=>{HEROIC=true;EPIC=true;goL('dungeon',f0)}),'bad'])});
