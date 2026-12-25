@@ -5,6 +5,7 @@ mkdir -p wip/src43 wip/tests
 cp /tmp/qa/town/src43/*.* wip/src43/; cp /tmp/qa/town/build43.sh wip/src43/; cp /tmp/qa/town/*.js /tmp/qa/town/*.py wip/tests/
 if [ -d /tmp/qa/town/src44 ]; then mkdir -p wip/src44; cp /tmp/qa/town/src44/*.* /tmp/qa/town/build44.sh /tmp/qa/t.sh /tmp/qa/save.sh wip/src44/; fi
 if [ -d /tmp/qa/town/src45 ]; then mkdir -p wip/src45 wip/v45; cp /tmp/qa/town/src45/*.* wip/src45/; cp /tmp/qa/v45/*.* wip/v45/; cp /tmp/qa/town/fA.png /tmp/qa/town/fB.png /tmp/qa/town/fC.png wip/v45/ 2>/dev/null; if [ -f /tmp/qa/town/build45.sh ]; then cp /tmp/qa/town/build45.sh wip/src45/; fi; fi
+if [ -d /tmp/qa/town/src46 ]; then mkdir -p wip/src46; cp /tmp/qa/town/src46/*.* wip/src46/; if [ -f /tmp/qa/town/build46.sh ]; then cp /tmp/qa/town/build46.sh wip/src46/; fi; fi; cp /tmp/qa/r69.sh /tmp/qa/all45.txt /tmp/qa/batch45.sh wip/tests/; mkdir -p wip/new45; cp /tmp/qa/new45/make.py wip/new45/
 rm -f wip/tests/chk*.js; rm -rf wip/src44/__pycache__ wip/src43/__pycache__ wip/tests/__pycache__
 git add -A
 if git ls-files | grep -iE "keystore|jks|\.pem"; then echo "КЛЮЧ В ВЕТКЕ, СТОП"; exit 1; fi

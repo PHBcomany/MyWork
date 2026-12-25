@@ -1,0 +1,53 @@
+co2|co2.js /tmp/qa/town/now45.html
+co4|co4.js /tmp/qa/town/now45.html
+mig|mig.js now.html now45.html /tmp/qa/run45/mig
+vox0|voxhero.js now45.html 0 /tmp/qa/run45/vox0.jpg
+walls1|walls.js now45.html 1,3,4
+tabs|tabs.js now45.html
+cover|cover.js now45.html mid
+ctxloss|ctxloss.js now45.html
+boot|boot.js now45.html
+uipc|ui44.js now45.html /tmp/qa/run45/uipc 1280 720
+uiph|ui44.js now45.html /tmp/qa/run45/uiph 915 412 touch
+touch42|touch42.js /tmp/qa/town/now45.html
+mvseen0|mvseen.js now45.html 0 0
+mvseen1|mvseen.js now45.html 1 4
+first|first.js now45.html /tmp/qa/run45/first
+ph_city|phone43.js now45.html /tmp/qa/run45/ph1 город
+ph_home|phone43.js now45.html /tmp/qa/run45/ph2 дом
+ph_dun|phone43.js now45.html /tmp/qa/run45/ph3 подземелье
+buy|buy.js now45.html /tmp/qa/run45/buy
+rew|rew.js now45.html /tmp/qa/run45/rew
+shop43|shop43.js now45.html /tmp/qa/run45/shop
+same|same.js /tmp/qa/town/now45.html
+phone3|phone3.js /tmp/qa/town/now45.html /tmp/qa/run45/ph_
+full_home|full.js /tmp/qa/town/now45.html home
+full_city|full.js /tmp/qa/town/now45.html city
+full_dun1|full.js /tmp/qa/town/now45.html dun1
+full_dun2|full.js /tmp/qa/town/now45.html dun2
+full_death|full.js /tmp/qa/town/now45.html death
+full_save|full.js /tmp/qa/town/now45.html save
+plan915|plan43.js /tmp/qa/town/now45.html /tmp/qa/run45/pl1 915
+plan1366|plan43.js /tmp/qa/town/now45.html /tmp/qa/run45/pl2 1366
+movtab|movtab.js now45.html /tmp/qa/run45/mt1 915x412 1
+walls57|walls.js now45.html 5,7
+c1|combo.js now45.html /tmp/qa/run45/c1.jpg 1
+c2|combo.js now45.html /tmp/qa/run45/c2.jpg 2
+c3|combo.js now45.html /tmp/qa/run45/c3.jpg 3
+c4|combo.js now45.html /tmp/qa/run45/c4.jpg 4
+c5|combo.js now45.html /tmp/qa/run45/c5.jpg 5
+c6|combo.js now45.html /tmp/qa/run45/c6.jpg 6
+c7|combo.js now45.html /tmp/qa/run45/c7.jpg 7
+farm2|farm2.js now45.html /tmp/qa/run45/farm.jpg
+bf10|bfight.js now45.html /tmp/qa/run45/bf10 10 mid
+combo0|combo.js now45.html /tmp/qa/run45/c0.jpg 0
+walls8|walls.js now45.html 2,6,0
+ph_win|phone43.js now45.html /tmp/qa/run45/ph4 окна
+side|side44.js now45.html /tmp/qa/run45/side.png
+bint|bint.js now45.html /tmp/qa/run45/bint.png
+badmsg|badmsg.js now45.html /tmp/qa/run45/bad.png
+run44|run44.js now45.html
+glcity|gl44.js now45.html город
+gldun|gl44.js now45.html подземелье
+glhome|gl44.js now45.html дом
+first44|first44.js fin45.html 6
