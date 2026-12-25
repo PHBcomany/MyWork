@@ -1,0 +1,4 @@
+ // предупреждение о шипах: светятся гнёзда и край плиты
+ const TGL=(()=>{const P=[],I=[],q=(x,z,w,d)=>{const n=P.length/3;P.push(x-w,0,z+d,x+w,0,z+d,x+w,0,z-d,x-w,0,z-d);I.push(n,n+1,n+2,n,n+2,n+3)};for(const a of[-.5,0,.5])for(const b of[-.5,0,.5])q(a,b,.17,.17);for(const s of[-1,1]){q(0,s*.77,.8,.035);q(s*.77,0,.035,.735)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);return g})();
+ function addTrap0(p,t0){const g=new THREE.Group(),sp=new THREE.Group(),b=propM('trapB',traps.length),s=propM('trapS'),gl=new THREE.Mesh(TGL,new THREE.MeshBasicMaterial({color:0xff4a2a,transparent:true,opacity:0,depthWrite:false}));b.position.y=.015;b.castShadow=false;s.position.y=-.6;gl.position.y=.15;gl.userData.keep=1;sp.add(s);g.add(b,sp,gl);
+  g.position.copy(p);lvl.add(g);traps.push({p:p.clone(),sp,gl,t:t0,hit:0})}
