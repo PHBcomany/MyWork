@@ -34,4 +34,7 @@ rep("for(let i=0;i<11;i++){const x=-5+i,n=4+Math.floor((5-Math.abs(x))*.8+HN(i,4
 rep("(x,y,z)=>z>2&&y>0&&y<7&&Math.abs(x+.5)<3?0x0b0c18:FUR(c,0,8,.06,.9,1.2)(x,y,z));hv.b(-3,1,2,6,5,1,0x0b0c18)","(x,y,z)=>z>1&&y>0&&y<6&&Math.abs(x+.5)<4?0x0b0c18:FUR(c,0,8,.06,.9,1.2)(x,y,z));hv.b(-3,1,2,6,5,1,0x0b0c18)")
 # огонь под котлом: язычки внизу два на два кубика
 rep("const w=y<H*.45?1:0;for(let p=-w;p<=w;p++)for(let q=-w;q<=w;q++)if(!w||Math.abs(p)+Math.abs(q)<2)v.s(x+p,y,z+q,y>H*.6?c1:c0)","const w=y<H*.45?1:0;for(let p=0;p<=w;p++)for(let q=0;q<=w;q++)v.s(x+p,y,z+q,y>H*.6?c1:c0)")
+# портрет: герой на миг встаёт прямо, иначе после прыжка или удара лицо уходило из круга
+rep("scn.add(h);h.position.set(0,0,0);h.rotation.set(0,0,0);h.updateMatrixWorld(true);const bb=","scn.add(h);h.position.set(0,0,0);h.rotation.set(0,0,0);const JP=U.v3?[U.root,U.up,U.hd,U.aL,U.aR,U.eL,U.eR].map(q=>[q,q.position.clone(),q.rotation.clone()]):[];for(const[q]of JP)q.rotation.set(0,0,0);const scl=h.scale.clone();if(U.v3){h.scale.set(1,1,1);U.root.position.set(0,0,0);U.up.position.set(0,U.upY,0)}h.updateMatrixWorld(true);const bb=")
+rep("scn.remove(h);if(par)par.add(h);h.position.copy(pos);h.rotation.copy(rot)}catch(e){console.warn(e)}}\nfunction updUnit(","scn.remove(h);if(par)par.add(h);h.position.copy(pos);h.rotation.copy(rot);h.scale.copy(scl);for(const[q,p,r]of JP)q.position.copy(p),q.rotation.copy(r)}catch(e){console.warn(e)}}\nfunction updUnit(")
 open(sys.argv[2],'w',encoding='utf-8').write(s);print('p6 ok',len(s.encode()))
