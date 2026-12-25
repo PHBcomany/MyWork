@@ -47,6 +47,8 @@ const press = (p, sel, re) => p.evaluate(([sel, re]) => { const e = [...document
 const hint = p => p.evaluate(() => [...document.querySelectorAll('.hint.on')].filter(e => e.getBoundingClientRect().width).map(e => e.textContent.trim()).join(' | '));
 // на машине проверки нет видеокарты, и рисование занимает почти всё время: пока идём, выключаем его, для снимков включаем
 const draw = (p, on) => p.evaluate(on => { const G = WebGL2RenderingContext.prototype, K = window.__draw = window.__draw || {}; for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { K[k] = K[k] || G[k]; G[k] = on ? K[k] : function () { }; } }, on);
+// то же самое сразу после открытия окна и после каждой перезагрузки: две рисующие копии игры занимают машину проверки целиком, и она пропадает
+const calm = async p => { await draw(p, false); await p.context().addInitScript(() => { const G = WebGL2RenderingContext.prototype, K = window.__draw = {}; for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) { K[k] = G[k]; G[k] = function () { }; } }); };
 // новый герой на низком качестве: на машине проверки нет видеокарты
 async function hero(p, name, cls) {
   await p.evaluate(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); location.reload(); }).catch(() => { }); await wait(6000);
@@ -107,4 +109,4 @@ async function typeIn(p, sel, txt, tap, sh, log) {
   }
   return false;
 }
-module.exports = { kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+module.exports = { calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
