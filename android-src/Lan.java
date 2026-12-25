@@ -41,6 +41,8 @@ import java.util.concurrent.TimeUnit;
 final class Lan {
     static final int PORT = 47800, FIND = 47801, PROTO = 1;
     private static final int MAX_PLAYERS = 10, MAX_BYTES = 48 * 1024, MAX_RATE = 90, MAX_QUEUE = 200;
+    /** Метка этого запуска: по ней поиск узнаёт свою же открытую игру и не показывает одну игру дважды. */
+    private static final String ME = Long.toString(System.nanoTime() ^ (long) (Math.random() * (1L << 52)) & Long.MAX_VALUE, 36);
 
     private Lan() { }
 
@@ -74,7 +76,7 @@ final class Lan {
     }
 
     private static int rank(String ip) {
-        return ip.startsWith("192.168.") ? 0 : ip.startsWith("10.") ? 1 : 2;
+        return ip.startsWith("192.168.") ? 0 : ip.startsWith("10.") ? 1 : ip.startsWith("127.") ? 3 : 2;
     }
 
     /** Открытая игра этого телефона: сервер и ответы на поиск. */
@@ -123,7 +125,7 @@ final class Lan {
                     s.receive(q);
                     JSONObject m = new JSONObject(new String(buf, 0, q.getLength(), StandardCharsets.UTF_8));
                     if (!"dungeons".equals(m.optString("g")) || m.optInt("q") != 1) continue;
-                    byte[] a = new JSONObject().put("g", "dungeons").put("p", PROTO).put("name", cut(name, 24)).put("port", relay.getPort()).put("n", relay.count()).toString().getBytes(StandardCharsets.UTF_8);
+                    byte[] a = new JSONObject().put("g", "dungeons").put("p", PROTO).put("id", ME).put("name", cut(name, 24)).put("port", relay.getPort()).put("n", relay.count()).toString().getBytes(StandardCharsets.UTF_8);
                     s.send(new DatagramPacket(a, a.length, q.getSocketAddress()));
                 } catch (JSONException e) {
                     // чужое сообщение
@@ -145,7 +147,6 @@ final class Lan {
     /** Поиск: спрашиваем всех в домашней сети несколько раз за секунду с лишним и собираем ответы. */
     static JSONArray find(int ms) throws JSONException {
         Map<String, JSONObject> seen = new LinkedHashMap<>();
-        Set<String> mine = new LinkedHashSet<>();
         try (DatagramSocket s = new DatagramSocket()) {
             s.setBroadcast(true);
             byte[] ask = "{\"g\":\"dungeons\",\"q\":1}".getBytes(StandardCharsets.UTF_8), buf = new byte[400];
@@ -158,10 +159,7 @@ final class Lan {
                     Set<InetAddress> to = new LinkedHashSet<>();
                     to.add(InetAddress.getByName("255.255.255.255"));
                     to.add(InetAddress.getByName("127.0.0.1"));
-                    for (Net n : addresses()) {
-                        mine.add(n.ip);
-                        if (n.all != null) to.add(n.all);
-                    }
+                    for (Net n : addresses()) if (n.all != null) to.add(n.all);
                     for (InetAddress a : to) {
                         try {
                             s.send(new DatagramPacket(ask, ask.length, a, FIND));
@@ -177,8 +175,12 @@ final class Lan {
                     JSONObject m = new JSONObject(new String(buf, 0, q.getLength(), StandardCharsets.UTF_8));
                     int port = m.optInt("port");
                     if (!"dungeons".equals(m.optString("g")) || m.optInt("p") != PROTO || port < 1024 || port > 65535 || seen.size() > 20) continue;
-                    String ip = q.getAddress().getHostAddress(), name = cut(m.optString("name"), 24);
-                    seen.put(ip + ":" + port, new JSONObject().put("ip", ip).put("port", port).put("name", name.isEmpty() ? "Игра" : name).put("n", Math.max(1, Math.min(MAX_PLAYERS, m.optInt("n")))));
+                    String ip = q.getAddress().getHostAddress(), name = cut(m.optString("name"), 24), id = cut(m.optString("id"), 16), key = id.isEmpty() ? ip + ":" + port : id;
+                    if (id.equals(ME)) continue;
+                    // из нескольких адресов одного устройства берём тот, до которого проще дойти
+                    JSONObject was = seen.get(key);
+                    if (was != null && rank(was.getString("ip")) < rank(ip)) continue;
+                    seen.put(key, new JSONObject().put("ip", ip).put("port", port).put("name", name.isEmpty() ? "Игра" : name).put("n", Math.max(1, Math.min(MAX_PLAYERS, m.optInt("n")))));
                 } catch (SocketTimeoutException | JSONException e) {
                     // никто не ответил или сообщение чужое
                 }
@@ -186,13 +188,8 @@ final class Lan {
         } catch (IOException e) {
             // сети нет
         }
-        // своя открытая игра видна и по 127.0.0.1, и по домашнему адресу: оставляем одну строку
         JSONArray out = new JSONArray();
-        for (JSONObject g : seen.values()) {
-            boolean twice = false;
-            if ("127.0.0.1".equals(g.getString("ip"))) for (JSONObject o : seen.values()) if (o != g && o.getInt("port") == g.getInt("port") && mine.contains(o.getString("ip"))) twice = true;
-            if (!twice) out.put(g);
-        }
+        for (JSONObject g : seen.values()) out.put(g);
         return out;
     }
 
