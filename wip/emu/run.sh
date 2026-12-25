@@ -9,6 +9,15 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 sleep 3
 adb logcat -c
 adb install -r Dungeons-android.apk
+# сервисы Google перезапускаются при открытой игре: сборка без исправления закрывается вместе с ними, эта должна остаться
+fonts() {
+  adb root; sleep 6; adb wait-for-device
+  timeout 200 node wip/emu/gms.js "с исправлением"
+  adb install -r old.apk
+  timeout 200 node wip/emu/gms.js "без исправления"
+}
+# only.txt со словом gms: только эта проверка, без всего сценария
+if grep -qs gms wip/emu/only.txt; then fonts; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity
@@ -25,10 +34,5 @@ adb shell pm clear com.phb.dungeons
 (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
 DISPLAY=:77 timeout 1200 node wip/emu/coop.js
 adb logcat -d -v time | grep -iE "Capacitor|chromium|AndroidRuntime|FATAL|dungeons" | tail -400 > shots/logcat.txt
-# сервисы Google перезапускаются при открытой игре: прежняя сборка закрывалась вместе с ними, эта должна остаться
-adb root; sleep 6; adb wait-for-device
-timeout 150 node wip/emu/gms.js "эта сборка"
-curl -sSL -o old.apk https://github.com/PHBcomany/MyWork/releases/download/build-31/Dungeons-android.apk
-adb uninstall com.phb.dungeons; adb install -r old.apk
-timeout 150 node wip/emu/gms.js "44.0 без исправления"
+fonts
 exit 0

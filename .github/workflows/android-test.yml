@@ -33,6 +33,15 @@ jobs:
         working-directory: android
         run: for i in 1 2 3 4; do ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon && break; [ $i = 4 ] && exit 1; sleep $((i*40)); done
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Dungeons-android.apk
+      # для сравнения та же игра без ранней уборки связи со шрифтами (wip/emu/gms.js)
+      - name: APK без исправления
+        working-directory: android
+        run: |
+          f=$(grep -rl "letFontsGo();" app/src/main/java | head -1)
+          sed -i 's#^\( *\)letFontsGo();#\1// letFontsGo();#' "$f"
+          grep -n "letFontsGo" "$f"
+          ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../old.apk
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
