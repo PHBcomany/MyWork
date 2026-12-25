@@ -36,5 +36,5 @@
   function cardTick(now){if(!card)return;const p=card.p;if(gp.get(p.peer)!==p||!run(p)||now-card.t>card.ms||!cur||!cur.walk||P.dead||plan||(card.kd==='go')===(cur===views.dungeon)||p.fk&&p.fk===CO.fk&&cur===views.dungeon)cardOff()}
   function cardGo(y){if(!card)return;const{p,kd,k,f}=card;cardOff();if(!y){if(kd==='dn')p.noF=f;else p.no=k;sfx('click');return}
    // открытые окна закрываем: герой уходит в подземелье с любого места
-   if($('#inv').classList.contains('on'))closeInv();if($('#vend').classList.contains('on'))closeVend();if($('#crw').classList.contains('on'))closeCraft();if(dwOn())dwOff();{const b=$('#bigmap');if(b&&b.classList.contains('on'))b.click()}closeModal();follow1(p)}
+   if($('#inv').classList.contains('on'))closeInv();if($('#vend').classList.contains('on'))closeVend();if($('#crw').classList.contains('on'))closeCraft();if(dwOn())dwOff();if(BM.on)bmClose();closeModal();follow1(p)}
   addEventListener('keydown',e=>{if(!card||card.kd!=='go'||e.repeat||e.target.tagName==='INPUT')return;if(e.code==='KeyY')cardGo(1);else if(e.code==='KeyN')cardGo(0)});
