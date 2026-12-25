@@ -2,10 +2,10 @@
  function pushOut(p,r,vx,vz,dt){const v=Math.hypot(vx,vz),lim=(v+4)*dt;let shut=0;for(const o of solid){if(o[3]&&o[3].off)continue;const dx=p.x-o[0],dz=p.z-o[1],R=o[7]?o[2]+v*dt+.03:o[2]+r;if(dx*dx+dz*dz>=R*R)continue;const n=Math.atan2(dz,dx);let ws=[n];
   if(v>.05&&dx*vx+dz*vz<0){const t=Math.atan2(vz,vx),n0=Math.atan2(dz-vz*dt,dx-vx*dt),q=Math.min(.5,v*dt/R),A=wayRound(o[6],n,t,1),B=wayRound(o[6],n,t,-1),c=(A!==B&&o[6]?A<B:Math.sin(t-n)>=0)?1:-1;if(A>50&&B>50)shut=1;ws=[n0+q*c,n0-q*c,n]}
   for(const w of ws){const x=o[0]+Math.cos(w)*R-p.x,z=o[1]+Math.sin(w)*R-p.z,l=Math.hypot(x,z),f=l>lim?lim/l:1;if(blocked(p.x+x*f,p.z+z*f))continue;p.x+=x*f;p.z+=z*f;break}}return shut}
- // круг вокруг предмета поделён на 16 долей, m помнит доли, занятые стеной или соседом. Ответ: сколько долей идти от a до b в сторону q; путь через занятую долю всегда хуже свободного
- function wayRound(m,a,b,q){let i=Math.round(a*8/PI)&15,n=0;const e=Math.round(b*8/PI)&15;while(i!==e&&n<16){i=i+q&15;n++;if(m>>i&1)return 99-n}return n}
+ // круг вокруг предмета поделён на 16 долей, m помнит доли, занятые стеной или соседом. Ответ: сколько долей идти от a до b в сторону q. Если путь закрыт, ответ больше 50 и растёт с тем, сколько не дойти до b
+ function wayRound(m,a,b,q){let i=Math.round(a*8/PI)&15;const e=Math.round(b*8/PI)&15,L=(e-i)*q&15;for(let n=1;n<=L;n++){i=i+q&15;if(m>>i&1)return 51+L-n}return L}
  // колонны и жаровни твёрдые, но скользить вдоль них можно так же, поэтому они тоже попадают в список
- function ringSolid(){for(const o of obst)if(o[2]<1)solid.push([o[0],o[1],o[2],null,null,null,0,1]);for(const o of solid){const R=o[2]+(o[7]?.2:.3);let m=0;for(let i=0;i<48;i++){const a=(i-1)*PI/24,x=o[0]+Math.cos(a)*R,z=o[1]+Math.sin(a)*R;if(blocked(x,z)||solid.some(q=>q!==o&&(x-q[0])**2+(z-q[1])**2<(q[2]+.2)**2))m|=1<<(i/3|0)}o[6]=m}}
+ function ringSolid(){for(const o of obst)if(o[2]<1)solid.push([o[0],o[1],o[2],null,null,null,0,1]);for(const o of solid){const R=o[2]+(o[7]?.2:.3),nb=solid.filter(q=>q!==o&&Math.hypot(o[0]-q[0],o[1]-q[1])<q[2]+R+.2);let m=0;for(let i=0;i<48;i++){const a=(i-1)*PI/24,x=o[0]+Math.cos(a)*R,z=o[1]+Math.sin(a)*R;if(blocked(x,z)||nb.some(q=>(x-q[0])**2+(z-q[1])**2<(q[2]+.2)**2))m|=1<<(i/3|0)}o[6]=m}}
  // после расстановки проверяем проходы сеткой с шагом полметра: предмет, который отрезал кусок этажа или закрыл собой коридор, убираем
  function openWay(k0){if(!solid.length)return;const M=N*4,own=new Uint8Array(M*M),lv=new Uint8Array(M*M),pr=new Int32Array(M*M),X=i=>(i+.5)*.5-N;
   for(let k=0;k<N*N;k++)if(grid[k])for(let a=0;a<4;a++)for(let b=0;b<4;b++){const i=(k%N)*4+a,j=(k/N|0)*4+b;own[j*M+i]=blocked(X(i),X(j))?0:1}

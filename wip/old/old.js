@@ -30,8 +30,8 @@ async function play() {
   // к порталу столицы и в подземелье
   const b = await ev(`var e=document.querySelector('#jb');if(!e)return null;var r=e.getBoundingClientRect(),d=devicePixelRatio;return[(r.x+r.width/2)*d,(r.y+r.height/2)*d]`) || [200, 420];
   const hint = () => ev(`return [].slice.call(document.querySelectorAll('.hint.on')).map(function(e){return e.textContent.trim()}).join(' ')`); let h = ''; for (let i = 0; i < 9 && !/Портал/.test(h); i++) { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0] + 110)} ${Math.round(b[1])} 900`); await wait(700); h = await hint(); }
-  log('подсказка:', h); await tap('.hint.on'); await wait(1500); cap('6_portal'); await say('подземелья'); await wait(1500); await say('этажи 1'); await wait(1500); for (let i = 0; i < 4 && !await ev(`return document.querySelector('#ui-dungeon').classList.contains('on')`); i++) { await say('Войти'); await wait(1500); }
-  log('подземелье:', await until(`document.querySelector('#ui-dungeon').classList.contains('on')&&${open}`)); await wait(4000); cap('7_dungeon'); log('подземелье,', await lay());
+  log('подсказка:', h); await tap('.hint.on'); await wait(1500); cap('6_portal'); await say('подземелья'); await wait(1500); const t0 = Date.now(); await say('этажи 1'); await wait(1500); for (let i = 0; i < 4 && !await ev(`return document.querySelector('#ui-dungeon').classList.contains('on')`); i++) { await say('Войти'); await wait(1500); }
+  log('подземелье:', await until(`document.querySelector('#ui-dungeon').classList.contains('on')&&${open}`)); log('этаж открылся через', ((Date.now() - t0) / 1000).toFixed(1), 'с'); await wait(4000); cap('7_dungeon'); log('подземелье,', await lay());
   log('кадров в секунду:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`)); log('ошибки страницы:', errs.length ? [...new Set(errs)].join(' || ') : 'нет');
 }
 (async () => {

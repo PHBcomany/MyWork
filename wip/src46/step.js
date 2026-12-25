@@ -5,7 +5,8 @@ function leaveBy(k,c,A,fn,y,r){if(P.step||P.dead||!P.h)return;const dx=P.pos.x-c
 function arriveBy(c,A,y,r){P.step={k:'out',x:c.x,z:c.z,A,y,t:0,a:0,b:.5,r1:r,n:0,sc:.08};P.pos.set(c.x,0,c.z);P.face=A;P.y=y}
 // портал рядом с героем: в столице и во дворе. Тогда перед дорогой герой входит в вихрь
 function gateNear(){const g=cur&&cur.gate;return g&&!P.dead&&!P.step&&Math.hypot(P.pos.x-g[0],P.pos.z-g[1])<4.8?g:null}
-function stepTick(dt){const s=P.step,put=(r,a)=>{P.pos.x=s.x+Math.sin(a)*r;P.pos.z=s.z+Math.cos(a)*r};s.t+=dt;P.vel.set(0,0,0);P.vy=0;P.inv=Math.max(P.inv,.6);P.lock=0;P.acd=Math.max(P.acd,.2);
+// время настоящее, а не игровое: на слабом устройстве, где кадров мало, уход не растягивается
+function stepTick(dt){const s=P.step,put=(r,a)=>{P.pos.x=s.x+Math.sin(a)*r;P.pos.z=s.z+Math.cos(a)*r};const nw=performance.now();dt=Math.max(dt,Math.min(.2,(nw-(s.nw||nw))/1000));s.nw=nw;s.t+=dt;P.vel.set(0,0,0);P.vy=0;P.inv=Math.max(P.inv,.6);P.lock=0;P.acd=Math.max(P.acd,.2);
  if(s.t<s.a){const q=s.t/s.a,e=q*q*(3-2*q),x=P.pos.x,z=P.pos.z;put(s.r0+(s.r1-s.r0)*e,s.a0+s.da*e);if(Math.hypot(P.pos.x-x,P.pos.z-z)>.002)P.face=lerpA(P.face,Math.atan2(P.pos.x-x,P.pos.z-z),dt*16);return P.mv=.85}
  const q=Math.min(1,(s.t-s.a)/s.b),go=()=>{if(s.go)return;s.go=1;setTimeout(()=>{if(P.step===s)s.fn()},0)};
  if(s.k==='out'){const e=ease(q);put(s.r1*e,s.A);P.face=s.A;P.y=s.y*(1-q)*(1+q*1.2);s.sc=Math.min(1,.08+q*1.9);if(!s.n){s.n=1;sfx('warp');burst(cur.sc,new V3(s.x,s.y+.8,s.z),0xd8c0ff,14,2.6,2.2,.08,.6,1)}if(q>=1){P.y=0;P.step=null}return P.mv=.5}

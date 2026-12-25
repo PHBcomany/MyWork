@@ -12,7 +12,7 @@ rd=lambda n:open(D+n,encoding='utf-8').read().strip('\n')+'\n'
 cut(" // крупный предмет выталкивает того, кто в него вошёл."," function propM(k,i){",rd('solid.js'))
 rep("if(P.y<.7&&!P.dead)pushOut(P.pos,.26);","if(P.y<.7&&!P.dead)pushOut(P.pos,.26,P.vel.x,P.vel.z,dt);")
 # враг у предмета идёт в обход по клеткам, а если за секунду не сдвинулся, предмет его пропускает
-rep("if(!D.fly&&d<26)pushOut(e.pos,.3)}","if(!D.fly&&d<26){if(e.gst>0)e.gst-=dt;else{if(pushOut(e.pos,.3,mx*sp,mz*sp,dt)&&e.st==='chase')e.blk=.8;if(solid.some(o=>(e.pos.x-o[0])**2+(e.pos.z-o[1])**2<(o[2]+.36)**2)&&Math.hypot(e.pos.x-(e.gx||0),e.pos.z-(e.gz||0))<.35){if((e.gt=(e.gt||0)+dt)>1){e.gt=0;e.gst=.9}}else{e.gt=0;e.gx=e.pos.x;e.gz=e.pos.z}}}}")
+rep("if(!D.fly&&d<26)pushOut(e.pos,.3)}","if(!D.fly&&d<26){if(e.gst>0)e.gst-=dt;else{if(pushOut(e.pos,.3,mx*sp,mz*sp,dt)&&e.st==='chase')e.blk=.8;if(solid.some(o=>(e.pos.x-o[0])**2+(e.pos.z-o[1])**2<(o[2]+.36)**2)&&Math.hypot(e.pos.x-(e.gx||0),e.pos.z-(e.gz||0))<.35){if((e.gt=(e.gt||0)+dt)>1){e.gt=0;if(e.st==='chase'||e.st==='return')e.gst=.9;else e.pt=null}}else{e.gt=0;e.gx=e.pos.x;e.gz=e.pos.z}}}}")
 rep("if(e.st==='chase'&&see&&!D.ranged&&d>1.6&&d<5){const a=(e.fa","if(e.st==='chase'&&see&&!D.ranged&&d>1.6&&d<5&&!(e.blk>0)){const a=(e.fa")
 rep("pushOut(c.p,.2);","pushOut(c.p,.2,dv.x*sp,dv.z*sp,dt);")
 # ---- украшение помнит свою сетку и свет: если оно перегородит проход, его не будет ----
