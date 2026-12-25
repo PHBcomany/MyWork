@@ -51,7 +51,8 @@ const page = process.argv[2], gfx = process.argv[3] || 'low', part = process.arg
   // хозяин врагов уходит на другой этаж
   await B.evaluate(() => { P.max = P.hp = 1e6; }); const f0 = await B.evaluate(() => V.foes.map(e => [e.id, +(e.hp / e.max).toFixed(2)])); await A.evaluate(() => V.__descend()); await W(900); a = await st(A); c = await st(B); T('первый ушёл на 2 этаж, врагов принял второй', a.f === 2 && c.f === 1 && a.own && c.own && !a.n && !c.n, [a, c]);
   const f1 = await B.evaluate(() => V.foes.map(e => [e.id, +(e.hp / e.max).toFixed(2)])); T('враги остались теми же', f0.length === f1.length, [f0.length, f1.length]); T('подсказка, куда ушёл друг', await B.evaluate(() => __t.slice(-3)));
-  await B.evaluate(() => MP.follow(fr())); await W(900); a = await st(A); c = await st(B); T('снова вместе на 2 этаже', a.fk === c.fk && a.n === 1 && a.own && !c.own, [a, c]);
+  await B.evaluate(() => MP.follow(fr())); await W(900); a = await st(A); c = await st(B); // друг догнал в первые полторы секунды: врагов может повести и он. Важно, что ведёт ровно один
+  T('снова вместе на 2 этаже', a.fk === c.fk && a.n === 1 && c.n === 1 && a.own !== c.own && a.foes === c.foes, [a, c]);
   // уход в город и возвращение: убитые остаются убитыми
   await A.evaluate(() => { V.foes.slice(0, 5).forEach(e => { for (let i = 0; i < 9 && V.foes.includes(e); i++) V.__hurtFoe(e, e.max * 3); }); }); await W(400); const left = await B.evaluate(() => V.foes.length); await A.evaluate(() => __dbg.go('city', 'tp')); await W(600);
   T('врагов ведёт второй', await B.evaluate(() => CO.own && !CO.list.length)); await A.evaluate(() => MP.follow(fr())); await W(1200); a = await st(A); c = await st(B); T('вернувшийся видит тот же бой', a.fk === c.fk && !a.own && c.own && a.foes === c.foes && a.foes === left, [a, c, left]);

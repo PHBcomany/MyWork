@@ -46,7 +46,7 @@ const XF=(()=>{
   await Promise.race([Promise.resolve(stop()),W1(1500)]);if(MP.lan)await Promise.race([MP.closeLan(),W1(1500)]).catch(()=>{});location.reload()}
 
  // ---- связь: каждое устройство открывает маленькую комнату и ищет чужую. Хватит, если пройти получится хотя бы в одну сторону ----
- let view='',K='',T=0,gen=0,mode='',links=[],own1=null,hostOn=0,snd=null,got=null,pk=null,rows=[],ac=null,twin='',finding=0,findT=0,seq=0,sentT=0,sendT=0,err='';
+ let view='',K='',T=0,gen=0,mode='',links=[],own1=null,hostOn=0,snd=null,got=null,pk=null,rows=[],ac=null,twin='',finding=0,findT=0,seq=0,sentT=0,sendT=0,err='',sig='',autoT=-1e9,downT=0;
  const sum=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return h>>>0},asc=t=>t.replace(/[\u007f-\uffff]/g,c=>'\\u'+('0000'+c.charCodeAt(0).toString(16)).slice(-4));
  const cut1=l=>{const i=links.indexOf(l);if(i>=0)links.splice(i,1)};
  function connect(url,hand){if(links.length>7||links.some(l=>l.url===url))return;const l={url,g:null,me:'',P:new Map()};links.push(l);
@@ -130,12 +130,14 @@ const XF=(()=>{
   file(){return`<h3>${fin.h}</h3><p class="xf1">${esc(fin.f)}</p><p class="xl">${fin.t}</p><div class="tgb"><button class="btn" data-xf="close">Хорошо</button><button class="btn ghost" data-xf="home">Назад</button></div>`},
   wait(){return scene('go back',got?got.d:'')+'<h3>Открываю героев…</h3>'}};
  function addr(){if(!own1)return'';if(own1.err)return'';const a=own1.ips[0]?own1.port===47800?own1.ips[0]:own1.ips[0]+':'+own1.port:'';return`<p class="dim sm">${a?`Адрес для ручного поиска: <b>${esc(a)}</b>`:'Устройство не подключено к Wi‑Fi'}${own1.win?'. Если Windows спросит о доступе к сети, нажмите «Разрешить»':''}</p>`}
- function draw(){const el=$('#xf');if(!el||!V[view])return;const h=V[view]();if(h===K&&el.firstChild)return;K=h;const i=$('#xfa'),v=i?i.value:'',f=!!i&&document.activeElement===i;el.innerHTML=h;const j=$('#xfa');if(view==='pick')faceFill(el,i=>rows[i]&&rows[i].c);if(j){j.value=v;if(f)j.focus();j.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();byAddr(j.value)}}}}
+ function draw(){const el=$('#xf');if(!el||!V[view])return;const h=V[view]();if(h===K&&el.firstChild)return;K=h;const q=view+(h.match(/data-xf="\w+"/g)||[]).join();if(q!==sig){sig=q;autoT=performance.now()}const i=$('#xfa'),v=i?i.value:'',f=!!i&&document.activeElement===i;el.innerHTML=h;const j=$('#xfa');if(view==='pick')faceFill(el,i=>rows[i]&&rows[i].c);if(j){j.value=v;if(f)j.focus();j.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();byAddr(j.value)}}}}
  function byAddr(t){const m=/^\s*(\d{1,3}(?:\.\d{1,3}){3})(?::(\d{2,5}))?\s*$/.exec(String(t).replace(/,/g,'.'));if(!m||m[1].split('.').some(x=>+x>255)){toast('Адрес состоит из четырёх чисел через точку, например 192.168.1.5');return}connect(`ws://${m[1]}:${m[2]||47800}`,1)}
  function act(a,b){sfx('click');if(a==='s'||a==='r')begin(a);else if(a==='home'){stop();view='home';K='';draw()}else if(a==='close')closeModal();else if(a==='tofile')toFile();else if(a==='share')toFile(1);else if(a==='fromfile')fromFile();else if(a==='addr')byAddr($('#xfa').value);else if(a==='want')want(b.dataset.id);
-  else if(a==='row'){const r=rows[+b.dataset.i];if(r&&!r.eq)r.on=!r.on;draw()}else if(a==='acc'){if(!ac.eq)ac.on=!ac.on;draw()}else if(a==='take')take();else if(a==='no'){reply('no');stop();view='home';K='';draw()}else if(a==='undo'){view='undo';K='';draw()}else if(a==='undo2')undo()}
+  else if(a==='row'){const r=rows[+b.dataset.i];if(r&&!r.eq)r.on=!r.on;draw()}else if(a==='acc'){if(!ac.eq)ac.on=!ac.on;draw()}else if(a==='take')take();else if(a==='no'){reply('no');stop();view='home';K='';draw()}else if(a==='undo'){view='undo';K='';draw()}else if(a==='undo2')undo();autoT=-1e9}
  function open(m){if(cur===views.dungeon){toast('Перенос доступен вне подземелья: сначала закончите поход');return}if(READONLY){toast('Игра открыта в другом окне, перенос доступен там');return}
-  if(T)stop();loadBack();view='home';K='';modal('Перенос героев','<div id="xf"></div>',[['Закрыть',null,'ghost']]);$('#modal .mbox').classList.add('xm');$('#xf').onclick=e=>{const b=e.target.closest('[data-xf]');if(b&&!b.disabled)act(b.dataset.xf,b)};draw();if(m&&MP.L0())begin(m)}
+  if(T)stop();loadBack();view='home';K='';modal('Перенос героев','<div id="xf"></div>',[['Закрыть',null,'ghost']]);$('#modal .mbox').classList.add('xm');const el=$('#xf');el.addEventListener('pointerdown',()=>{downT=performance.now()});
+  // окно меняется и само, когда нашлось второе устройство. Касание, начатое до этого или сразу после, предназначалось прежней кнопке
+  el.onclick=e=>{const b=e.target.closest('[data-xf]'),miss=performance.now()-downT<800&&downT-autoT<350;if(b&&!b.disabled&&!miss)act(b.dataset.xf,b)};draw();autoT=-1e9;if(m&&MP.L0())begin(m)}
  // герой перенесён на другое устройство: напоминаем об этом один раз, чтобы не играть двумя разными копиями
  function ask1(c,f){const d=c.away.d;modal('Герой на другом устройстве',`<p><b>${esc(c.name)}</b> перенесён на ${dw(d,0)}, ${when(c.away.t)}.</p><p>Если играть здесь, получатся две разные копии, и свежий прогресс останется только в одной из них.</p>`,[['Забрать обратно',()=>open(MP.L0()?'r':'')],['Играть здесь',()=>{delete c.away;f()},'ghost'],['Отмена',null,'ghost']])}
  const badge=c=>c.away?` · на ${dw(c.away.d,2)}`:'';
