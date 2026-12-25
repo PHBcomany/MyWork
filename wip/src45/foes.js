@@ -100,18 +100,18 @@ function goblin2(){const K=TN(0x7db043),LT=TN(0x6e4a2c),LD=TN(0x46301f),CP=TN(0x
 
 // оболочка меха поверх тела: задний край идёт ровными зубцами. zz число зубцов по кругу, dl их длина
 const FFR=(v,z0,z1,q,o,zz,dl,f)=>LAZ(v,z0-dl,z1,z=>{const p=q(z);return[p[0],p[1],p[2]+o,p[3]+o,p[4]]},(x,y,z,X,Y)=>{const p=q(z),a=Math.atan2(x+.5-p[0],y+.5-p[1])/PI,t=Math.abs(((a*zz/2+40.5)%1)*2-1);return z<z0-dl*(1-t)?null:f(x,y,z,X,Y)});
-function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,collar=0){const F=TN(c),D=TN(dk),L=TN(lt),R=RIG('beast'),s=HZ,{bd,u}=R,J=(p,x,y,z)=>R.j(p,x*s,y*s,z*s),dr=FPT(R,s);u.legs4=[];
+function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,X={}){const F=TN(c),D=TN(dk),L=TN(lt),R=RIG('beast'),s=HZ,{bd,u}=R,J=(p,x,y,z)=>R.j(p,x*s,y*s,z*s),dr=FPT(R,s);u.legs4=[];
  // три тона без ряби: спина тёмная, бока основные, брюхо светлое, граница чуть неровная
  const fur=(x,y,z,X,Y)=>{const w=Y+(HN(x>>1,3,z>>1)-.5)*.22;return w>.6?D.b:w>.42?D.l:w<-.5?L.b:w<-.32?L.s:HN(x>>1,y>>1,z>>2)<.14?F.s:F.b},
   pl=(T,n=.12)=>(x,y,z)=>HN(x>>1,y>>1,z>>1)<n?T.s:T.b,
   B=PZ([[-13,16.4,2.6,2.6],[-11,16,4,4],[-8,15.2,4.8,4.9],[-4,15.2,4.3,4.2],[0,15.2,4.7,4.9],[4,15,5.4,5.8],[8,15.8,5,5.6],[11,18,4.2,4.8]]);
- dr(bd,v=>{LAZ(v,-13,11,B,fur);
+ dr(bd,(v,g)=>{LAZ(v,-13,11,B,fur);
   FFR(v,3,11,B,1.15,14,5,(x,y,z,X,Y)=>Y>.5?(z<1?D.s:D.b):Y<-.42?(z<2?L.s:L.b):z<1?F.s:F.l);FFR(v,7,12,B,2,12,4,(x,y,z,X,Y)=>Y>.42?D.b:Y<-.3?L.l:z<5?F.b:F.l);
   // хребет: ровный ряд зубцов
   for(let i=0;i<5;i++){const z=1-i*3,y=Math.round(20.4-i*.3);hB(v,-1,y,z-3,2,1,4,D.s);hB(v,-1,y+1,z-3,2,1,2,D.b)}
   // нагрудник тремя прядями вниз
   for(const[x,w,h]of[[-1,2,5],[-4,3,3],[1,3,3]])for(let j=0;j<h;j++)hB(v,x+(j>h-2&&w>2?(x<0?1:0):0),11-j,8-(j>>1),j>h-2&&w>2?w-1:w,1,3,j>h-2?L.s:L.b);
-  if(collar)LAZ(v,9,10,()=>[0,17,6.4,7,2.5],collar)},1,.07);
+  X.b&&X.b(v,g)},1,.07);
  const h=u.hd=J(bd,0,21.4,10.4);
  dr(h,(v,g)=>{const H=PZ([[-3,-1.6,4,4.6],[0,.6,5.4,5.2],[3,1.4,5.6,5],[5,1.2,5.2,4.5],[7,.6,4,3.4]],2.9);LAZ(v,-3,7,H,fur);
   FFR(v,1,4,H,1.2,12,4,(x,y,z,X,Y)=>Y>.5?D.b:Y<-.1?(z<0?L.s:L.b):z<0?F.b:F.l);
@@ -126,11 +126,11 @@ function wolf2(c=0x747080,dk=0x454254,lt=0xc9c2bc,eye=0xffc02e,collar=0){const F
    for(const[x,y]of[[1,5],[2,5],[3,6],[4,6],[5,6],[1,4]])hFr(v,X(x),y,D.s,1);
    // уши: широкий треугольник, внутри розовое
    for(let j=0;j<7;j++){const w=[5,5,4,4,3,2,1][j],x0=[1,1,2,2,3,3,4][j];for(let i=0;i<w;i++){v.s(X(x0+i),5+j,0,i>0&&i<w-1&&j<5?hMix(lt,0xd0827c,.62):D.b);v.s(X(x0+i),5+j,-1,D.s);if(j<3)v.s(X(x0+i),5+j,-2,D.s)}}}
-  hB(v,-1,6,0,2,1,4,D.b)},1,.07);
+  hB(v,-1,6,0,2,1,4,D.b);X.h&&X.h(v,g)},1,.07);
  // лапы: передние прямые, задние с изломом
  const paw=(v,y,z)=>{LAY(v,y,y+1,q=>[0,z+.9,2.7,3.3-(q-y)*.5,3],(x,Y,Z)=>Y===y?D.b:F.l);for(const x of[-1,0])v.s(x,y+1,Math.floor(z+3.4),null);for(const x of[-2,1])v.s(x,y,Math.floor(z+4.2),0x2a2630)},
   fl=v=>{LAY(v,-5,2,PF([[-5,2.2,2.3],[-1,2.9,3.4],[2,2.3,2.9]],2.6),pl(F));LAY(v,-12,-5,PF([[-12,1.8,1.9],[-8,1.8,1.9],[-5,2.1,2.2]],2.8),(x,y,z)=>y<-9?D.l:y===-9&&(x&1)?D.l:F.b);for(let j=0;j<4;j++)hB(v,-1,-5-j,-3+(j>>1),2,1,2,j>2?L.s:L.b);paw(v,-13,0)},
   bl=v=>{LAY(v,-5,3,q=>[0,.4+q*.1,3-(q<-3?.5:0),4.3-(q<-1?(-1-q)*.42:0),2.5],pl(F));LAY(v,-8,-5,q=>[0,-1.4+(q+5)*.5,2.1,2.3,2.6],F.b);LAY(v,-12,-8,q=>[0,-2.6+(-8-q)*.5,1.8,1.9,2.8],(x,y)=>y<-9?D.l:F.b);paw(v,-13,-.4)};
- for(const[x,z]of[[3.7,6.4],[-3.7,6.4],[3.3,-8.4],[-3.3,-8.4]]){const l=J(bd,x,13,z);dr(l,z>0?fl:bl,x<0?-1:1,.07);u.legs4.push(l)}
+ for(const[x,z]of[[3.7,6.4],[-3.7,6.4],[3.3,-8.4],[-3.3,-8.4]]){const l=J(bd,x,13,z);dr(l,(v,g)=>{(z>0?fl:bl)(v);X.l&&X.l(v,g)},x<0?-1:1,.07);u.legs4.push(l)}
  const t=u.tail=J(bd,0,17.4,-12.4),TL=PZ([[-16,3.4,1,1],[-13,2,2.4,2.4],[-9,.2,3.3,3.3],[-5,-.6,2.7,2.7],[-1,0,1.7,1.8],[2,0,1.5,1.6]],2.4);
- dr(t,v=>{LAZ(v,-16,2,TL,(x,y,z,X,Y)=>z<-12+((x&1)?1:0)?L.b:Y>.3?D.b:Y<-.4?F.l:F.b);FFR(v,-7,-4,TL,.9,10,3,(x,y,z,X,Y)=>Y>.2?D.b:F.b)},1,.07);t.rotation.x=.55;return R.g}
+ dr(t,(v,g)=>{LAZ(v,-16,2,TL,(x,y,z,X,Y)=>z<-12+((x&1)?1:0)?L.b:Y>.3?D.b:Y<-.4?F.l:F.b);FFR(v,-7,-4,TL,.9,10,3,(x,y,z,X,Y)=>Y>.2?D.b:F.b);X.t&&X.t(v,g)},1,.07);t.rotation.x=.55;u.fire=X.fire||0;return R.g}
