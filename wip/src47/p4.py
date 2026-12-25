@@ -8,7 +8,7 @@ def rep(a,b,n=1):
 rd=lambda n:open(D+n,encoding='utf-8').read().strip('\n')
 # ---- окно и полоска расстановки: разметка ----
 rep('  <div id="toast"></div>\n','  <div id="dwin"><div class="dwb pn p"><div class="dwh"><h2>Обустройство дома</h2><span id="dws"></span><button class="btn ghost" id="dwm">Переставить</button><button class="mx" id="dwx" aria-label="Закрыть">✕</button></div><div id="dwc"></div><div class="tabs" id="dwt"></div><div class="dwg"><div id="dwl"></div><div id="dwd"><div id="dwv"></div><div id="dwn"></div><div id="dwa"></div></div></div></div></div>\n  <div id="toast"></div>\n')
-rep('    <div class="hint p" id="hhint"></div>\n','    <div class="hint p" id="hhint"></div>\n    <div id="dbar" class="pn p"><h3 id="dbn"></h3><p id="dbw"></p><div id="dbb"></div></div>\n')
+rep('    <div class="hint p" id="hhint"></div>\n','    <div class="hint p" id="hhint"></div>\n    <div id="dbar" class="pn p"><div class="dbt"><h3 id="dbn"></h3><p id="dbw"></p></div><div id="dbb"></div></div>\n')
 rep('<div id="micro" class="pn hbtn"><button data-inv="eq"','<div id="micro" class="pn hbtn"><button id="mdec" title="Обустройство дома (B)" aria-label="Обустройство дома"></button><button data-inv="eq"')
 # ---- стили ----
 for t in ['body:has(#crw.on) #fsb','body:has(#crw.on) #pur','body:has(#crw.on) #chatb','body:has(#crw.on) #party','body.touch:has(#crw.on) #mtog']:
@@ -32,6 +32,11 @@ rep("P.step=null;P.y=0;P.vy=0;P.pre=0;P.vel.set(0,0,0);P.dodge=0;P.inv=0;scene.a
 rep("addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.repeat)return;if($('#inv').classList.contains('on')||","addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.repeat||dwOn()||document.body.classList.contains('dmode'))return;if($('#inv').classList.contains('on')||")
 rep("if(e.key==='Enter'&&e.target.tagName!=='INPUT'","if(e.key==='Enter'&&!dwOn()&&!document.body.classList.contains('dmode')&&e.target.tagName!=='INPUT'")
 rep("(?:J|I|M|C|T|H|P|G|R|Y|Q|O)","(?:J|I|M|C|T|H|P|G|R|Y|Q|O|B)")
+# короткое касание под джойстиком в расстановке: это выбор места, а не ходьба
+rep("let jid=null,c0={x:0,y:0};const RJ=56;","let jid=null,c0={x:0,y:0},jm=0,jt=0;const RJ=56;")
+rep("const d=Math.hypot(dx,dy);if(d>RJ){dx*=RJ/d;dy*=RJ/d}jk.style.transform=","const d=Math.hypot(dx,dy);if(d>9)jm=1;if(d>RJ){dx*=RJ/d;dy*=RJ/d}jk.style.transform=")
+rep("jid=e.pointerId;try{jz.setPointerCapture(jid)}","jid=e.pointerId;jm=0;jt=e.timeStamp;try{jz.setPointerCapture(jid)}")
+rep("jb.classList.remove('act');jb.style.left='';jb.style.top=''};","jb.classList.remove('act');jb.style.left='';jb.style.top='';if(!jm&&e.type==='pointerup'&&e.timeStamp-jt<350&&cur===views.home&&!paused)cur.dec.poke(c0.x,c0.y)};")
 # ---- кнопки: на компьютере в меню справа, на телефоне рядом с прыжком ----
 rep("if(x==='f')eatSnack();if(x==='s'","if(x==='f')eatSnack();if(x==='b')decWin();if(x==='s'")
 rep("$('#mbag').innerHTML=svg('armor')","$('#mdec').innerHTML=svg('home')+'<kbd>B</kbd>';$('#mbag').innerHTML=svg('armor')")
