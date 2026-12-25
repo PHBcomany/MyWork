@@ -44,7 +44,9 @@ const page = process.argv[2], gfx = process.argv[3] || 'low', part = process.arg
   await A.evaluate(() => { P.pos.set(fr().tx + 1, 0, fr().tz); }); await B.evaluate(() => { P.inv = 0; P.max = 100; P.hp = 1; __dbg.S.bag.copper = 5; V.foes.slice().forEach(e => { }); }); await B.evaluate(() => { for (let i = 0; i < 40 && !P.dead; i++) { P.inv = 0; V.__hurt(50, 'lava'); } }); await W(500);
   T('павший ждёт помощи', await B.evaluate(() => P.dead && !!CO.wait && document.querySelector('#fallen').classList.contains('on') && __dbg.S.bag.copper === 5 && !document.querySelector('#modal.on')));
   T('у друга появилось действие', await A.evaluate(() => { const it = V.inter().find(i => i.rv); return it ? it.label : 'нет'; }) === 'Поднять героя: Борис', await A.evaluate(() => { const it = V.inter().find(i => i.rv); return it ? it.label : 'нет'; }));
-  await A.evaluate(() => { for (const e of V.foes) if (e.pos.distanceTo(P.pos) < 12) { e.stun = 60; } P.pos.set(fr().tx + 1, 0, fr().tz); P.vel.set(0, 0, 0); V.inter().find(i => i.rv).act(); }); await W(3000);
+  await A.evaluate(() => { for (const e of V.foes) if (e.pos.distanceTo(P.pos) < 12) { e.stun = 60; } P.pos.set(fr().tx + 1, 0, fr().tz); P.vel.set(0, 0, 0); V.inter().find(i => i.rv).act(); });
+  // помощь длится 2,4 с игрового времени: на занятой машине это заметно дольше трёх секунд
+  for (let i = 0; i < 80 && await B.evaluate(() => P.dead); i++) await W(150); await W(500);
   T('друг поднят', await B.evaluate(() => !P.dead && !CO.wait && P.hp > 20 && !document.querySelector('#fallen').classList.contains('on') && __dbg.S.bag.copper === 5), await B.evaluate(() => [P.dead, P.hp, __t.slice(-2)])); T('действие исчезло', await A.evaluate(() => !V.inter().some(i => i.rv) && !fr().dead));
   // хозяин врагов уходит на другой этаж
   await B.evaluate(() => { P.max = P.hp = 1e6; }); const f0 = await B.evaluate(() => V.foes.map(e => [e.id, +(e.hp / e.max).toFixed(2)])); await A.evaluate(() => V.__descend()); await W(900); a = await st(A); c = await st(B); T('первый ушёл на 2 этаж, врагов принял второй', a.f === 2 && c.f === 1 && a.own && c.own && !a.n && !c.n, [a, c]);

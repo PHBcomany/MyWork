@@ -11,7 +11,7 @@
 .xs.wait .xw u{animation:xww 1.6s ease-in-out infinite}.xs.go .xw u{animation:xwg .9s linear infinite}.xs.back .xw{transform:scaleX(-1)}.xs.ok .xw u{opacity:1}
 .xw u:nth-child(2){animation-delay:.15s!important}.xw u:nth-child(3){animation-delay:.3s!important}.xw u:nth-child(4){animation-delay:.45s!important}
 @keyframes xww{0%,100%{opacity:.18;transform:none}50%{opacity:.75;transform:translateY(-3px)}}@keyframes xwg{0%{opacity:.15;transform:none}35%{opacity:1;transform:translateX(5px)}100%{opacity:.15;transform:none}}
-.xp{height:14px;border-radius:8px;background:#0008;border:1px solid #6a5130;overflow:hidden;margin:12px auto 16px;width:min(420px,100%)}.xp i{display:block;height:100%;background:linear-gradient(90deg,#b57a28,#ffd77a);transition:width .15s}
+.xpr{height:14px;border-radius:8px;background:#0008;border:1px solid #6a5130;overflow:hidden;margin:12px auto 16px;width:min(420px,100%)}.xpr i{display:block;height:100%;background:linear-gradient(90deg,#b57a28,#ffd77a);transition:width .15s}
 .xe{padding:8px 12px;border-radius:10px;background:#5a2c1455;border:1px solid #b0683a;color:#ffd9b0;font-size:14.5px}.xh1{margin:12px 0 6px;font-size:14px;color:var(--dim)}
 .xi{flex:none;width:54px;height:46px;background-size:contain;background-position:50% 50%;background-repeat:no-repeat}
 .xr{display:flex;width:100%;align-items:center;gap:11px;text-align:left;padding:8px 12px 9px;margin:0 0 7px;border-radius:12px;border:1px solid #ffffff1c;background:#0004;color:var(--ink);font:inherit;cursor:pointer}
