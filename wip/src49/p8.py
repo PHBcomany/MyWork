@@ -7,7 +7,7 @@ def rep(a,b,n=1):
 rep("dcd:0,food:null,lavaT:0};\nconst DCD=1.3;","dcd:0,food:null,lavaT:0,wt:0,wq:0,wx:0,wz:0};\nconst DCD=1.3;")
 rep("function moveP(dt,blocked,spd,slip){","""// герой упёрся: ищем проход рядом, не дальше 1,15 м в сторону, и огибаем помеху по кратчайшему пути. Ответ 1, если герой сдвинулся
 function sideWay(blocked,vx,vz,dt){const v=Math.hypot(vx,vz),x=P.pos.x,z=P.pos.z,it=cur.near;if(v<.5)return 0;const ux=vx/v,uz=vz/v;
- if(it){const a=it.p.x-x,b=it.p.z-z,l=Math.hypot(a,b);if(l<1.7&&a*ux+b*uz>l*.55)return 0}
+ if(it&&blocked(it.p.x,it.p.z)){const a=it.p.x-x,b=it.p.z-z,l=Math.hypot(a,b);if(l<1.7&&a*ux+b*uz>l*.55)return 0}
  const len=q=>{for(let s=.1;s<1.16;s+=.15){const a=x-uz*q*s,b=z+ux*q*s;if(blocked(a,b))return 9;if(!blocked(a+ux*.25,b+uz*.25)&&!blocked(a+ux*.5,b+uz*.5))return s}return 9};
  if(P.wt<=0||len(P.wq)>8){const A=len(1),B=len(-1);if(A>8&&B>8)return 0;P.wq=A<=B?1:-1}P.wt=.3;
  for(let i=1;i<10;i++){const a=i*PI/18*P.wq,c=Math.cos(a),s=Math.sin(a),k=v*dt*.88;P.wx=ux*c-uz*s;P.wz=uz*c+ux*s;if(!blocked(x+P.wx*k,z+P.wz*k)){P.pos.x=x+P.wx*k;P.pos.z=z+P.wz*k;return 1}}return 0}

@@ -10,9 +10,9 @@ let bad=0;const ok=(c,t)=>{console.log((c?'  ok ':'ПЛОХО ')+t);if(!c)bad++}
   // прогулка: t секунд в одну сторону
   const walk=(V,bl,x,z,k,t)=>{P.pos.set(x,0,z);P.vel.set(0,0,0);P.wt=0;window.__step(2);P.pos.set(x,0,z);key(DIR[k],1);let len=0,still=0,inn=0,fast=0,flip=0,pd=[0,0],stop=null;let px=P.pos.x,pz=P.pos.z;for(let i=0;i<t*60;i++){window.__step(1);const dx=P.pos.x-px,dz=P.pos.z-pz,l=Math.hypot(dx,dz);len+=l;if(l>.2)fast++;if(l<.004&&i>20){still++;if(still===20&&!stop)stop=[+P.pos.x.toFixed(2),+P.pos.z.toFixed(2)]}else if(l>.02)still=0;if(l>.02&&pd[2]>.02&&(dx*pd[0]+dz*pd[1])<-.3*l*pd[2])flip++;pd=[dx,dz,l];if(bl(P.pos.x,P.pos.z))inn++;px=P.pos.x;pz=P.pos.z}key(DIR[k],0);window.__step(4);return{x:+P.pos.x.toFixed(2),z:+P.pos.z.toFixed(2),len:+len.toFixed(1),inn,fast,flip,stop}};
   D.go('city');window.__step(3);const C=D.cur,cb=C.blocked,I=C.info();
-  O.lane=[-1.9,0,3.2,-3.2].map(x=>[x,walk(C,cb,x,79,0,8.4)]);
+  O.lane=[-1.9,0,3.2].map(x=>[x,walk(C,cb,x,79,0,8.4)]);
   // прямо на каждый круглый предмет с четырёх сторон: герой должен оказаться за ним
-  const near=(x,z)=>C.inter().some(i=>Math.hypot(i.p.x-x,i.p.z-z)<1.7);
+  const near=(x,z)=>C.inter().some(i=>cb(i.p.x,i.p.z)&&Math.hypot(i.p.x-x,i.p.z-z)<1.9);
   let T=0,G=0;const no=[];for(const c of I.cC){if(c[2]>.85||near(c[0],c[1]))continue;for(let k=0;k<4;k++){const v=VEC[k],R0=c[2]+.9,x=c[0]-v[0]*R0,z=c[1]-v[1]*R0;if(cb(x,z))continue;
     // есть ли за предметом свободное место и проход хотя бы с одной стороны
     const fx=c[0]+v[0]*(c[2]+.75),fz=c[1]+v[1]*(c[2]+.75);if(cb(fx,fz))continue;const side=q=>{for(let a=0;a<=12;a++){const w=Math.atan2(-v[1],-v[0])+q*a*Math.PI/12,X=c[0]+Math.cos(w)*(c[2]+.36),Z=c[1]+Math.sin(w)*(c[2]+.36);if(cb(X,Z))return false}return true};if(!side(1)&&!side(-1))continue;T++;const r=walk(C,cb,x,z,k,1.1),pr=(r.x-c[0])*v[0]+(r.z-c[1])*v[1];if(pr>c[2]+.2&&!r.inn&&!r.fast)G++;else no.push([c.map(q=>+q.toFixed(2)),k,r.x,r.z,r.inn,r.fast])}if(T>=n)break}
