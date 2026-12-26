@@ -1,0 +1,12 @@
+с исправлением: связь с сервисами по времени: 0.1с s1 u0, 1.2с s0 u1. Через 5 с сервисы Google закрыты (да): игра осталась
+   система игру не закрывала
+с исправлением: связь с сервисами по времени: 0.1с s1 u1, 1.2с s0 u1, 7.5с нет. Через 12 с сервисы Google закрыты (да): игра осталась
+   система игру не закрывала
+с исправлением: связь с сервисами по времени: 0.1с s1 u0, 1.2с s0 u1, 7.3с нет. Через 25 с сервисы Google закрыты (да): игра осталась
+   система игру не закрывала
+без исправления: связь с сервисами по времени: 0.1с s1 u0. Через 5 с сервисы Google закрыты (да): ИГРА ЗАКРЫЛАСЬ
+   12-26 05:20:24.299 I/ActivityManager(  546): Killing 11656:com.phb.dungeons/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -1
+без исправления: связь с сервисами по времени: 0.1с s1 u0. Через 12 с сервисы Google закрыты (да): ИГРА ЗАКРЫЛАСЬ
+   12-26 05:20:54.180 I/ActivityManager(  546): Killing 12044:com.phb.dungeons/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -1
+без исправления: связь с сервисами по времени: 0.1с s1 u0. Через 25 с сервисы Google закрыты (да): ИГРА ЗАКРЫЛАСЬ
+   12-26 05:21:36.561 I/ActivityManager(  546): Killing 12423:com.phb.dungeons/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -1

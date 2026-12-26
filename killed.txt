@@ -1,0 +1,27 @@
+12-26 04:57:45.902 I/lowmemorykiller(  155): lmkd data connection established
+12-26 04:57:45.937 I/lowmemorykiller(  155): Using psi monitors for memory pressure detection
+12-26 04:57:45.937 I/lowmemorykiller(  155): Properties reinitilized
+12-26 04:57:45.938 I/lowmemorykiller( 5613): lmkd updated properties successfully
+12-26 04:57:45.939 I/lowmemorykiller(  155): lmkd data connection dropped
+12-26 04:57:45.939 I/lowmemorykiller(  155): closing lmkd data connection
+12-26 04:57:47.362 I/ActivityManager(  546): Process com.google.android.gms (pid 1563) has died: fg  BFGS
+12-26 04:57:47.376 W/ActivityManager(  546): 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3338)
+12-26 04:57:47.376 W/ActivityManager(  546): 	at com.android.server.am.ActivityManagerService.appDiedLocked(ActivityManagerService.java:3453)
+12-26 04:57:47.376 W/ActivityManager(  546): 	at com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied(ActivityManagerService.java:1583)
+12-26 04:57:47.385 I/ActivityManager(  546): Process com.google.android.gms.persistent (pid 1508) has died: fg  BFGS
+12-26 04:57:47.387 D/PackageManager(  546): Binder to instant app resolver died
+12-26 04:57:47.393 D/BtGatt.ScanManager( 1114): app died, unregister scanner - 2
+12-26 04:57:47.398 D/BtGatt.ScanManager( 1114): app died, unregister scanner - 1
+12-26 04:57:47.860 I/ActivityManager(  546): Process com.google.android.gms.ui (pid 4729) has died: fg  SVC 
+12-26 05:00:46.379 I/ActivityManager(  546): Killing 3286:com.phb.dungeons/u0a192 (adj 700): stop com.phb.dungeons due to from pid 6883
+12-26 05:00:46.384 W/ActivityTaskManager(  546): Force removing ActivityRecord{a976af7 u0 com.phb.dungeons/.MainActivity t8 f}}: app died, no saved state
+12-26 05:01:21.779 I/lowmemorykiller(  155): lmkd data connection established
+12-26 05:01:21.808 I/lowmemorykiller(  155): Using psi monitors for memory pressure detection
+12-26 05:01:21.808 I/lowmemorykiller(  155): Properties reinitilized
+12-26 05:01:21.808 I/lowmemorykiller( 7078): lmkd updated properties successfully
+12-26 05:01:21.808 I/lowmemorykiller(  155): lmkd data connection dropped
+12-26 05:01:21.808 I/lowmemorykiller(  155): closing lmkd data connection
+12-26 05:02:44.777 I/ActivityManager(  546): Killing 6910:com.phb.dungeons/u0a192 (adj 0): stop com.phb.dungeons due to from pid 7369
+12-26 05:02:44.778 W/ActivityTaskManager(  546): Force removing ActivityRecord{137fd5f u0 com.phb.dungeons/.MainActivity t9 f}}: app died, no saved state
+12-26 05:03:15.408 I/ActivityManager(  546): Killing 7385:com.phb.dungeons/u0a192 (adj 0): stop com.phb.dungeons due to from pid 7516
+12-26 05:03:15.409 W/ActivityTaskManager(  546): Force removing ActivityRecord{632281f u0 com.phb.dungeons/.MainActivity t10 f}}: app died, no saved state
