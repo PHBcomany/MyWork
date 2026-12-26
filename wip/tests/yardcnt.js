@@ -1,0 +1,4 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');const [,,page,gfx='high']=process.argv;
+const INIT=fs.readFileSync('/tmp/qa/town/town.js','utf8').match(/const INIT = `([\s\S]*?)`;/)[1].replace(/\$\{NIGHT \?[^\n]*\n/,'\n').replace("'${gfx}'","'"+gfx+"'").replace('${NIGHT}','false');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await (await b.newContext({viewport:{width:640,height:360}})).newPage();p.on('pageerror',e=>console.log('ERR',String(e.stack||e).slice(0,300)));await p.addInitScript(INIT);await p.goto('file://'+page);await p.waitForTimeout(700);
+ console.log(gfx,await p.evaluate(()=>{const D=window.__dbg,L=[];D.views.home.sc.traverse(m=>{if(m.isInstancedMesh)L.push([m.count,(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3|0])});return JSON.stringify([D.SET&&D.SET.gfx,L])}));await b.close()})();
