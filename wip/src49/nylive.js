@@ -37,8 +37,8 @@
  function nyDot(p,x,y,z,c,k,b,l,s,g){const F=NYO.fire,A=F.geometry.attributes,i=F.userData.i++%F.userData.n,j=i*3,q=i*4;let a=A.position.array;a[j]=p.x;a[j+1]=p.y;a[j+2]=p.z;a=A.vel.array;a[j]=x;a[j+1]=y;a[j+2]=z;a=A.col.array;a[j]=(c>>16&255)/255*k;a[j+1]=(c>>8&255)/255*k;a[j+2]=(c&255)/255*k;a=A.dat.array;a[q]=b;a[q+1]=l;a[q+2]=s;a[q+3]=g}
  // ракета: место выбирается на экране, чтобы залп был виден на любом устройстве и не закрывал ёлку
  function nyRocket(){const e=cam.position,m=cam.matrixWorld.elements,near=NYO.cam>.4,hw=near?new V3(4.6,2,30).project(cam).x-new V3(0,2,30).project(cam).x+.05:0;let u,w;
-  // по бокам от ёлки, а на узком экране над ней
-  if(hw>.62){u=rnd(-.6,.6);w=rnd(.55,.86)}else{u=(NYO.sd=-(NYO.sd||1))*rnd(hw,Math.max(hw+.1,Math.random()<.25?.74:.54));w=rnd(-.05,.74)}
+  // по бокам от ёлки. На узком экране верх закрыт панелями, поэтому залпы ниже и ближе к краям
+  if(hw>.62){u=(NYO.sd=-(NYO.sd||1))*rnd(.2,.85);w=rnd(-.32,.4)}else{u=(NYO.sd=-(NYO.sd||1))*rnd(hw,Math.max(hw+.1,Math.random()<.25?.74:.54));w=rnd(-.05,.74)}
   const d=new V3(u,w,.5).unproject(cam).sub(e).normalize(),k=Math.min(31,Math.max(8,(rnd(5,8.5)-e.y)/Math.min(-.05,d.y))),p=e.clone().addScaledVector(d,k),q=Math.max(.5,k/27),t0=NYO.ft,T1=rnd(.6,.85),tb=t0+T1,H=GFXT==='high'?1:GFXT==='mid'?.75:.6,tr=GFXT==='high'?7:GFXT==='mid'?5:4,c=pick(NYFC),c2=pick(NYFC),kd=pick([0,0,1,2,3,4]),x0=p.x+rnd(-1.6,1.6)*q,N=Math.round(26*H),o={x:0,y:0,z:p.z};if(p.y<3)p.y=3;
   for(let i=0;i<N;i++){const s=i/N,h=1-(1-s)*(1-s);o.x=lerp(x0,p.x,s)+Math.sin(s*17)*.05;o.y=lerp(.3,p.y,h);nyDot(o,rnd(-.3,.3),-.9,rnd(-.3,.3),0xffd08a,1,t0+s*T1,.42,.2*q+.02,1)}
   // k-я точка хвоста повторяет путь искры с опозданием

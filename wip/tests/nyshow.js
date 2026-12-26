@@ -2,7 +2,7 @@
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');
 const [,,page,out,gfx='high',vw='1280',vh='720']=process.argv;const night=process.env.NIGHT?1:0;
 const INIT=fs.readFileSync('/tmp/qa/town/town.js','utf8').match(/const INIT = `([\s\S]*?)`;/)[1].replace(/\$\{NIGHT \?[^\n]*\n/,night?"const D0=Date.now;Date.now=()=>Math.floor(D0()/1200000)*1200000+900*1000;\n":'\n').replace("'${gfx}'","'"+gfx+"'").replace('${NIGHT}',night?'true':'false');
-(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await (await b.newContext({viewport:{width:+vw,height:+vh}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e.stack||e).slice(0,500)));
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await (await b.newContext({viewport:{width:+vw,height:+vh},hasTouch:!!process.env.TOUCH,isMobile:!!process.env.TOUCH})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e.stack||e).slice(0,500)));
  await p.addInitScript(INIT);await p.goto('file://'+page);await p.waitForTimeout(800);
  await p.evaluate(()=>{document.querySelector('#clist .cbtn[data-i="0"]').click();document.querySelector('#cname').value='Тест0';document.querySelector('#cnew').requestSubmit()});await p.waitForTimeout(500);
  await p.addStyleTag({content:'*{transition:none!important;animation:none!important}#fsteps,#fst,.help{visibility:hidden!important}'});

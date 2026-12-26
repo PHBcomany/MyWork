@@ -120,9 +120,9 @@ rep("</style>","""/* v49: праздник */
 .nyc{text-align:center}
 .nyh,.nygf{list-style:none;margin:10px 0;padding:0}.nyh li,.nygf li{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:8px 12px;border-radius:9px;background:rgba(255,255,255,.05);text-align:left}
 .nyh li span{flex:1;min-width:0;line-height:1.3}.nygf li span{flex:1;min-width:0}.nygf li b{color:#ffd77a}.nygf li i{flex:none;font-style:normal;width:30px;height:30px;display:flex;align-items:center;justify-content:center}.nygf li>i img{width:28px;height:28px;image-rendering:pixelated;margin:0}.nygf li>i svg{width:25px;height:25px;fill:#ffcf8a}.nygf li>i .seal,.nygf li>i .coin{width:27px;height:27px;vertical-align:0}
-#nybig{position:absolute;left:0;right:0;top:27%;z-index:7;text-align:center;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s;font:700 58px/1.1 Philosopher,Georgia,serif;color:#ffe9b0;text-shadow:0 0 26px #ff9a3a,0 3px 0 #7a3a12,0 5px 16px #000}
+#nybig{position:absolute;left:0;right:0;top:33%;z-index:7;text-align:center;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s;font:700 58px/1.1 Philosopher,Georgia,serif;color:#ffe9b0;text-shadow:0 0 26px #ff9a3a,0 3px 0 #7a3a12,0 5px 16px #000}
 #nybig.on{opacity:1;transform:none}#nybig.n{font-size:112px;transition:opacity .12s,transform .5s}
-body.touch #nybig{font-size:38px;top:24%}body.touch #nybig.n{font-size:80px}
+body.touch #nybig{font-size:29px;top:39%}body.touch #nybig.n{font-size:76px;top:26%}
 .nysay{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;background:#fffdf6;color:#3a2a1c;font:600 14px/1.2 Rubik,sans-serif;padding:6px 11px 7px;border-radius:12px;box-shadow:0 2px 8px #0007}
 .nysay:after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fffdf6}
 </style>""",1)
