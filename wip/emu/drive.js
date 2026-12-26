@@ -74,7 +74,16 @@ const top = () => sh('adb shell dumpsys activity activities | grep -m1 -E "mResu
   const files = () => sh('adb shell run-as com.phb.dungeons ls -la files | grep dungeons || true').trim().replace(/\n/g, ' ; ');
   log('вторая копия, файлы:', files());
   await again('установка поверх', async () => log('установка поверх:', sh('adb install -r Dungeons-android.apk').trim().split('\n').pop())); shot('after_update');
-  await ev(`localStorage.removeItem('dungeons.v2')`); await wait(8000); log('память страницы стёрта:', await ev(`return localStorage.getItem('dungeons.v2')===null`)); await again('память страницы стёрта'); shot('after_loss'); log('вторая копия, файлы:', files());
+  // праздник идёт с 20 декабря по 14 января: от ворот прямо к ёлке, подарок и снежок настоящими касаниями
+  const nySay = () => ev(`const n=(JSON.parse(localStorage.getItem('dungeons.v2')||'{}').acc||{}).ny;return n?'подарок '+(n.g||'не взят')+', поиск '+(n.s?'начат':'не начат')+', шаров '+n.b.length:'записи нет'`), says = q => ev(`return document.querySelector(${JSON.stringify(q)}).innerText.replace(/\\s*\\n+\\s*/g,' / ').slice(0,200)`), waits = async (js, ms) => { const t = Date.now(); while (Date.now() - t < ms && !await ev(js)) await wait(300); };
+  if (await ev(`const d=new Date(),m=d.getMonth(),k=d.getDate();return m===11&&k>=20||m===0&&k<=14`)) {
+    if (await box('.chrow')) { await tap('.chrow'); await tap('#chgo'); } await waits(`return document.querySelector('#ui-city').classList.contains('on')`, 60000); await ready(); await wait(3000);
+    let q = ''; for (let i = 0; i < 30 && !/Дед Мороз/.test(q || ''); i++) { await stick(0, -130, 2500); q = await hint(); } await wait(1500);
+    log('праздник, у ёлки:', q || 'никого', '·', await nySay()); shot('ny_tree'); await tap('.hint.on'); await waits(`return /Дед Мороз/.test(document.querySelector('#modal').innerText)`, 15000); log('разговор:', await says('#modal')); shot('ny_frost');
+    await tapText('#modal button', 'подарок'); await waits(`return /Спасибо/.test(document.querySelector('#modal').innerText)`, 40000); log('окно подарка:', await says('#modal')); shot('ny_gift'); await tapText('#modal button', 'Спасибо');
+    await tap('.mb[data-x="q"]'); shot('ny_ball'); await wait(1500); log('праздник записан:', await nySay(), '· кадров в секунду у ёлки', await fps(4)); await wait(3000); await again('после праздника');
+  }
+  await ev(`localStorage.removeItem('dungeons.v2')`); await wait(8000); log('память страницы стёрта:', await ev(`return localStorage.getItem('dungeons.v2')===null`)); await again('память страницы стёрта'); shot('after_loss'); log('праздник после пропажи памяти:', await nySay()); log('вторая копия, файлы:', files());
   // двор: карта, каталог украшений, скамья настоящими касаниями
   if (await box('.chrow')) { await tap('.chrow'); await tap('#chgo'); } { const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-city') && !await on('#ui-home')) await wait(300); await ready(); await wait(2500); }
   if (!await on('#ui-home')) { h = null; side = 130; for (let i = 0; i < 90 && !/Портал/.test(h || ''); i++) { await stick(side, 0, 420); await wait(300); h = await hint(); if (i === 44) side = -side; } log('подсказка действия:', h || 'нет'); await tap('.hint.on'); await wait(1800); await tapText('#modal button', 'Домой'); const t = Date.now(); while (Date.now() - t < 60000 && !await on('#ui-home')) await wait(300); await ready(); await wait(3000); }

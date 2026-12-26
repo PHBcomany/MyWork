@@ -94,6 +94,16 @@ async function toDungeon(p, log) {
   await portal(p, log, 'подземелья');
   await till(p, () => /Войти на|К другу/.test(document.querySelector('#modal .mbtn').innerText), null, 15000); log('камень подземелий:', (await text(p, '#modal .mbtn'))); return true;
 }
+// праздник идёт с 20 декабря по 14 января по часам устройства: дорога от ворот ведёт прямо к Деду Морозу, подарок и снежок
+const isNY = p => p.evaluate(() => { const d = new Date(), m = d.getMonth(), k = d.getDate(); return m === 11 && k >= 20 || m === 0 && k <= 14; });
+const nySay = p => p.evaluate(() => { const n = (JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).ny; return n ? `подарок ${n.g || 'не взят'}, поиск ${n.s ? 'начат' : 'не начат'}, шаров ${n.b.length}` : 'записи нет'; });
+async function frost(p, log, snap) {
+  if (!await isNY(p)) { log('праздник: сейчас не идёт'); return false; }
+  log('праздник, до разговора:', await nySay(p)); log('у ёлки:', await walk(p, 'KeyW', /Дед Мороз/, 90000)); await press(p, '.hint.on');
+  await till(p, () => /Дед Мороз/.test(document.querySelector('#modal').innerText), null, 15000); log('разговор:', (await text(p, '#modal')).slice(0, 160)); await snap('frost');
+  log('подарок взят:', await pick(p, '#modal .mbtn button', 'подарок')); const ok = await till(p, () => /Спасибо/.test(document.querySelector('#modal').innerText), null, 40000); log('окно подарка:', ok ? (await text(p, '#modal')).slice(0, 160) : 'НЕ ОТКРЫЛОСЬ'); await snap('gift'); await pick(p, '#modal .mbtn button', 'Спасибо', 5000); await wait(800);
+  await key(p, 'KeyQ', 'keydown'); await key(p, 'KeyQ', 'keyup'); await wait(2500); log('праздник, после подарка:', await nySay(p), '· задания:', (await text(p, '#cq')).slice(0, 160)); await snap('elka'); return !!ok;
+}
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
 // клавиатура телефона: программа сообщает странице, какую долю экрана она закрыла, а страница поднимает поле. Видно ли его?
 const kbWatch = p => p.evaluate(() => { const f = window.dgKb; if (f && !f.w) { window.dgKb = k => { window.__k = k; f(k); }; window.dgKb.w = 1; } return !!f; });
@@ -109,4 +119,4 @@ async function typeIn(p, sel, txt, tap, sh, log) {
   }
   return false;
 }
-module.exports = { calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+module.exports = { frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };

@@ -5,7 +5,7 @@ const INIT=fs.readFileSync('/tmp/qa/town/town.js','utf8').match(/const INIT = `(
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await (await b.newContext({viewport:{width:+vw,height:+vh},hasTouch:!!process.env.TOUCH,isMobile:!!process.env.TOUCH})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e.stack||e).slice(0,500)));
  await p.addInitScript(INIT);await p.goto('file://'+page);await p.waitForTimeout(800);
  await p.evaluate(()=>{document.querySelector('#clist .cbtn[data-i="0"]').click();document.querySelector('#cname').value='Тест0';document.querySelector('#cnew').requestSubmit()});await p.waitForTimeout(500);
- await p.addStyleTag({content:'*{transition:none!important;animation:none!important}#fsteps,#fst,.help{visibility:hidden!important}'});
+ await p.addStyleTag({content:'*{transition:none!important;animation:none!important}#fsteps,#fst,.help{visibility:hidden!important}'+(process.env.NOUI?'#stage>*:not(#gl),#hud,.lbl{visibility:hidden!important}#hud *{visibility:hidden!important}':'')});
  await p.evaluate(()=>{const D=window.__dbg;D.__rr=D.R.render.bind(D.R);D.R.render=()=>{};D.go('city');window.__step(3);window.B=t=>{const e=[...document.querySelectorAll('#modal .mbtn button')].find(x=>x.textContent===t);if(!e)return false;e.click();return true}});
  const shot=async n=>{await p.evaluate(()=>{const D=window.__dbg;D.R.render=(s,c)=>D.__rr(s,c);window.__step(1);D.R.getContext().finish();D.R.render=()=>{}});await p.screenshot({path:`${out}_${n}.jpg`,type:'jpeg',quality:86,timeout:120000})};
  const step=n=>p.evaluate(n=>window.__step(n),n),W=process.env.W||'fw,gift,throw';
