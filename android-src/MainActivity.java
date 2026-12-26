@@ -1,6 +1,7 @@
 package com.phb.dungeons;
 
 import android.graphics.Rect;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
@@ -33,6 +34,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         hideBars();
+        watchBars();
         letFontsGo();
         watchPage();
         watchKeyboard();
@@ -113,8 +115,10 @@ public class MainActivity extends BridgeActivity {
         float part = Math.max(0, at[1] + web.getHeight() - free) / (float) web.getHeight();
         if (part < 0.12f || part >= 1) part = 0; // узкая полоса внизу: это кнопки телефона, а не клавиатура
         if (Math.abs(part - keyboard) < 0.005f) return;
+        boolean closed = part == 0;
         keyboard = part;
         web.evaluateJavascript("window.dgKb&&dgKb(" + part + ")", null);
+        if (closed) hideBarsSoon();
     }
 
     /**
@@ -165,6 +169,28 @@ public class MainActivity extends BridgeActivity {
         if (web == null) return;
         if (web.getParent() instanceof ViewGroup) ((ViewGroup) web.getParent()).removeView(web);
         web.destroy();
+    }
+
+    /**
+     * До Android 11 экранная клавиатура возвращает полосы телефона, и после неё они остаются лежать поверх игры:
+     * край экрана с кнопками закрыт. Система говорит, что показала полосы, и мы прячем их, когда клавиатуры уже нет.
+     */
+    @SuppressWarnings("deprecation")
+    private void watchBars() {
+        if (Build.VERSION.SDK_INT >= 30) return;
+        getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(seen -> {
+            if ((seen & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0) hideBarsSoon();
+        });
+    }
+
+    /** Клавиатура уезжает не сразу, поэтому пробуем несколько раз. Пока она на экране, полосы не трогаем. */
+    private void hideBarsSoon() {
+        View top = getWindow().getDecorView();
+        for (long pause : new long[] { 80, 500, 1500 }) {
+            top.postDelayed(() -> {
+                if (keyboard == 0) hideBars();
+            }, pause);
+        }
     }
 
     private void hideBars() {
