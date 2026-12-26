@@ -71,6 +71,10 @@ rep("function mDraw(x,m,X,Y,g,s){","// ёлочный шар: кант, цвет
 rep("if(d>c+8&&!m.edge)continue;","if(d>c+8+(m.R||0)*k&&!m.edge)continue;")
 rep("O={foe:0,res:1,","O={na:-1,no:6,foe:0,res:1,")
 rep("X(m.x)>-30&&X(m.x)<w+30&&Z(m.z)>-30&&Z(m.z)<h+30)","X(m.x)>-30-(m.R||0)*k&&X(m.x)<w+30+(m.R||0)*k&&Z(m.z)>-30-(m.R||0)*k&&Z(m.z)<h+30+(m.R||0)*k)")
+# --- зимняя карта столицы
+rep("// Город нарисован заранее прямо из игры (CAIR),",R('cairw.js')+"// Город нарисован заранее прямо из игры (CAIR),")
+rep("'data:image/webp;base64,'+CAIR}","'data:image/webp;base64,'+(NYR?CAIRW:CAIR)}")
+rep("b:CAB,bg:'#4aa7f6',k:190/80,","b:CAB,bg:NYR?'#b5dcf0':'#4aa7f6',k:190/80,")
 # --- друзья видят снежки и салют
 rep("return{tick,mark,together,","return{near:s=>[...gp.values(),...peers.values()].filter(p=>p.h&&p.h.parent===s),tick,mark,together,")
 rep("if(P.y>.03||P.y<-.03)o.y=r2(P.y);if(myGSay)","if(P.y>.03||P.y<-.03)o.y=r2(P.y);if(v==='city'&&nyNet())o.ny=nyNet();if(myGSay)")
@@ -82,7 +86,7 @@ rep("  click:()=>tone(1200,'square',.001,.025,.04),","""  click:()=>tone(1200,'s
   snow:()=>{const j=J();noise('lowpass',1500*j,.9,.002,.09,.5,320);noise('highpass',3400,.7,.002,.05,.16);tone(150*j,'sine',.002,.06,.2,70);noise('bandpass',2200*j,2,.004,.07,.14,null,.05)},
   fwup:()=>{const j=J();tone(480*j,'sine',.08,.5,.05,1500*j);noise('highpass',3200,.7,.05,.5,.05,6400)},
   fwbang:()=>{const j=J();tone(84*j,'sine',.003,.5,.6,30);noise('lowpass',1100*j,.8,.003,.42,.55,110);for(let i=0;i<9;i++)noise('bandpass',rnd(2600,5600),3,.001,.045,rnd(.05,.12),null,.16+i*.07*rnd(.7,1.3))},
-  bells:()=>{for(let i=0;i<6;i++){const t=i*.11;for(const f of[3150,4210,5300])tone(f*J(),'sine',.001,.09,.035,null,t);noise('highpass',6500,.8,.001,.05,.06,null,t)}},
+  bells:()=>{for(let i=0;i<6;i++){const t=i*.11;for(const f of[3150,4210,5300])tone(f*J(),'sine',.001,.09,.06,null,t);noise('highpass',6500,.8,.001,.05,.1,null,t)}},
   chime1:()=>{[196,392,587,784].forEach((f,i)=>tone(f,i?'sine':'triangle',.003,1.5-i*.25,.2-i*.04,f*.998));noise('bandpass',1800,2,.001,.03,.12)},
   orb:()=>{[988,1319,1760,2637].forEach((f,i)=>{tone(f,'sine',.003,.5,.09,null,i*.055);tone(f*2.01,'sine',.003,.25,.025,null,i*.055)});noise('highpass',6000,.6,.05,.5,.05);tone(330,'sine',.02,.3,.08,660)},""")
 rep(" function music(k){const sc=SC[k];if(!sc)return;",""" // ---- музыкальная шкатулка: мелодия «В лесу родилась ёлочка» (Леонид Бекман). Пока она играет, обычная музыка молчит ----

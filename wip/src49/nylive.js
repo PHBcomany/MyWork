@@ -58,7 +58,7 @@
   for(const n of NYO.cr)if(!n.tg){n.wait=2;n.m.rotation.y=lerpA(n.m.rotation.y,Math.atan2(-n.m.position.x,30-n.m.position.z),dt*6)}
   if(NYO.end===2&&!NYO.fw.length&&!paused&&!$('#modal').classList.contains('on'))nyDone();if(!on){if(NYO.cr.length)nyCrowdOff();if(F.visible)F.visible=false;return}
   NYO.ft+=dt;F.visible=true;F.userData.u.t.value=NYO.ft;F.userData.u.px.value=R.domElement.height/(2*Math.tan(cam.fov*PI/360));
-  for(let i=NYO.fw.length-1;i>=0;i--){const f=NYO.fw[i];f.t+=dt;if(!f.b&&f.t>=f.T){f.b=1;sfx('fwbang',{v:rnd(.6,1)});if(!NYSOFT&&NYF.v<.12){NYF.v=.4;NYF.c.setHex(f.c)}}if(f.t>f.T+f.L)NYO.fw.splice(i,1)}}
+  for(let i=NYO.fw.length-1;i>=0;i--){const f=NYO.fw[i];f.t+=dt;if(!f.b&&f.t>=f.T){f.b=1;sfx('fwbang',{v:rnd(.34,.6)});if(!NYSOFT&&NYF.v<.12){NYF.v=.4;NYF.c.setHex(f.c)}}if(f.t>f.T+f.L)NYO.fw.splice(i,1)}}
  // ---- снежки ----
  const nyIn=(h,x,z)=>{const dx=x-h.o.x,dz=z-h.o.z;return Math.abs(dx*h.c-dz*h.n)<h.W/2+.1&&Math.abs(dx*h.n+dz*h.c)<h.D/2+.1},nyWall=(x,z)=>houses.some(h=>!h.ny&&nyIn(h,x,z)),nySee=(a,b,c,d)=>{const L=Math.hypot(c-a,d-b),n=Math.ceil(L/.8);for(let i=1;i<n;i++)if(nyWall(a+(c-a)*i/n,b+(d-b)*i/n))return false;return true};
  const NYT1=['Ай, холодно!','За шиворот попало!','Ну, держитесь!','Меткий бросок!','Ух ты!','Вот это снежок!','Ха-ха, ещё!','Кто это сделал?'],NYT2=['Стража всё видит!','Прямо в шлем!','Метко, гражданин!'],NYT3=['Квиты!','Попался!','Вот вам сдача!'],NYT4=['Эх, мимо!','Увернулся!','Ловко!'],NYT5=['Красота!','С Новым годом!','Ура!','Вот это да!','Смотрите, смотрите!','Ещё! Ещё!','Какая звезда!'];
@@ -94,7 +94,7 @@
   for(let i=NYO.sp.length-1;i>=0;i--){const s=NYO.sp[i];s.t-=dt;s.m.scale.setScalar(Math.min(1,Math.max(.01,s.t/.5)));if(s.t<=0){s.m.parent&&s.m.parent.remove(s.m);NYO.sp.splice(i,1)}}
   const w=STW||stage.clientWidth,h=STH||stage.clientHeight;for(let i=NYO.say.length-1;i>=0;i--){const q=NYO.say[i];q.t+=dt;if(q.t>2.3||!q.o.visible){q.e.remove();NYO.say.splice(i,1);continue}const v=new V3(q.o.position.x,q.o.position.y+(q.o.userData.top||2)*(q.o.userData.sz||1)+.42,q.o.position.z).project(cam);q.e.style.transform=`translate(${((v.x*.5+.5)*w).toFixed(1)}px,${((-v.y*.5+.5)*h).toFixed(1)}px) translate(-50%,-100%)`;q.e.style.opacity=String(Math.min(1,q.t*8,(2.3-q.t)*4))}}
  // снежок или салют друга
- function nyPeer(p,k,x,z){if(cur!==views.city||!p.h||p.h.parent!==sc)return;if(k===1){nyShow(9,1);return}p.h.userData.th=.36;sfx('throw',{v:.5});nyFly({a:p.pos,ay:p.gh||0,f:Math.atan2(x-p.pos.x,z-p.pos.z),x,z,me:2,w:p.nm,d:.12})}
+ function nyPeer(p,k,x,z){if(!NYR||cur!==views.city)return;if(k===1){nyShow(9,1);return}if(!p.h||p.h.parent!==sc)return;p.h.userData.th=.36;sfx('throw',{v:.5});nyFly({a:p.pos,ay:p.gh||0,f:Math.atan2(x-p.pos.x,z-p.pos.z),x,z,me:2,w:p.nm,d:.12})}
  // ---- шкатулка ----
  function nyBoxGo(){if(NYO.box>0){NYO.box=0;SFX.box(0);sfx('click');return}if(!SFX.on){toast('Звук в игре выключен');return}sfx('click');P.h.userData.th=0;NYO.box=SFX.box(1);NYO.mt=.3}
  function nyBoxTick(dt){const d=NYO.disc;if(!d||!(NYO.box>0))return;if(!SFX.boxOn&&NYO.box>.05){NYO.box=0;nyStill();return}NYO.box-=dt;d.rotation.y+=dt*1.7;NYO.mt-=dt;if(NYO.mt<=0){NYO.mt=.58;const p=NYO.bx;floater(new V3(p.x+rnd(-.3,.3),-.7,p.z),pick(['♪','♫','♪']),pick(['loot','heal','']));puff(sc,new V3(p.x+rnd(-.5,.5),1.9,p.z),pick(NYFC),.15,.7,.7,.8)}

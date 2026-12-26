@@ -1,0 +1,20 @@
+// nysnd.js <page>: настоящий звук: громкость новых звуков рядом с прежними и мелодия шкатулки по нотам
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');const page=process.argv[2];
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});const p=await (await b.newContext({viewport:{width:640,height:360}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e.stack||e).slice(0,400)));p.on('console',m=>{if(m.type()==='warning'&&/звук/.test(m.text()))errs.push(m.text().slice(0,300))});
+ await p.addInitScript(()=>{const G=Storage.prototype.getItem;Storage.prototype.getItem=function(k){if(k==='dungeons.set'&&!G.call(this,k))return JSON.stringify({gfx:'low'});return G.call(this,k)};
+  // всё, что идёт в колонки, заодно пишется в память
+  const C=AudioNode.prototype.connect;window.__rec=[];AudioNode.prototype.connect=function(d,...r){if(d&&d===this.context.destination&&!window.__sp){const ac=this.context,sp=window.__sp=ac.createScriptProcessor(4096,2,1);window.__ac=ac;sp.onaudioprocess=e=>{if(window.__on){const a=e.inputBuffer.getChannelData(0),b=e.inputBuffer.numberOfChannels>1?e.inputBuffer.getChannelData(1):a;const o=new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]=(a[i]+b[i])/2;window.__rec.push(o)}};C.call(this,sp);C.call(sp,ac.destination)}return C.call(this,d,...r)}});
+ await p.goto('file://'+page);await p.waitForTimeout(1200);
+ await p.evaluate(()=>{document.querySelector('#clist .cbtn[data-i="0"]').click();document.querySelector('#cname').value='Звук';document.querySelector('#cnew').requestSubmit()});await p.waitForTimeout(900);
+ await p.evaluate(()=>{const D=window.__dbg;D.R.render=()=>{};D.go('city')});await p.mouse.click(5,5);await p.waitForTimeout(700);
+ const st=await p.evaluate(()=>window.__ac&&[window.__ac.state,window.__ac.sampleRate]);console.log('звук:',JSON.stringify(st));
+ const meas=async(k,ms,fn)=>p.evaluate(async([k,ms,fn])=>{window.__rec=[];window.__on=true;fn?(0,eval)(fn)():window.__dbg.SFX.play(k);await new Promise(r=>setTimeout(r,ms));window.__on=false;let pk=0;const all=[];for(const a of window.__rec)for(const v of a){all.push(v);pk=Math.max(pk,Math.abs(v))}const w=Math.round(window.__ac.sampleRate*.05);let mx=0,s=0;for(let i=0;i<all.length;i++){s+=all[i]*all[i];if(i>=w)s-=all[i-w]*all[i-w];mx=Math.max(mx,s/w)}return[+pk.toFixed(3),+Math.sqrt(mx).toFixed(3)]},[k,ms,fn]);
+ const has=await p.evaluate(()=>!!window.__dbg.SFX);if(!has){console.log('нет SFX в __dbg');await b.close();return}
+ await p.evaluate(()=>{window.__t0=window.__dbg.SFX.tick;window.__dbg.SFX.tick=()=>{}});await p.waitForTimeout(900);
+ console.log('тишина',JSON.stringify(await meas('нет',400)));
+ for(const[k,ms]of[['hit',450],['swing',450],['coin',500],['lvl',1100],['seal',800],['quest',800],['boom',10],['throw',450],['snow',450],['fwup',800],['fwbang',1100],['bells',900],['chime1',1700],['orb',900]])console.log(k.padEnd(8),JSON.stringify(await meas(k,ms)));
+ // шкатулка целиком
+ await p.evaluate(()=>{window.__dbg.SFX.tick=window.__t0;window.__rec=[];window.__on=true;window.__len=window.__dbg.SFX.box(1)});const t0=Date.now();let on=true;while(on&&Date.now()-t0<32000){await p.waitForTimeout(500);on=await p.evaluate(()=>window.__dbg.SFX.boxOn)}
+ console.log('шкатулка: длина по игре',await p.evaluate(()=>window.__len),'играла',(Date.now()-t0)/1000);
+ const raw=await p.evaluate(()=>{window.__on=false;let n=0;for(const a of window.__rec)n+=a.length;const o=new Int16Array(n);let j=0;for(const a of window.__rec)for(const v of a)o[j++]=Math.max(-1,Math.min(1,v))*32767;let s='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)});fs.writeFileSync('/tmp/qa/new49/box.raw',Buffer.from(raw,'base64'));
+ console.log('ошибки',JSON.stringify(errs));await b.close()})().catch(e=>{console.error('FAILED',e);process.exit(1)});
