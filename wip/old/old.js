@@ -5,6 +5,8 @@ const sh = c => { try { return execSync(c, { encoding: 'utf8', maxBuffer: 1 << 2
 const wait = ms => new Promise(r => setTimeout(r, ms)), log = (...a) => { const s = `Android API ${tag}: ` + a.join(' '); console.log(s); fs.appendFileSync(`shots/old_${tag}.txt`, s + '\n'); };
 const L = () => sh('adb logcat -d -v time'), made = () => (L().match(/Starting BridgeActivity/g) || []).length, cap = n => { try { fs.writeFileSync(`shots/old_${tag}_${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28, timeout: 40000 })); } catch (e) { } };
 const NAV = 'com.android.internal.systemui.navbar.';
+// лежат ли полосы телефона поверх игры: система сама пишет, какие её окна видны
+const bars = () => { const T = sh('adb shell dumpsys window windows').split(/\n(?=\s*Window #\d+)/), see = n => { const b = T.find(x => new RegExp('Window #\\d+ Window\\{\\S+ \\S+ ' + n).test(x)); return !b ? 'окна нет' : /mPolicyVisibility=false|isVisible=false|isReadyForDisplay\(\)=false|isOnScreen=false/.test(b) ? 'спрятана' : 'ВИДНА'; }; return `верхняя ${see('StatusBar')}, с кнопками ${see('NavigationBar')}`; };
 // сама игра на старом просмотрщике: он либо показывает меню и пускает играть, либо пишет понятный совет
 const wait4 = new Map(), errs = []; let ws, id = 0;
 const cmd = (method, params) => new Promise((r, j) => { const n = ++id, t = setTimeout(() => { wait4.delete(n); j(new Error('нет ответа: ' + method)); }, 60000); wait4.set(n, m => { clearTimeout(t); r(m); }); ws.send(JSON.stringify({ id: n, method, params: params || {} })); });
@@ -23,14 +25,14 @@ async function play() {
   await attach(); log('просмотрщик:', (await ev('return navigator.userAgent')).match(/Chrome\/[\d.]+/)[0], '· экран', await ev('return innerWidth+"x"+innerHeight'));
   const adv = await ev(`return document.body.innerText.replace(/\\s+/g,' ').slice(0,400)`);
   if (!await ev(`return document.querySelectorAll('#clist .cbtn').length`)) { log('игра не открылась и пишет:', adv); cap('advice'); return; }
-  cap('1_hero'); log('создание героя:', await lay());
+  cap('1_hero'); log('создание героя:', await lay()); log('полосы телефона до клавиатуры:', bars());
   // имя набираем настоящей клавиатурой: она не должна закрывать поле, а кнопка рядом нажимается, не убирая её
   await ev(`var f=window.dgKb;if(f)window.dgKb=function(k){window.__k=k;f(k)};return 1`);
   const fin = async q => { const b = await ev(`var L=[].slice.call(document.querySelectorAll(${JSON.stringify(q)})).filter(function(x){return x.getBoundingClientRect().width>2});if(!L[0])return null;var r=L[0].getBoundingClientRect(),d=devicePixelRatio;return[Math.round((r.x+r.width/2)*d),Math.round((r.y+r.height/2)*d)]`); if (b) sh(`adb shell input tap ${b[0]} ${b[1]}`); return !!b; };
   const see = () => ev(`var r=document.querySelector('#cname').getBoundingClientRect(),k=window.__k||0,H=innerHeight*(1-k);return (k>0&&r.top>=0&&r.bottom<=H+1?'ВИДНО':'НЕ ВИДНО')+', клавиатура закрыла '+Math.round(k*100)+'% экрана, поле '+Math.round(r.top)+'..'+Math.round(r.bottom)+', граница '+Math.round(H)+', размер страницы '+innerWidth+'x'+innerHeight`);
   await fin('#cname'); await wait(5000); log('поле имени:', await see()); cap('1_name'); sh('adb shell input text Tester'); await wait(2500); log('набрано:', await ev(`return document.querySelector('#cname').value`)); cap('1_typed'); await fin('#cnew button'); await wait(2500);
   if (!await ev(`return document.querySelector('#ui-city').classList.contains('on')`)) { log('кнопка рядом с полем не сработала'); await ev(`document.querySelector('#cname').value='Tester';var f=document.querySelector('#cnew');f.requestSubmit?f.requestSubmit():f.querySelector('button[type=submit],button:not([type])').click();return 1`); }
-  log('клавиатура убрана, сдвиг страницы:', await ev(`return document.body.style.transform||'нет'`));
+  log('клавиатура убрана, сдвиг страницы:', await ev(`return document.body.style.transform||'нет'`)); await wait(2500); log('полосы телефона после клавиатуры:', bars());
   log('столица:', await until(`document.querySelector('#ui-city').classList.contains('on')&&${open}`)); await wait(4000); cap('2_city'); log('столица,', await lay());
   const map = async (n, q) => { await tap(q); await wait(3000); cap('map_' + n); const say = () => ev(`var m=document.querySelector('#bigmap');return m&&m.classList.contains('on')?'открыта, строк в списке '+m.querySelectorAll('.bml [data-r]').length:'ЗАКРЫТА'`); log('карта,', n + ':', await say()); await tap('#bigmap [data-z="1.6"]'); await wait(1500); cap('map_' + n + '_in'); sh('adb shell input keyevent KEYCODE_BACK'); await wait(1200); log('карта после «Назад»:', await say()); }; await map('city', '#cmap');
   await tap('#mtog'); await wait(1200); cap('3_menu'); await tap('#mbag'); await wait(1500); cap('4_bag'); log('сумка,', await lay()); sh('adb shell input keyevent KEYCODE_BACK'); await wait(1200);
@@ -39,7 +41,7 @@ async function play() {
   const b = await ev(`var e=document.querySelector('#jb');if(!e)return null;var r=e.getBoundingClientRect(),d=devicePixelRatio;return[(r.x+r.width/2)*d,(r.y+r.height/2)*d]`) || [200, 420];
   const hint = () => ev(`return [].slice.call(document.querySelectorAll('.hint.on')).map(function(e){return e.textContent.trim()}).join(' ')`); let h = '', side = 110; for (let i = 0; i < 90 && !/Портал/.test(h); i++) { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0] + side)} ${Math.round(b[1])} 420`); await wait(300); h = await hint(); if (i === 44) side = -side; }
   log('подсказка:', h); await tap('.hint.on'); await wait(1500); cap('6_portal'); await say('подземелья'); await wait(1500); cap('6_gate'); const t0 = Date.now(); await say('Войти на'); await wait(1500); for (let i = 0; i < 4 && !await ev(`return document.querySelector('#ui-dungeon').classList.contains('on')`); i++) { await say('Войти'); await wait(1500); }
-  log('подземелье:', await until(`document.querySelector('#ui-dungeon').classList.contains('on')&&${open}`)); log('этаж открылся через', ((Date.now() - t0) / 1000).toFixed(1), 'с'); await wait(4000); cap('7_dungeon'); log('подземелье,', await lay()); await map('dungeon', '#gmap');
+  log('подземелье:', await until(`document.querySelector('#ui-dungeon').classList.contains('on')&&${open}`)); log('этаж открылся через', ((Date.now() - t0) / 1000).toFixed(1), 'с'); await wait(4000); cap('7_dungeon'); log('подземелье,', await lay()); await map('dungeon', '#gmap'); log('полосы телефона в подземелье:', bars());
   log('кадров в секунду:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`));
   // праздник (20 декабря – 14 января): все шары уже найдены, остаётся зажечь звезду. Салют, лучи и снегопад рисует видеокарта, и старому просмотрщику это самое трудное
   if (await ev(`var d=new Date(),m=d.getMonth(),k=d.getDate();return m===11&&k>=20||m===0&&k<=14`)) {
