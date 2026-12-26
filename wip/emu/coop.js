@@ -1,6 +1,6 @@
 // телефон и компьютер в одной игре: на эмуляторе настоящий APK, рядом настоящая программа для ПК (Electron)
 const { execSync, spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
-const { attach, attachPhone, wait, till, text, press, draw, hero, key, pick, toDungeon, inDungeon, kbSee, typeIn } = require('../play.js');
+const { quit, attach, attachPhone, wait, till, text, press, draw, hero, key, pick, toDungeon, inDungeon, kbSee, typeIn } = require('../play.js');
 const sh = (c, o) => execSync(c, Object.assign({ encoding: 'utf8', maxBuffer: 1 << 28 }, o)), t0 = Date.now(), errs = [];
 const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/coop.txt', s + '\n'); };
 const cap = n => { try { fs.writeFileSync(`shots/coop_${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', n); } catch (e) { log('снимок не вышел', n); } };
@@ -28,5 +28,5 @@ const fl = p => p.evaluate(() => [document.querySelector('#floor').textContent, 
   await key(C, 'KeyO', 'keydown'); await wait(1200); await press(C, '#tg button', 'Открыть'); log('компьютер открыл игру:', !!await till(C, () => /открыта/.test(document.querySelector('#tg').innerText)), await text(C, '#tg')); await wait(1500); cap('7window'); log('адрес набран:', await typeIn(P, '#tgi', '10.0.2.2', () => tap(P, '#tgi'), sh, log)); log('поле адреса:', await kbSee(P, '#tgi')); cap('8address'); sh('adb shell input keyevent 66'); log('телефон вошёл к компьютеру:', !!await till(P, () => /игре друга/.test(document.querySelector('#tg').innerText) && /Борис/.test(document.querySelector('#tg').innerText)), await text(P, '#tg')); cap('9joined');
   // свернули игру на телефоне: компьютер видит это, после возвращения всё на месте
   await press(P, '#modal .mx'); sh('adb shell input keyevent KEYCODE_HOME'); await wait(3000); log('телефон свёрнут, у компьютера:', await text(C, '#party')); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(6000); log('телефон вернулся, у компьютера:', await text(C, '#party')); log('у телефона:', await text(P, '#party')); cap('10back');
-  log('ошибки страницы:', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
+  log('ошибки страницы:', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет'); log('игра на компьютере закрыта:', await quit(C, 9334));
 })().catch(e => { log('СБОЙ', e.stack || e, '\n' + [...new Set(errs)].join('\n')); cap('fail'); }).finally(() => process.exit(0));

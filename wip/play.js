@@ -18,22 +18,23 @@ async function attach(port, errs, nm, tries = 90) {
 }
 // телефон: у WebView нет управления вкладками, поэтому говорим с его страницей напрямую по отладочному протоколу
 async function attachPhone(list, errs, nm, tries = 60, limit = 60000) {
-  let ws, id = 0; const wait4 = new Map();
+  let ws, id = 0; const wait4 = new Map(), lim = (p, ms = 6000) => Promise.race([p, wait(ms).then(() => { throw 0; })]);
+  const cmd = (method, params, ms = limit) => new Promise((r, j) => { const n = ++id, t = setTimeout(() => { wait4.delete(n); j(new Error('нет ответа: ' + method)); }, ms); wait4.set(n, m => { clearTimeout(t); r(m); }); ws.send(JSON.stringify({ id: n, method, params: params || {} })); });
   for (let i = 0; !ws && i < tries; i++) {
+    let s = null;
     try {
-      // закрывающееся окно телефона принимает связь и молчит: ждём ответа не дольше шести секунд
-      const lim = p => Promise.race([p, wait(6000).then(() => { throw 0; })]), t = (await lim(list())).find(x => x.type === 'page'); if (!t) throw 0;
-      const s = new WebSocket(t.webSocketDebuggerUrl); await lim(new Promise((r, j) => { s.onopen = r; s.onerror = j; })); ws = s;
-    } catch (e) { await wait(1500); }
+      // закрывающееся окно телефона принимает связь и молчит, а страница, которую система только что закрыла, ещё висит в списке: берём ту, что ответила
+      const t = (await lim(list())).find(x => x.type === 'page'); if (!t) throw 0;
+      s = new WebSocket(t.webSocketDebuggerUrl); await lim(new Promise((r, j) => { s.onopen = r; s.onerror = j; }));
+      s.onmessage = e => {
+        const m = JSON.parse(e.data); if (m.id) { const f = wait4.get(m.id); wait4.delete(m.id); if (f) f(m); return; }
+        if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; errs.push(nm + ': ' + ((d.exception && d.exception.description) || d.text).slice(0, 400)); }
+        if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) { const x = m.params.args.map(a => a.value || a.description || '').join(' ').slice(0, 300); if (!/GPU stall|GL Driver|WebSocket connection/.test(x)) errs.push(nm + ' ' + m.params.type + ': ' + x); }
+      };
+      ws = s; await cmd('Runtime.enable', {}, 12000);
+    } catch (e) { ws = null; if (s) try { s.close(); } catch (q) { } await wait(1500); }
   }
   if (!ws) throw new Error('окно не появилось: ' + nm);
-  ws.onmessage = e => {
-    const m = JSON.parse(e.data); if (m.id) { const f = wait4.get(m.id); wait4.delete(m.id); if (f) f(m); return; }
-    if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; errs.push(nm + ': ' + ((d.exception && d.exception.description) || d.text).slice(0, 400)); }
-    if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) { const x = m.params.args.map(a => a.value || a.description || '').join(' ').slice(0, 300); if (!/GPU stall|GL Driver|WebSocket connection/.test(x)) errs.push(nm + ' ' + m.params.type + ': ' + x); }
-  };
-  const cmd = (method, params) => new Promise((r, j) => { const n = ++id, t = setTimeout(() => { wait4.delete(n); j(new Error('нет ответа: ' + method)); }, limit); wait4.set(n, m => { clearTimeout(t); r(m); }); ws.send(JSON.stringify({ id: n, method, params: params || {} })); });
-  await cmd('Runtime.enable');
   const evaluate = async (f, arg) => {
     const m = await cmd('Runtime.evaluate', { expression: `(${f})(${arg === undefined ? '' : JSON.stringify(arg)})`, returnByValue: true, awaitPromise: true });
     if (m.error) throw new Error(m.error.message); const d = m.result.exceptionDetails; if (d) throw new Error('страница: ' + ((d.exception && d.exception.description) || d.text).slice(0, 300));
@@ -41,6 +42,8 @@ async function attachPhone(list, errs, nm, tries = 60, limit = 60000) {
   };
   return { p: { evaluate }, cmd };
 }
+// закрыть игру на компьютере, как крестиком окна, и дождаться, пока освободится её порт
+async function quit(p, port) { await p.evaluate(() => { setTimeout(() => window.close(), 50); }).catch(() => { }); for (let i = 0; i < 20; i++) { await wait(500); try { await fetch(`http://127.0.0.1:${port}/json`); } catch (e) { return true; } } return false; }
 const till = async (p, f, arg, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { const v = await p.evaluate(f, arg).catch(() => null); if (v) return v; await wait(300); } return null; };
 const text = (p, q) => p.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText.replace(/\s*\n+\s*/g, ' / ').trim() : 'НЕТ'; }, q);
 const press = (p, sel, re) => p.evaluate(([sel, re]) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().width > 2 && (!re || new RegExp(re).test(x.textContent))); if (!e) return false; e.click(); return true; }, [sel, re || '']);
@@ -124,4 +127,4 @@ async function typeIn(p, sel, txt, tap, sh, log) {
   }
   return false;
 }
-module.exports = { frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+module.exports = { quit, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
