@@ -2901,9 +2901,15 @@ function starter(c){const eq={};SLOTS.forEach(s=>eq[s[0]]=null);eq.weapon=makeIt
 const BAGN=24,STASHN=60;
 function addItem(it,run){if(S.inv.length>=BAGN){toast('Сумка полна! Вещь осталась на земле');return false}if(run)it.run=1;S.inv.push(it);return true}
 // уровень героя
-const needXP=l=>60+l*50;
-function heroXP(n,p){S.hxp+=Math.round(n*(1+(tal('xpp')+czXP())/100));let up=0;while(S.hxp>=needXP(S.lv)){S.hxp-=needXP(S.lv);S.lv++;up=1}
- if(up){sfx('lvl');toast(`Уровень ${S.lv}! Новое очко таланта`);if(p&&cur&&cur.sc)burst(cur.sc,P.pos.clone().setY(1),0xffd040,30,2.5,5,.12,1.2,-1);floater(P.pos,'Новый уровень!','crit');renderWho()}}
+// Кривая опыта: медленный рост, как «1х-прокачка»; потолок уровня 100
+const MAXLV=100,XP_CURVE=100;
+const needXP=l=>Math.round(XP_CURVE*Math.pow(l,1.5));
+// очко таланта каждые 3 уровня (4, 7, 10, ...)
+const TALENT_EVERY=3;
+const talEarned=lv=>Math.floor((lv-1)/TALENT_EVERY);
+function heroXP(n,p){if(S.lv>=MAXLV){S.hxp=0;return}S.hxp+=Math.round(n*(1+(tal('xpp')+czXP())/100));let up=0;while(S.lv<MAXLV&&S.hxp>=needXP(S.lv)){S.hxp-=needXP(S.lv);S.lv++;up=1}
+ if(S.lv>=MAXLV)S.hxp=0;
+ if(up){sfx('lvl');toast(S.lv>=MAXLV?`Максимальный уровень ${MAXLV}!`:(talEarned(S.lv)>talEarned(S.lv-1)?`Уровень ${S.lv}! Новое очко таланта`:`Уровень ${S.lv}!`));if(p&&cur&&cur.sc)burst(cur.sc,P.pos.clone().setY(1),0xffd040,30,2.5,5,.12,1.2,-1);floater(P.pos,'Новый уровень!','crit');renderWho()}}
 // таланты
 const GEN=[
  {b:'Ярость',ic:'blade',t:[{id:'a1',n:'Острое лезвие',d:'+4% урона за ранг',max:5,e:{dmgp:4}},{id:'a2',n:'Точный глаз',d:'+3% шанс крита за ранг',max:3,req:['a1',2],e:{crit:3}},{id:'a3',n:'Добивание',d:'+40% урона по врагам с здоровьем ниже 30%',max:1,req:['a2',3],e:{exec:40}},{id:'a4',n:'Разящий шаг',d:'+3% урона за ранг',max:3,req:['a3',1],e:{dmgp:3}},{id:'a5',n:'Ярость клинка',d:'+2% шанс крита за ранг',max:2,req:['a4',2],e:{crit:2}}]},
@@ -2924,7 +2930,7 @@ function TALS(){const c=(typeof C!=='undefined'&&C)?C.id:null;return CLT[c]?[...
 const TIC={dmgp:'blade',crit:'burst',exec:'bolt',hpp:'heart',dr:'shield',revive:'sun',cdr:'rune',dcd:'dash',leech:'heart',mpp:'orb',mpr:'orb',spdp:'dash',xpp:'scroll',potp:'flask',aoep:'burst',foodp:'pot'};
 const talIc=(tt,br)=>TIC[Object.keys(tt.e||{})[0]]||br.ic;
 function tal(k){let v=0;if(!S||!S.tal)return 0;for(const br of TALS())for(const t of br.t){const r=S.tal[t.id]||0;if(r&&t.e[k])v+=t.e[k]*r}return v}
-const talSpent=()=>Object.values(S.tal||{}).reduce((a,b)=>a+b,0),talFree=()=>S.lv-1+(S.trn||0)-talSpent();
+const talSpent=()=>Object.values(S.tal||{}).reduce((a,b)=>a+b,0),talFree=()=>talEarned(S.lv)+(S.trn||0)-talSpent();
 function talOk(t){if((S.tal[t.id]||0)>=t.max||talFree()<=0)return false;if(t.req&&(S.tal[t.req[0]]||0)<t.req[1])return false;return true}
 
 // ===== Окно сумки, экипировки и талантов =====
@@ -2986,12 +2992,12 @@ const APH=[['short','Короткая'],['fringe','Чёлка'],['long','Дли�
 let HAPP=null,createApp={};let createArm=true;
 // наряд класса для показа: шлем снят, чтобы видеть лицо
 const clsLook=(id,head)=>{const E={};for(const s of['chest','hands','legs','feet'])E[s]=id+'|0|0|1';if(head)E.head=id+'|0|0|1';return E};
-function appUI(a){const D=h3App(C,a),cur={h:D.h,hc:D.hc,ec:D.ec,b:D.b?1:0,sk:a.sk!=null?a.sk:HSKN[C.id]|0};
+function appUI(a){const D=h3App(C,a),cur={g:D.g,h:D.h,hc:D.hc,ec:D.ec,b:D.b?1:0,sk:a.sk!=null?a.sk:HSKN[C.id]|0};
  const sw=(k,v,col)=>`<button class="apsw ${cur[k]===v?'on':''}" data-ap="${k}" data-av="${v}" style="background:${hexs(col)}"></button>`,bt=(k,v,n)=>`<button class="apb ${cur[k]===v?'on':''}" data-ap="${k}" data-av="${v}">${n}</button>`;
  return `<div class="aprow"><b>Причёска</b>${APH.map(([k,n])=>bt('h',k,n)).join('')}</div><div class="aprow"><b>Волосы</b>${APHC.map(c=>sw('hc',c,c)).join('')}</div>
   <div class="aprow"><b>Глаза</b>${APEC.map(c=>sw('ec',c,c)).join('')}</div><div class="aprow"><b>Кожа</b>${APSK.map((p,i)=>sw('sk',i,p[0])).join('')}</div>
-  <div class="aprow"><b>Борода</b>${bt('b',0,'Нет')}${bt('b',1,'Есть')}</div><div class="aprow"><button class="apb" data-ap="reset" data-av="">Как у класса</button></div>`}
-function appBind(el,a,fn){el.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{const k=b.dataset.ap,v=b.dataset.av;if(k==='reset')for(const q of['h','hc','ec','sk','b'])delete a[q];else a[k]=k==='h'?v:+v;fn()})}
+  <div class="aprow"><b>Пол</b>${bt('g','m','Мужской')}${bt('g','f','Женский')}</div>${D.g==='f'?'':`<div class="aprow"><b>Борода</b>${bt('b',0,'Нет')}${bt('b',1,'Есть')}</div>`}<div class="aprow"><button class="apb" data-ap="reset" data-av="">Как у класса</button></div>`}
+function appBind(el,a,fn){el.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{const k=b.dataset.ap,v=b.dataset.av;if(k==='reset')for(const q of['h','hc','ec','sk','b'])delete a[q];else a[k]=(k==='h'||k==='g')?v:+v;fn()})}
 const appKey=()=>{const a=HAPP||(S&&S.app);return a?JSON.stringify(a):''};
 const HAIR={warrior:[0x4a2c1a,'short',1],paladin:[0xd8b060,'short',0],mage:[0xd8d8d8,'long',1],priest:[0xc8a070,'short',0],hunter:[0x8a3a1e,'tail',0],bard:[0x2a1a14,'long',0],rogue:[0x1a1418,'fringe',0],druid:[0x5a3a20,'long',1]};
 const EYEC={warrior:0xb8702c,paladin:0x3a8ad8,mage:0x6a5ae0,priest:0xd0a030,hunter:0x3aa04a,bard:0xc04aa0,rogue:0x8a3ad0,druid:0x2aa070};
@@ -3215,7 +3221,7 @@ function h3Look(k){if(typeof k!=='string')return k||null;let L=H3L[k];if(!L){L=H
 // внешность: чего герой не выбирал, то берётся у класса
 const HBRW={warrior:1,rogue:1,paladin:0,priest:-1,bard:-1},HSKN={warrior:1,paladin:0,mage:0,priest:0,hunter:1,bard:1,rogue:0,druid:2},
  HSHR={warrior:[0xa8483a,0x54443a,0x4a3222],paladin:[0xe8dcc0,0x5a6070,0x5a4632],mage:[0x4a62b8,0x343a5e,0x4a3a5a],priest:[0xf0e6cc,0x8a7450,0x6a5238],hunter:[0x6a8a48,0x5c4630,0x4e3420],bard:[0xb8508c,0x4a3450,0x5a2f3a],rogue:[0x5a5270,0x37323f,0x2e2734],druid:[0x8a9a52,0x5a4a34,0x4a3a28]};
-const h3App=(c,a)=>{a=a||{};const D=HAIR[c.id]||HAIR.warrior,Q=HSHR[c.id]||HSHR.warrior;return{h:a.h||D[1],hc:a.hc!=null?a.hc:D[0],ec:a.ec!=null?a.ec:EYEC[c.id]||0x5a8ad0,b:a.b!=null?a.b:D[2],sk:(APSK[a.sk!=null?a.sk:HSKN[c.id]|0]||APSK[0])[0],brow:HBRW[c.id]|0,cs:Q[0],cp:Q[1],cb:Q[2]}};
+const h3App=(c,a)=>{a=a||{};const D=HAIR[c.id]||HAIR.warrior,Q=HSHR[c.id]||HSHR.warrior;return{g:a.g==='f'?'f':'m',h:a.h||D[1],hc:a.hc!=null?a.hc:D[0],ec:a.ec!=null?a.ec:EYEC[c.id]||0x5a8ad0,b:a.g==='f'?0:(a.b!=null?a.b:D[2]),sk:(APSK[a.sk!=null?a.sk:HSKN[c.id]|0]||APSK[0])[0],brow:HBRW[c.id]|0,cs:Q[0],cp:Q[1],cb:Q[2]}};
 function hero3(c,ap,mt){const P=H3,g=new THREE.Group(),root=new THREE.Group(),up=new THREE.Group(),mat=mt||VM({roughness:.78}),M={},u={up,upY:P.hip*HZ,s:HZ,v3:M,ap,npc:!!mt};
  g.add(root);up.position.y=u.upY;root.add(up);
  const put=(par,x,y,z,sl)=>{const q=grp(x*HZ,y*HZ,z*HZ);if(sl){const m=M[sl]=new THREE.Mesh(H3E,mat);m.castShadow=m.receiveShadow=true;m.visible=false;m.userData.keep=1;q.add(m)}par.add(q);return q};
