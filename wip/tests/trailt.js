@@ -1,0 +1,19 @@
+// trailt.js <страница> <out.jpg> : посреди взмаха меняем класс, внешность и героя. Чужого следа клинка в сцене быть не должно
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'); const fs = require('fs'); const [, , page, out] = process.argv;
+const INIT = fs.readFileSync('/tmp/qa/town/town.js', 'utf8').match(/const INIT = `([\s\S]*?)`;/)[1].replace(/\$\{NIGHT \?[^\n]*\n/, '\n').replace("'${gfx}'", "'mid'").replace('${NIGHT}', 'false');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await (await b.newContext({ viewport: { width: 900, height: 506 } })).newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 300))); let bad = 0;
+  const say = (ok, t) => { if (!ok) bad++; console.log(ok ? 'хорошо' : 'ПЛОХО ', t); };
+  await p.addInitScript(INIT); await p.goto('file:///tmp/qa/town/' + page); await p.waitForTimeout(900);
+  // герои ещё нет, поэтому первый вход: крючки появляются после создания первого героя
+  for (const [c, n] of [[0, 'Воин'], [6, 'Тень']]) { await p.evaluate(([c, n]) => { if (window.__dbg && __dbg.cur && __dbg.cur.ui !== '#ui-create') __dbg.go('create'); document.querySelector(`#clist .cbtn[data-i="${c}"]`).click(); document.querySelector('#cname').value = n; document.querySelector('#cnew').requestSubmit(); }, [c, n]); await p.waitForTimeout(400); await p.evaluate(() => window.__step(2)); }
+  await p.evaluate(() => { const D = __dbg; window.__tr = () => { const sc = D.cur.sc, mine = (D.P.h.userData.tr || []).filter(Boolean).map(t => t.m); let own = 0, alien = 0, all = 0; sc.traverse(o => { if (o.isMesh && o.userData.ol && o.userData._cr === 1e9 && o.renderOrder === 4 && o.geometry.attributes.color && o.geometry.attributes.position.count === 216) { all++; if (o.visible && o.geometry.drawRange.count > 0) mine.includes(o) ? own++ : alien++; } }); return { own, alien, all }; };
+    window.__till = n => { for (let i = 0; i < n; i++) { window.__step(1); if (__tr().own) return i + 1; } return 0; }; });
+  const shots = [];
+  const run = async (name, view, act) => { await p.evaluate(v => { const D = __dbg; D.R.render = D.R.render; D.go(v); window.__step(3); }, view); const t = await p.evaluate(() => window.__till(400)); await p.evaluate(() => window.__step(3)); const a = await p.evaluate(() => __tr()); await p.evaluate(act); const m = await p.evaluate(() => { window.__step(40); return __tr(); }); say(t > 0 && m.alien === 0, `${name}: взмах на кадре ${t}, до смены следов ${a.own}, после смены чужих ${m.alien}, сеток следа в сцене ${m.all}`); await p.evaluate(() => { __dbg.R.getContext().finish(); }); const f = `/tmp/qa/bow/tr_${shots.length}.png`; await p.screenshot({ path: f }); shots.push(f); };
+  await run('смена класса при создании', 'create', () => document.querySelector('#clist .cbtn[data-i="6"]').click());
+  await run('смена внешности при создании', 'create', () => { const L = [...document.querySelectorAll('#cinfo .apb:not(.on),#cinfo [data-ap]:not(.on)')]; L[0].click(); });
+  await run('выбор другого героя', 'chars', () => { const L = [...document.querySelectorAll('#ui-chars button,#ui-chars .chr,#ui-chars [data-i]')].filter(q => /Воин|Тень/.test(q.textContent) && !q.classList.contains('on')); L[0].click(); });
+  await run('вход в игру посреди взмаха', 'chars', () => { __dbg.go('home'); });
+  await run('возврат к выбору', 'chars', () => { __dbg.go('home'); window.__step(5); __dbg.go('chars'); });
+  console.log('ошибок страницы', errs.length, errs.slice(0, 2).join(' | ')); console.log(bad || errs.length ? 'ИТОГ: ПЛОХО ' + bad : 'ИТОГ: ХОРОШО');
+  if (out) require('child_process').execSync(`python3 /tmp/qa/mont.py ${out} 1500 3 ${shots.join(' ')}`); await b.close(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(1); });
