@@ -764,7 +764,7 @@ body.touch #nybig{font-size:29px;top:39%}body.touch #nybig.n{font-size:76px;top:
   <div id="unit" class="pn"><div id="upor"><span id="ulv">1</span></div><div class="ub"><div class="un"><b id="uname"></b><span id="ucls" class="dim"></span></div><div class="ubar hp" title="Здоровье"><i id="uhp"></i><s id="uhpt"></s></div><div class="ubar mp" title="Мана: тратится на способности"><i id="ump"></i><s id="umpt"></s></div><div class="ubar fd" title="Сытость: голодный герой слабее"><i id="ufd"></i><s id="ufdt"></s></div><div class="ubar xp" title="Опыт"><i id="uxp"></i></div></div></div>
   <div id="fsb" class="pn p" hidden></div>
   <div id="pur"><span title="Золото героя"><i class="coin"></i><b id="pgold">0</b></span><span title="Печати очага: на них обустраивают дом. Общие для всех героев"><i class="seal"></i><b id="pseal">0</b></span></div>
-  <div id="load" class="on"><div><i></i><h2>Данженс</h2><span>Открываю игру…</span></div></div><button id="mtog" class="p" aria-label="Меню"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="2.6" rx="1.3"/><rect x="4" y="10.7" width="16" height="2.6" rx="1.3"/><rect x="4" y="16.4" width="16" height="2.6" rx="1.3"/></svg></button><div id="micro" class="pn hbtn"><button data-l="Украсить" id="mdec" title="Обустройство дома (B)" aria-label="Обустройство дома"></button><button data-l="Сумка" data-inv="eq" title="Герой и снаряжение (C)" id="mbag"></button><button data-l="Таланты" data-inv="tal" title="Таланты (T)" id="mtal"><i class="dot"></i></button><button data-l="Еда" id="meat" title="Перекусить из запасов (H)"></button><button data-l="Профессии" id="mprof" title="Профессии (P)"></button><button data-l="Журнал" id="mjour" title="Журнал: ежедневное и достижения (J)"><i class="dot" id="jdot"></i></button><button data-l="Вместе" id="mfr" title="Играть вместе (O)" aria-label="Играть вместе"></button><button data-l="Настройки" id="mset" title="Настройки"></button><button data-l="Герои" id="mmenu" title="Меню героев"></button><button data-l="Звук" id="msnd" title="Звук вкл/выкл"></button></div><canvas id="gmap" width="190" height="190"></canvas><div id="lowhp"></div><div id="fallen" class="pn"></div>
+  <div id="load" class="on"><div><i></i><h2>Данженс</h2><span>Открываю игру…</span></div></div><button id="mtog" class="p" aria-label="Меню"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="2.6" rx="1.3"/><rect x="4" y="10.7" width="16" height="2.6" rx="1.3"/><rect x="4" y="16.4" width="16" height="2.6" rx="1.3"/></svg></button><div id="micro" class="pn hbtn"><button data-l="Украсить" id="mdec" title="Обустройство дома (B)" aria-label="Обустройство дома"></button><button data-l="Сумка" data-inv="eq" title="Герой и снаряжение (C)" id="mbag"></button><button data-l="Таланты" data-inv="tal" title="Таланты (T)" id="mtal"><i class="dot"></i></button><button data-l="Еда" id="meat" title="Перекусить из запасов (H)"></button><button data-l="Профессии" id="mprof" title="Профессии (P)"></button><button data-l="Арена" id="marena" title="Арена: бои 1 на 1, 2 на 2, 5 на 5 и 10 на 10 (в столице)" aria-label="Арена"></button><button data-l="Журнал" id="mjour" title="Журнал: ежедневное и достижения (J)"><i class="dot" id="jdot"></i></button><button data-l="Вместе" id="mfr" title="Играть вместе (O)" aria-label="Играть вместе"></button><button data-l="Настройки" id="mset" title="Настройки"></button><button data-l="Герои" id="mmenu" title="Меню героев"></button><button data-l="Звук" id="msnd" title="Звук вкл/выкл"></button></div><canvas id="gmap" width="190" height="190"></canvas><div id="lowhp"></div><div id="fallen" class="pn"></div>
   <div id="mob">
     <div id="jz"><div id="jb"><div id="jk"></div></div></div>
     <div id="ms"></div>
@@ -925,7 +925,9 @@ const PCARD=[
 {id:'ench',n:'Наложение чар',i:'rune',d:'Кольца и чары на оружие, нагрудник и сапоги у стола чар.',u:['Эссенции','Мифрил'],ex:['Кольцо искры','Чары пламени']},
 {id:'insc',n:'Начертание',i:'scroll',d:'Свитки возврата и руны силы у пюпитра писца.',u:['Травы','Эссенции'],ex:['Свиток возврата','Руна силы']},
 {id:'skin',n:'Кожевничество',i:'hide',d:'Кожаная броня и плащи у кожевенной рамы.',u:['Шкуры','Кожа'],ex:['Кожаная броня','Плащ']},
-{id:'cook',n:'Кулинария',i:'pot',d:'Блюда костра и котла. Готовая еда лежит в сумке и едится по H в подземелье.',u:['Мясо','Урожай'],ex:['Жареное мясо','Овощной суп']}];
+{id:'cook',n:'Кулинария',i:'pot',d:'Блюда костра и котла. Готовая еда лежит в сумке и едится по H в подземелье.',u:['Мясо','Урожай'],ex:['Жареное мясо','Овощной суп']},
+{id:'jew',n:'Ювелирное дело',i:'rune',d:'Кольца у стола чар. Не занимает места основных профессий: можно знать вместе с любыми двумя.',u:['Руды','Мифрил','Кварц'],ex:['Медное кольцо','Кольцо углей']},
+{id:'lech',n:'Лекарское дело',i:'flask',d:'Мази и отвары у котла алхимика. Зелья лечения сразу идут в запасы. Не занимает места основных профессий.',u:['Травы','Шерсть'],ex:['Мазь от ран','Бинты с мазью']}];
 const ORD=[[1,1],[.7,1.3],[.5,1.6],[.35,2],[.25,2.5],[.2,3],[.15,3.5],[.1,4]];
 const NAMES=['Арвен','Борга','Тихомир','Ильса','Кейр','Мирра','Добрыня','Рангар','Велена','Торн'];
 const BIO=[
@@ -3704,7 +3706,9 @@ const PROFS={mine:{n:'Горное дело',kind:'main',tr:'ore',who:'Рудо�
  ench:{n:'Наложение чар',kind:'main',tr:'ench',who:'Чародейка Ниара',cost:120,d:'Чары на снаряжение'},
  insc:{n:'Начертание',kind:'main',tr:'guild',who:'Мастер гильдии Корвин',cost:90,d:'Свитки и руны'},
  skin:{n:'Кожевничество',kind:'main',tr:'armor',who:'Бронник Гарт',cost:90,d:'Кожаная броня и сумки'},
- cook:{n:'Кулинария',kind:'sec',tr:'tavern',who:'Трактирщик Бруно',cost:30,d:'Еда с бонусами на поход, мини-игра у костра'}};
+ cook:{n:'Кулинария',kind:'sec',tr:'tavern',who:'Трактирщик Бруно',cost:30,d:'Еда с бонусами на поход, мини-игра у костра'},
+ jew:{n:'Ювелирное дело',kind:'sec',tr:'ench',st:'ench',who:'Чародейка Ниара',cost:45,d:'Кольца из меди, железа, мифрила и кварца у стола чар'},
+ lech:{n:'Лекарское дело',kind:'sec',tr:'healer',st:'alch',who:'Целительница Алина',cost:40,d:'Мази и отвары у котла алхимика'}};
 const MAINMAX=2;
 const hasProf=k=>!!(S&&S.prof&&S.prof[k]);
 const mainCount=()=>Object.keys(S.prof||{}).filter(k=>PROFS[k]&&PROFS[k].kind==='main').length;
@@ -3713,37 +3717,56 @@ function profTrain(k){const p=PROFS[k];if(!p||!S)return;S.prof=S.prof||{};if(S.p
  if(p.kind==='main'&&mainCount()>=MAINMAX){toast(`Основных профессий может быть только ${MAINMAX}. Забудьте одну у её учителя`);return}
  if(gold()<p.cost){toast(`Нужно ${p.cost} золота`);return}S.store.gold-=p.cost;S.prof[k]=1;if(!S.xp[k])S.xp[k]=0;if(p.kind==='main'&&!S.order.includes(k))S.order.push(k);sfx('lvl');toast(`Вы изучили профессию «${p.n}»!`);save()}
 function profForget(k){const p=PROFS[k];if(!S.prof||!S.prof[k])return;delete S.prof[k];S.order=S.order.filter(x=>x!==k);toast(`Профессия «${p.n}» забыта`);save()}
-function profTalk(shop,orig){const ks=Object.keys(PROFS).filter(k=>PROFS[k].tr===shop);if(!ks.length)return orig();const k=ks[0],p=PROFS[k],has=hasProf(k);
- const kindT=p.kind==='main'?`Основная профессия: можно знать не больше ${MAINMAX} (сейчас ${mainCount()})`:'Дополнительная профессия: не занимает места основных';
- modal(p.who,`<p><b>${p.n}</b>. ${p.d}.</p><p class="sm dim">${kindT}.</p>${has?'<p style="color:var(--ok)">Вы уже знаете эту профессию.</p>':`<p>Обучение стоит <b>${p.cost}</b> золота. У вас: <b>${gold()}</b>.</p>`}`,
-  [...(orig?[['Торговать',()=>orig()]]:[]),...(has?[['Забыть профессию',()=>profForget(k),'bad']]:[[`Изучить за ${p.cost} зол.`,()=>profTrain(k)]]),['Уйти',null,'ghost']])}
-const PRN={cook:'Кулинария',alch:'Алхимия',smith:'Кузнечное дело',skin:'Кожевничество',ench:'Наложение чар',insc:'Начертание'};
+// Мастер может учить несколько профессий (например, Чародейка учит чары и ювелирное дело). Дополнительные не занимают места основных
+function profTalk(shop,orig){const ks=Object.keys(PROFS).filter(k=>PROFS[k].tr===shop);if(!ks.length)return orig();
+ const txt=ks.map(k=>{const p=PROFS[k],has=hasProf(k),kindT=p.kind==='main'?`основная, знать можно не больше ${MAINMAX} (сейчас ${mainCount()})`:'дополнительная, не занимает места основных';
+  return `<p><b>${p.n}</b>. ${p.d}. <span class="sm dim">${kindT}.</span></p>${has?'<p style="color:var(--ok)">Вы уже знаете эту профессию.</p>':`<p>Обучение стоит <b>${p.cost}</b> золота.</p>`}`}).join('');
+ const btns=[...(orig?[['Торговать',()=>orig()]]:[])];
+ for(const k of ks){const p=PROFS[k];btns.push(hasProf(k)?[`Забыть «${p.n}»`,()=>profForget(k),'bad']:[`Изучить «${p.n}» за ${p.cost} зол.`,()=>profTrain(k)])}
+ btns.push(['Уйти',null,'ghost']);
+ modal(PROFS[ks[0]].who,`${txt}<p class="sm dim">У вас золота: <b>${gold()}</b></p>`,btns)}
+const PRN={cook:'Кулинария',alch:'Алхимия',smith:'Кузнечное дело',skin:'Кожевничество',ench:'Наложение чар',insc:'Начертание',jew:'Ювелирное дело',lech:'Лекарское дело'};
+// Станция крафта дома и все профессии, которые на ней работают (у стола чар: чары и ювелирное дело, у котла: алхимия и лекарское дело)
+const stOf=k=>(PROFS[k]&&PROFS[k].st)||k;
+const stProfs=st=>Object.keys(PRN).filter(k=>stOf(k)===st);
 const skLv=pr=>Math.floor(((S&&S.xp[pr])||0)/100)+1;
 function gearRecs(){const out=[],c=C?C.id:'warrior',arm=ARM[c]||'plate',sn=sl=>SLOTS.find(x=>x[0]===sl)[1];
  // кузница: оружие трёх видов, щит или вещь для левой руки, шлем и нагрудник; у латников ещё перчатки, поножи и сапоги
- const MT=[['меди',{copper:4},1,3,1],['железа',{iron:4,copper:2},3,6,1],['мифрила',{mithril:3,iron:2,ess:1},5,9,2],['пепельной стали',{mithril:4,cinder:3,ess:3},7,13,3]];
+ const MT=[['меди',{copper:4},1,3,1],['железа',{iron:4,copper:2},3,6,1],['мифрила',{mithril:3,iron:2,ess:1},5,9,2],['пепельной стали',{mithril:4,cinder:3,ess:3},7,13,3],['ледяной стали',{frost:3,iron:3,ess:2},9,16,3],['звёздной стали',{mithril:5,cinder:4,frost:3,ess:4},11,19,4]];
  const SM=[['weapon',0,1],['weapon',1,1],['weapon',2,1.1],['off',0,.75],['head',0,.75],['chest',0,1]];if(arm==='plate')SM.push(['hands',0,.6],['legs',0,.8],['feet',0,.6]);
  MT.forEach(([mat,need,lv,il,r],ti)=>SM.forEach(([sl,k,mul])=>{const nd={};for(const x in need)nd[x]=Math.max(1,Math.round(need[x]*mul));
   const nm=sl==='weapon'?wkName(c,k):sl==='off'?OFF[c][0]:BASE[arm][sl];
   out.push({pr:'smith',id:`g_${sl}${k}_${ti}`,n:`${nm} из ${mat}`,lv,need:nd,gear:[sl,il,r,sl==='weapon'?k:undefined],d:sl==='weapon'?`${sn(sl)} уровня ${il}. Удар: ${wkTxt({s:'weapon',c,k})}.`:`Вещь «${sn(sl)}» уровня ${il} для вашего класса`})}));
  // кожевник: плащи для всех, перчатки, поножи и сапоги для ткани и кожи
- const SK=[['грубой кожи',{hide:4,bone:1},1,3,1],['прочной кожи',{hide:6,bone:3,venom:1},3,6,1],['кожистых крыльев',{wing:4,hide:4,gel:2},5,9,2],['ледяной чешуи',{frost:3,wing:3,ess:2},7,13,3]];
+ const SK=[['грубой кожи',{hide:4,bone:1},1,3,1],['прочной кожи',{hide:6,bone:3,venom:1},3,6,1],['кожистых крыльев',{wing:4,hide:4,gel:2},5,9,2],['ледяной чешуи',{frost:3,wing:3,ess:2},7,13,3],['ядовитой кожи',{hide:5,venom:3,gel:2},9,16,3]];
  const KS=['back'];if(arm!=='plate')KS.push('hands','legs','feet');
  SK.forEach(([mat,need,lv,il,r],ti)=>KS.forEach(sl=>out.push({pr:'skin',id:`l_${sl}_${ti}`,n:`${sl==='back'?'Плащ':BASE[arm][sl]} из ${mat}`,lv,need,gear:[sl,il,r],d:`Вещь «${sn(sl)}» уровня ${il}${sl==='back'?'. Плащ виден на герое, цвет и кайма зависят от редкости':''}`})));
  out.push({pr:'ench',id:'r1',n:'Кольцо искры',lv:1,need:{ess:2,copper:2},gear:['ring',4,1],d:'Кольцо уровня 4'});
  out.push({pr:'ench',id:'r2',n:'Кольцо сияния',lv:4,need:{ess:4,mithril:2},gear:['ring',8,2],d:'Редкое кольцо уровня 8'});
- out.push({pr:'ench',id:'r3',n:'Кольцо углей',lv:6,need:{ess:5,cinder:3,mithril:2},gear:['ring',12,3],d:'Эпическое кольцо уровня 12'});return out}
+ out.push({pr:'ench',id:'r3',n:'Кольцо углей',lv:6,need:{ess:5,cinder:3,mithril:2},gear:['ring',12,3],d:'Эпическое кольцо уровня 12'});
+ out.push({pr:'ench',id:'r4',n:'Кольцо ледяного сияния',lv:9,need:{ess:6,frost:3,mithril:3},gear:['ring',16,4],d:'Легендарное кольцо уровня 16'});return out}
 function allRecs(H){return[...FOOD.map((r,i)=>({pr:'cook',id:'f'+i,n:r.n,lv:1,need:r.need,d:r.d+'. Готовится на огне: снимите вовремя.',act:H&&H.cook?()=>H.cook(r):null,dish:r.n})),
  ...KETTLE.map((r,i)=>({pr:'cook',id:'k'+i,n:r.n,lv:1,need:r.need,d:r.d+'. Варится в котле у костра, без мини-игры: блюдо заберите у котла.',act:H&&H.kettle?()=>H.kettle(r):null,dish:r.n})),
  {pr:'cook',id:'kettle',n:'Котёл для костра',lv:1,need:KETTLE_NEED,d:S&&S.kOwned?'Котёл уже у вас. Повесьте его над костром.':'Чугунный котёл. Вешается над костром, варит овощные блюда сам.',act:H&&H.kmake&&!(S&&S.kOwned)?()=>H.kmake():null,px:['pot',0x5a8ab0]},
-    ...POT.map((r,i)=>({pr:'alch',id:'p'+i,n:r.n,lv:1,need:r.need,d:'Зелье лечения из добычи подземелий (травы идут только в еду). Пьётся в подземелье на Q.',act:H&&H.alch?()=>H.alch(r):null,px:['potion',[0xe04a5a,0xc04a8a,0xe0507a,0xf0603a][i]]})),...gearRecs(),...INSC_R.map(r=>({...r,act:()=>inscStart(r)})),...ENCH_R.map(r=>({...r,act:()=>enchStart(r)}))]}
+    ...POT.map((r,i)=>({pr:'alch',id:'p'+i,n:r.n,lv:1,need:r.need,d:'Зелье лечения из добычи подземелий (травы идут только в еду). Пьётся в подземелье на Q.',act:H&&H.alch?()=>H.alch(r):null,px:['potion',[0xe04a5a,0xc04a8a,0xe0507a,0xf0603a][i]]})),...gearRecs(),...INSC_R.map(r=>({...r,act:()=>inscStart(r)})),...ENCH_R.map(r=>({...r,act:()=>enchStart(r)})),...JEW_R,...LECH_R]}
 let crPr='cook',crSel=null,crH=null;
-function openCraft(pr,H){if(PROFS[pr||'cook']&&!hasProf(pr||'cook')){profNeed(pr||'cook');return}crPr=pr||'cook';crH=H||crH;crSel=null;paused=true;P.hold=false;$('#crw').classList.add('on');$('#crx').onclick=closeCraft;renderCraft()}
+function openCraft(pr,H){const st=pr||'cook',ks=stProfs(st);if(!ks.some(hasProf)){profNeed(st);return}crPr=hasProf(st)?st:ks.find(hasProf);crH=H||crH;crSel=null;paused=true;P.hold=false;$('#crw').classList.add('on');$('#crx').onclick=closeCraft;renderCraft()}
 const INSC_R=[{pr:'insc',id:'s_ret',n:'Свиток возврата',lv:1,need:{mint:2,ess:1},out:'scroll',d:'В подземелье клавиша R или кнопка «Свиток»: герой возвращается домой, добыча уходит на склад. Пишется у пюпитра писца.',px:['scroll']},
  {pr:'insc',id:'s_rune',n:'Руна силы',lv:2,need:{ess:2,cinder:1},out:'rune',d:'В подземелье клавиша Y или кнопка «Руна»: +25% к урону на 60 секунд.',px:['rune']}];
 const ENCH_R=[{pr:'ench',id:'e_fire',n:'Чары пламени на оружие',lv:2,need:{ess:2,cinder:1},slot:'weapon',ench:'fire',d:'Оружие получает +8% к урону, пока чары на нём.',pic:['blob',0xff7a3a]},
  {pr:'ench',id:'e_wind',n:'Чары ветра на сапоги',lv:2,need:{ess:2,mint:2},slot:'feet',ench:'wind',d:'Сапоги дают +8% к скорости.',pic:['blob',0x9ad8ff]},
  {pr:'ench',id:'e_ward',n:'Чары стойкости на нагрудник',lv:3,need:{ess:2,mithril:1},slot:'chest',ench:'ward',d:'Нагрудник снижает входящий урон на 8%.',pic:['blob',0x9aff9a]}];
+// Ювелирное дело (дополнительная профессия, работает у стола чар): кольца из металла и камней, без лимита основных профессий
+const JEW_R=[{pr:'jew',id:'j_cu',n:'Медное кольцо',lv:1,need:{copper:3},gear:['ring',3,1],d:'Простое кольцо из меди, уровень 3'},
+ {pr:'jew',id:'j_fe',n:'Железное кольцо',lv:2,need:{iron:3,copper:1},gear:['ring',6,2],d:'Прочное кольцо из железной руды, уровень 6'},
+ {pr:'jew',id:'j_mi',n:'Мифриловое кольцо',lv:4,need:{mithril:2,ess:1},gear:['ring',10,3],d:'Лёгкое кольцо из мифрила, уровень 10'},
+ {pr:'jew',id:'j_fr',n:'Кольцо из ледяного кварца',lv:6,need:{frost:2,mithril:1,ess:2},gear:['ring',13,3],d:'Холодное кольцо с кварцем, уровень 13'},
+ {pr:'jew',id:'j_ci',n:'Кольцо углей',lv:8,need:{cinder:3,iron:2,ess:2},gear:['ring',15,4],d:'Тёплое кольцо с углями беса, уровень 15'}];
+// Лекарское дело (дополнительная профессия, работает у котла алхимика): мази и отвары, выход сразу в запасы
+const LECH_R=[{pr:'lech',id:'l_salve',n:'Мазь от ран',lv:1,need:{mint:2,gel:1},out:'potion',yld:1,px:['potion',0x9fe0b0],d:'Мазь из мяты и слизи: одно зелье лечения'},
+ {pr:'lech',id:'l_brew',n:'Травяной отвар',lv:2,need:{mint:2,spore:2},out:'potion',yld:2,px:['potion',0x9fe0b0],d:'Отвар из мяты и светящихся спор: два зелья лечения'},
+ {pr:'lech',id:'l_fire',n:'Настой огнекорня',lv:3,need:{fire:2,frost:1},out:'potion',yld:2,px:['potion',0x9fe0b0],d:'Тёплый настой: два зелья лечения'},
+ {pr:'lech',id:'l_bind',n:'Бинты с мазью',lv:5,need:{wool:2,mint:2,ess:1},out:'potion',yld:3,px:['potion',0x9fe0b0],d:'Бинты с целебной мазью: три зелья лечения'}];
 // Начертание и чары идут через мини-игру «руны»: её качество задаёт число свитков и опыт
 function inscStart(r){if(!S)return;if(canMake(r)<1){toast('Не хватает материалов');return}
  miniGame('runes','Начертание: '+r.n,q=>{if(canMake(r)<1)return;for(const k in r.need)S.store[k]-=r.need[k];const n=q>=.9?2:1;S.store[r.out]=(S.store[r.out]||0)+n;const x=addXP('insc',Math.round(25*(.5+q)));toast(`${r.n} ×${n} · опыт +${x}`);save();renderCraft();if(window.renderStoreG)renderStoreG()})}
@@ -3772,19 +3795,90 @@ function closeCraft(){$('#crw').classList.remove('on');paused=false}
 function recPix(r){if(r.dish)return dishIc(r.dish);if(r.px)return pxImg(r.px[0],r.px[1]);if(r.pic)return pix(r.pic[0],r.pic[1]);const[sl,il,rr,k]=r.gear;return itemPix({s:sl,l:il,r:rr,c:C.id,k,n:r.n,a:sl==='back'?'cape':sl==='weapon'||sl==='ring'||sl==='off'?null:ARM[C.id]})}
 function canMake(r){let n=99;for(const k in r.need)n=Math.min(n,Math.floor((S.store[k]||0)/r.need[k]));return n}
 function renderCraft(){const recs=allRecs(crH),list=recs.filter(r=>r.pr===crPr),lv=skLv(crPr);if(!crSel||!list.find(r=>r.id===crSel))crSel=(list.find(r=>r.lv<=lv&&canMake(r)>0)||list[0]||{}).id;
- const STW={cook:'костру',alch:'котлу алхимика',smith:'наковальне',skin:'кожевенной раме',ench:'столу чар',insc:'пюпитру писца'};$('#crt2').innerHTML=Object.entries(PRN).map(([k,n])=>`<button data-p="${k}" class="${k===crPr?'on':'off'}" ${k===crPr?'':`disabled title="Подойдите к ${STW[k]}"`}>${n}</button>`).join('');
+ $('#crt2').innerHTML=stProfs(stOf(crPr)).map(k=>{const ok=hasProf(k);return `<button data-p="${k}" class="${k===crPr?'on':'off'}" ${ok?'':`disabled title="Изучите «${PRN[k]}» у мастера в столице"`}>${PRN[k]}</button>`}).join('');
  $('#crl').innerHTML=`<h4>${PRN[crPr]} · уровень ${lv}</h4><p class="sm dim" style="margin:-4px 0 6px">Другие профессии работают у своих станков во дворе.</p>`+list.map(r=>{const q=canMake(r),lk=r.lv>lv;return `<button class="rc ${r.id===crSel?'on':''} ${lk?'lock':''} ${q?'':'no'}" data-r="${r.id}">${recPix(r)}<span class="n">${esc(r.n)}</span><span class="q">${lk?'ур. '+r.lv:q?'['+q+']':''}</span></button>`}).join('');
  const r=list.find(x=>x.id===crSel);
  $('#crd').innerHTML=r?`<div class="big">${recPix(r)}<div><h3>${esc(r.n)}</h3><div class="sm dim">${PRN[r.pr]} · нужен уровень ${r.lv}</div></div></div><p style="margin-top:10px">${esc(r.d)}</p>
   <h4 style="margin-top:12px">Нужно для крафта</h4><div class="reag">${Object.entries(r.need).map(([k,v])=>{const h=S.store[k]||0;return `<div>${resPix(k)}<span>${rname(k)}<br><b class="${h>=v?'ok':'bad'}">${h}/${v}</b></span></div>`}).join('')}</div>
   ${r.lv>lv?`<p class="sm" style="color:#ff9a7a">Рецепт откроется на ${r.lv}-м уровне профессии. Сейчас: ${lv}.</p>`:''}
-  <div class="mbtn"><button class="btn" id="crgo" ${hasProf(r.pr)&&canMake(r)&&r.lv<=lv&&(r.gear||r.act)?'':'disabled'}>Создать</button>${hasProf(r.pr)?'':`<p class="sm" style="color:#ff9a7a">Сначала изучите профессию «${PRN[r.pr]}» у мастера в столице.</p>`}${r.gear?`<button class="btn ghost" id="crall" ${canMake(r)>1&&r.lv<=lv?'':'disabled'}>Создать все (${canMake(r)})</button>`:''}${crPr==='smith'?'<button class="btn ghost" id="crup">Перековка надетого</button>':''}</div>
-  ${!r.gear&&!r.act?'<p class="sm dim">Это готовится у своей станции дома.</p>':''}`:'<p class="dim">Нет рецептов</p>';
+  <div class="mbtn"><button class="btn" id="crgo" ${hasProf(r.pr)&&canMake(r)&&r.lv<=lv&&(r.gear||r.act||r.out)?'':'disabled'}>Создать</button>${hasProf(r.pr)?'':`<p class="sm" style="color:#ff9a7a">Сначала изучите профессию «${PRN[r.pr]}» у мастера в столице.</p>`}${r.gear||r.out?`<button class="btn ghost" id="crall" ${canMake(r)>1&&r.lv<=lv?'':'disabled'}>Создать все (${canMake(r)})</button>`:''}${crPr==='smith'?'<button class="btn ghost" id="crup">Перековка надетого</button>':''}</div>
+  ${!r.gear&&!r.act&&!r.out?'<p class="sm dim">Это готовится у своей станции дома.</p>':''}`:'<p class="dim">Нет рецептов</p>';
  document.querySelectorAll('#crt2 button').forEach(b=>b.onclick=()=>{if(b.disabled)return;crPr=b.dataset.p;crSel=null;renderCraft()});document.querySelectorAll('#crl .rc').forEach(b=>b.onclick=()=>{crSel=b.dataset.r;renderCraft()});
  const MGK={smith:['forge','Ковка'],skin:['forge','Раскрой и шов'],ench:['runes','Плетение чар'],insc:['runes','Начертание рун']};
  const mk=n=>{if(n===1&&r.gear&&MGK[r.pr]&&canMake(r)&&!(S.inv.length>=BAGN&&S.stash.length>=STASHN)){const mg=MGK[r.pr];miniGame(mg[0],mg[1]+': '+r.n,q=>{if(!canMake(r))return;for(const k in r.need)S.store[k]-=r.need[k];const rr=Math.max(0,Math.min(4,r.gear[2]+(q>=.9?1:q<.3?-1:0)));const it=makeItem(r.gear[0],r.gear[1],rr,C.id,r.gear[3]);(S.inv.length<BAGN?S.inv:S.stash).push(it);const x=addXP(r.pr,Math.round(20*(.5+q)));toast(`Создано: ${it.n}${rr>r.gear[2]?' · редкость выше!':''} · опыт +${x}`);save();renderCraft();if(window.renderStoreG)renderStoreG()});return}
-  for(let i=0;i<n;i++){if(!canMake(r))break;if(r.gear){if(S.inv.length>=BAGN&&S.stash.length>=STASHN){toast('Сумка и сундук полны');break}for(const k in r.need)S.store[k]-=r.need[k];const it=makeItem(r.gear[0],r.gear[1],r.gear[2],C.id,r.gear[3]);(S.inv.length<BAGN?S.inv:S.stash).push(it);const x=addXP(r.pr,20);toast(`Создано: ${it.n} · опыт +${x}`)}else{closeCraft();r.act();return}}save();renderCraft();if(window.renderStoreG)renderStoreG()};
+  for(let i=0;i<n;i++){if(!canMake(r))break;if(r.gear){if(S.inv.length>=BAGN&&S.stash.length>=STASHN){toast('Сумка и сундук полны');break}for(const k in r.need)S.store[k]-=r.need[k];const it=makeItem(r.gear[0],r.gear[1],r.gear[2],C.id,r.gear[3]);(S.inv.length<BAGN?S.inv:S.stash).push(it);const x=addXP(r.pr,20);toast(`Создано: ${it.n} · опыт +${x}`)}else if(r.out){for(const k in r.need)S.store[k]-=r.need[k];S.store[r.out]=(S.store[r.out]||0)+(r.yld||1);const x=addXP(r.pr,10*(r.yld||1));toast(`${r.n}: в запасах ${r.yld||1} · опыт +${x}`)}else{closeCraft();r.act();return}}save();renderCraft();if(window.renderStoreG)renderStoreG()};
  const g=$('#crgo');if(g)g.onclick=()=>mk(1);const a=$('#crall');if(a)a.onclick=()=>mk(canMake(r));const u=$('#crup');if(u)u.onclick=()=>{closeCraft();go('prof')}}
+// ===== Арена: бои команд 1 на 1, 2 на 2, 5 на 5 и 10 на 10 =====
+// В команде ваши герои (сначала текущий, затем самые высокие по уровню), остальные места занимают наёмники.
+// Соперники — бойцы арены того же уровня. Бой считается по формулам ниже, а на экране показывается удар за ударом.
+// Герои в бою не получают урона по-настоящему: ни здоровье, ни вещи, ни золото (кроме взноса и наград) не страдают.
+const ARENA={day:12,tick:.5,maxT:90,replayMs:110,replayStep:1.5,
+ modes:[{k:1,n:'1 на 1',fee:5,gold:30,ap:25,ess:1,mi:0},{k:2,n:'2 на 2',fee:10,gold:60,ap:30,ess:1,mi:0},{k:5,n:'5 на 5',fee:25,gold:150,ap:40,ess:2,mi:0},{k:10,n:'10 на 10',fee:50,gold:320,ap:60,ess:3,mi:1}],
+ ranks:[[1500,'Легенда арены'],[700,'Чемпион'],[300,'Ветеран'],[100,'Боец'],[0,'Новичок']]};
+const arAcc=()=>{const a=DB.acc;if(!a.ar||typeof a.ar!=='object')a.ar={ap:0,w:[0,0,0,0],l:[0,0,0,0],d:'',n:0};return a.ar};
+const arRank=ap=>ARENA.ranks.find(r=>ap>=r[0])[1];
+// Боевые характеристики: здоровье от уровня, класса и снаряжения; удар от силы и оружия; защита от стойкости и брони; скорость задаёт паузу между ударами
+function arStats(lv,ci,eqL,wL){const st=CL[ci].st,hp=Math.round(120+lv*14+st[0]*12+eqL*3);
+ return{lv,cls:ci,hp,max:hp,atk:+(10+lv*1.6+st[1]*1.6+wL*1.2).toFixed(1),def:+(4+lv*.7+st[3]*1.2+eqL*.5).toFixed(1),iv:Math.max(1.6,+(3.2-st[4]*.12).toFixed(2))}}
+// Снаряжение героя задаёт и уровень вещей у наёмников и бойцов арены, чтобы бой зависел от классов, уровня и выбора команды
+function arGear(s){const eqL=Object.values(s.eq||{}).filter(Boolean).reduce((a,i)=>a+(i.l||0),0);return{eqL,wL:(s.eq&&s.eq.weapon&&s.eq.weapon.l)||0}}
+function arHero(ch){const s=ch.S,g=arGear(s);return{n:ch.name||'Герой',...arStats(s.lv||1,s.c,g.eqL,g.wL),mine:1}}
+function arFighter(lv,side,n,g,cls){const ci=cls!=null?cls:Math.floor(Math.random()*CL.length),l=Math.max(1,lv+(side?Math.round(Math.random()*2-1):0));
+ const eqL=g?g.eqL:Math.round(l*.6),wL=g?g.wL:Math.round(l*.5);return{n,...arStats(l,ci,eqL,wL),mine:side===0?1:0}}
+function arTeam(k){const act=DB.cur,idx=DB.chars.map((c,i)=>i).filter(i=>DB.chars[i]&&DB.chars[i].S).sort((a,b)=>a===act?-1:b===act?1:(DB.chars[b].S.lv||1)-(DB.chars[a].S.lv||1));
+ const team=idx.slice(0,k).map(i=>arHero(DB.chars[i]));const lv=(S&&S.lv)||1,g=arGear(S);let i=0;while(team.length<k)team.push(arFighter(lv,0,'Наёмник '+(++i),g));return team}
+// Бойцы арены берут классы из вашей команды: сила сторон сравнима, победа зависит от выбора классов, снаряжения и удачи
+function arFoes(k,lv,team){const g=arGear(S);return Array.from({length:k},(_,i)=>arFighter(lv,1,'Боец '+(i+1),g,team&&team.length?team[i%team.length].cls:undefined))}
+// Бой: каждый боец бьёт случайного живого врага, когда придёт его черёд. Возвращает события и итог; rnd подставляется в тестах
+function arSim(A,B,rnd=Math.random){const all=[...A,...B];all.forEach((u,i)=>{u.id=i;u.side=i<A.length?0:1;u.hp=u.max;u.next=rnd()*u.iv});
+ const ev=[],alive=s=>s.some(u=>u.hp>0);let t=0;
+ for(;t<ARENA.maxT&&alive(A)&&alive(B);t+=ARENA.tick){
+  for(const u of all){if(u.hp<=0||u.next>t)continue;const foes=(u.side===0?B:A).filter(x=>x.hp>0);if(!foes.length)break;
+   const tg=foes[Math.floor(rnd()*foes.length)],crit=rnd()<.1,base=u.atk*(.85+rnd()*.3)*(crit?1.5:1),dmg=Math.max(1,Math.round(base*60/(60+tg.def*3)));
+   tg.hp=Math.max(0,tg.hp-dmg);u.next=t+u.iv;ev.push({t:+t.toFixed(2),a:u.id,d:tg.id,dmg,crit,left:tg.hp})}}
+ const end=+t.toFixed(2),avg=s=>s.reduce((a,u)=>a+Math.max(0,u.hp)/u.max,0)/s.length;
+ const won=alive(A)&&!alive(B)?true:!alive(A)&&alive(B)?false:avg(A)>avg(B);
+ return{ev,end,won,all}}
+// Награды и очки ранга: победа даёт золото, ресурсы и очки; поражение отнимает часть очков. Взнос уже списан
+function arRewards(m,won){const a=arAcc(),i=ARENA.modes.indexOf(m);
+ if(won){S.store.gold=(S.store.gold||0)+m.gold;S.store.ess=(S.store.ess||0)+m.ess;if(m.mi)S.store.mithril=(S.store.mithril||0)+m.mi;a.w[i]++;a.ap+=m.ap}
+ else{a.l[i]++;a.ap=Math.max(0,a.ap-Math.round(m.ap*.4))}
+ return won?`Награда: ${m.gold} золота, ${m.ess} ${rname('ess')}${m.mi?`, ${m.mi} ${rname('mithril')}`:''} · очков ранга +${m.ap}`:`Очков ранга −${Math.round(m.ap*.4)}. Герои не пострадали`}
+function arLobby(){if(!S)return;const a=arAcc();if(a.d!==dayKey()){a.d=dayKey();a.n=0}
+ const rows=ARENA.modes.map(m=>{const h=Math.min(m.k,DB.chars.filter(c=>c&&c.S).length);return `<tr><td><b>${m.n}</b></td><td>${m.fee} зол.</td><td>${h} ${h===1?'герой':'герои'}${m.k-h?`, ${m.k-h} наёмн.`:''}</td><td>+${m.gold} зол., +${m.ap} очк.</td><td>${a.w[ARENA.modes.indexOf(m)]} побед</td></tr>`}).join('');
+ modal('Арена',`<p>Бойцы арены против вашей команды. Бой идёт сам, его видно по ходу. Здоровье, вещи и герои не теряются.</p>
+  <p>Ранг: <b>${arRank(a.ap)}</b> · очков ранга: <b>${a.ap}</b> · боёв сегодня: <b>${a.n}</b> из ${ARENA.day}</p>
+  <table class="sm" style="width:100%;text-align:left"><tr><th>Бой</th><th>Взнос</th><th>Команда</th><th>Награда</th><th>Итог</th></tr>${rows}</table>
+  <p class="sm dim">У вас золота: <b>${gold()}</b>. Поражение дороже: очки ранга убывают.</p>`,
+  [...ARENA.modes.map(m=>[`${m.n} · ${m.fee} зол.`,()=>arStart(m)]),['Уйти',null,'ghost']])}
+function arStart(m){if(!S)return;const a=arAcc();if(a.d!==dayKey()){a.d=dayKey();a.n=0}
+ if(a.n>=ARENA.day){toast(`Сегодня бои закончились: лимит ${ARENA.day} в день`);return}
+ if(gold()<m.fee){toast(`Нужно ${m.fee} золота на взнос`);return}
+ const A=arTeam(m.k),B=arFoes(m.k,S.lv||1,A);S.store.gold-=m.fee;a.n++;
+ const res=arSim(A,B),reward=arRewards(m,res.won);save();arShow(m,res,reward)}
+// Показ боя: события идут по времени боя, за один кадр проходит 1,5 секунды боя. Кнопка «Пропустить» сразу показывает итог
+let arOv=null;
+function arShow(m,res,reward){paused=true;if(arOv)arOv.remove();
+ const ov=document.createElement('div');ov.id='arena';ov.setAttribute('role','dialog');ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(8,6,14,.84);display:grid;place-items:center;padding:12px;overflow:auto';
+ ov.innerHTML=`<div class="pn p" style="width:min(760px,100%);max-height:94vh;overflow:auto;padding:14px 16px"><h2 style="margin:0 0 6px">Арена · ${m.n}</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><h4 style="margin:0 0 4px">Ваша команда</h4><div id="arA"></div></div><div><h4 style="margin:0 0 4px">Соперники</h4><div id="arB"></div></div></div>
+  <div id="arLog" class="sm" style="height:150px;overflow:auto;margin-top:10px;border-top:1px solid var(--ln);padding-top:6px"></div>
+  <div id="arEnd" style="margin-top:8px;text-align:center"></div><div class="mbtn" style="margin-top:8px"><button class="btn ghost" id="arSkip">Пропустить</button></div></div>`;
+ document.body.appendChild(ov);arOv=ov;
+ const cur=new Map(res.all.map(u=>[u.id,u.max])),names=new Map(res.all.map(u=>[u.id,u]));let rt=0,ei=0,timer=0,log=[];
+ const row=u=>{const hp=Math.max(0,cur.get(u.id)),dead=hp<=0;return `<div class="sm" style="display:flex;align-items:center;margin:3px 0;opacity:${dead?0.35:1}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:6px"><b>${esc(u.n)}</b> <span class="dim">${CL[u.cls].n} · ур. ${u.lv}</span></span><span style="width:40%;margin-right:6px"><span class="hp" style="display:block;height:6px;margin:0"><b style="width:${hp/u.max*100}%"></b></span></span><span style="min-width:56px;text-align:right">${Math.ceil(hp)}/${u.max}</span></div>`};
+ const draw=()=>{ov.querySelector('#arA').innerHTML=res.all.filter(u=>u.side===0).map(row).join('');ov.querySelector('#arB').innerHTML=res.all.filter(u=>u.side===1).map(row).join('')};
+ const logTxt=e=>{const a=names.get(e.a),d=names.get(e.d),dead=cur.get(e.d)<=0;return `${esc(a.n)} → ${esc(d.n)}: ${e.dmg}${e.crit?' (крит!)':''}${dead?' · повержен':''}`};
+ const apply=e=>{cur.set(e.d,e.left);log.push(logTxt(e))};
+ const finish=()=>{clearTimeout(timer);timer=0;ov.querySelector('#arEnd').innerHTML=`<h2 style="margin:0;color:${res.won?'var(--gold)':'#ff9a7a'}">${res.won?'Победа!':'Поражение'}</h2><p class="sm dim">${reward}</p><div class="mbtn"><button class="btn" id="arAgain">Ещё бой</button><button class="btn ghost" id="arOut">Выйти</button></div>`;
+  ov.querySelector('#arSkip').style.display='none';
+  const close=()=>{ov.remove();arOv=null;paused=false};
+  ov.querySelector('#arAgain').onclick=()=>{close();arLobby()};ov.querySelector('#arOut').onclick=close};
+ const flush=()=>{while(ei<res.ev.length)apply(res.ev[ei++]);draw();ov.querySelector('#arLog').innerHTML=log.slice(-120).join('<br>');ov.querySelector('#arLog').scrollTop=1e9};
+ const step=()=>{timer=0;rt+=ARENA.replayStep;while(ei<res.ev.length&&res.ev[ei].t<=rt)apply(res.ev[ei++]);draw();ov.querySelector('#arLog').innerHTML=log.slice(-120).join('<br>');ov.querySelector('#arLog').scrollTop=1e9;
+  if(rt>=res.end&&ei>=res.ev.length)finish();else timer=setTimeout(step,ARENA.replayMs)};
+ ov.querySelector('#arSkip').onclick=()=>{flush();finish()};
+ draw();timer=setTimeout(step,ARENA.replayMs)}
 function invAct(a){const{src,i}=invSel,it=selItem();if(!it)return;
  const take=()=>{if(src==='inv')S.inv.splice(i,1);else if(src==='stash')S.stash.splice(i,1);else S.eq[i]=null};
  if(a==='wear'){take();const old=S.eq[it.s];S.eq[it.s]=it;if(old){old.run=0;S.inv.push(old)}delete it.run;toast('Надето: '+it.n)}
@@ -3842,7 +3936,13 @@ const KETTLE=[
  {n:'Пшеничная каша',need:{wheat:3,milk:1},eff:'regen',val:3,hun:70,d:'+3 здоровья в секунду на поход'},
  {n:'Грибной отвар',need:{spore:1,mint:2,potato:1},eff:'def',val:.88,hun:50,d:'−12% входящего урона на поход'},
  {n:'Ягодный компот',need:{berry:4,mint:1},eff:'spd',val:1.15,hun:40,d:'+15% к скорости на поход'},
- {n:'Овощное варево',need:{potato:2,carrot:2,pumpkin:1,mint:1},eff:'regen',val:5,hun:90,d:'+5 здоровья в секунду на поход'}];
+ {n:'Овощное варево',need:{potato:2,carrot:2,pumpkin:1,mint:1},eff:'regen',val:5,hun:90,d:'+5 здоровья в секунду на поход'},
+ {n:'Ягодная каша',need:{milk:1,wheat:2,berry:1},eff:'regen',val:3,hun:55,d:'+3 здоровья в секунду на поход'},
+ {n:'Грибной суп',need:{spore:2,potato:1,milk:1},eff:'spd',val:1.1,hun:50,d:'+10% к скорости на поход'},
+ {n:'Тушёная говядина',need:{meat:2,carrot:1,potato:1},eff:'atk',val:1.2,hun:80,d:'+20% к урону на поход'},
+ {n:'Тыквенный крем-суп',need:{pumpkin:1,milk:1,egg:1},eff:'def',val:.92,hun:60,d:'−8% входящего урона на поход'},
+ {n:'Мясной пирог с травами',need:{meat:1,wheat:2,mint:1,egg:1},eff:'atk',val:1.18,hun:85,d:'+18% к урону на поход'},
+ {n:'Сливочная тыква',need:{pumpkin:2,milk:2},eff:'regen',val:4,hun:75,d:'+4 здоровья в секунду на поход'}];
 const KETTLE_T=20,KETTLE_NEED={iron:2,copper:2};
 const FOODV={apple:32,radish:12,milk:27,egg:36,pumpkin:75,potato:54,carrot:45,berry:40,wheat:27,crop:45,mint:18};
 // Блюда из костра, котла и таверны лежат в сумке (S.dishes). Одно из них стоит в быстром слоте (S.qf) и съедается по H: в подземелье эффект работает весь поход
@@ -3933,7 +4033,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat)
  if(cur===views.dungeon){const n=['Digit1','Digit2','Digit3','Digit4','Digit5'].indexOf(e.code);if(n>=0)views.dungeon.cast(n);if(e.code==='KeyQ')views.dungeon.potion()}else if(NYR&&e.code==='KeyQ'&&cur===views.city)cur.snow();
  if(e.code.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.code]=0);
-$('#mdec').innerHTML=svg('home')+'<kbd>B</kbd>';$('#mbag').innerHTML=svg('armor')+'<kbd>I</kbd>';$('#mtal').insertAdjacentHTML('afterbegin',svg('rune')+'<kbd>T</kbd>');$('#meat').innerHTML=svg('pot')+'<kbd>H</kbd>';$('#meat').onclick=()=>eatSnack();$('#mprof').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20l8.5-8.5-2-2L4 16zM13 4l7 7-2.5 2.5-7-7z"/></svg><kbd>P</kbd>';$('#mmenu').innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';$('#mtog').onclick=()=>{document.body.classList.toggle('mopen');sfx('click')};$('#micro').addEventListener('click',e=>{if(!isTouch()||!e.target.closest('#msnd'))document.body.classList.remove('mopen')});addEventListener('pointerdown',e=>{if(document.body.classList.contains('mopen')&&!(e.target.closest&&e.target.closest('#micro,#mtog')))document.body.classList.remove('mopen')},true);$('#mprof').onclick=()=>go('prof');$('#mjour').insertAdjacentHTML('afterbegin',svg('trophy')+'<kbd>J</kbd>');$('#mjour').onclick=()=>openJournal();$('#mfr').innerHTML='<svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.5 20c0-3.9 3.1-6.4 7-6.4s7 2.5 7 6.4z"/><path d="M15.2 11.6a3.4 3.4 0 1 0-1.3-6.5 5.6 5.6 0 0 1 0 5.9c.4.3.8.5 1.3.6zM17.4 20h5.1c0-3.6-2.5-5.9-6-6.2 1 1.6 1.2 4 .9 6.2z"/></svg><kbd>O</kbd>';$('#mfr').onclick=()=>MP.together();$('#mset').innerHTML=svg('gear');$('#mset').onclick=()=>openSettings();$('#mmenu').onclick=()=>go('chars');const sndIc=()=>{$('#msnd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/>${SFX.on?'<path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/>':'<path d="M15 15l6-6" fill="none" stroke="currentColor" stroke-width="2"/>'}</svg>`;$('#msnd').style.color='var(--gold)';$('#msnd').dataset.l=SFX.on?'Звук':'Без звука'};sndIc();$('#msnd').onclick=()=>{SFX.toggle();sndIc();sfx('click')};
+$('#mdec').innerHTML=svg('home')+'<kbd>B</kbd>';$('#mbag').innerHTML=svg('armor')+'<kbd>I</kbd>';$('#mtal').insertAdjacentHTML('afterbegin',svg('rune')+'<kbd>T</kbd>');$('#meat').innerHTML=svg('pot')+'<kbd>H</kbd>';$('#meat').onclick=()=>eatSnack();$('#mprof').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 20l8.5-8.5-2-2L4 16zM13 4l7 7-2.5 2.5-7-7z"/></svg><kbd>P</kbd>';$('#mmenu').innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';$('#mtog').onclick=()=>{document.body.classList.toggle('mopen');sfx('click')};$('#micro').addEventListener('click',e=>{if(!isTouch()||!e.target.closest('#msnd'))document.body.classList.remove('mopen')});addEventListener('pointerdown',e=>{if(document.body.classList.contains('mopen')&&!(e.target.closest&&e.target.closest('#micro,#mtog')))document.body.classList.remove('mopen')},true);$('#mprof').onclick=()=>go('prof');$('#marena').innerHTML=svg('blade');$('#marena').onclick=()=>{if(!S)return;if(cur!==views.city){toast('Арена открыта в столице');return}arLobby()};$('#mjour').insertAdjacentHTML('afterbegin',svg('trophy')+'<kbd>J</kbd>');$('#mjour').onclick=()=>openJournal();$('#mfr').innerHTML='<svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.6"/><path d="M1.5 20c0-3.9 3.1-6.4 7-6.4s7 2.5 7 6.4z"/><path d="M15.2 11.6a3.4 3.4 0 1 0-1.3-6.5 5.6 5.6 0 0 1 0 5.9c.4.3.8.5 1.3.6zM17.4 20h5.1c0-3.6-2.5-5.9-6-6.2 1 1.6 1.2 4 .9 6.2z"/></svg><kbd>O</kbd>';$('#mfr').onclick=()=>MP.together();$('#mset').innerHTML=svg('gear');$('#mset').onclick=()=>openSettings();$('#mmenu').onclick=()=>go('chars');const sndIc=()=>{$('#msnd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/>${SFX.on?'<path d="M15 8.5a4.5 4.5 0 0 1 0 7M17.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/>':'<path d="M15 15l6-6" fill="none" stroke="currentColor" stroke-width="2"/>'}</svg>`;$('#msnd').style.color='var(--gold)';$('#msnd').dataset.l=SFX.on?'Звук':'Без звука'};sndIc();$('#msnd').onclick=()=>{SFX.toggle();sndIc();sfx('click')};
 $$('[data-inv]').forEach(b=>b.onclick=()=>openInv(b.dataset.inv));$('#invx').onclick=closeInv;$$('#inv .tabs button').forEach(b=>b.onclick=()=>{invTab=b.dataset.t;invSel=null;invLookMode=false;invLook=null;renderInv()});
 $('#inv').addEventListener('click',e=>{if(e.target.id==='inv')closeInv()});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;P.hold=false});
