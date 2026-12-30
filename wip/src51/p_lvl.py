@@ -13,7 +13,8 @@ rep("let v=encV(k)+bstV(k);if(!S.tal)return v;","let v=encV(k)+bstV(k)+(k==='dmg
 rep("aoep:'burst',foodp:'pot'};","aoep:'burst',foodp:'pot',bossd:'trophy',low:'shield',kheal:'heart',kmana:'orb',stund:'burst',thorn:'armor',regp:'sun',first:'bolt',far:'bolt',petd:'leaf',burn:'bolt',luck:'coin',gsp:'pick',rcdr:'rune',elt:'flask',sight:'tower'};")
 rep("lv:1,hxp:0,tal:{},feeder:0,","lv:1,tv:1,hxp:0,tal:{},feeder:0,")
 rep("Очко за каждый уровень и за тренировку в оплоте класса. Нижние таланты открываются, когда вложено достаточно в верхние.","${talNext(S.lv||1)?`Очко таланта даётся раз в ${TALENT_EVERY} уровня, следующее на ${talNext(S.lv||1)} уровне`:'Все очки за уровни получены'}. Ещё очки даёт тренировка в оплоте класса. Каждый уровень прибавляет 0,5% урона и здоровья.${talPool()>talEarned(S.lv||1)+(S.trn||0)+(S.tb||0)?' Очки из прежних версий сохранены, новые добавятся, когда уровень их догонит.':''}")
-rep(".tal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}",".tal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;align-items:start}@media(max-width:1180px){.tal{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.tal{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:480px){.tal{grid-template-columns:1fr!important}}")
+rep("function renderInv(){const el=$('#invb'),t=gstats();","function renderInv(){const el=$('#invb'),t=gstats();$('#inv').classList.toggle('wtal',invTab==='tal');")
+rep(".tal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}",".tal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;align-items:start}@media(max-width:1299px){.tal{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1300px){#inv.wtal .ibox{width:min(1440px,96vw)}}@media(max-width:700px){.tal{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:480px){.tal{grid-template-columns:1fr!important}}")
 rep("aspect-ratio:1}.tal{grid-template-columns:1fr}}","aspect-ratio:1}.tal{grid-template-columns:repeat(3,minmax(0,1fr))}.tal .br{padding:9px 8px 10px;border-radius:12px}.tn{padding:8px 8px;gap:8px;grid-template-columns:40px 1fr}.tic{width:40px;height:40px}.brh{font-size:17px}.tn .ttx b{font-size:14px;line-height:1.2}.tn .ttx span{font-size:12px;line-height:1.3}}")
 rep("trnCap=()=>1+Math.floor((S.lv||1)/2);","trnCap=()=>1+Math.floor((S.lv||1)/10);")
 rep("const tn=S.trn||0,cap=trnCap(),","const tn=S.trn||0,cap=Math.max(tn,trnCap()),")
@@ -77,4 +78,15 @@ rep("Math.ceil(b.en==null?360:b.en)","Math.ceil(b.en==null?420:b.en)")
 rep("{en:b.en==null?360:b.en,so:16","{en:b.en==null?420:b.en,so:16")
 # Костяной Король поднимает по одному мертвецу, в третьей фазе по двое: иначе жрец и бард не успевают до самого босса
 rep("if(foes.filter(e=>e.summ).length<4)for(let k=0;k<2;k++){const e=addFoe(pick(['skel','ghoul'])","if(foes.filter(e=>e.summ).length<3)for(let k=0;k<(ph===3?2:1);k++){const e=addFoe(pick(['skel','ghoul'])")
+# лужи не ложатся под самого босса: бойцу ближнего боя всегда есть где встать
+rep("function addZone(p,r,tele,kind,dmg,life,who,loc){if(CO.own","function addZone(p,r,tele,kind,dmg,life,who,loc){if(kind==='pool'&&!loc&&boss&&!boss.dead){const v=p.clone().sub(boss.pos).setY(0),L=v.length();if(L<4.3){if(L<.1)v.set(1,0,0);v.setLength(4.3);const q=boss.pos.clone().add(v).setY(0);if(cell(q.x,q.z))p=q}}if(CO.own")
+# помощники босса лечат только босса, не убегают и не копятся: погоня за ними съедала половину боя
+rep("if(D.healer){e.hcd=","if(D.healer&&F%10){e.hcd=")
+rep("else if(d<4)[mx,mz]=awayDir(e,dir)","else if(d<4&&F%10)[mx,mz]=awayDir(e,dir)")
+rep("else if(Math.random()<.45){e.flee=1.4;","else if(F%10&&Math.random()<.45){e.flee=1.4;")
+rep("if(b.ad<=0&&ph>1&&foes.filter(e=>e.summ).length<3)","if(b.ad<=0&&ph>1&&foes.filter(e=>e.summ&&e.hp>0).length<2)")
+# новый уровень друга меняет только подпись: раньше заново собиралась вся модель, и свет уровня пропадал
+rep("lv=Math.max(1,Math.min(99,r.lv|0));if(typeof r.ap==='string'&&r.ap.length<1500)p.ap=r.ap;const key=ci+'|'+nm+'|'+lv+'|'+(p.ap||'');","lv=Math.max(1,Math.min(MAXLV,r.lv|0));if(typeof r.ap==='string'&&r.ap.length<1500)p.ap=r.ap;const key=ci+'|'+nm+'|'+(p.ap||''),lb=nm+' · '+CL[ci].n+' '+lv;")
+rep("if(p.key!==key){p.key=key;junk(p);p.lbl=nm+' · '+CL[ci].n+' '+lv}","if(p.key!==key){p.key=key;junk(p)}if(p.lbl!==lb){p.lbl=lb;relb(p)}")
+rep("  function junk(p){drop(p);","  function relb(p){if(!p.lb)return;if(p.lb.parent)p.lb.parent.remove(p.lb);p.lb.material.map.dispose();p.lb.material.dispose();p.lb=null;if(p.h){p.lb=label(p.lbl,'#bfe8ff');p.h.add(p.lb)}}\n  function junk(p){drop(p);")
 open(sys.argv[2],'w',encoding='utf-8').write(s); print('уровни: готово',len(s))
