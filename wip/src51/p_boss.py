@@ -26,7 +26,7 @@ body.touch #rcast{bottom:14px;width:36%;padding:6px 12px}body.touch #rcast h3{fo
 """+s[j:]
 
 i=s.index("</style>")   # узкий телефон: имя босса в одну строку, подсказки ниже полосы
-s=s[:i]+"@media(max-width:740px){body.touch #bossbar h3{font-size:12.5px;line-height:1.15}body.touch #bossbar h3 .sm{display:block;font-size:10px}body.touch #bossbar{padding:4px 9px 6px;min-width:190px}body.touch #toast{top:88px}}\n"+s[i:]
+s=s[:i]+"@media(max-width:740px){body.touch #bossbar h3{font-size:12.5px;line-height:1.15}body.touch #bossbar h3 .sm{display:block;font-size:10px}body.touch #bossbar{padding:4px 9px 6px;min-width:190px}body.touch #toast{top:88px}body.touch #bcast span{font-size:11px;white-space:nowrap}}\n"+s[i:]
 # ---------- 2. круги рун, свиток в руках, модель опоры ----------
 rep("const QG=new THREE.PlaneGeometry(2,2);QG.rotateX(-PI/2);","const QG=new THREE.PlaneGeometry(2,2);QG.rotateX(-PI/2);")
 rep("// ===== Герой читает","// ===== Герой читает",0)
