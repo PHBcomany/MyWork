@@ -31,7 +31,7 @@ d.cut(" // таланты, которые смотрят на цель\n", " fun
   const st=(e.stun||0)>0;q=tal('ctl');if(q&&(st||e.root>0||e.slow>0||e.ctT>TT))m+=q/100;q=tal('rtv');if(q&&(e.root>0||e.rtT>TT))m+=q/100;q=tal('ven');if(q&&poisoned(e))m+=q/100;q=tal('tnd');if(q&&e.tnT>TT)m+=q/100;q=tal('deep');if(q&&st&&e.slpT>TT)m+=q/100;
   if(e.sundT>TT)m*=1+e.sundV/100;return b||e.D&&e.D.tot?m*(1+((BOSB[C.id]||1)-1)*(1+Math.max(0,45-F)/60)):m};
 """)
-d.rep("function clear(){clearParts();AUR.clear();BRN.clear();", "function clear(){clearParts();AUR.clear();DOT.clear();STQ.clear();FLD=[];SNR=[];")
+d.rep("function clear(){clearParts();AUR.clear();BRN.clear();", "function clear(){clearParts();AUR.clear();DOT.clear();STQ.clear();FLD=[];SNL=[];")
 d.rep(" const gearMul=()=>(1+gstats().dmg/40)*(1+tal('dmgp')/100);", " const gearMul=()=>(1+gstats().dmg/40)*(1+tal('dmgp')/100)*atkT();")
 d.rep(" const critCh=()=>Math.min(.75,.1+(gstats().crit+tal('crit')+(wkT().crit||0))/100);",
       " const critCh=()=>Math.min(.75,.1+(gstats().crit+tal('crit')+(sgOn('atk')?tal('bfc'):0)+(wkT().crit||0))/100),critK=()=>1.8*(1+tal('critd')/100);")

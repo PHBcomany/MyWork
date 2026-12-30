@@ -5,9 +5,9 @@
  // накопление: каждый удар добавляет заряд, все они держатся, пока герой продолжает бить
  function stack(k,t,v,m){const b=P.tb&&P.tb[k],n=Math.min(m,(b&&b.t>0?b.n:0)+1);tbOn(k,t,v*n,n);return n}
  // новый поход или арена: всё временное снято
- function talReset(){P.tb={};P.shd=P.sht=P.shm=0;P.hot=null;P.lifeT=P.lastT=P.ambT=P.hidT=P.iceT=0;P.nb=P.nc=0;P.cx=[0,0,0,0,0];P.cq=[0,0,0,0,0];FLD=[];SNR=[];DOT.clear();STQ.clear();tnReset()}
+ function talReset(){P.tb={};P.shd=P.sht=P.shm=0;P.hot=null;P.lifeT=P.lastT=P.ambT=P.hidT=P.iceT=0;P.nb=P.nc=0;P.cx=[0,0,0,0,0];P.cq=[0,0,0,0,0];FLD=[];SNL=[];DOT.clear();STQ.clear();tnReset()}
  // ---- что сейчас бьёт: 'b' обычный удар, 's' умение SKI, 't' урон по времени от умения, '' побочный урон, который новых эффектов не вызывает ----
- let HK='',SKI=-1,FLD=[],SNR=[];
+ let HK='',SKI=-1,FLD=[],SNL=[];
  function hk(k,i,f){const a=HK,b=SKI;HK=k;SKI=i;try{return f()}finally{HK=a;SKI=b}}
  const nearBoss=r=>!!(boss&&!boss.dead&&boss.hp>0&&boss.pos.distanceTo(P.pos)<r);
  const petBy=()=>!!(CP&&S.cpet&&CP.p.distanceTo(P.pos)<8);
@@ -42,7 +42,7 @@
   else if(k==='weak'){e.weakV=Math.max(e.weakT>TT?e.weakV||0:0,v);e.weakT=TT+t}
   else if(k==='pull'){if(!B0&&CO.own&&!(e.D.fly&&e.D.h>3)){const x=A.pos.x-e.pos.x,z=A.pos.z-e.pos.z,l=Math.hypot(x,z);if(l>1.7){e.kb.set(x/l,0,z/l).multiplyScalar((l-1.5)*10);e.dash=0;e.wind=0}}}
   else if(k==='taunt')tnIn(A,e,t)}
- function stat(k,e,t,v){if(!e||e.D&&e.D.tot)return;stIn(P,k,e,t,v||0);if(!CO.list.length)return;const q=k+'|'+r2(t)+'|'+r2(v||0),L=STQ.get(q)||[];L.push(e===boss?0:e.id);STQ.set(q,L)}
+ function putSt(k,e,t,v){if(!e||e.D&&e.D.tot)return;stIn(P,k,e,t,v||0);if(!CO.list.length)return;const q=k+'|'+r2(t)+'|'+r2(v||0),L=STQ.get(q)||[];L.push(e===boss?0:e.id);STQ.set(q,L)}
  function stSend(){if(!STQ.size)return;for(const[q,L]of STQ){const[k,t,v]=q.split('|');for(let i=0;i<L.length;i+=40)CO.push('st',STK.indexOf(k),+t,+v,L.slice(i,i+40))}STQ.clear()}
  function stGot(p,a){const k=STK[num(a[2],0,STK.length-1)|0],t=num(a[3],0,10),v=num(a[4],0,60);for(const id of(Array.isArray(a[5])?a[5]:[]).slice(0,40)){const e=id===0?boss&&!boss.dead?boss:null:foes.find(x=>x.id===id);if(e)stIn(p,k,e,t,v)}}
  // знаки над врагом: разбитая броня, слабость
@@ -73,10 +73,10 @@
   if(crit&&HK){let q=tal('cr3');if(q)P.cd[3]=Math.max(0,P.cd[3]-q);q=tal('crm');if(q)P.mp=Math.min(P.mmax,P.mp+P.mmax*q/100);q=tal('crs');if(q)stack('crs',4,q,5)}
   if(HK==='b'){const q=tal('dtb');if(q&&al)spread(e,DTK[C.id],d*q/100,4)}
   else if(HK==='s'){let q=tal('dt'+i);if(q&&al&&C.id!=='bard')spread(e,DTK[C.id],d*q/100,4);if(!al)return;
-   q=tal('st'+i);if(q){stat('stun',e,q);if(!B0)floater(e.pos.clone().add(new V3(0,.9,0)),C.id==='mage'?'Заморожен':C.id==='priest'?'Ослеплён':'Оглушён','')}
-   q=tal('sl'+i);if(q)stat('slow',e,q);q=tal('rt'+i);if(q){stat('root',e,q);if(!B0)floater(e.pos.clone().add(new V3(0,.9,0)),'В капкане','')}
-   if(i===3){q=tal('sund');if(q){stat('sund',e,6,q);floater(e.pos.clone().add(new V3(0,B0?2.8:1,0)),'Латы разбиты','')}}
-   if(i===2){q=tal('wk2');if(q)stat('weak',e,6,q)}
+   q=tal('st'+i);if(q){putSt('stun',e,q);if(!B0)floater(e.pos.clone().add(new V3(0,.9,0)),C.id==='mage'?'Заморожен':C.id==='priest'?'Ослеплён':'Оглушён','')}
+   q=tal('sl'+i);if(q)putSt('slow',e,q);q=tal('rt'+i);if(q){putSt('root',e,q);if(!B0)floater(e.pos.clone().add(new V3(0,.9,0)),'В капкане','')}
+   if(i===3){q=tal('sund');if(q){putSt('sund',e,6,q);floater(e.pos.clone().add(new V3(0,B0?2.8:1,0)),'Латы разбиты','')}}
+   if(i===2){q=tal('wk2');if(q)putSt('weak',e,6,q)}
    if(i===0){q=tal('hunt');if(q&&CP){e.huntT=TT+6;CP.tg=e;CP.back=0;CP.wt=0;wave(e.pos,1.4,0xffb04a,.4);floater(e.pos.clone().add(new V3(0,B0?2.8:1.1,0)),'Взять!','crit')}}}
   if(HK==='s'||HK==='t'){const q=tal('lfs');if(q&&!P.dead)P.hp=Math.min(P.max,P.hp+Math.min(P.max*.03,d*q/100))}}
  // яд охотника перекидывается на соседей
@@ -94,7 +94,7 @@
   q=tal('plag');if(q&&poisoned(e)){const c=e.pos.clone().setY(0),v=DOT.get(e).L.poison.v,d=baseD();later(.1,()=>{if(P.dead)return;impact('poison',c.clone().setY(GH(c.x,c.z)+.8),0x6aff4a);wave(c,3.3,0x6aff4a,.45);hk('',-1,()=>{for(const o of foes.slice())if(o.hp>0&&o.pos.distanceTo(c)<3.3){hurtFoe(o,d*q/100);dot(o,'poison',Math.max(v,d*.3),4)}if(nearBossAt(c,4))hurtBoss(d*q/100)})})}}
  const nearBossAt=(c,r)=>!!(boss&&!boss.dead&&boss.hp>0&&boss.pos.distanceTo(c)<r);
  // порча барда на враге: замедлен, уязвим, слаб
- function hexOn(e,t){stat('slow',e,t);e.vuln=Math.max(e.vuln||0,t);if(e===boss)boss.vuln=Math.max(boss.vuln||0,t);const a=tal('dsv'),b=tal('wk3'),c=tal('dt3');if(a)stat('sund',e,t,a);if(b)stat('weak',e,t,b);if(c)dot(e,'rot',baseD()*c/100*t/8,t)}
+ function hexOn(e,t){putSt('slow',e,t);e.vuln=Math.max(e.vuln||0,t);if(e===boss)boss.vuln=Math.max(boss.vuln||0,t);const a=tal('dsv'),b=tal('wk3'),c=tal('dt3');if(a)putSt('sund',e,t,a);if(b)putSt('weak',e,t,b);if(c)dot(e,'rot',baseD()*c/100*t/8,t)}
  // ---- умения: сколько раз можно, перезарядка ----
  const ready=i=>P.cd[i]<=0||!!(P.cx&&P.cx[i]>0),chg=i=>tal('ch'+i)>0;
  function spend(i,v){if(!chg(i)){P.cd[i]=v;return}if(P.cd[i]<=0){P.cd[i]=v;P.cx[i]=1;P.cq[i]=0}else{P.cx[i]=0;P.cq[i]=v}}
@@ -102,8 +102,8 @@
  function cdTick(dt){for(let i=0;i<5;i++){if(!(P.cd[i]>0)&&!(P.cq&&P.cq[i]>0))continue;P.cd[i]-=dt;if(P.cd[i]<=0){if(P.cq&&P.cq[i]>0){P.cx[i]=1;P.cd[i]+=P.cq[i];P.cq[i]=0;if(P.cd[i]<0)P.cd[i]=0}else P.cd[i]=0}}}
  // ---- смертельный удар, который не убил ----
  function lifeSave(){if(ANON||P.lifeT>TT)return false;let q=tal('will');
-  if(q){life(q);floater(P.pos,'Божья воля!','crit');wrathFx(P.pos.clone());for(const e of foes)if(e.hp>0&&e.pos.distanceTo(P.pos)<5)stat('stun',e,2);return true}
-  q=tal('iceb');if(q){life(q,2.1);P.iceT=TT+2;P.vel.set(0,0,0);P.hold=false;floater(P.pos,'Ледяная глыба!','crit');iceFx(P.pos.clone());CO.push('fd',3,r2(P.pos.x),r2(P.pos.z),2,2);for(const e of foes)if(e.hp>0&&e.pos.distanceTo(P.pos)<4)stat('slow',e,3);return true}
+  if(q){life(q);floater(P.pos,'Божья воля!','crit');wrathFx(P.pos.clone());for(const e of foes)if(e.hp>0&&e.pos.distanceTo(P.pos)<5)putSt('stun',e,2);return true}
+  q=tal('iceb');if(q){life(q,2.1);P.iceT=TT+2;P.vel.set(0,0,0);P.hold=false;floater(P.pos,'Ледяная глыба!','crit');iceFx(P.pos.clone());CO.push('fd',3,r2(P.pos.x),r2(P.pos.z),2,2);for(const e of foes)if(e.hp>0&&e.pos.distanceTo(P.pos)<4)putSt('slow',e,3);return true}
   q=tal('angel');if(q){life(q);alSend(0,25,0);floater(P.pos,'Ангел-хранитель!','crit');pillar(P,1.3,5,0xfff0b0,.9,.9);orbit(lvl,P,[0xfff6d8,0xffd870],26,{k:0,fl:1,r0:.4,r1:1.8,w:6,y0:.1,y1:2.8,life:1.2,s:.2});return true}return false}
  function life(q,t){P.lifeT=TT+90;P.hp=P.max*q/100;P.inv=Math.max(P.inv,t||1.4);sfx('revive');shake=Math.max(shake,.3)}
  function iceFx(p){props('ice',9,2,(o,i,k,t)=>{const a=i/9*PI*2,r=i?.62:0,g=up1(t,.1),e=k>.94?1-(k-.94)/.06:1;o.position.set(p.x+Math.cos(a)*r,GH(p.x,p.z)-.05,p.z+Math.sin(a)*r);o.rotation.set(Math.sin(a)*(i?.16:0),a*2.3,-Math.cos(a)*(i?.16:0));o.scale.set(1.25,(i?1.25:1.7)*g*e+.001,1.25)});wave(p,2.4,0x9ae8ff,.4);burst(lvl,p.clone().setY(GH(p.x,p.z)+1),0xdff6ff,14,3,3.4,.15,.8,9);later(1.9,()=>{burst(lvl,p.clone().setY(GH(p.x,p.z)+1),0xbfeaff,26,4.5,4.5,.18,.9,12);wave(p,2.8,0xdff6ff,.35);sfx('slam',{v:.5})})}
@@ -111,21 +111,21 @@
  function lastStand(){const q=tal('last');if(!q||P.hp<=0||P.hp>P.max/3||P.lastT>TT)return;P.lastT=TT+60;shield(P.max*q/100,10,0xff9a5a);floater(P.pos.clone().add(new V3(0,.9,0)),'Последний рубеж!','crit');sfx('slam',{v:.6})}
  // отбитый удар: искры на щите, а с талантом и ответ
  function blocked1(e){floater(P.pos.clone().add(new V3(0,.3,0)),'Отбито!','heal');sfx('hit',{crit:1});const s=e?e.pos.clone().sub(P.pos).setY(0).normalize():new V3(Math.sin(P.face),0,Math.cos(P.face)),p=P.pos.clone().addScaledVector(s,.6).setY(gyOf(P)+1);star(lvl,p,0xffe8b0,1.8,.16);sparks(lvl,p,[0xffe08a,0xffffff],10,{d:{x:s.x,y:.3,z:s.z},cone:.8,sp:9,life:.32});
-  const q=tal('ripo');if(q&&e&&e.hp>0)later(.06,()=>{if(P.dead||e.hp<=0)return;P.face=Math.atan2(e.pos.x-P.pos.x,e.pos.z-P.pos.z);tqShow(P,tqAt(C.id,0,P.h.userData),.3,1,MC[C.id][1]);hk('',-1,()=>hurtFoe(e,baseD()*q/100));if(e.hp>0){stat('stun',e,1);floater(e.pos.clone().add(new V3(0,.8,0)),'Оглушён','')}})}
+  const q=tal('ripo');if(q&&e&&e.hp>0)later(.06,()=>{if(P.dead||e.hp<=0)return;P.face=Math.atan2(e.pos.x-P.pos.x,e.pos.z-P.pos.z);tqShow(P,tqAt(C.id,0,P.h.userData),.3,1,MC[C.id][1]);hk('',-1,()=>hurtFoe(e,baseD()*q/100));if(e.hp>0){putSt('stun',e,1);floater(e.pos.clone().add(new V3(0,.8,0)),'Оглушён','')}})}
  // враг ударил вплотную: шипы, лёд, корни
  function touched(e){if(!e||e.hp<=0||P.dead||ANON)return;let q=tal('thorn')+(sgOn('def')?tal('bft'):0);if(q)later(.02,()=>{if(e.hp>0&&!P.dead){burst(lvl,e.pos.clone().setY(GH(e.pos.x,e.pos.z)+1),0xffe08a,5,1.6,1.6,.09,.35);hk('',-1,()=>hurtFoe(e,baseD()*q/100))}});
-  if(tal('frz')){stat('slow',e,2);burst(lvl,e.pos.clone().setY(GH(e.pos.x,e.pos.z)+.8),0xbfeaff,6,1.4,1.8,.11,.5,7)}const r=tal('skr');if(r&&!(e.root>0)){stat('root',e,r);rootAll([e],r)}}
+  if(tal('frz')){putSt('slow',e,2);burst(lvl,e.pos.clone().setY(GH(e.pos.x,e.pos.z)+.8),0xbfeaff,6,1.4,1.8,.11,.5,7)}const r=tal('skr');if(r&&!(e.root>0)){putSt('root',e,r);rootAll([e],r)}}
  // ---- места, которые горят: освящённая земля и след метеора ----
  function addField(kind,p,r,t,d,own){const holy=kind==='holy',c=holy?0xffd870:0xff7a2a,m=flat(holy?runeTex('priest')[0]:fxT('glow'),c);p=p.clone().setY(0);stain(p,r*.95,holy?0x6a5a2a:0x3a1a10,t,0,0,.7);addFx(m,t,(o,k)=>{o.position.set(p.x,GH(p.x,p.z)+.075,p.z);o.scale.setScalar(r*Math.min(1,k*14));o.rotation.y=k*2;o.material.opacity=(holy?.55:.8)*(.8+.2*Math.sin(TT*6))*(k>.9?(1-k)/.1:1)});FLD.push({kind,p,r,t,k:.5,d,own,n:0})}
  function fldTick(dt){for(let i=FLD.length-1;i>=0;i--){const f=FLD[i],holy=f.kind==='holy';f.t-=dt;if(Math.random()<dt*(GFXT==='low'?7:16)){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*f.r,p=new V3(f.p.x+Math.cos(a)*r,0,f.p.z+Math.sin(a)*r);p.y=GH(p.x,p.z)+.1;if(holy)burst(lvl,p,pick([0xffe9a0,0xffd870]),1,.2,1.9,.1,.9,-1);else{puff(lvl,p.clone().setY(p.y+.2),pick([0xff5a1a,0xffa030]),.5,.15,.45,1.6);burst(lvl,p,pick([0xff7a2a,0xffc040]),1,.3,2.4,.12,.7,-1.4)}}
    if(f.own&&(f.k-=dt)<=0){f.k=.5;hk('',-1,()=>{for(const e of foes.slice())if(e.hp>0&&e.pos.distanceTo(f.p)<f.r+.3){const x=f.d*.5*tgM(e);floater(e.pos,Math.round(x),'');rawHit(e,x)}if(nearBossAt(f.p,f.r+1)){const x=f.d*.5*tgM(boss,1);floater(boss.pos.clone().add(new V3(0,1.6,0)),Math.round(x),'');rawHit(boss,x)}})}
    if(f.t<=0)FLD.splice(i,1)}}
  // ---- капкан, который остаётся после отскока ----
- function addSnare(p,d,own){const s={p:p.clone().setY(0),d,own,t:9,on:0,off:0};SNR.push(s);const y=GH(s.p.x,s.p.z)+.05,a0=rnd(0,6);burst(lvl,s.p.clone().setY(y+.1),dustC,6,1.6,1.4,.12,.4,5);props('jaw',2,9.2,(o,i,k,t)=>{const c=s.off?Math.min(1,(t-(s.ot==null?s.ot=t:s.ot))/.06):0,e=s.off?Math.max(0,1-(t-s.ot)/.4):up1(t,.12);o.position.set(s.p.x,y+c*.1,s.p.z);o.rotation.set(-c*1.35,a0+i*PI,0);o.scale.setScalar(1.15*e+.001)})}
- function snrTick(dt){for(let i=SNR.length-1;i>=0;i--){const s=SNR[i];s.t-=dt;s.on+=dt;if(s.t<=0){s.off=1;SNR.splice(i,1);continue}if(!s.own||s.on<.35)continue;if(!foes.some(e=>e.hp>0&&!e.D.fly&&e.pos.distanceTo(s.p)<1.15)&&!nearBossAt(s.p,2))continue;snap(s);CO.push('fd',5,r2(s.p.x),r2(s.p.z),2.6,0);SNR.splice(i,1);hk('',-1,()=>hitRound(s.p,2.6,s.d));for(const e of foes)if(e.hp>0&&e.pos.distanceTo(s.p)<2.6)stat('slow',e,2)}}
+ function addSnare(p,d,own){const s={p:p.clone().setY(0),d,own,t:9,on:0,off:0};SNL.push(s);const y=GH(s.p.x,s.p.z)+.05,a0=rnd(0,6);burst(lvl,s.p.clone().setY(y+.1),dustC,6,1.6,1.4,.12,.4,5);props('jaw',2,9.2,(o,i,k,t)=>{const c=s.off?Math.min(1,(t-(s.ot==null?s.ot=t:s.ot))/.06):0,e=s.off?Math.max(0,1-(t-s.ot)/.4):up1(t,.12);o.position.set(s.p.x,y+c*.1,s.p.z);o.rotation.set(-c*1.35,a0+i*PI,0);o.scale.setScalar(1.15*e+.001)})}
+ function snrTick(dt){for(let i=SNL.length-1;i>=0;i--){const s=SNL[i];s.t-=dt;s.on+=dt;if(s.t<=0){s.off=1;SNL.splice(i,1);continue}if(!s.own||s.on<.35)continue;if(!foes.some(e=>e.hp>0&&!e.D.fly&&e.pos.distanceTo(s.p)<1.15)&&!nearBossAt(s.p,2))continue;snap(s);CO.push('fd',5,r2(s.p.x),r2(s.p.z),2.6,0);SNL.splice(i,1);hk('',-1,()=>hitRound(s.p,2.6,s.d));for(const e of foes)if(e.hp>0&&e.pos.distanceTo(s.p)<2.6)putSt('slow',e,2)}}
  function snap(s){s.off=1;slamFx(s.p,2.4,0xff9a3a,.8);const y=GH(s.p.x,s.p.z);sparks(lvl,s.p.clone().setY(y+.4),[0xffe0a0,0xffffff,0xff9a3a],14,{sp:10,up:4,life:.45})}
  // то же самое у друга: только картинка
- function fdGot(p,a){const k=num(a[2],0,7)|0,q=new V3(num(a[3],-70,70),0,num(a[4],-70,70)),r=num(a[5],.5,8),t=num(a[6],0,9);if(k===0)addField('holy',q,r,t,0,0);else if(k===1)addField('fire',q,r,t,0,0);else if(k===2)wrathFx(q);else if(k===3)iceFx(q);else if(k===4)addSnare(q,0,0);else if(k===5){const s=SNR.find(s=>!s.own&&s.p.distanceTo(q)<1);if(s){snap(s);SNR.splice(SNR.indexOf(s),1)}else slamFx(q,2.4,0xff9a3a,.8)}else if(k===6)trailFx(q);else fruitFx(q)}
+ function fdGot(p,a){const k=num(a[2],0,7)|0,q=new V3(num(a[3],-70,70),0,num(a[4],-70,70)),r=num(a[5],.5,8),t=num(a[6],0,9);if(k===0)addField('holy',q,r,t,0,0);else if(k===1)addField('fire',q,r,t,0,0);else if(k===2)wrathFx(q);else if(k===3)iceFx(q);else if(k===4)addSnare(q,0,0);else if(k===5){const s=SNL.find(s=>!s.own&&s.p.distanceTo(q)<1);if(s){snap(s);SNL.splice(SNL.indexOf(s),1)}else slamFx(q,2.4,0xff9a3a,.8)}else if(k===6)trailFx(q);else fruitFx(q)}
  // молния на месте, откуда исчез маг
  function trailFx(c){const y=GH(c.x,c.z);bolt3(new V3(c.x-1.4,y+8,c.z-2),new V3(c.x,y+.2,c.z),.16,0x7ab8ff);wave(c,2.8,0x7ab8ff,.35);sparks(lvl,c.clone().setY(y+.4),[0xbfe4ff,0xffffff],12,{sp:9,up:3,life:.4});lightHit(0x7ab8ff,1.2,.2)}
  // ---- раз в кадр ----

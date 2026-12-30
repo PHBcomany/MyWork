@@ -1,0 +1,2 @@
+const { go } = require('./tl54u.js');
+(async () => { const T = await go('now54u.html', 2); console.log(JSON.stringify(await T.ev(() => { const g = t => { H.reset(t); const e = H.dum(0, 4), m = []; H.at(e); H.P.lock = 0; H.P.acd = 0; H.V.attack(); H.step(6, i => m.push([i, Math.round(H.d(e))])); return m.filter((x, i) => !i || x[1] !== m[i - 1][1]); }; const h = t => { H.reset(t); const e = H.dum(0, 4); H.hit(e); const a = H.d(e); H.step(5); return [a, H.d(e)]; }; return [h({ g21: 4 }), h({}), h({ g21: 4 }), h({}), g({ g21: 4 }), g({})]; }))); await T.end(); })();
