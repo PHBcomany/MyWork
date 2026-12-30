@@ -1,0 +1,5 @@
+// open52.js <страница> <размер> : сколько держит кадр открытие окна «Двор и дом» и каждая картинка
+const { start } = require('./lib52.js'); const [, , page, size = '740x360'] = process.argv; (async () => { const T = await start(page, { size, cls: 1, gfx: 'low' });
+  try { await T.yard({ own: [], hs: 0, g: 9000, seals: 60, pos: [0, 12.5], dec: [] }); await T.w(1500);
+    console.log(JSON.stringify(await T.ev(async () => { const H = __dbg.views.home, L = [], t0 = performance.now(); __hx.decWin('land'); const t1 = performance.now(); const r = { открытие: Math.round(t1 - t0) }; let last = performance.now(); const go = () => new Promise(q => requestAnimationFrame(q)); const gaps = []; for (let i = 0; i < 40; i++) { await go(); const n = performance.now(); gaps.push(Math.round(n - last)); last = n; } r['кадры после'] = gaps; const p = {}; const a = performance.now(); H.hs.pic(2); p['дом 2'] = Math.round(performance.now() - a); r.pics = p; return r; })));
+  } finally { await T.end(); } })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

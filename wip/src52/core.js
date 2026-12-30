@@ -3,7 +3,7 @@
  let RAISE=[],HOPA=null,LOTK=null,LKA=null; // LKA: камера показывает стройку, даже если герой далеко
 /*LOTMAT*/
  // картинка для окна: дом или постройка сама по себе. Каждая рисуется один раз
- const PICC={};let PBG=null;
+ const PICC={};let PBG=null,PMS=1;
  // камера отходит ровно настолько, чтобы вещь заняла весь кадр. D: с какой стороны смотрим, asp: ширина кадра к высоте
  function picFit(cm,g,D,asp){const Q=[],v=new V3(),f=new V3(D[0],D[1],D[2]).normalize(),r=new V3(0,1,0).cross(f).normalize(),u=f.clone().cross(r),tn=Math.tan(cm.fov*PI/360);g.updateMatrixWorld(true);
   g.traverseVisible(m=>{if(!m.isMesh||m.isInstancedMesh)return;const p=m.geometry.attributes.position,e=Math.max(1,p.count>>12);for(let i=0;i<p.count;i+=e){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);Q.push([v.dot(r),v.dot(u),v.dot(f)])}});
@@ -12,8 +12,10 @@
  function picOf(g,hs){const W=720,H=420,par=g.parent,vis=g.visible,op=g.position.clone(),scn=new THREE.Scene(),k=NYR?.76:1;let url='';try{if(!PBG){const c=document.createElement('canvas'),z=c.getContext('2d');c.width=180;c.height=105;const q=z.createRadialGradient(90,48,8,90,52,112);q.addColorStop(0,'#5b4c68');q.addColorStop(.55,'#392e47');q.addColorStop(1,'#231b2e');z.fillStyle=q;z.fillRect(0,0,180,105);PBG=new THREE.CanvasTexture(c)}
    scn.background=PBG;scn.add(new THREE.HemisphereLight(0xdfe6ff,0x4a3a34,.95*k));const dl=new THREE.DirectionalLight(0xffe2b8,1.05*k);dl.position.set(3,5,4);scn.add(dl);
    g.visible=true;scn.add(g);g.position.set(0,0,0);const cm=new THREE.PerspectiveCamera(30,W/H,.1,160);picFit(cm,g,hs?[.4,.52,.8]:[.34,.66,.72],W/H);
-   const g2=R.capabilities.isWebGL2,rt=g2?new THREE.WebGLMultisampleRenderTarget(W,H):new THREE.WebGLRenderTarget(W,H),a=LMU.a.value;LMU.a.value=0;R.setRenderTarget(rt);R.render(scn,cm);const px=new Uint8Array(W*H*4);R.readRenderTargetPixels(rt,0,0,W,H,px);R.setRenderTarget(null);rt.dispose();LMU.a.value=a;
-   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),im=x.createImageData(W,H);for(let y=0;y<H;y++)im.data.set(px.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);x.putImageData(im,0,0);url=cv.toDataURL('image/jpeg',.9)}catch(e){console.warn(e);R.setRenderTarget(null)}
+   const a=LMU.a.value,sh=(rt,w,h)=>{R.setRenderTarget(rt);R.render(scn,cm);const px=new Uint8Array(w*h*4);R.readRenderTargetPixels(rt,0,0,w,h,px);R.setRenderTarget(null);rt.dispose();return px};LMU.a.value=0;let w=W,h=H,px=null;
+   // старые телефоны не умеют сглаживать картинку вне экрана: рисуем вдвое крупнее и сжимаем
+   if(PMS&&R.capabilities.isWebGL2){px=sh(new THREE.WebGLMultisampleRenderTarget(W,H),W,H);if(!px[3])px=null,PMS=0}if(!px){w=W*2;h=H*2;px=sh(new THREE.WebGLRenderTarget(w,h),w,h)}LMU.a.value=a;
+   let cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),im=x.createImageData(w,h);for(let y=0;y<h;y++)im.data.set(px.subarray((h-1-y)*w*4,(h-y)*w*4),y*w*4);x.putImageData(im,0,0);if(w!==W){const c=document.createElement('canvas');c.width=W;c.height=H;const z=c.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(cv,0,0,W,H);cv=c}url=cv.toDataURL('image/jpeg',.9)}catch(e){console.warn(e);R.setRenderTarget(null)}
   if(par)par.add(g);else scn.remove(g);g.position.copy(op);g.visible=vis;return url}
  function lotPic(k){if(!PICC[k]){const L=LOT[k];lotMesh(L);PICC[k]=picOf(L.g)}return PICC[k]}
  function hsPic(t){if(!PICC['h'+t]){const q=hsMk(t),g=new THREE.Group(),a=q.low.parent,b=q.up.parent,m=q.up.material;q.up.material=houseMat();g.add(q.low,q.up);PICC['h'+t]=picOf(g,1);q.up.material=m;for(const[o,r]of[[q.low,a],[q.up,b]])if(r)r.add(o);else g.remove(o)}return PICC['h'+t]}

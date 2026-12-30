@@ -2,6 +2,8 @@
  // Очертания, дверь, крыльцо и расстановка внутри у всех видов одинаковые, поэтому дом можно сменить, ничего не переставляя
  const stn=M(0x8a8478),wd=M(0x7a5638),SC=[0x8a8478,0x7e786e,0x958f82,0x77716a].map(c=>M(c));wd.userData.tx='wood';[...SC,stn].forEach(m=>m.userData.tx='stone');
  const up=new THREE.Group(),HUM=houseMat().clone(),TBC=0x5b3d28,TBL=0x7a5432,PLC=0xf0e4ca,RFC=0xa8543a,GLS=0x3a3036,FLW=[0xe84a5a,0xffd04a,0xc06aff,0xff8a3a,0xff9ac0,0xffffff];up.userData.dyn=1;HSG.add(up);let HOP=1;const ROOM=new THREE.Group();ROOM.userData.dyn=1;ROOM.visible=false;HSG.add(ROOM);
+ // стена с окошком вокруг героя. Пустышка нужна, чтобы шейдер собрался вместе со всеми, без рывка
+ const RCM=cutMat(houseMat().clone());{const o=new THREE.Mesh(new THREE.BufferGeometry(),RCM);o.visible=false;o.userData.dyn=1;ROOM.add(o)}
 /*SLOPE*/
  // бревно: восьмигранный брус вдоль x (ax=1) или вдоль z. m: какие из восьми граней видны, считая от верхней, e: 1 и 2 светлые спилы на концах
  const log=(B,ax,a0,a1,y,c,r,col,m,e)=>{const f=()=>{const w=2*r*T8h,L=a1-a0,u=ax?[1,0,0]:[0,0,1],q=hv(col,.06);for(let i=0;i<8;i++){if(m!=null&&!(m>>i&1))continue;const C=Math.cos(i*PI/4),s=Math.sin(i*PI/4),n=ax?[0,C,s]:[s,C,0],v=ax?[0,s,-C]:[C,-s,0],p=ax?[a0,y,c]:[c,y,a0];B.face([p[0]+n[0]*r-v[0]*w/2,p[1]+n[1]*r-v[1]*w/2,p[2]+n[2]*r-v[2]*w/2],u,v,L,w,n,q,2)}

@@ -66,6 +66,8 @@ rep("const m=at(vprop(v,.088,G(c,e)),3.75,.36,z);m.userData.dyn=1;sc.add(m);retu
 
 # ---- дом в кадре: комната видна, когда герой внутри. Числа отсчитаны от середины дома ----
 cut(" let skT=0;const houseFx=(dt,T)=>{const p=P.pos,inn=", " const FLM=", r''' let skT=0;const houseFx=(dt,T)=>{const mv=DM&&DM.L&&DM.src==='@house',rz=raising('@house'),x=P.pos.x-HX,z=P.pos.z-HZ,hid=(x,z)=>x>-7.3&&x<7.3&&z<=-5.2&&z>-10.4,inn=!!HS&&!mv&&(x>-6.4&&x<6.4&&z<3.95&&z>-5.2||decIn());sc.userData.inn=inn;porchL.intensity=1+Math.sin(T*7)*.05+Math.sin(T*13)*.04;if(!HS||mv)return;
+  // герой за задней стеной: в стене открывается окошко, как у стен подземелья
+  {const o=HMS[HS[2]].room,m=!inn&&hid(x,z)?RCM:houseMat();if(o.material!==m)o.material=m}
   const tg=inn||hid(x,z)||DM&&DM.x!=null&&hid(DM.x-HX,DM.z-HZ)?0:1;if(HOP!==tg){HOP=tg>HOP?Math.min(tg,HOP+dt*5):Math.max(tg,HOP-dt*6);HUM.opacity=HOP;HUM.transparent=HOP<1;HUM.depthWrite=HOP>.5;up.visible=HOP>.01;ROOM.visible=HOP<.99;if(inn)skyWin();up.children.forEach(o=>{if(!o.userData.keep||!rz)o.castShadow=HOP>.5})}
   if(ROOM.visible&&(skT-=dt)<0){skT=2;skyWin()}const sk=HTM[HS[2]].smk+.1;
   for(const m of smoke){m.visible=!rz;m.userData.t+=dt*.22;if(m.userData.t>1)m.userData.t-=1;const k=m.userData.t;m.position.set(3.75+Math.sin(k*6+T)*.3+k*1.1,sk+k*3.5,-5.5-k*.5);m.scale.setScalar(.6+k*1.6);m.material.opacity=.45*(1-k)}
