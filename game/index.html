@@ -1075,7 +1075,21 @@ function renderWho(){const ch=DB.chars[DB.cur];$('#who').innerHTML=ch?`<i style=
 const newDot=()=>$('#mtog').classList.toggle('new',!!$('#micro .dot.on'));
 function updDot(){$$('.dot').forEach(d=>{if(d.id!=='jdot')d.classList.toggle('on',!!S&&talFree()>0)});newDot()}
 function avFix(S){if(!S||S.av)return;S.av=44;const a=S.app=S.app||{},c=(CL[S.c]||CL[0]).id,D=HAIR[c]||HAIR.warrior,sq=typeof SET!=='undefined'&&SET.head==='square';if(sq){if(!a.h)a.h=D[1];if(a.b==null)a.b=D[2];if(a.hc==null)a.hc=D[0];if(a.ec==null)a.ec=EYEC[c];if(a.sk==null)a.sk=1}else{a.h='short';a.b=0;if(a.hc==null)a.hc=0x221d22;if(a.ec==null)a.ec=0x3a8ad8;if(a.sk==null)a.sk=0}}
-function useChar(i){PGLD=PSEA=null;UIT0=1;if(DB.cur!==i&&typeof P!=='undefined'){P.hp=0;P.mp=undefined;P.dead=false}DB.cur=i;const ch=DB.chars[i];S=ch?ch.S:null;avFix(S);if(S){if(!S.prof){S.prof={cook:1};(S.order||[]).forEach(k=>{if(PROFS[k])S.prof[k]=1});if(!S.order||!S.order.length){S.prof.mine=1;S.prof.herb=1}}S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};S.bedK=S.bedK||[];(S.beds||[]).forEach((t,i)=>{if(t>=0&&!PLANTS[S.bedK[i]])S.bedK[i]='carrot'});for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.tamed=(S.tamed||[]).filter(t=>t);for(const t of S.tamed)if(t.k&&!FARM[t.k])t.k='hen';S.order=(S.order||[]).filter(k=>PROFS[k]&&S.prof[k]);if(!S.v||S.v<3){S.v=3;S.store.meat=(S.store.meat||0)+2}if(S.v===4){S.v=5;S.store.seed_carrot=(S.store.seed_carrot||0)+3;S.store.seed_wheat=(S.store.seed_wheat||0)+3;S.store.seed_potato=(S.store.seed_potato||0)+2;S.bedK=S.bedK||[]}if(S.v<4){S.v=4;S.eq=S.eq||starter(CL[S.c].id);S.inv=S.inv||[];S.stash=S.stash||[];S.lv=S.lv||1;S.hxp=S.hxp||0;S.tal=S.tal||{};S.feeder=S.feeder||0;(S.items||[]).forEach(i=>{const it=makeItem(i.k==='w'?'weapon':'chest',10,Math.max(2,['Обычное','Необычное','Редкое','Эпическое','Легендарное'].indexOf(i.r)),CL[S.c].id);S.stash.push(it)});S.items=[];S.tamed.forEach(t=>{t.food=100;t.st=0})}C=CL[S.c]||CL[0]}CVOX=ch&&ch.vox||null;renderWho();save()}
+// ===== Обмен между игроками: вещи, золото и ресурсы =====
+// Во время обмена предметы лежат в S.esc (залог), а не в сумке. Состояние обмена передаётся друзьям вместе с присутствием.
+// Правила против удвоения: вещь уходит из сумки сразу; назад она возвращается, пока никто не подтвердил обмен.
+// Подтверждение: «Готово» → оба видят готовность с одинаковым составом → «ok» → обмен готов, у обоих сохраняется fin.
+// Если связь оборвалась после «ok», свою часть отдают, чужую не получают: это лучше удвоения.
+function trOff(E){return{items:E.items,gold:E.gold|0,store:E.store}}
+function trRefund(msg){const E=S&&S.esc;if(!E)return;for(const it of E.items)S.inv.push(it);S.store.gold=gold()+(E.gold|0);for(const k in E.store)S.store[k]=(S.store[k]||0)+(E.store[k]|0);S.esc=null;save();if(msg)toast(msg)}
+function trDrop(msg){const E=S&&S.esc;if(!E)return;E.items=[];E.gold=0;E.store={};S.esc=null;save();if(msg)toast(msg)}
+// предметы друга получены, наши уходят: счёт и сохранение меняются вместе
+function trCommit(E){DB.acc.trades=Array.isArray(DB.acc.trades)?DB.acc.trades:[];const po=E.poff||{items:[],gold:0,store:{}};
+ if(!DB.acc.trades.includes(E.id)){for(const it of po.items){it.u=++UID;S.inv.push(it)}S.store.gold=gold()+(po.gold|0);for(const k in po.store)S.store[k]=(S.store[k]||0)+(po.store[k]|0);DB.acc.trades.push(E.id);if(DB.acc.trades.length>300)DB.acc.trades.splice(0,DB.acc.trades.length-300)}
+ E.items=[];E.gold=0;E.store={};E.st='fin';save();sfx('coin');toast(po.items.length||po.gold||Object.keys(po.store).length?'Обмен готов: вещи и ресурсы получены':'Обмен готов')}
+// после перезагрузки: до «ok» всё возвращается, «ok» не возвращаем (друг мог подтвердить)
+function trRecover(){const E=S&&S.esc;if(!E)return;if(E.st==='fin'){S.esc=null;save();return}if(E.st==='ok'){trDrop('Обмен прервался на подтверждении: часть вещей не вернулась');return}trRefund('Обмен прерван, вещи возвращены')}
+function useChar(i){PGLD=PSEA=null;UIT0=1;if(DB.cur!==i&&typeof P!=='undefined'){P.hp=0;P.mp=undefined;P.dead=false}DB.cur=i;const ch=DB.chars[i];S=ch?ch.S:null;avFix(S);trRecover();if(S){if(!S.prof){S.prof={cook:1};(S.order||[]).forEach(k=>{if(PROFS[k])S.prof[k]=1});if(!S.order||!S.order.length){S.prof.mine=1;S.prof.herb=1}}S.bag=S.bag||{};S.dishes=S.dishes||[];S.prof=S.prof||{};S.bedK=S.bedK||[];(S.beds||[]).forEach((t,i)=>{if(t>=0&&!PLANTS[S.bedK[i]])S.bedK[i]='carrot'});for(const k in S.prof)if(!PROFS[k])delete S.prof[k];S.tamed=(S.tamed||[]).filter(t=>t);for(const t of S.tamed)if(t.k&&!FARM[t.k])t.k='hen';S.order=(S.order||[]).filter(k=>PROFS[k]&&S.prof[k]);if(!S.v||S.v<3){S.v=3;S.store.meat=(S.store.meat||0)+2}if(S.v===4){S.v=5;S.store.seed_carrot=(S.store.seed_carrot||0)+3;S.store.seed_wheat=(S.store.seed_wheat||0)+3;S.store.seed_potato=(S.store.seed_potato||0)+2;S.bedK=S.bedK||[]}if(S.v<4){S.v=4;S.eq=S.eq||starter(CL[S.c].id);S.inv=S.inv||[];S.stash=S.stash||[];S.lv=S.lv||1;S.hxp=S.hxp||0;S.tal=S.tal||{};S.feeder=S.feeder||0;(S.items||[]).forEach(i=>{const it=makeItem(i.k==='w'?'weapon':'chest',10,Math.max(2,['Обычное','Необычное','Редкое','Эпическое','Легендарное'].indexOf(i.r)),CL[S.c].id);S.stash.push(it)});S.items=[];S.tamed.forEach(t=>{t.food=100;t.st=0})}C=CL[S.c]||CL[0]}CVOX=ch&&ch.vox||null;renderWho();save()}
 setInterval(save,5000);
 // героем управляют: ходят, бьют, работают. Кнопки меню и окна не в счёт, иначе игра, которую оставили открытой,
 // считала бы своего героя новее того, которым играли на другом устройстве
@@ -8271,7 +8285,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
     const w=Array.isArray(q)&&Array.isArray(q[1])?q[1]:null;S={app,eq:{weapon:w?{k:N1(w[0],0,3)|0,r:N1(w[1],0,4)|0}:null,off:Array.isArray(q)&&q[2]?{r:N1(+q[2]-1,0,4)|0}:null},look};
     let h;try{h=hero(C);dressHero(h)}catch(e){S.app=null;S.look=Object.fromEntries(LOOKS.map(s=>[s,'hide']));h=hero(C)}return h}finally{S=S0;C=C0;CVOX=V0;HAPP=H0}}
   // сообщение игрока: всё, что пришло по сети, приводим к числам и коротким строкам
-  function readP(r,p){const ci=Math.max(0,Math.min(CL.length-1,(r.c|0))),nm=String(r.n||'').slice(0,18)||'Игрок',lv=Math.max(1,Math.min(99,r.lv|0));if(typeof r.ap==='string'&&r.ap.length<1500)p.ap=r.ap;const key=ci+'|'+nm+'|'+lv+'|'+(p.ap||'');
+  function readP(r,p){p.tr=r.tr&&typeof r.tr==='object'?r.tr:null;const ci=Math.max(0,Math.min(CL.length-1,(r.c|0))),nm=String(r.n||'').slice(0,18)||'Игрок',lv=Math.max(1,Math.min(99,r.lv|0));if(typeof r.ap==='string'&&r.ap.length<1500)p.ap=r.ap;const key=ci+'|'+nm+'|'+lv+'|'+(p.ap||'');
    p.v=['city','home','dungeon'].includes(r.v)?r.v:'menu';p.tx=N1(r.x,-200,200);p.tz=N1(r.z,-200,200);p.ty=N1(r.y,-1.5,4);p.tf=N1(r.fa!=null?r.fa:r.f,-1e4,1e4);p.m=N1(r.m,0,1.3);p.nm=nm;p.ci=ci;p.C=CL[ci];p.lv=lv;p.at=performance.now();
    if(p.key!==key){p.key=key;junk(p);p.lbl=nm+' · '+CL[ci].n+' '+lv}
    const e=Array.isArray(r.ny)?r.ny:null,n=e?e[0]|0:0;if(p.nyn==null)p.nyn=n;else if(n&&n!==p.nyn){p.nyn=n;if(p.v==='city'&&cur===views.city&&cur.nyPeer)try{cur.nyPeer(p,e[1]|0,N1(e[2],-200,200),N1(e[3],-200,200))}catch(q){console.warn(q)}}}
@@ -8324,7 +8338,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   const where=p=>p.v==='dungeon'?`${biome(p.f).n}, этаж ${p.f}`:p.go?`спускается: ${biome(p.go[2]).n}`:p.v==='city'?'в столице':p.v==='home'?'у себя дома':'в меню';
   const say1=(p,r,k,chn)=>{if(r.say&&typeof r.say.t==='string'&&seenSay.get(k)!==r.say.i){const first=!seenSay.has(k)&&!p.hi;seenSay.set(k,r.say.i);if(!first)addMsg(chn,p.nm,r.say.t,0)}};
   function onPeers(q2){for(const q of q2.left){const p=peers.get(q.peer);if(p){junk(p);peers.delete(q.peer)}}
-   for(const q of q2.peers){if(q.sameTab||q.kind!=='viewer')continue;let p=peers.get(q.peer);if(!p){p={h:null,key:'',peer:q.peer,pos:new V3(),yy:0,y:0,face:0};peers.set(q.peer,p)}const r=q.presence||{};readP(r,p);say1(p,r,q.peer,'all');p.hi=1}
+   for(const q of q2.peers){if(q.sameTab){MYID=q.peer;continue}if(q.kind!=='viewer')continue;let p=peers.get(q.peer);if(!p){p={h:null,key:'',peer:q.peer,pos:new V3(),yy:0,y:0,face:0};peers.set(q.peer,p)}const r=q.presence||{};readP(r,p);say1(p,r,q.peer,'all');p.hi=1}
    bar.style.display='block';const n=peers.size;bar.textContent=n?`Онлайн ещё ${n}: `+[...peers.values()].slice(0,4).map(p=>p.nm).join(', '):'Онлайн: только вы'}
   function onG(q2){for(const q of q2.left){const p=gp.get(q.peer);if(p){junk(p);gp.delete(q.peer);if(p.hi){addMsg('grp','',`${p.nm} больше не в игре`,0,1);toast(`${p.nm} больше не в игре`)}}}
    for(const q of q2.peers){if(q.sameTab){CO.me=q.peer;continue}if(q.kind!=='viewer')continue;let p=gp.get(q.peer);const r=q.presence||{};if(!p){p={h:null,key:'',peer:q.peer,pos:new V3(),dodge:0,yy:0,y:0,face:0,C:CL[0]};gp.set(q.peer,p);lookT=3;lastG=''}
@@ -8362,8 +8376,8 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   function awake(d){for(const p of gp.values())p.at+=d;lastTick=performance.now()}
   const back=()=>{if(cur===views.dungeon&&CO.list.length)CO.ek=1+Math.max(...CO.list.map(p=>p.ek))};
   function tick(dt){const now=performance.now(),gap=lastTick?now-lastTick:0,rd=Math.min(.25,gap/1000),v=vname();if(gap>600){awake(gap);if(gap>1800)back()}lastTick=now;renderChatLazy(rd);partyUI(rd);
-   if(room){sendT-=rd;if(sendT<=0){sendT=.1;const o={v,c:S?S.c:0,n:S?myName():'',lv:S?S.lv||1:1,x:r2(P.pos.x),z:r2(P.pos.z),f:r2(P.face),m:P.mv>.1||P.vel&&P.vel.lengthSq()>.05?1:0,say:mySay,ap:myLook()};if(v==='city'&&nyNet())o.ny=nyNet();const js=JSON.stringify(o);if(js!==lastSent){lastSent=js;room.presence(o).catch(()=>{})}}}
-   party(now,rd);
+   if(room){sendT-=rd;if(sendT<=0){sendT=.1;const o={v,c:S?S.c:0,n:S?myName():'',lv:S?S.lv||1:1,x:r2(P.pos.x),z:r2(P.pos.z),f:r2(P.face),m:P.mv>.1||P.vel&&P.vel.lengthSq()>.05?1:0,say:mySay,ap:myLook(),tr:trOut()};if(v==='city'&&nyNet())o.ny=nyNet();const js=JSON.stringify(o);if(js!==lastSent){lastSent=js;room.presence(o).catch(()=>{})}}}
+   trTick();party(now,rd);
    if(grp){while(CO.ev.length&&now-CO.ev[0].t>1500)CO.ev.shift();while(CO.hits.length&&now-CO.hits[0].t>4000)CO.hits.shift();
     gsendT-=rd;lookT-=rd;const step=lan&&!lan.net?.08:.12;if(gsendT<=0||lan&&CO.now&&gsendT<step-.04){gsendT=step;send()}}
    const city=cur===views.city?views.city.sc:null,dl=cur===views.dungeon?views.dungeon.coop.lvl:null,sd=Math.min(.05,rd);
@@ -8442,6 +8456,58 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    claude.use('db').then(async d=>{if(!d)return;const u=await claude.use('user');if(!u)return;uid=await u.id();if(!uid)return;db=d;await pull();if(dirty)push()}).catch(()=>{});
    claude.use('desktop').then(async dk=>{if(!dk||!dk.install)return;try{const st=await dk.install.state();if(st==='available'){const b=document.createElement('button');b.textContent='Установить на компьютер';b.className='btn ghost';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:30';b.onclick=()=>dk.install.request();document.body.appendChild(b);setTimeout(()=>{b.style.display='none'},30000)}}catch(e){}}).catch(()=>{})}
   setTimeout(init,0);
+  // ===== Обмен в городе: приглашение, окно обмена, подтверждение по присутствию =====
+  let MYID='';const TRSEEN=new Set();let trOpen=false,trNear=null,trSig='',trEl=null,trBtn=null,trWarnT=0;
+  function trOut(){const E=S&&S.esc;if(!E)return undefined;return{id:E.id,to:E.peer,st:E.st,off:E.st==='req'?null:trOff(E),dg:E.dg||''}}
+  function trEls(){if(trEl)return;const st=document.createElement('style');st.textContent='#trw{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(640px,94vw);max-height:88vh;overflow:auto;padding:16px 18px;border-radius:14px;background:var(--pn,rgba(20,16,28,.96));border:1px solid var(--ln,#8a6a3a);color:#f2e8d6;font:14px/1.35 Rubik,system-ui,sans-serif}#trw[hidden],#trb[hidden]{display:none}#trw .trc{display:grid;grid-template-columns:1fr 1fr;gap:12px}#trw h3{margin:0 0 6px;font:700 18px Philosopher,serif;color:#f0c060}#trw .trr{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}#trw button{margin:2px 3px 2px 0;padding:4px 8px;border-radius:8px;border:1px solid #8a6a3a;background:#2a2030;color:#f2e8d6;font:inherit;cursor:pointer}#trw button.pr{background:#7a5a20}#trb{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:45;padding:10px 16px;border-radius:12px;border:1px solid #f0c060;background:rgba(40,28,20,.92);color:#ffe9bf;font:700 15px Rubik,system-ui,sans-serif}';document.head.appendChild(st);
+   trEl=document.createElement('div');trEl.id='trw';trEl.hidden=true;document.body.appendChild(trEl);trEl.addEventListener('click',trClick);
+   trBtn=document.createElement('button');trBtn.id='trb';trBtn.hidden=true;document.body.appendChild(trBtn);trBtn.onclick=()=>{if(S&&S.esc)trPanel(true);else if(trNear)trStart(trNear)}}
+  function trStart(p){if(!S||S.esc)return;S.esc={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),peer:p.peer,st:'req',items:[],gold:0,store:{},t0:performance.now()};save();toast(`Предложили обмен: ${p.nm}`)}
+  function trInvite(p,t){modal('Обмен',`<p><b>${esc(p.nm)}</b> предлагает обмен.</p><p class="sm dim">Вы и он выбираете вещи, золото и ресурсы. Пока обмен не подтверждён обоими, ничего не пропадает.</p>`,[['Обменяться',()=>trAccept(p,t)],['Не сейчас',null,'ghost']])}
+  function trAccept(p,t){if(!S||S.esc)return;if(!peers.has(p.peer)){toast('Друг уже вышел');return}S.esc={id:t.id,peer:p.peer,st:'acc',items:[],gold:0,store:{},t0:performance.now()};save();trPanel(true)}
+  function trPanel(on){trOpen=!!on;trEls();trSig='';trEl.hidden=!on;if(on)trDraw()}
+  function trTick(){if(!S||!room)return;trEls();const E=S.esc;
+   if(!E){trNear=null;if(cur===views.city){for(const p of peers.values()){const t=p.tr;if(t&&t.st==='req'&&t.to===MYID&&!TRSEEN.has(t.id)&&p.v==='city'){TRSEEN.add(t.id);trInvite(p,t);break}}
+    for(const p of peers.values())if(p.v==='city'&&p.h&&p.h.parent&&p.pos.distanceTo(P.pos)<3.2){trNear=p;break}}
+    trBtn.hidden=!trNear;if(trNear)trBtn.textContent='Обмен: '+trNear.nm;if(trOpen)trPanel(false);return}
+   trBtn.hidden=cur!==views.city;trBtn.textContent='Открыть обмен';
+   const p=peers.get(E.peer),pt=p&&p.tr&&p.tr.id===E.id?p.tr:null,st=E.st;
+   if(st==='fin'){if(!pt||pt.st==='fin'){S.esc=null;save();trPanel(false);return}}
+   else if(st==='req'){if(pt&&pt.st==='acc'){E.st='acc';save();trPanel(true);toast(`${p.nm} согласился. Выберите, что отдать`)}else if(performance.now()-(E.t0||0)>25000){trRefund('Друг не ответил');trPanel(false);return}}
+   else if(!p){if(st==='ok'){trDrop('Друг вышел до подтверждения: ваши вещи ушли, его вещи не получены')}else trRefund('Друг вышел, обмен отменён');trPanel(false);return}
+   else if(!pt){if(st==='acc'||st==='lock'||st==='ok'){trRefund('Друг отменил обмен, вещи возвращены')}trPanel(false);return}
+   else if(st==='lock'){if((pt.st==='lock'||pt.st==='ok'||pt.st==='fin')&&pt.dg===JSON.stringify(pt.off)){
+     const po=pt.off;if(S.inv.length+(po.items||[]).length>BAGN){if(performance.now()>trWarnT){trWarnT=performance.now()+3000;toast('Освободите место в сумке: друг отдаёт вещи')}}
+     else{E.poff={items:po.items||[],gold:po.gold|0,store:po.store||{}};E.st='ok';save()}}}
+   else if(st==='ok'){if(pt.st==='ok'||pt.st==='fin')trCommit(E)}
+   if(trOpen)trDraw()}
+  function trDraw(){const E=S&&S.esc;if(!E||!trOpen){trEl.hidden=true;return}
+   const p=peers.get(E.peer),pt=p&&p.tr&&p.tr.id===E.id?p.tr:null,po=pt&&pt.off||{items:[],gold:0,store:{}};
+   const sig=JSON.stringify([E.st,E.items,E.gold,E.store,po,E.poff||null,S.inv.length,gold()]);if(sig===trSig&&!trEl.hidden)return;trSig=sig;
+   const can=E.st==='acc',stTxt={req:'Ждём ответа друга',acc:'Выберите, что отдаёте, и нажмите «Готово»',lock:'Вы готовы. Ждём, пока друг тоже нажмёт «Готово»',ok:'Подтверждаем обмен…',fin:'Обмен готов'}[E.st]||'';
+   const lst=(o)=>{const r=[];for(const it of o.items||[])r.push(`<div class="trr">${esc(it.n)}${it.l?` · ур. ${it.l}`:''}</div>`);if(o.gold)r.push(`<div class="trr">Золото: ${o.gold}</div>`);for(const k of Object.keys(o.store||{}))if(o.store[k]>0)r.push(`<div class="trr">${esc(rname(k))} × ${o.store[k]}</div>`);return r.join('')||'<div class="trr" style="opacity:.6">пока ничего</div>'};
+   const mine=[];E.items.forEach((it,i)=>mine.push(`<div class="trr">${esc(it.n)}${can?` <button data-tr="ri" data-i="${i}">Вернуть</button>`:''}</div>`));
+   if(E.gold||can)mine.push(`<div class="trr">Золото: ${E.gold}${can?' <button data-tr="g" data-v="-10">−10</button><button data-tr="g" data-v="10">+10</button><button data-tr="g" data-v="100">+100</button>':''}</div>`);
+   for(const k of Object.keys(E.store))if(E.store[k]>0)mine.push(`<div class="trr">${esc(rname(k))} × ${E.store[k]}${can?` <button data-tr="s" data-k="${k}" data-v="-1">−1</button><button data-tr="s" data-k="${k}" data-v="1">+1</button>`:''}</div>`);
+   let pick='';if(can){pick=`<div class="sec" style="margin-top:10px">Ваши вещи</div>`+(S.inv.map(it=>`<button data-tr="ai" data-u="${it.u}">${esc(it.n)}</button>`).join('')||'<span style="opacity:.6">сумка пуста</span>')+
+     `<div class="sec" style="margin-top:8px">Ресурсы</div>`+(Object.keys(S.store).filter(k=>k!=='gold'&&S.store[k]>0&&!k.startsWith('seal')).map(k=>`<button data-tr="sp" data-k="${k}">${esc(rname(k))}: ${S.store[k]}</button>`).join('')||'<span style="opacity:.6">нет ресурсов</span>')}
+   const btn=can?`<button class="pr" data-tr="lock">Готово</button><button data-tr="cancel">Отмена</button>`:E.st==='lock'?`<button data-tr="cancel">Отмена</button>`:'';
+   trEl.innerHTML=`<h3>Обмен с ${esc(p?p.nm:'другом')}</h3><p class="sm" style="opacity:.8">${stTxt}</p><div class="trc"><div><b>Вы отдаёте</b>${mine.join('')}${pick}</div><div><b>Вам отдают</b>${lst(po)}</div></div><div style="margin-top:12px">${btn}<button data-tr="close">Свернуть</button></div>`;
+   trEl.hidden=false}
+  function trClick(e){const b=e.target.closest&&e.target.closest('[data-tr]');if(!b)return;const a=b.dataset.tr,E=S&&S.esc;
+   if(a==='close'){trPanel(false);return}
+   if(!E)return;
+   if(a==='cancel'){if(E.st==='ok'||E.st==='fin')return;trRefund('Обмен отменён, вещи возвращены');trPanel(false);return}
+   if(E.st!=='acc')return;
+   if(a==='lock'){E.dg=JSON.stringify(trOff(E));E.st='lock';save();toast('Вы готовы. Ждём друга');trDraw();return}
+   if(a==='ai'){const i=S.inv.findIndex(x=>String(x.u)===b.dataset.u);if(i<0)return;E.items.push(S.inv.splice(i,1)[0])}
+   else if(a==='ri'){const i=+b.dataset.i;if(!E.items[i])return;if(S.inv.length>=BAGN){toast('Сумка полна');return}S.inv.push(E.items.splice(i,1)[0])}
+   else if(a==='g'){const v=+b.dataset.v;if(v>0){const n=Math.min(v,gold());if(n<=0)return;S.store.gold=gold()-n;E.gold+=n}else{const n=Math.min(-v,E.gold);if(n<=0)return;E.gold-=n;S.store.gold=gold()+n}}
+   else if(a==='sp'){const k=b.dataset.k;if((S.store[k]||0)<1)return;S.store[k]--;E.store[k]=(E.store[k]|0)+1}
+   else if(a==='s'){const k=b.dataset.k,v=+b.dataset.v;if(v>0){if((S.store[k]||0)<1)return;S.store[k]--;E.store[k]=(E.store[k]|0)+1}else{if(!(E.store[k]>0))return;E.store[k]--;S.store[k]=(S.store[k]||0)+1;if(!E.store[k])delete E.store[k]}}
+   else return;
+   save();trDraw()}
+  addEventListener('keydown',e=>{if(e.code==='KeyX'&&!e.repeat&&e.target.tagName!=='INPUT'&&trNear&&S&&!S.esc)trStart(trNear)});
   return{near:s=>[...gp.values(),...peers.values()].filter(p=>p.h&&p.h.parent===s),tick,mark,together,L0,follow:follow1,onFloor,begin,settle,run,mates,built:()=>{split=null;plan=null;fresh=performance.now();if(lastTick)awake(performance.now()-lastTick)},friends:()=>[...gp.values()].filter(p=>p.hi),where,get online(){return peers.size},get on(){return!!room},get lan(){return lan},get canLan(){return!!(ONLINE||L0())},get grp(){return grp?gcode:''},makeGroup,joinGroup,joinLan,openLan,closeLan,_gp:gp}})();
 
  // ===== Перенос героев на другое устройство: по домашнему Wi‑Fi или файлом =====
