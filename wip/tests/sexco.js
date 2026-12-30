@@ -1,0 +1,12 @@
+// sexco.js <страница, полный путь> <out> : вдвоём. Друг видит героиню: подпись «Воительница», список «Играть вместе», смена пола на ходу
+const { T, W, till, relay, open, st, done, errs } = require('./colib.js'); const page = process.argv[2], out = process.argv[3];
+(async () => { const r = await relay(); const [A, B] = await Promise.all([open(page, 'Злата', 0, 'low', { draw: true, ctx: { viewport: { width: 900, height: 520 } } }), open(page, 'Борис', 4, 'low', { draw: true, ctx: { viewport: { width: 900, height: 520 } } })]);
+  await A.evaluate(() => { S.app = Object.assign(S.app || {}, { g: 'f' }); }); for (const p of [A, B]) await p.evaluate(q => MP.joinLan('127.0.0.1', q), r.port); await W(400);
+  for (const p of [A, B]) await p.evaluate(() => __dbg.go('city', 'tp')); await W(900);
+  const l1 = await till(() => B.evaluate(() => { const f = MP.friends().find(f => f.nm === 'Злата'); return f && f.lbl && /Воительница/.test(f.lbl) ? f.lbl : 0; }), 9000); T('подпись над головой', /Злата · Воительница 1/.test(l1 || ''), l1);
+  await A.evaluate(() => { const q = MP.friends()[0]; P.pos.set(__dbg.P.pos.x, 0, __dbg.P.pos.z); }); await B.evaluate(() => { const f = MP.friends()[0]; if (f && f.pos) P.pos.set(f.pos.x + 1.8, 0, f.pos.z + 1); }); await W(1500);
+  const g1 = await B.evaluate(() => { const f = MP.friends()[0], u = f.h && f.h.userData; return u && [u.ap.g, u.ap.h, f.h.visible, f.v]; }); T('модель друга женская', g1 && g1[0] === 'f', g1); if (out) await B.screenshot({ path: out + '_1.png' });
+  await A.evaluate(() => { S.app.g = 'm'; }); const l2 = await till(() => B.evaluate(() => { const f = MP.friends().find(f => f.nm === 'Злата'); return f && /Воин/.test(f.lbl) && f.h && f.h.userData.ap.g === 'm' ? f.lbl : 0; }), 9000); T('друг сменил пол: модель и подпись другие', !!l2, l2);
+  await A.evaluate(() => { S.app = { g: 'f', h: 'twin', hc: 0xd8b060 }; }); const l3 = await till(() => B.evaluate(() => { const f = MP.friends().find(f => f.nm === 'Злата'); return f && f.h && f.h.userData.ap.h === 'twin' && f.h.userData.ap.g === 'f' ? f.lbl : 0; }), 9000); T('и новая причёска', !!l3, l3);
+  await B.evaluate(() => MP.together()); await W(500); const tx = await B.evaluate(() => { const e = document.querySelector('#tg'); return e ? e.textContent.slice(0, 300) : ''; }); T('список «Играть вместе»', /Воительница, 1 ур/.test(tx), tx.slice(0, 160)); if (out) await B.screenshot({ path: out + '_2.png' });
+  await done(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });
