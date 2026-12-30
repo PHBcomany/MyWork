@@ -89,4 +89,7 @@ rep("if(b.ad<=0&&ph>1&&foes.filter(e=>e.summ).length<3)","if(b.ad<=0&&ph>1&&foes
 rep("lv=Math.max(1,Math.min(99,r.lv|0));if(typeof r.ap==='string'&&r.ap.length<1500)p.ap=r.ap;const key=ci+'|'+nm+'|'+lv+'|'+(p.ap||'');","lv=Math.max(1,Math.min(MAXLV,r.lv|0));if(typeof r.ap==='string'&&r.ap.length<1500)p.ap=r.ap;const key=ci+'|'+nm+'|'+(p.ap||''),lb=nm+' · '+CL[ci].n+' '+lv;")
 rep("if(p.key!==key){p.key=key;junk(p);p.lbl=nm+' · '+CL[ci].n+' '+lv}","if(p.key!==key){p.key=key;junk(p)}if(p.lbl!==lb){p.lbl=lb;relb(p)}")
 rep("  function junk(p){drop(p);","  function relb(p){if(!p.lb)return;if(p.lb.parent)p.lb.parent.remove(p.lb);p.lb.material.map.dispose();p.lb.material.dispose();p.lb=null;if(p.h){p.lb=label(p.lbl,'#bfe8ff');p.h.add(p.lb)}}\n  function junk(p){drop(p);")
+# ---------- старые герои: таланты сброшены один раз, об этом говорит окно ----------
+rep("if(v!=='create'&&S){C=CL[S.c];const ch=DB.chars[DB.cur];","if(v!=='create'&&S){C=CL[S.c];talMig();const ch=DB.chars[DB.cur];")
+rep("setTimeout(()=>{try{dailyRoll();achCheck();updJDot();","setTimeout(()=>{try{talHello();dailyRoll();achCheck();updJDot();")
 open(sys.argv[2],'w',encoding='utf-8').write(s); print('уровни: готово',len(s))
