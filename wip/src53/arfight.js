@@ -63,7 +63,9 @@
  function anLook(ci,lv,r,seed){return anSV(seed,()=>{const g=Math.random()<.5?'m':'f',kn=CL[ci].id,t=Math.max(0,Math.min(3,Math.floor(lv/22))),q=()=>Math.max(0,Math.min(4,r+(Math.random()<.35?1:0)-(Math.random()<.35?1:0))),H=g==='f'?['long','tail','bob','braid','waves','twin','bun']:['short','fringe','long','tail','short','bald'],
    L=['head','chest','hands','legs','feet','back'].map((s,i)=>i===0&&Math.random()<.45||i===5&&Math.random()<.55?'hide':`${i===5?'cape':kn}|${q()}|${Math.random()*3|0}|${t}`);
    return{g,ap:JSON.stringify([{g,h:pick(H),hc:pick(APHC),ec:pick(APEC),sk:pick([0,0,1,1,2,3,4]),b:g==='m'&&Math.random()<.45?1:0},[Math.random()*3|0,q()],1+q(),L])}})}
- function anModel(f){const h=MP.friendHero({ci:f.ci,ap:f.ap});h.rotation.order='YXZ';h.userData.mate=1;h.userData.danger=1;h.traverse(o=>{if(o.isMesh)o.castShadow=true});heroBake(h);f.A.h=h;return h}
+ function anModel(f){const h=MP.friendHero({ci:f.ci,ap:f.ap});h.rotation.order='YXZ';h.userData.mate=1;h.userData.danger=1;h.traverse(o=>{if(o.isMesh)o.castShadow=true});if(heroBake(h)&&AN.n>5&&GFXT!=='high')h.userData.hb.castShadow=false;f.A.h=h;return h}
+ // кого не видно на экране, двигаем реже: втрое меньше счёта
+ function anPose(f,h,dt,mv){const p=f.A.pos,x=p.x-P.pos.x-FOC.x,z=p.z-P.pos.z-FOC.z;if(Math.abs(x)>14||z>8||z<-15){f.pd=(f.pd||0)+dt;f.pn=(f.pn||0)+1;if(f.pn%3)return;dt=Math.min(.1,f.pd)}f.pd=0;animHero(h,dt,mv)}
  function anBot(i,tm,ci,lv,sk,seed){const L=anLook(ci,lv,Math.max(0,Math.min(3,Math.round(lv/30+sk))),seed),c=CL[ci],nm=anSV(seed+5,()=>pick(ANNM[L.g])),f=anBase({i,tm,ci,C:c,bot:1,lv,nm,ap:L.ap,sk,inv:0,bf:{},lk:0});
   f.A={C:c,ci,h:null,pos:new V3(),vel:new V3(),face:0,y:0,vy:0,gh:0,dodge:0,ln:0,nm};f.pos=f.A.pos;f.m=anMods(c);const t=anCt(c.id);f.cr=.12;f.ka=t[1]*(.84+.22*sk);f.max=Math.round(ANHP*t[0]*(.94+.1*sk));f.hp=f.max;f.mel=c.ba==='melee';f.mm=80+c.st[2]*6;return f}
  // начало раунда: все живы, стоят у своих ворот

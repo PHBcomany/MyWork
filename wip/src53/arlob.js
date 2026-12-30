@@ -1,5 +1,5 @@
 // ===== Сбор на арену: кто за меня, кто против, свободные места займут боты =====
-const ARB=(()=>{const pf=()=>performance.now(),SK=[.2,.55,.95],SW='<svg viewBox="0 0 24 24"><path d="M8 4l-5 4.500L8 13V10h8V7H8zM16 11l5 4.500L16 20v-3H8v-3h8z"/></svg>';
+const ARB=(()=>{const pf=()=>performance.now(),SK=[.2,.55,.95],BN=['слабые','средние','сильные'],SW='<svg viewBox="0 0 24 24"><path d="M8 4l-5 4.500L8 13V10h8V7H8zM16 11l5 4.500L16 20v-3H8v-3h8z"/></svg>';
  // B: мой сбор. host 1: собираю я. L: [[номер игрока, сторона]], g: зерно начатого боя, play: герой уже на арене
  let B=null,card=null,no='',nid=0,dk='',dT=0;const box=document.createElement('div');box.id='acall';box.className='pn';document.querySelector('#stage').appendChild(box);
  const gp=()=>MP._gp,live=p=>!!p&&gp().get(p.peer)===p&&p.hi&&!p.aw,stay=p=>!!p&&gp().get(p.peer)===p&&p.hi&&pf()-p.at<25000,win=()=>$('#modal').classList.contains('on')&&!!$('#arlb'),alien=p=>!!p.gv&&p.gv!==GAMEV,side=id=>{const q=B&&B.L.find(q=>q[0]===id);return q?q[1]:-1},cnt=t=>B.L.filter(q=>q[1]===t).length,sz=n=>`${n} на ${n}`,free=()=>!!S&&!!cur&&!!cur.walk&&!ANON&&cur!==views.dungeon&&!P.dead&&!LDN;
@@ -36,8 +36,8 @@ const ARB=(()=>{const pf=()=>performance.now(),SK=[.2,.55,.95],SW='<svg viewBox=
    out=MP.friends().filter(p=>side(p.peer)<0),bots=B.n*2-B.L.length,
    h=`<div class="gtm">${ARN.map(n=>`<button class="gms${n===B.n?' on':''}" data-n="${n}"${H?'':' disabled'}>${sz(n)}</button>`).join('')}</div>
    <div class="arvs"><div class="arc1 a"><h4>Ваша команда</h4>${col(my)}</div><div class="arc1 b"><h4>Соперники</h4>${col(1-my)}</div></div>
-   ${bots>0?`<div class="gtm sm3">${['Боты слабые','Боты средние','Боты сильные'].map((t,i)=>`<button class="gms${i===B.b?' on':''}" data-b="${i}"${H?'':' disabled'}>${t}</button>`).join('')}</div>`:''}
-   <p class="gth">${H?out.length?`Приглашение отправлено: ${out.map(p=>`<b>${esc(p.nm)}</b>${p.v==='dungeon'?' (в подземелье)':''}`).join(', ')}.`:'Все друзья в сборе, можно начинать.':`Бой начнёт <b>${esc(B.nm)}</b>. Сторону можно сменить стрелками.`} Рейтинг в боях с друзьями не меняется.</p>`;
+   ${bots>0&&H?`<div class="gtm sm3">${BN.map((t,i)=>`<button class="gms${i===B.b?' on':''}" data-b="${i}">Боты ${t}</button>`).join('')}</div>`:''}
+   <p class="gth">${H?out.length?`Приглашение отправлено: ${out.map(p=>`<b>${esc(p.nm)}</b>${p.v==='dungeon'?' (в подземелье)':''}`).join(', ')}.`:'Все друзья в сборе, можно начинать.':`Бой начнёт <b>${esc(B.nm)}</b>${bots>0?`, боты ${BN[B.b]}`:''}.`}${isTouch()&&H?'':' Рейтинг в боях с друзьями не меняется.'}</p>`;
   if(h===dk)return;dk=h;el.innerHTML=h;el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>size(+b.dataset.n));el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(H){B.b=+b.dataset.b;sfx('click');MP.push();draw()}});el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>swap(b.dataset.mv));
   const s=$('#modal .mbtn button');if(H&&s)s.classList.toggle('dim1',B.L.length<2)}
  // ---- приглашение ----

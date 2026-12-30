@@ -52,6 +52,7 @@ d.rep("if(proj)return{a:Math.atan2(P.aim.x-P.pos.x,P.aim.z-P.pos.z),t:null};","i
 # ---- переходы и общий кадр ----
 d.rep("function go(v,arg){if(v==='back')v=S?lastWalk:'chars';","function go(v,arg){if(v==='back')v=S?lastWalk:'chars';if(ANON&&v!=='arena'&&arg!=='tp'){cur.quit();return}")
 d.rep("cur=views[v];if(cur.walk){lastWalk=v;","cur=views[v];if(cur.walk&&!cur.tmp){lastWalk=v;")
+d.rep("if(S&&S.daily&&!S.daily.login&&!S.daily.shown){S.daily.shown=1;","if(S&&!ANON&&S.daily&&!S.daily.login&&!S.daily.shown){S.daily.shown=1;")
 d.rep("SFX.setAmb(['city','home','dungeon'].includes(v)?v:'')","SFX.setAmb(['city','home','dungeon','arena'].includes(v)?v:'')")
 d.rep("if(cur.walk&&!paused&&cur!==views.dungeon){hungerTick(dt);","if(cur.walk&&!paused&&!ANON&&cur!==views.dungeon){hungerTick(dt);")
 d.rep("cur===views.dungeon?'dungeon':'',cur===views.dungeon&&cur.mapInfo?","ANON?'arena':cur===views.dungeon?'dungeon':'',ANON?cur.heat():cur===views.dungeon&&cur.mapInfo?")

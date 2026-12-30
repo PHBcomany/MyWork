@@ -44,7 +44,7 @@
   h.position.set(A.pos.x,A.y,A.pos.z);h.rotation.y=A.face;u.air=A.y>.12?1:0;u.vy=A.vy;u.pre=0;u.danger=1;u.roll=A.dodge>0?1:0;
   if(A.dodge>0){const k=Math.min(1,1-Math.max(0,A.dodge)/.3),th=ease(k)*2*PI,pv=.85,o=-pv*Math.sin(th);h.rotation.x=th;h.position.y+=pv-pv*Math.cos(th);h.position.x+=Math.sin(A.face)*o;h.position.z+=Math.cos(A.face)*o;u.air=1}else h.rotation.x=0;
   if(f.q.stun>0&&!(f.q.sleep>0))h.rotation.z=Math.sin(T*13+f.i)*.05;else h.rotation.z=f.q.sleep>0?Math.sin(T*2+f.i)*.09:0;
-  animHero(h,dt,f.q.stun>0?0:Math.min(1.3,v/5.6)>.08?Math.min(1.3,v/5.6):0)}
+  anPose(f,h,dt,f.q.stun>0?0:Math.min(1.3,v/5.6)>.08?Math.min(1.3,v/5.6):0)}
  // бойцы не стоят друг в друге
  function anApart(dt){const L=AN.F.filter(f=>!f.dead);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],dx=b.pos.x-a.pos.x,dz=b.pos.z-a.pos.z,d=Math.hypot(dx,dz);if(d>.95||d<1e-4)continue;const k=(.95-d)/d*Math.min(.5,dt*6);if(!a.me&&!a.far){a.pos.x-=dx*k;a.pos.z-=dz*k}if(!b.me&&!b.far){b.pos.x+=dx*k;b.pos.z+=dz*k}}}
  function anTimers(f,dt){const q=f.q;for(const k in q)if(q[k]>0){q[k]-=dt;if(q[k]<=0){q[k]=0;if(k==='stun')q.sleep=0}}if(q.vuln>0)vulnFx(f,dt);

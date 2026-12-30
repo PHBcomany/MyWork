@@ -14,8 +14,9 @@
  function anTab(){const A=AN,ME=A.ME,Q=new Map(A.F.map(f=>[f,anTot(f)])),best=k=>{let b=null;for(const f of A.F)if(Q.get(f)[k]>0&&(!b||Q.get(f)[k]>Q.get(b)[k]))b=f;return b},bd=best('dmg'),bh=best('heal'),num=v=>v>=10000?(v/1000).toFixed(1).replace('.',',')+' т':String(Math.round(v)),
    row=f=>`<tr class="${f.me?'anme':''}"><td>${anIc(f)}</td><td><b>${esc(f.nm)}</b></td><td>${Q.get(f).kill}</td><td>${Q.get(f).die}</td><td class="${f===bd?'anbs':''}">${num(Q.get(f).dmg)}</td><td class="${f===bh?'anbs':''}">${num(Q.get(f).heal)}</td></tr>`,
    tb=(m,t)=>`<tr class="${m===ME.tm?'antA':'antB'}"><th colspan="2">${t}</th><th title="Победил соперников">${svg('blade')}</th><th title="Сколько раз пал">${svg('burst')}</th><th>Урон</th><th>Лечение</th></tr>`+A.F.filter(f=>f.tm===m).sort((a,b)=>Q.get(b).dmg+Q.get(b).heal-Q.get(a).dmg-Q.get(a).heal).map(row).join('');
-  return`<table class="antb">${tb(ME.tm,'Ваша команда')}${tb(1-ME.tm,'Соперники')}</table>`}
- const anTabNow=()=>{const t=$('#modal .antb');if(t)t.outerHTML=anTab()};
+  const q=Q.get(ME),pl=A.F.filter(f=>f.tm===ME.tm&&Q.get(f).dmg+Q.get(f).heal>q.dmg+q.heal).length+1;
+  return`<div class="antw">${A.n>2?`<p class="anmy">Ваш вклад: <b>${pl}-е место</b> в команде, урон <b>${num(q.dmg)}</b>${q.heal>0?`, лечение <b>${num(q.heal)}</b>`:''}, побеждено соперников <b>${q.kill}</b></p>`:''}<table class="antb">${tb(ME.tm,'Ваша команда')}${tb(1-ME.tm,'Соперники')}</table></div>`}
+ const anTabNow=()=>{const t=$('#modal .antw');if(t)t.outerHTML=anTab()};
  function anRes(r){const A=AN,o=A.o;sfx(A.win?'lvl':'die');modal(A.win?'Победа!':'Поражение',`<div class="anres ${A.win?'win':'lose'}">${r&&r.html||''}${anTab()}</div>`,A.net?[['К сбору команды',()=>ARB.back()],['В столицу',()=>{ARB.leave(1);goL1('city','tp')},'ghost']]:[['Ещё раз',()=>{const f=typeof arnAgain==='function'?arnAgain(o):o;loadS('Арена',()=>go('arena',f))}],['В столицу',()=>goL1('city','tp'),'ghost']])}
  views.arena={em:{e:ANE,p:ANP,bl:ANBL,rd:ANRD},sc,cam,ui:'#ui-dungeon',walk:1,ms:1,tmp:1,inter:()=>[],attack,cast,quit:anQuit,get AN(){return AN},get hall(){return ANH},ct:ANCT,
   party:anParty,out:anTell1,read:anRead,ev:anEv,

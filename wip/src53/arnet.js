@@ -34,7 +34,7 @@
   h.visible=true;let d=0,m=0;if(t&&AN.st!=='in'&&AN.st!=='wait'){const x0=A.pos.x,z0=A.pos.z,dx=t.x-x0,dz=t.z-z0;d=Math.hypot(dx,dz);if(d>6)A.pos.set(t.x,0,t.z);else{const k=Math.min(1,dt*13);A.pos.x+=dx*k;A.pos.z+=dz*k}const g=Math.min(1,dt*9)/Math.max(dt,.004);A.vel.x+=(A.pos.x-x0)*g-A.vel.x*Math.min(1,dt*9);A.vel.z+=(A.pos.z-z0)*g-A.vel.z*Math.min(1,dt*9);A.y+=(t.y-A.y)*Math.min(1,dt*16);A.face=lerpA(A.face,t.f,Math.min(1,dt*14));m=t.m}else A.y=0;
   h.position.set(A.pos.x,A.y,A.pos.z);h.rotation.y=A.face;u.air=A.y>.12?1:0;u.vy=0;u.pre=0;u.danger=1;u.roll=A.dodge>0?1:0;
   if(A.dodge>0){A.dodge-=dt;const k=Math.min(1,1-Math.max(0,A.dodge)/.3),th=ease(k)*2*PI,pv=.85,o=-pv*Math.sin(th);h.rotation.x=A.dodge>0?th:0;h.position.y+=pv-pv*Math.cos(th);h.position.x+=Math.sin(A.face)*o;h.position.z+=Math.cos(A.face)*o;u.air=1}else h.rotation.x=0;
-  h.rotation.z=f.q.sleep>0?Math.sin(T*2+f.i)*.09:f.q.stun>0?Math.sin(T*13+f.i)*.05:0;animHero(h,dt,f.q.stun>0?0:m>.05?Math.min(1.3,m):d>.12?.7:0)}
+  h.rotation.z=f.q.sleep>0?Math.sin(T*2+f.i)*.09:f.q.stun>0?Math.sin(T*13+f.i)*.05:0;anPose(f,h,dt,f.q.stun>0?0:m>.05?Math.min(1.3,m):d>.12?.7:0)}
  // умение бойца, которого ведёт другой: здесь только вид, деревья и заросли. Удары приходят отдельно
  function anSee(f,i,fc,x,z){const A=f.A,s=f.C.sk[i],K=SKTM[f.C.id][i],h0=A.h;if(!s||!K||!h0||f.dead)return;const t=s[3],h=K[2],c0=new V3(x,0,z),big=s[4]>2;A.face=fc;skFx(A,i,c0);if(anNearCam(A.pos))sfx('c_'+f.C.id,{i,h,v:anVol(A.pos)});const at=fn=>later(h,()=>{if(AN&&!f.dead)fn()});
   if(t==='bolt'){const k=boltK(f.C.id,i);if(k!=='chain'&&k!=='beam')at(()=>{const q=A.face;A.face=fc;shoot(null,0,fxColOf(f.C),.26,k==='ice'?20:k==='arrow'||k==='poison'||k==='dagger'?19:15,k,A);A.face=q})}
