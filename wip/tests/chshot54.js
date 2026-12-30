@@ -1,0 +1,15 @@
+// chshot54.js <страница> <папка> <этаж> [вид: chest|sec|mim] [размер] [качество] : сундуки, мимик и тайная комната вблизи
+const L = require('./l54.js'), fs = require('fs'); const [, , page, dir, fl = '3', what = 'chest', size = '1000x620', gfx = 'high'] = process.argv; fs.mkdirSync(dir, { recursive: true });
+(async () => { const T = await L.start(page, { size, gfx }); const F = +fl;
+  if (what === 'chest') { let r = null; await T.floor(F, 5, 1);
+    // ставим рядом три вида сундуков у стены на открытом месте
+    r = await T.ev(() => { const D = __D(), P = D.P; let b = null; for (const s of D.secs) b = b || { x: s.b.x, z: s.b.z + 1.2 }; if (!b) for (const c of D.chs) if (!c.hid) b = b || { x: c.p.x, z: c.p.z + 1 }; if (!b) return null; P.pos.set(b.x, 0, b.z + 1.6); return b; }); console.log(JSON.stringify(r)); await T.ev(() => { for (let i = 0; i < 40; i++) __step(1); }); await T.shot(`${dir}/ch_${F}.png`, 1); }
+  if (what === 'sec') { let ok = 0; for (let sd = 1; sd < 40 && !ok; sd++) { await T.floor(F, sd * 31, 1); ok = await T.ev(() => { const s = __D().secs[0]; if (!s) return 0; const P = __D().P; P.pos.set(s.b.x + 1.2, 0, s.b.z + 2.6); P.face = Math.PI; __step(50); return 1; }); }
+    if (!ok) { console.log('нет комнаты'); await T.end(); return; } await T.shot(`${dir}/s_${F}_0.png`, 1); await T.ev(() => { const s = __D().secs[0]; __D().bumpBrk(s.b, 1); __step(3); }); await T.shot(`${dir}/s_${F}_1.png`); await T.ev(() => { const s = __D().secs[0]; __step(30); __D().bumpBrk(s.b, 1); __step(20); }); await T.shot(`${dir}/s_${F}_2.png`);
+    await T.ev(() => { const s = __D().secs[0]; __D().bumpBrk(s.b, 1); __step(9); }); await T.shot(`${dir}/s_${F}_3.png`); await T.ev(() => { const s = __D().secs[0], P = __D().P; __step(120); P.pos.set(s.X, 0, s.Z + 3.4); __step(60); }); await T.shot(`${dir}/s_${F}_4.png`);
+    await T.ev(() => { const s = __D().secs[0]; __D().openChest(s.ch); __step(16); }); await T.shot(`${dir}/s_${F}_5.png`); await T.ev(() => __step(40)); await T.shot(`${dir}/s_${F}_6.png`); }
+  if (what === 'mim') { await T.floor(F, 5, 1); await T.ev(() => { const D = __D(), P = D.P; let b = null; for (const s of D.secs) b = b || { x: s.b.x, z: s.b.z + 1.6 }; for (const c of D.chs) b = b || { x: c.p.x, z: c.p.z + 1.4 }; window.__b = b || { x: P.pos.x, z: P.pos.z }; P.pos.set(__b.x + 1.9, 0, __b.z + 1.1); P.inv = 1e9; __step(60); });
+    await T.ev(() => { const D = __D(); const e = window.__e = D.addFoe('mimic', new __dbg.THREE.Vector3(__b.x, 0, __b.z), true); e.cd = 9; e.sp = 0; e.st = 'chase'; __step(20); }); await T.shot(`${dir}/m_${F}_0.png`, 1);
+    for (const [i, w] of [[1, .5], [2, .25], [3, .08], [4, .01]]) { await T.ev(w => { __e.cd = 0; __e.wind = .55; for (let k = 0; k < 40 && __e.wind > w; k++) __step(1); }, w); await T.shot(`${dir}/m_${F}_${i}.png`); await T.ev(() => { __e.wind = 0; __e.cd = 9; __step(40); }); }
+    await T.ev(() => { __e.hp = 0; __D().killFoe(__e); __step(14); }); await T.shot(`${dir}/m_${F}_5.png`); }
+  await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(1); });
