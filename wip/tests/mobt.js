@@ -1,0 +1,4 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); try { const p = await (await b.newContext({ viewport: { width: 400, height: 240 } })).newPage(); await p.goto('http://127.0.0.1:8899/' + process.argv[2]); await p.waitForSelector('#clist .cbtn', { timeout: 20000 });
+  console.log(await p.evaluate(() => { const V = __dbg.views.dungeon, M = window.__MOB || V.MOB; return V.BIO.map((B, i) => { const L = B.mobs || B.mob || B.m; return (i + 1) + ' ' + B.n + ' ' + JSON.stringify(Object.keys(B).slice(0, 20)) + ' ' + (L ? L.map(t => t + ':' + M[t].hp + '/' + M[t].dmg + '/' + M[t].sp).join(' ') : ''); }).join('\n'); }));
+} finally { await b.close(); } })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });
