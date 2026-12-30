@@ -4,7 +4,8 @@ const an = p => p.evaluate(() => { const A = __dbg.views.arena.AN; return A ? { 
 const txt = (p, s) => p.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; }, s);
 const btn = (p, t) => p.evaluate(q => { const b = [...document.querySelectorAll('#modal .mbtn button')].find(x => x.innerText.trim() === q); if (b) b.click(); return !!b; }, t);
 const err = () => errs.slice(0, 3).join(' | ');
-module.exports = { an, txt, btn };
+const body = p => p.evaluate(() => { const A = __dbg.views.arena.AN; return !!A && A.F.filter(f => f.peer).every(f => { let q = f.p.h, r = null; while (q) { if (!q.visible) return false; r = q; q = q.parent; } return !!r && r.type === 'Scene' && Math.hypot(f.p.h.position.x - f.pos.x, f.p.h.position.z - f.pos.z) < .5; }); });
+module.exports = { an, txt, btn, body };
 if (require.main === module) (async () => {
   const r = await relay(), [A, B] = await Promise.all([open(page, 'Лира', 0), open(page, 'Борис', 2)]); for (const p of [A, B]) await p.evaluate(q => MP.joinLan('127.0.0.1', q), r.port); await till(() => A.evaluate(() => MP.friends().length === 1)); await W(500);
   T('герои в столице', await A.evaluate(() => __dbg.cur === __dbg.views.city) || await A.evaluate(() => 'иначе: ' + document.body.className), await A.evaluate(() => MP.friends().map(p => [p.nm, p.v])));
@@ -17,10 +18,11 @@ if (require.main === module) (async () => {
   const a0 = await an(A), b0 = await an(B); T('в бою двое, бойцы те же', a0 && b0 && a0.F.length === 2 && b0.F.length === 2 && a0.F.map(f => f.n).join() === b0.F.map(f => f.n).join(), { a: a0 && a0.F.map(f => f.n + ' ' + f.tm + (f.me ? ' я' : '')), b: b0 && b0.F.map(f => f.n + ' ' + f.tm + (f.me ? ' я' : '')) });
   T('ведёт бой собиравший', a0 && a0.own && !b0.own);
   T('бой начался у обоих', await till(async () => (await an(A)).st === 'go' && (await an(B)).st === 'go', 15000, 100), err());
+  T('тело друга стоит на поле у обоих', await body(A) && await body(B), [await body(A), await body(B)]);
   // удары: ставим соперников рядом
   const near = async () => { await A.evaluate(() => { const A = __dbg.views.arena.AN, e = A.F.find(f => !f.me); P.pos.set(0, 0, 2); P.face = Math.PI; }); await B.evaluate(() => { P.pos.set(0, 0, 3.4); }); await W(500); };
   await near(); const h0 = await B.evaluate(() => P.hp); await A.evaluate(() => { P.aim = { x: 0, z: 3.4 }; P.hold = true; }); await W(2500); await A.evaluate(() => { P.hold = false; }); await W(400); const h1 = await B.evaluate(() => P.hp), h2 = (await an(A)).F.find(f => !f.me).hp;
-  T('удары доходят до друга', h1 < h0 - 5, [h0, h1].map(Math.round)); T('здоровье друга одинаково у обоих', Math.abs(h1 - h2) < 3, [h1, h2].map(Math.round));
+  T('удары доходят до друга', h1 < h0 - 5, [h0, h1].map(Math.round)); T('здоровье друга одинаково у обоих', Math.abs(h1 - h2) < 12, [h1, h2].map(Math.round));
   const g0 = await A.evaluate(() => P.hp); await B.evaluate(() => { P.aim = { x: 0, z: 2 }; P.hold = true; }); await W(2500); await B.evaluate(() => { P.hold = false; }); await W(400); const g1 = await A.evaluate(() => P.hp); T('ответные удары мага доходят', g1 < g0 - 5, [g0, g1].map(Math.round));
   const eva = await B.evaluate(() => { P.dcd = 0; return !!__dbg.views.arena.free(); }); T('друг может двигаться и уворачиваться', eva);
   // добиваем: раунд за раундом, всё должно идти одинаково

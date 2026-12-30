@@ -19,7 +19,7 @@
  const anTabNow=()=>{const t=$('#modal .antw');if(t)t.outerHTML=anTab()};
  function anRes(r){const A=AN,o=A.o;sfx(A.win?'lvl':'die');modal(A.win?'Победа!':'Поражение',`<div class="anres ${A.win?'win':'lose'}">${r&&r.html||''}${anTab()}</div>`,A.net?[['К сбору команды',()=>ARB.back()],['В столицу',()=>{ARB.leave(1);goL1('city','tp')},'ghost']]:[['Ещё раз',()=>{const f=typeof arnAgain==='function'?arnAgain(o):o;loadS('Арена',()=>go('arena',f))}],['В столицу',()=>goL1('city','tp'),'ghost']])}
  views.arena={em:{e:ANE,p:ANP,bl:ANBL,rd:ANRD},sc,cam,ui:'#ui-dungeon',walk:1,ms:1,tmp:1,inter:()=>[],attack,cast,quit:anQuit,get AN(){return AN},get hall(){return ANH},ct:ANCT,
-  party:anParty,out:anTell1,read:anRead,ev:anEv,
+  party:anParty,has:p=>!!AN&&AN.F.some(f=>f.p===p),out:anTell1,read:anRead,ev:anEv,
   enter(o){o=o||{n:1};if(AN)this.leave();ANX=o.net&&(o.net.L.find(q=>q[0]===CO.me)||[0,0])[1]?1:0;$('#toast').innerHTML='';const W=ANZ[o.n]||ANZ[1];if(lvl)clear();CP=cub=null;gh=grid=water=lava=null;F=1;B=BIO[0];bossUI(0);ANON=1;document.body.classList.add('arn');lvl=new THREE.Group();sc.add(lvl);const H=anHall(W.R);sc.add(H.g);anLight(1);
    setHero(sc);fxWarm();P.mmax=maxMP();P.mp=P.mmax;P.dead=false;P.revived=1;P.cd=[0,0,0,0,0];P.acd=P.dcd=0;P.hold=false;P.pet=null;P.bf={};P.aura=null;P.curse=0;P.food=P.rune=P.elx=null;P.rcd=0;P.kitted=1;P.gather=null;lastReady=[];CO.ev=[];CO.hits=[];
    anBegin(o);P.hp=P.max=AN.ME.max;obst=H.pil.map(p=>[p[0],p[1],p[2]]);solid.length=0;ringSolid();buildBar();$('#pas').innerHTML='';fxFirst();if(o.net)anNetStart(o.net);else{AN.own=true;anRound()}FOC.x=FOC.z=0;anCam(.001);cam.position.copy(P.pos).add(ANO);cam.position.x+=FOC.x;cam.position.z+=FOC.z},

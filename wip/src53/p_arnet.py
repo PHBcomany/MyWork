@@ -18,7 +18,7 @@ d.rep("p.v=['city','home','dungeon'].includes(r.v)?r.v:'menu';","p.v=['city','ho
 d.rep("p.evn=a[0];if(here)try{co.event(p,a)}catch(e){console.warn(e)}}","p.evn=a[0];if(here)try{co.event(p,a)}catch(e){console.warn(e)}else if(ANON&&CO.list.includes(p))try{views.arena.ev(p,a)}catch(e){console.warn(e)}}")
 d.rep("function readG(r,p){readP(r,p);","function readG(r,p){readP(r,p);p.an=p.v==='arena'?views.arena.read(r.an):null;ARB.got(p,r.ar);")
 d.rep("function party(now,dt){if(cur!==views.dungeon){","function party(now,dt){if(ANON&&views.arena.party())return;if(cur!==views.dungeon){")
-d.rep("for(const p of gp.values()){if(dl&&CO.list.includes(p))place(p,dl,sd);","for(const p of gp.values()){if(ANON&&CO.list.includes(p))continue;if(dl&&CO.list.includes(p))place(p,dl,sd);")
+d.rep("for(const p of gp.values()){if(dl&&CO.list.includes(p))place(p,dl,sd);","for(const p of gp.values()){if(ANON&&views.arena.has(p))continue;if(dl&&CO.list.includes(p))place(p,dl,sd);")
 d.rep("else{if(CO.hits.length)o.hits=CO.hits;o.to=CO.ow.peer}}}\n","else{if(CO.hits.length)o.hits=CO.hits;o.to=CO.ow.peer}}}\n   if(v==='arena'){const a=views.arena.out();if(a){o.an=a;o.q=++seq;if(CO.list.length&&CO.ev.length)o.ev=CO.ev}}{const a=ARB.net();if(a)o.ar=a}\n")
 d.rep("try{TRD.tick()}catch(e){console.warn(e)}}","try{TRD.tick()}catch(e){console.warn(e)}try{ARB.tick()}catch(e){console.warn(e)}}")
 d.rep("this.ev.push(a);if(this.ev.length>90)this.ev.shift();","this.ev.push(a);if(this.ev.length>(ANON?220:90))this.ev.shift();")
