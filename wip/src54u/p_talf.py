@@ -128,7 +128,7 @@ d.cut(" function hurtP(d,src,raw){", " const evade=()=>",
   if((foe||src==='shot')&&!raw&&!ANON){let q=tal('evade');if(q&&Math.random()*100<q){floater(P.pos,'Увернулся','heal');smoke(P.pos,[0x3a3444,0x5a2aa0],3,.35);return false}q=tal('block');if(q&&Math.random()*100<q){blocked1(foe);return false}}
   const m=mods();if(!raw)d*=m.def*armK(F)*(1-Math.min(65,tal('dr'))/100)*(1-stat3)*defT(foe);if(!raw&&F%10===0&&!HEROIC)d=Math.min(d,P.max*.33);
   if(!raw&&!ANON){const q=tal('msh');if(q){const a=d*q/100,c=a/P.max*.5*P.mmax;if(P.mp>=c){P.mp-=c;d-=a}}}
-  if(P.shd>0&&d>0&&src!=='lava'){const a=Math.min(P.shd,d);P.shd-=a;d-=a;if(BUB)BUB.h=1;if(P.shd<=0){P.shd=0;burst(lvl,P.pos.clone().setY(gyOf(P)+1),P.shc,14,3,3,.13,.5,4);sfx('hit',{})}floater(P.pos,'Щит −'+Math.round(a),'');if(d<=0){if(foe)touched(foe);return true}}
+  if(P.shd>0&&d>0&&src!=='lava'){const a=Math.min(P.shd,d);P.shd-=a;d-=a;{const B=BUB.get(P);if(B)B.h=1}if(P.shd<=0){P.shd=0;burst(lvl,P.pos.clone().setY(gyOf(P)+1),P.shc,14,3,3,.13,.5,4);sfx('hit',{})}floater(P.pos,'Щит −'+Math.round(a),'');if(d<=0){if(foe)touched(foe);return true}}
   P.hp-=d;if(foe&&foe.hp>0)touched(foe);if(rch&&d>0)readStop('герой получил удар');sfx('hurt');P.h.userData.fl=.2;shake=Math.max(shake,.2);floater(P.pos,'-'+Math.round(d),'hurt');lastStand();
   if(P.hp<=0){if(lifeSave())return true;if((S.store.kit||0)>0&&!P.kitted){S.store.kit--;P.kitted=1;P.hp=P.max*.4;P.inv=1.6;sfx('revive');floater(P.pos,'Набор лекаря!','crit');toast('Набор лекаря поднял героя. Второй раз за поход он не поможет');burst(lvl,P.pos.clone().setY(1),0x8affb0,30,2,5,.12,1,-1);wave(P.pos.clone().setY(0),3,0x8affb0,.6);save();return true}die()}return true}
 """.replace('(1-stat3)', '(1-stat(3)*.02)'))
@@ -148,7 +148,7 @@ d.rep(" function petFoe(c){let b=null,bd=1e9;", " function petFoe(c){if(boss&&!b
 d.rep("if(!tg||b&&b!==tg&&b.pos.distanceTo(c.p)+1.5<tg.pos.distanceTo(c.p))tg=b}", "if(!tg||b&&b!==tg&&(b.huntT>TT||b.pos.distanceTo(c.p)+1.5<tg.pos.distanceTo(c.p)))tg=b}")
 
 # --- поход начался: всё временное снято; после окна талантов здоровье и мана пересчитаны
-d.rep("trees=[];thz=[];P.bf={};P.petBuff=S.petBuff||null;", "trees=[];thz=[];P.bf={};talReset();P.petBuff=S.petBuff||null;")
+d.rep("trees=[];thz=[];P.bf={};P.petBuff=S.petBuff||null;", "trees=[];thz=[];P.bf={};talReset();tnTip();P.petBuff=S.petBuff||null;")
 d.rep("P.pet=null;P.bf={};P.aura=null;P.curse=0;P.food=P.rune=P.elx=null;", "P.pet=null;P.bf={};talReset();P.aura=null;P.curse=0;P.food=P.rune=P.elx=null;")
 d.rep("onInv(){const r=P.hp/P.max;P.max=maxHP();P.hp=Math.max(1,P.max*r);renderBag()}", "onInv(){const r=P.hp/P.max,q=P.mp/(P.mmax||1);P.max=maxHP();if(!P.dead)P.hp=Math.max(1,P.max*r);P.mmax=maxMP();P.mp=P.mmax*q;renderBag()}")
 

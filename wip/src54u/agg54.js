@@ -1,6 +1,8 @@
  // ===== Вызов: воин и паладин собирают врагов на себя =====
  // TNR: радиус в метрах, TNCD: перезарядка, TNT: сколько секунд враг бьёт только того, кто его вызвал
  const TNK={warrior:12,paladin:10},TNR=9,TNCD=10,TNT=5,TNQ=[],tankH=H=>!!TNK[(H===P?C:H.C||C).id];
+ // первый поход танка: подсказка
+ function tnTip(){if(TNK[C.id]&&!ANON)later(3,()=>{if(!P.dead&&cur===views.dungeon)tip1('taunt',isTouch()?'Кнопка с рогом: враги рядом бьют только вас, а не друзей и питомца':'Клавиша X, «Вызов»: враги рядом бьют только вас, а не друзей и питомца')})}
  function tnReset(){P.tnc=0;TNQ.length=0}
  // враг вызван: бросает прежнюю цель, питомца и бегство
  function tnIn(A,e,t){e.tnT=TT+t;e.tnH=A;TNQ.push([e,t]);if(e===boss){boss.agg=1;if(CO.own){boss.tg=A;boss.tgT=t}return}if(!CO.own)return;if(e.st!=='chase')aggro(e,A);e.tg=e.hb=A;e.taunt=0;e.flee=0;e.alertT=0}
