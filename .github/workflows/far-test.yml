@@ -1,0 +1,42 @@
+name: Проверка через Интернет
+on:
+  push:
+    branches: [dungeons-wip]
+    paths: ['wip/far/**', '.github/workflows/far-test.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { role: host, os: windows-latest }
+          - { role: guest, os: ubuntu-latest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund playwright-core@1.56
+        working-directory: wip
+      # черновик игры для этой проверки, если он есть
+      - run: if [ -f wip/far/game.html ]; then cp wip/far/game.html game/index.html; fi
+        shell: bash
+      - run: npm run prep
+      - name: Игра и коды
+        shell: bash
+        env: { LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &); export DISPLAY=:77; sleep 2; fi
+          node wip/far/net.js ${{ matrix.role }}
+      - name: Журнал в отдельную ветку
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p shots && cd shots
+          git init -q && git checkout -q -b dungeons-shots-far-${{ matrix.role }} && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Журнал проверки через Интернет"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-far-${{ matrix.role }}
