@@ -978,7 +978,9 @@ let TAMPER=false;
 {const rd=f=>{try{const d=JSON.parse(f()||'null');return d&&Array.isArray(d.chars)?d:null}catch(e){return null}};
  const a=rd(()=>localStorage.getItem(KEY)),b=window.dgSave?rd(()=>window.dgSave.get()):null;DB=(a&&b?(+b.at||0)>(+a.at||0)?b:a:a||b)||DB;
  // сохранение с подписью, которая не сходится, правили вне игры: это запоминается в копилке
- if(DB.sig?DB.sig!==sigOf(DB):DB.chars.length&&localStorage.getItem('dgSigned'))TAMPER=true}
+ if(DB.sig?DB.sig!==sigOf(DB):DB.chars.length&&localStorage.getItem('dgSigned'))TAMPER=true;
+ // подделанное сохранение сбрасывается на этом устройстве; прежний текст остаётся в запасной копии dungeons.tampered
+ if(TAMPER){try{localStorage.setItem('dungeons.tampered',JSON.stringify(DB))}catch(e){}DB={chars:[],cur:-1};const t=seal(DB);try{localStorage.setItem(KEY,t)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}}}
 let S=null,C=CL[0],createC=0;
 // ===== Общий счёт игрока: печати очага, постройки дома и копилка. Одни на всех героев =====
 // k: [название, цена, что это даёт, как называется на табличке, профессия]
@@ -1074,7 +1076,7 @@ let PGLD=null,PSEA=null,UIT0=1;function purse(){const el=$('#pur');if(!el||!S)re
 // Кто новее, решает время запуска: сообщения вкладок могут прийти в любом порядке
 let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2),TAB_AT=performance.timeOrigin||Date.now(),APP=!!(window.dgSave||window.Capacitor);
 // Пустой список героев ничего не перезаписывает, если игрок сам не удалил последнего героя
-function save(){if(READONLY||!DB.chars.length&&!DB.del)return;const h=DB.chars[DB.cur];if(h&&S===h.S&&PLAYT>(h.at||0))h.at=DB.pt=PLAYT;DB.at=Date.now();if(TAMPER&&DB.acc)DB.acc.tam=1;const t=seal(DB);try{localStorage.setItem(KEY,t)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}if(typeof MP!=='undefined')MP.mark()}
+function save(){if(READONLY||!DB.chars.length&&!DB.del)return;const h=DB.chars[DB.cur];if(h&&S===h.S&&PLAYT>(h.at||0))h.at=DB.pt=PLAYT;DB.at=Date.now();const t=seal(DB);try{localStorage.setItem(KEY,t)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}if(typeof MP!=='undefined')MP.mark()}
 try{const bc=new BroadcastChannel('dungeons-save'),say=()=>bc.postMessage({t:'takeover',id:TAB_ID,at:TAB_AT});
  bc.onmessage=e=>{const m=e.data||{},a=+m.at||0;if(m.t!=='takeover'||m.id===TAB_ID||READONLY)return;if(a<TAB_AT||a===TAB_AT&&m.id<TAB_ID){say();return}READONLY=true;
   if(!APP)setTimeout(()=>{try{modal('Игра открыта в другой вкладке','<p>Прогресс сохраняет только одна вкладка, чтобы герои не затирали друг друга. Играйте в той вкладке, а эту закройте.</p>',[['Играть здесь',()=>location.reload()],['Понятно',null,'ghost']])}catch(er){}},300)};say()}catch(e){}
@@ -8569,7 +8571,7 @@ go(S?DB.chars[DB.cur].away?'chars':bootView():DB.chars.length?'chars':'create');
 LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);
 window.dgOn=1;
 try{const q=sessionStorage.getItem('dgSay');sessionStorage.removeItem('dgSay');if(q){const f=()=>LDN?setTimeout(f,300):toast(q,6000);setTimeout(f,300)}}catch(e){}
-if(TAMPER){const f=()=>LDN?setTimeout(f,300):toast('Сохранение изменено вне игры. Игра отметила это в сохранении',8000);setTimeout(f,900)}
+if(TAMPER){const f=()=>LDN?setTimeout(f,300):toast('Сохранение изменено вне игры, поэтому прогресс на этом устройстве сброшен. Прежняя копия осталась на устройстве',8000);setTimeout(f,900)}
 }
 </script>
 </body>
