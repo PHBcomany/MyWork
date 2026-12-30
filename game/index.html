@@ -3850,7 +3850,7 @@ function arLobby(){if(!S)return;const a=arAcc();if(a.d!==dayKey()){a.d=dayKey();
   <p>Ранг: <b>${arRank(a.ap)}</b> · очков ранга: <b>${a.ap}</b> · боёв сегодня: <b>${a.n}</b> из ${ARENA.day}</p>
   <table class="sm" style="width:100%;text-align:left"><tr><th>Бой</th><th>Взнос</th><th>Команда</th><th>Награда</th><th>Итог</th></tr>${rows}</table>
   <p class="sm dim">У вас золота: <b>${gold()}</b>. Поражение дороже: очки ранга убывают.</p>`,
-  [...ARENA.modes.map(m=>[`${m.n} · ${m.fee} зол.`,()=>arStart(m)]),['Уйти',null,'ghost']])}
+  [...ARENA.modes.map(m=>[`${m.n} · ${m.fee} зол.`,()=>arStart(m)]),['Бой по сети',()=>arNetPeers()],['Уйти',null,'ghost']])}
 function arStart(m){if(!S)return;const a=arAcc();if(a.d!==dayKey()){a.d=dayKey();a.n=0}
  if(a.n>=ARENA.day){toast(`Сегодня бои закончились: лимит ${ARENA.day} в день`);return}
  if(gold()<m.fee){toast(`Нужно ${m.fee} золота на взнос`);return}
@@ -3858,7 +3858,7 @@ function arStart(m){if(!S)return;const a=arAcc();if(a.d!==dayKey()){a.d=dayKey()
  const res=arSim(A,B),reward=arRewards(m,res.won);save();arShow(m,res,reward)}
 // Показ боя: события идут по времени боя, за один кадр проходит 1,5 секунды боя. Кнопка «Пропустить» сразу показывает итог
 let arOv=null;
-function arShow(m,res,reward){paused=true;if(arOv)arOv.remove();
+function arShow(m,res,reward,flip){paused=true;if(arOv)arOv.remove();
  const ov=document.createElement('div');ov.id='arena';ov.setAttribute('role','dialog');ov.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(8,6,14,.84);display:grid;place-items:center;padding:12px;overflow:auto';
  ov.innerHTML=`<div class="pn p" style="width:min(760px,100%);max-height:94vh;overflow:auto;padding:14px 16px"><h2 style="margin:0 0 6px">Арена · ${m.n}</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><h4 style="margin:0 0 4px">Ваша команда</h4><div id="arA"></div></div><div><h4 style="margin:0 0 4px">Соперники</h4><div id="arB"></div></div></div>
@@ -3867,18 +3867,56 @@ function arShow(m,res,reward){paused=true;if(arOv)arOv.remove();
  document.body.appendChild(ov);arOv=ov;
  const cur=new Map(res.all.map(u=>[u.id,u.max])),names=new Map(res.all.map(u=>[u.id,u]));let rt=0,ei=0,timer=0,log=[];
  const row=u=>{const hp=Math.max(0,cur.get(u.id)),dead=hp<=0;return `<div class="sm" style="display:flex;align-items:center;margin:3px 0;opacity:${dead?0.35:1}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:6px"><b>${esc(u.n)}</b> <span class="dim">${CL[u.cls].n} · ур. ${u.lv}</span></span><span style="width:40%;margin-right:6px"><span class="hp" style="display:block;height:6px;margin:0"><b style="width:${hp/u.max*100}%"></b></span></span><span style="min-width:56px;text-align:right">${Math.ceil(hp)}/${u.max}</span></div>`};
- const draw=()=>{ov.querySelector('#arA').innerHTML=res.all.filter(u=>u.side===0).map(row).join('');ov.querySelector('#arB').innerHTML=res.all.filter(u=>u.side===1).map(row).join('')};
+ const draw=()=>{ov.querySelector('#arA').innerHTML=res.all.filter(u=>u.side===(flip?1:0)).map(row).join('');ov.querySelector('#arB').innerHTML=res.all.filter(u=>u.side===(flip?0:1)).map(row).join('')};
  const logTxt=e=>{const a=names.get(e.a),d=names.get(e.d),dead=cur.get(e.d)<=0;return `${esc(a.n)} → ${esc(d.n)}: ${e.dmg}${e.crit?' (крит!)':''}${dead?' · повержен':''}`};
  const apply=e=>{cur.set(e.d,e.left);log.push(logTxt(e))};
  const finish=()=>{clearTimeout(timer);timer=0;ov.querySelector('#arEnd').innerHTML=`<h2 style="margin:0;color:${res.won?'var(--gold)':'#ff9a7a'}">${res.won?'Победа!':'Поражение'}</h2><p class="sm dim">${reward}</p><div class="mbtn"><button class="btn" id="arAgain">Ещё бой</button><button class="btn ghost" id="arOut">Выйти</button></div>`;
   ov.querySelector('#arSkip').style.display='none';
-  const close=()=>{ov.remove();arOv=null;paused=false};
+  const close=()=>{ov.remove();arOv=null;paused=false;ARN.busy=false};
   ov.querySelector('#arAgain').onclick=()=>{close();arLobby()};ov.querySelector('#arOut').onclick=close};
  const flush=()=>{while(ei<res.ev.length)apply(res.ev[ei++]);draw();ov.querySelector('#arLog').innerHTML=log.slice(-120).join('<br>');ov.querySelector('#arLog').scrollTop=1e9};
  const step=()=>{timer=0;rt+=ARENA.replayStep;while(ei<res.ev.length&&res.ev[ei].t<=rt)apply(res.ev[ei++]);draw();ov.querySelector('#arLog').innerHTML=log.slice(-120).join('<br>');ov.querySelector('#arLog').scrollTop=1e9;
   if(rt>=res.end&&ei>=res.ev.length)finish();else timer=setTimeout(step,ARENA.replayMs)};
  ov.querySelector('#arSkip').onclick=()=>{flush();finish()};
  draw();timer=setTimeout(step,ARENA.replayMs)}
+// ===== Арена по сети: вызов игрока из той же группы («Играть вместе», O). Оба клиента сами считают бой:
+// вызывающий передаёт свою команду и зерно случайности, принимающий отвечает своей командой. Одинаковые входы дают одинаковый бой.
+const ARN={id:'',out:null,inc:null,mine:null,busy:false,seen:new Map()};
+function arRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const arPack=t=>t.map(u=>({n:String(u.n).slice(0,24),c:u.cls,l:u.lv,h:u.max,a:u.atk,d:u.def,i:u.iv}));
+// Проверка чужой команды: число бойцов, классы и числа из сети. Некорректное сообщение просто отбрасывается
+function arUnpack(t,k){if(!Array.isArray(t)||t.length!==k)return null;const out=[];for(const u of t){if(!u||!Number.isFinite(u.h)||u.h<=0||u.h>1e6||!Number.isFinite(u.a)||!Number.isFinite(u.d)||!Number.isFinite(u.i)||!Number.isFinite(u.l)||!(u.c>=0&&u.c<CL.length))return null;
+ out.push({n:String(u.n||'Боец').slice(0,24),cls:u.c|0,lv:u.l|0,hp:u.h,max:u.h,atk:u.a,def:u.d,iv:u.i,mine:0})}return out}
+function arCancel(){ARN.out=null;ARN.mine=null}
+// Бой по сети: одинаковый результат на обоих клиентах. A — вызывающий, B — принимающий; mine: я вызывающий
+function arBattle(m,A,B,seed,mine){const a=arAcc();if(a.d!==dayKey()){a.d=dayKey();a.n=0}
+ const res=arSim(A,B,arRng(seed));const won=mine?res.won:!res.won;
+ S.store.gold-=m.fee;a.n++;ARN.busy=true;const reward=arRewards(m,won);save();arShow(m,res,reward,!mine);
+ if(!mine)setTimeout(()=>{if(ARN.mine&&ARN.mine.t==='ok')ARN.mine=null},8000)}
+function arCanFight(m){const a=arAcc();if(a.d!==dayKey()){a.d=dayKey();a.n=0}if(a.n>=ARENA.day){toast(`Сегодня бои закончились: лимит ${ARENA.day} в день`);return false}if(gold()<m.fee){toast(`Нужно ${m.fee} золота на взнос`);return false}return true}
+function arNetPeers(){if(!S)return;const now=performance.now(),list=[...ARN.seen].filter(([id,p])=>now-p.t<6000&&id!==CO.me);
+ if(!list.length){toast('Рядом нет игроков. Откройте «Играть вместе» (O) и подключитесь к одной игре');return}
+ modal('Бой по сети',`<p>Вызовите игрока из вашей группы. Он увидит вызов и решит, принимать ли бой.</p>`,[...list.map(([id,p])=>[`Вызвать ${esc(p.n)}`,()=>arNetModes(id)]),['Уйти',null,'ghost']])}
+function arNetModes(pid){modal('Бой по сети',`<p>Выберите размер боя.</p>`,[...ARENA.modes.map(m=>[`${m.n} · ${m.fee} зол.`,()=>arChallenge(pid,m)]),['Назад',()=>arNetPeers(),'ghost']])}
+function arChallenge(pid,m){if(!S||!CO.me)return;if(ARN.out||ARN.inc){toast('Сначала закончите текущий вызов');return}if(!arCanFight(m))return;
+ const team=arTeam(m.k),id=Math.random().toString(36).slice(2,10),seed=Math.floor(Math.random()*2147483647);
+ ARN.out={id,to:pid,k:m.k,seed,team,stage:'wait'};ARN.mine={t:'ch',id,to:pid,k:m.k,s:seed,tm:arPack(team),nm:(DB.chars[DB.cur]||{}).name||'Герой'};toast('Вызов отправлен');
+ setTimeout(()=>{if(ARN.out&&ARN.out.id===id){toast('Соперник не ответил');arCancel()}},30000)}
+function arInvite(){const i=ARN.inc,m=ARENA.modes.find(x=>x.k===i.k);if(!m)return;
+ modal('Вызов на арену',`<p><b>${esc(i.name)}</b> вызывает вас на бой <b>${m.n}</b>. Взнос: ${m.fee} золота, у вас: ${gold()}.</p>`,[['Принять',()=>arAccept()],['Отказаться',()=>arDecline(),'ghost']])}
+function arAccept(){const i=ARN.inc;if(!i||!S)return;const m=ARENA.modes.find(x=>x.k===i.k);ARN.inc=null;
+ if(!m||!arCanFight(m)){ARN.mine={t:'no',id:i.id,to:i.from};setTimeout(()=>{if(ARN.mine&&ARN.mine.t==='no')ARN.mine=null},3000);return}
+ const team=arTeam(m.k);ARN.mine={t:'ok',id:i.id,to:i.from,tm:arPack(team),nm:(DB.chars[DB.cur]||{}).name||'Герой'};arBattle(m,i.team,team,i.seed,0)}
+function arDecline(){const i=ARN.inc;ARN.inc=null;if(!i)return;ARN.mine={t:'no',id:i.id,to:i.from};setTimeout(()=>{if(ARN.mine&&ARN.mine.t==='no')ARN.mine=null},3000)}
+// Вызывает MP при каждом обновлении присутствия игрока: ar — его сообщение об арене (вызов, согласие или отказ)
+function arNet(pid,r){if(!CO.me)return;ARN.seen.set(pid,{n:String((r&&r.n)||'Герой').slice(0,24),t:performance.now()});
+ const a=r&&r.ar;
+ if(!a||a.to!==CO.me){if(ARN.inc&&ARN.inc.from===pid&&!a){ARN.inc=null;closeModal()}return}
+ if(a.t==='ch'&&!ARN.inc&&!ARN.out&&!ARN.busy&&!ARN.mine){const team=arUnpack(a.tm,a.k);if(!team||!ARENA.modes.some(x=>x.k===a.k))return;
+  ARN.inc={id:a.id,from:pid,name:String(a.nm||'Герой').slice(0,24),k:a.k,seed:a.s,team};arInvite()}
+ else if(a.t==='no'&&ARN.out&&a.id===ARN.out.id){toast('Соперник отказался от боя');arCancel()}
+ else if(a.t==='ok'&&ARN.out&&a.id===ARN.out.id&&ARN.out.stage==='wait'){ARN.out.stage='go';const m=ARENA.modes.find(x=>x.k===ARN.out.k),t=arUnpack(a.tm,ARN.out.k),o=ARN.out;arCancel();
+  if(m&&t&&arCanFight(m))arBattle(m,o.team,t,o.seed,1);else toast('Бой не начался: проверьте взнос и лимит')}}
 function invAct(a){const{src,i}=invSel,it=selItem();if(!it)return;
  const take=()=>{if(src==='inv')S.inv.splice(i,1);else if(src==='stash')S.stash.splice(i,1);else S.eq[i]=null};
  if(a==='wear'){take();const old=S.eq[it.s];S.eq[it.s]=it;if(old){old.run=0;S.inv.push(old)}delete it.run;toast('Надето: '+it.n)}
@@ -8366,7 +8404,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    bar.style.display='block';const n=peers.size;bar.textContent=n?`Онлайн ещё ${n}: `+[...peers.values()].slice(0,4).map(p=>p.nm).join(', '):'Онлайн: только вы'}
   function onG(q2){for(const q of q2.left){const p=gp.get(q.peer);if(p){junk(p);gp.delete(q.peer);if(p.hi){addMsg('grp','',`${p.nm} больше не в игре`,0,1);toast(`${p.nm} больше не в игре`)}}}
    for(const q of q2.peers){if(q.sameTab){CO.me=q.peer;continue}if(q.kind!=='viewer')continue;let p=gp.get(q.peer);const r=q.presence||{};if(!p){p={h:null,key:'',peer:q.peer,pos:new V3(),dodge:0,yy:0,y:0,face:0,C:CL[0]};gp.set(q.peer,p);lookT=3;lastG=''}
-    if(!r.n)continue;readG(r,p);say1(p,r,'g'+q.peer,'grp');
+    arNet(q.peer,r);if(!r.n)continue;readG(r,p);say1(p,r,'g'+q.peer,'grp');
     if(!p.hi){p.hi=1;addMsg('grp','',`${p.nm} в игре`,0,1);toast(performance.now()-joinedAt>2500?`${p.nm} присоединяется к игре`:`С вами ${p.nm}, ${where(p)}`);if(r.gv&&r.gv!==GAMEV)toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, иначе подземелья не совпадут`)}
     else if(p.fk&&p.fk!==CO.fk&&cur===views.dungeon&&p.sd===CO.sd&&p.md===CO.md&&p.f===views.dungeon.F&&!p.bad){p.bad=1;toast('Этаж у вас и у друга построен по-разному. Поставьте одну и ту же версию игры')}
     notice(p);ptT=0;tgT=Math.min(tgT,.15)}
@@ -8415,7 +8453,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    if(P.y>.03||P.y<-.03)o.y=r2(P.y);if(v==='city'&&nyNet())o.ny=nyNet();if(myGSay)o.say=myGSay;if(lookT>0)o.ap=lk;if(away||document.hidden)o.aw=1;if(P.dead)o.dd=1;if(plan)o.go=[plan.sd,plan.md,plan.f,plan.st];
    if(v==='dungeon'){o.fk=CO.fk;o.fl=views.dungeon.F;o.sd=CO.sd;o.md=CO.md;o.ek=CO.ek;o.q=++seq;if(P.h&&P.h.userData.danger)o.dg=1;if(P.gather)o.ga=1;const c=views.dungeon.CP;if(c&&S.cpet)o.cp=[S.cpet.k==='bear'?1:0,r2(c.p.x),r2(c.p.z),r2(c.o.rotation.y),c.at>0?1:0];
     if(CO.list.length){if(CO.ev.length)o.ev=CO.ev;if(CO.own){o.w=views.dungeon.coop.snap();const ak={};for(const p of CO.list)if(p.hn)ak[p.peer]=p.hn;o.ak=ak}else{if(CO.hits.length)o.hits=CO.hits;o.to=CO.ow.peer}}}
-   const js=JSON.stringify(o);if(js!==lastG){lastG=js;grp.presence(o).catch(()=>{})}}
+   if(ARN.mine)o.ar=ARN.mine;const js=JSON.stringify(o);if(js!==lastG){lastG=js;grp.presence(o).catch(()=>{})}}
   // свернули игру: сразу передаём врагов другому. Вернулись: встаём в конец очереди
   document.addEventListener('visibilitychange',()=>{if(!grp)return;if(document.hidden)send(1);else{lastG='';back()}});
   const onFloor=fk=>[...gp.values()].filter(p=>p.fk===fk&&!p.aw);
