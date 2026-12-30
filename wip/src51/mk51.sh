@@ -3,7 +3,7 @@
 set -e
 cd /tmp/qa/town
 A=/tmp/mrg/all.html; n=0
-for p in p_boss p_craft p_lvl p_sex p_sexui p_safe; do [ -f src51/$p.py ] || continue; n=$((n+1)); python3 src51/$p.py $A /tmp/qa/f51_$n.html; A=/tmp/qa/f51_$n.html; done
+for p in p_boss p_craft p_lvl p_sex p_sexui p_safe p_misc; do [ -f src51/$p.py ] || continue; n=$((n+1)); python3 src51/$p.py $A /tmp/qa/f51_$n.html; A=/tmp/qa/f51_$n.html; done
 cp $A /tmp/qa/f51.html
 python3 /tmp/kit/chk.py /tmp/qa/f51.html /tmp/qa/town/chk51.js && node --check /tmp/qa/town/chk51.js && echo SYNTAX_OK
 python3 /tmp/kit/mkpage.py /tmp/qa/f51.html now51.html
