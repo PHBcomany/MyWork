@@ -6,6 +6,8 @@ const { createStore } = require('./save');
 
 // на ноутбуках с двумя видеокартами берём быструю
 app.commandLine.appendSwitch('force_high_performance_gpu');
+// игра с другом через Интернет: в коде приглашения есть и домашний адрес, тогда игры соединяются и внутри одной сети
+app.commandLine.appendSwitch('disable-features', [app.commandLine.getSwitchValue('disable-features'), 'WebRtcHideLocalIpsWithMdns'].filter(Boolean).join(','));
 
 let win = null, falls = [];
 function create() {
