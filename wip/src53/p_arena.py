@@ -47,6 +47,8 @@ U=" function upd(dt){T+=dt;const co=CO.list.length>0;"
 d.rep(U," function shotFly(s,dt){"+old.rstrip()+"}\n"+U)
 # отпечаток собранного героя: одна сетка в застывшей позе
 d.rep("g=new THREE.Group();A.h.updateMatrixWorld(true);A.h.traverse(m=>{if(!m.isMesh||!m.visible||m.isInstancedMesh","g=new THREE.Group();A.h.updateMatrixWorld(true);if(A.h.userData.hb)g.add(hbGhost(A.h,mat));else A.h.traverse(m=>{if(!m.isMesh||!m.visible||m.isInstancedMesh")
+# мышь на арене: выстрел у самого соперника чуть доводится, как у ботов и на телефоне
+d.rep("if(proj)return{a:Math.atan2(P.aim.x-P.pos.x,P.aim.z-P.pos.z),t:null};","if(proj)return{a:Math.atan2(P.aim.x-P.pos.x,P.aim.z-P.pos.z),t:AN?nearFoe(1.7,P.aim):null};")
 # ---- переходы и общий кадр ----
 d.rep("function go(v,arg){if(v==='back')v=S?lastWalk:'chars';","function go(v,arg){if(v==='back')v=S?lastWalk:'chars';if(ANON&&v!=='arena'&&arg!=='tp'){cur.quit();return}")
 d.rep("cur=views[v];if(cur.walk){lastWalk=v;","cur=views[v];if(cur.walk&&!cur.tmp){lastWalk=v;")

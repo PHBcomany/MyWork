@@ -2,7 +2,7 @@
  // Каждый ведёт своего героя, ботов ведёт первый из списка. Удар считает тот, кто бьёт, а принимает тот, кто ведёт цель:
  // он проверяет уклон и защиту и говорит остальным, сколько здоровья осталось. f.far: бойца ведёт другой игрок
  const ANCK=['stun','root','sleep','slow','vuln'],ANBK=['atk','def','spd'],ANST=['wait','in','go','end','res'],r1=v=>Math.round(v*10)/10;let anSeq=0;
- function anPeer(tm,p){const c=p.C||CL[0],f=anBase({i:0,tm,ci:p.ci||0,C:c,peer:p.peer,p,far:1,lv:p.lv||1,nm:p.nm,ap:p.ap||'',sk:.7,inv:0,bf:{},lk:0,nt:{x:0,z:0,y:0,f:0,m:0}}),t=anCt(c.id);f.A=p;p.vel=new V3();p.y=p.yy=p.ln=p.vy=p.gh=0;p.dodge=0;f.pos=p.pos;f.m=anMods(c);f.cr=.12;f.ka=t[1];f.max=Math.round(ANHP*t[0]);f.hp=f.max;f.mel=c.ba==='melee';f.mm=100;return f}
+ function anPeer(tm,p){const c=p.C||CL[0],f=anBase({i:0,tm,ci:p.ci||0,C:c,peer:p.peer,p,far:1,lv:p.lv||1,nm:p.nm,ap:p.ap||'',sk:.7,inv:0,bf:{},lk:0,nt:{x:0,z:0,y:0,f:0,m:0}}),t=anCh(c.id);f.A=p;p.vel=new V3();p.y=p.yy=p.ln=p.vy=p.gh=0;p.dodge=0;f.pos=p.pos;f.m=anMods(c);f.cr=.12;f.ka=t[1];f.max=Math.round(ANHP*t[0]);f.hp=f.max;f.mel=c.ba==='melee';f.mm=100;return f}
  // тело друга собирает сеть, арене остаётся своё имя над головой
  function anBody(f){const h=MP.model(f.p);if(h.parent!==lvl)lvl.add(h);h.visible=true;h.rotation.order='YXZ';if(f.lb){if(f.lb.parent)f.lb.parent.remove(f.lb);h.add(f.lb)}else anLabel(f);return h}
  function anNetStart(net){const A=AN,o=net.L.map(q=>q[0]);A.net={id:net.id,ord:[net.host,...o.filter(q=>q!==net.host).sort()],sv:{},sn:0,last:0,m:null};A.own=false;for(const f of A.F)if(f.bot)f.far=1;

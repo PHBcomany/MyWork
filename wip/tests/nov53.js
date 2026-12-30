@@ -1,0 +1,17 @@
+// nov53.js <страница> <классы> <ум ботов> <раундов на пару> <seed> [touch] : простой игрок против ботов. Подходит, бьёт, жмёт умения по готовности, иногда уворачивается
+const { start } = require('./arl53.js'); const [, , page, cl = '0', sk = '.3', rounds = '1', seed = '1', dod = '.3', touch = ''] = process.argv;
+(async () => { for (const cls of cl.split(',').map(Number)) { const T = await start(page, { gfx: 'low', size: touch ? '640x360' : '960x540', cls, touch: !!touch }); const t0 = Date.now(); let W = 0, L = 0, tt = 0; const by = [];
+  await T.ev(() => { __dbg.SFX.setVol(0); });
+  for (let foe = 0; foe < 8; foe++) for (let r = 0; r < +rounds && Date.now() - t0 < (+process.env.TL || 90) * 1000; r++) {
+    const q = await T.ev(([foe, sk, sd, dod]) => { const D = __dbg, P = D.P, V = D.views.arena, C = D.C, V3 = D.THREE.Vector3; let x = sd * 7919 + 13; const R = () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x7fffffff; }; D.go('arena', { n: 1, T: [['me'], [foe]], sk, seed: sd }); const A = V.AN, e = A.F[1]; A.t = .05; for (let k = 0; k < 40 && A.st !== "go"; k++) __adv(1);
+      const K = {}; const key = (c, on) => { if (!!K[c] === on) return; K[c] = on; dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c.slice(3).toLowerCase(), bubbles: true })); }; const mel = C.ba === 'melee', want = mel ? 1.5 : 6; let g = 0, side = 1, sT = 0, lag = [], cT = 0; const aim = new V3();
+      while (A.st === 'go' && g++ < 30 * 140) { // видит соперника с задержкой в четверть секунды и целится с ошибкой
+        lag.push([e.pos.x, e.pos.z]); if (lag.length > 8) lag.shift(); const [ex, ez] = lag[0]; aim.set(ex + (R() - .5) * .7, 0, ez + (R() - .5) * .7); P.aim = aim; P.hold = true; sT -= 1 / 30; if (sT <= 0) { sT = .6 + R(); side = R() < .5 ? 1 : -1; }
+        const dx = ex - P.pos.x, dz = ez - P.pos.z, d = Math.hypot(dx, dz) || 1; let mx = 0, mz = 0; if (d > want + .4) { mx = dx / d; mz = dz / d; } else if (!mel && d < want - 2) { mx = -dx / d; mz = -dz / d; } else { mx = -dz / d * side; mz = dx / d * side; }
+        key('KeyD', mx > .38); key('KeyA', mx < -.38); key('KeyS', mz > .38); key('KeyW', mz < -.38); cT -= 1 / 30;
+        if (cT <= 0) for (const i of [4, 3, 1, 0, 2]) { const s = C.sk[i], t = s[3]; if (P.cd[i] > 0) continue; if (t === 'heal' && P.hp > P.max * .7) continue; if ((t === 'arc' || t === 'nova' && !(C.id === 'mage' && i === 3)) && d > 3) continue; if (t === 'dash' && (mel ? d < 3 : d > 3.5)) continue; if (d > 11) continue; V.cast(i); if (P.cd[i] > 0) { cT = .5 + R() * .4; break; } }
+        if (P.dcd <= 0 && A.F[1].s && R() < dod / 30) dispatchEvent(new KeyboardEvent('keydown', { code: 'ShiftLeft', key: 'Shift', bubbles: true }));
+        __adv(1); if (V.AN !== A) return { w: -2 }; }
+      for (const c of ['KeyW', 'KeyA', 'KeyS', 'KeyD']) key(c, false); P.hold = false; return { w: A.sc[0] > A.sc[1] ? 1 : 0, t: g / 30, hp: Math.round(100 * (P.dead ? 0 : P.hp / P.max)), eh: Math.round(100 * (e.dead ? 0 : e.hp / e.max)), d: Math.round(A.ME.s.dmg), ed: Math.round(e.s.dmg) }; }, [foe, +sk, +seed * 100 + foe * 10 + r, +dod]);
+    q.w > 0 ? W++ : L++; tt += q.t; by.push((q.w > 0 ? '+' : '-') + foe + ':' + Math.round(q.t) + 'с ' + q.hp + '/' + q.eh); }
+  console.log(`КЛАСС ${cls} ум ${sk}: побед ${W} из ${W + L}, раунд ${(tt / (W + L)).toFixed(0)} с | ` + by.join(' ')); await T.end(); } })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

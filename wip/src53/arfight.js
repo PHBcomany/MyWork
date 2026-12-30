@@ -5,8 +5,10 @@
  const ANHP=1000,ANT=21,ANKD=1/(1.945*ANT);
  // [прочность, сила] класса: числа подобраны боями всех классов со всеми
  const ANCT={1:{warrior:[1.080,1.080],paladin:[1.027,1.027],mage:[0.849,0.849],priest:[0.854,0.854],hunter:[1.030,1.030],bard:[1.145,1.145],rogue:[1.107,1.107],druid:[0.954,0.954]},
-  2:{warrior:[1.080,1.080],paladin:[1.027,1.027],mage:[0.849,0.849],priest:[0.854,0.854],hunter:[1.030,1.030],bard:[1.145,1.145],rogue:[1.107,1.107],druid:[0.954,0.954]},
-  5:{warrior:[1.080,1.080],paladin:[1.027,1.027],mage:[0.849,0.849],priest:[0.854,0.854],hunter:[1.030,1.030],bard:[1.145,1.145],rogue:[1.107,1.107],druid:[0.954,0.954]}},anCt=id=>ANCT[AN.n>2?5:AN.n>1?2:1][id];
+  2:{warrior:[1.100,1.100],paladin:[1.001,1.001],mage:[0.845,0.845],priest:[0.833,0.833],hunter:[1.035,1.035],bard:[1.135,1.135],rogue:[1.152,1.152],druid:[0.957,0.957]},
+  5:{warrior:[1.132,1.132],paladin:[0.983,0.983],mage:[0.870,0.870],priest:[0.773,0.773],hunter:[1.106,1.106],bard:[1.038,1.038],rogue:[1.196,1.196],druid:[0.974,0.974]}},anCt=id=>ANCT[AN.n>2?5:AN.n>1?2:1][id];
+ // герой в руках игрока: стрелкам чуть легче, бойцам вплотную чуть труднее, чем боту того же класса
+ const ANCH={warrior:.94,paladin:.95,mage:1.04,priest:1.09,hunter:1.1,bard:1.02,rogue:.96,druid:1.08},anCh=id=>anCt(id).map(v=>v*ANCH[id]);
  const ANKN=['plate','plate','cloth','cloth','leather','cloth','leather','leather'];
  const ANNM={m:['Бран','Торвальд','Ратибор','Эйнар','Казимир','Лютый','Годрик','Всеслав','Ульрих','Ярополк','Дарен','Морган','Радим','Освальд','Хоук','Тихомир','Бьорн','Лоренц','Мстислав','Кеган','Велимир','Рован'],f:['Мирослава','Астрид','Велена','Сигрид','Руна','Ярина','Изольда','Лада','Фрея','Морена','Айла','Златослава','Инга','Рогнеда','Тея','Верея','Камилла','Дана','Эльза','Снежана','Любава','Нора']};
  let AN=null;
@@ -56,7 +58,7 @@
  const anGear=()=>{let g=0;for(const s in S.eq)if(S.eq[s])g+=[0,.6,1.1,1.6,2][S.eq[s].r|0]||0;return 1+Math.min(12,g)/100};
  function anMe(i,tm){const f=anBase({i,tm:tm||0,ci:S.c,C,me:1,lv:S.lv||1,nm:(DB.chars[DB.cur]||{}).name||'Вы',A:P,pos:P.pos,sk:1});
   Object.defineProperties(f,{hp:{get:()=>P.hp,set:v=>{P.hp=v}},max:{get:()=>P.max,set:v=>{P.max=v}},inv:{get:()=>P.inv,set:v=>{P.inv=v}},bf:{get:()=>P.bf||(P.bf={}),set:v=>{P.bf=v}},dead:{get:()=>!!P.dead,set:v=>{P.dead=!!v}},lk:{get:()=>P.lock,set:v=>{P.lock=v}}});
-  const g=anGear(),t=anCt(C.id);f.cr=Math.min(.35,.12+tal('crit')/250);f.ka=t[1]*g;f.max=Math.round(ANHP*t[0]*g*(1+Math.min(15,tal('hpp'))/300));P.h.userData.danger=1;return f}
+  const g=anGear(),t=anCh(C.id);f.cr=Math.min(.35,.12+tal('crit')/250);f.ka=t[1]*g;f.max=Math.round(ANHP*t[0]*g*(1+Math.min(15,tal('hpp'))/300));P.h.userData.danger=1;return f}
  // внешность бота по зерну: у каждого своё лицо, броня по уровню соперника
  function anLook(ci,lv,r,seed){return anSV(seed,()=>{const g=Math.random()<.5?'m':'f',kn=CL[ci].id,t=Math.max(0,Math.min(3,Math.floor(lv/22))),q=()=>Math.max(0,Math.min(4,r+(Math.random()<.35?1:0)-(Math.random()<.35?1:0))),H=g==='f'?['long','tail','bob','braid','waves','twin','bun']:['short','fringe','long','tail','short','bald'],
    L=['head','chest','hands','legs','feet','back'].map((s,i)=>i===0&&Math.random()<.45||i===5&&Math.random()<.55?'hide':`${i===5?'cape':kn}|${q()}|${Math.random()*3|0}|${t}`);
