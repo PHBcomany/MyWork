@@ -13,3 +13,7 @@ b="views.home={"; assert s.count(b)==1; s=s.replace(b,"views.home={__y:()=>({LOT
 c=' views.dungeon={__hurt:'; assert s.count(c)==1; s=s.replace(c,'window.__AS=()=>shots;window.__AO=()=>obst;window.__TL={get DOT(){return DOT},get FLD(){return FLD},get SNR(){return SNL},get shots(){return shots},get trees(){return trees},get thz(){return thz},get TT(){return TT},get TNR(){return TNR},hk,putSt,stIn,addFoe:(...q)=>addFoe(...q),baseD,tbV,tbOn,tgM,kindM,critCh,ready,back,healMe,shield,cell,blocked,los:(a,b)=>los(a,b),GH,hurtP:(...q)=>hurtP(...q),hurtFoe:(...q)=>hurtFoe(...q),hurtBoss:(...q)=>hurtBoss(...q),killFoe:(...q)=>killFoe(...q),coop:()=>coop,foeT:e=>foeT(e),tauntGo:()=>tauntGo(),talTxt,talReset,TBY,setFoes:a=>{for(const e of foes)lvl.remove(e.o);foes=a||[]},setBoss:b=>{boss=b},hurtCP:d=>hurtCP(d),stGot,alGot,fdGot,TNK};'+c)
 open(p,'w',encoding='utf-8').write(s)
 P
+python3 - <<'P'
+p='/tmp/qa/town/now54u.html'; s=open(p,encoding='utf-8').read(); a='window.__beasts=typeof BEAF'
+assert s.count(a)==1; s=s.replace(a,'window.__petOf=typeof petOf==="undefined"?null:petOf;window.__PETC=typeof PETC==="undefined"?null:PETC;'+a); open(p,'w',encoding='utf-8').write(s)
+P
