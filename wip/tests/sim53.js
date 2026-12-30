@@ -1,6 +1,6 @@
 // sim53.js <страница> <классы первого, например 0,1,2> <раундов> [ум] [n] : бои классов друг с другом без игрока. Печатает долю побед первого и длину боя
 const { start } = require('./arl53.js'); const [, , page, A = '0,1,2,3,4,5,6,7', rounds = '6', sk = '.7', n = '1', Bs = '0,1,2,3,4,5,6,7'] = process.argv;
-(async () => { const T = await start(page, { gfx: 'low', size: '640x360' }); await T.ev(() => { document.body.classList.remove('touch'); __dbg.SFX.setVol(0); }); if (process.env.CT) await T.ev(c => { const t = __dbg.views.arena.ct; for (const k in c) t[k] = c[k]; }, JSON.parse(process.env.CT));
+(async () => { const T = await start(page, { gfx: 'low', size: '640x360' }); await T.ev(() => { document.body.classList.remove('touch'); __dbg.SFX.setVol(0); }); if (process.env.CT) await T.ev(c => { const t = __dbg.views.arena.ct; for (const n in t) for (const k in c) t[n][k] = c[k]; }, JSON.parse(process.env.CT));
   for (const a of A.split(',').map(Number)) { const out = [];
     for (const b of Bs.split(',').map(Number)) { if (a === b) { out.push([b, null]); continue; }
       const r = await T.ev(([a, b, R, sk, n]) => { const D = __dbg, V = D.views.arena, L = (c, m) => m ? ['me', ...Array(n).fill(c)] : Array(n).fill(c); D.go('arena', { n: 1, T: [L(a, 1), L(b, 0)], sk, seed: a * 100 + b * 7 + 3 }); const X = V.AN; X.W = Object.assign({}, X.W, { win: 99 }); let rd = 0, t = 0, dur = [], hp = [0, 0], g = 0;

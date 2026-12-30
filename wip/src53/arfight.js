@@ -4,7 +4,9 @@
  // здоровье у всех около тысячи, доля урона считается от времени простой серии ударов: ANT секунд на одного соперника
  const ANHP=1000,ANT=21,ANKD=1/(1.945*ANT);
  // [прочность, сила] класса: числа подобраны боями всех классов со всеми
- const ANCT={warrior:[1.078,1.078],paladin:[1.017,1.017],mage:[0.854,0.854],priest:[0.849,0.849],hunter:[1.047,1.047],bard:[1.147,1.147],rogue:[1.098,1.098],druid:[0.955,0.955]};
+ const ANCT={1:{warrior:[1.080,1.080],paladin:[1.027,1.027],mage:[0.849,0.849],priest:[0.854,0.854],hunter:[1.030,1.030],bard:[1.145,1.145],rogue:[1.107,1.107],druid:[0.954,0.954]},
+  2:{warrior:[1.080,1.080],paladin:[1.027,1.027],mage:[0.849,0.849],priest:[0.854,0.854],hunter:[1.030,1.030],bard:[1.145,1.145],rogue:[1.107,1.107],druid:[0.954,0.954]},
+  5:{warrior:[1.080,1.080],paladin:[1.027,1.027],mage:[0.849,0.849],priest:[0.854,0.854],hunter:[1.030,1.030],bard:[1.145,1.145],rogue:[1.107,1.107],druid:[0.954,0.954]}},anCt=id=>ANCT[AN.n>2?5:AN.n>1?2:1][id];
  const ANKN=['plate','plate','cloth','cloth','leather','cloth','leather','leather'];
  const ANNM={m:['Бран','Торвальд','Ратибор','Эйнар','Казимир','Лютый','Годрик','Всеслав','Ульрих','Ярополк','Дарен','Морган','Радим','Освальд','Хоук','Тихомир','Бьорн','Лоренц','Мстислав','Кеган','Велимир','Рован'],f:['Мирослава','Астрид','Велена','Сигрид','Руна','Ярина','Изольда','Лада','Фрея','Морена','Айла','Златослава','Инга','Рогнеда','Тея','Верея','Камилла','Дана','Эльза','Снежана','Любава','Нора']};
  let AN=null;
@@ -51,14 +53,14 @@
  const anGear=()=>{let g=0;for(const s in S.eq)if(S.eq[s])g+=[0,.6,1.1,1.6,2][S.eq[s].r|0]||0;return 1+Math.min(12,g)/100};
  function anMe(i,tm){const f=anBase({i,tm:tm||0,ci:S.c,C,me:1,lv:S.lv||1,nm:(DB.chars[DB.cur]||{}).name||'Вы',A:P,pos:P.pos,sk:1});
   Object.defineProperties(f,{hp:{get:()=>P.hp,set:v=>{P.hp=v}},max:{get:()=>P.max,set:v=>{P.max=v}},inv:{get:()=>P.inv,set:v=>{P.inv=v}},bf:{get:()=>P.bf||(P.bf={}),set:v=>{P.bf=v}},dead:{get:()=>!!P.dead,set:v=>{P.dead=!!v}},lk:{get:()=>P.lock,set:v=>{P.lock=v}}});
-  const g=anGear(),t=ANCT[C.id];f.cr=Math.min(.35,.12+tal('crit')/250);f.ka=t[1]*g;f.max=Math.round(ANHP*t[0]*g*(1+Math.min(15,tal('hpp'))/300));P.h.userData.danger=1;return f}
+  const g=anGear(),t=anCt(C.id);f.cr=Math.min(.35,.12+tal('crit')/250);f.ka=t[1]*g;f.max=Math.round(ANHP*t[0]*g*(1+Math.min(15,tal('hpp'))/300));P.h.userData.danger=1;return f}
  // внешность бота по зерну: у каждого своё лицо, броня по уровню соперника
  function anLook(ci,lv,r,seed){return anSV(seed,()=>{const g=Math.random()<.5?'m':'f',kn=CL[ci].id,t=Math.max(0,Math.min(3,Math.floor(lv/22))),q=()=>Math.max(0,Math.min(4,r+(Math.random()<.35?1:0)-(Math.random()<.35?1:0))),H=g==='f'?['long','tail','bob','braid','waves','twin','bun']:['short','fringe','long','tail','short','bald'],
    L=['head','chest','hands','legs','feet','back'].map((s,i)=>i===0&&Math.random()<.45||i===5&&Math.random()<.55?'hide':`${i===5?'cape':kn}|${q()}|${Math.random()*3|0}|${t}`);
    return{g,ap:JSON.stringify([{g,h:pick(H),hc:pick(APHC),ec:pick(APEC),sk:pick([0,0,1,1,2,3,4]),b:g==='m'&&Math.random()<.45?1:0},[Math.random()*3|0,q()],1+q(),L])}})}
  function anModel(f){const h=MP.friendHero({ci:f.ci,ap:f.ap});h.rotation.order='YXZ';h.userData.mate=1;h.userData.danger=1;h.traverse(o=>{if(o.isMesh)o.castShadow=true});heroBake(h);f.A.h=h;return h}
  function anBot(i,tm,ci,lv,sk,seed){const L=anLook(ci,lv,Math.max(0,Math.min(3,Math.round(lv/30+sk))),seed),c=CL[ci],nm=anSV(seed+5,()=>pick(ANNM[L.g])),f=anBase({i,tm,ci,C:c,bot:1,lv,nm,ap:L.ap,sk,inv:0,bf:{},lk:0});
-  f.A={C:c,ci,h:null,pos:new V3(),vel:new V3(),face:0,y:0,vy:0,gh:0,dodge:0,ln:0,nm};f.pos=f.A.pos;f.m=anMods(c);const t=ANCT[c.id];f.cr=.12;f.ka=t[1]*(.84+.22*sk);f.max=Math.round(ANHP*t[0]*(.94+.1*sk));f.hp=f.max;f.mel=c.ba==='melee';f.mm=80+c.st[2]*6;return f}
+  f.A={C:c,ci,h:null,pos:new V3(),vel:new V3(),face:0,y:0,vy:0,gh:0,dodge:0,ln:0,nm};f.pos=f.A.pos;f.m=anMods(c);const t=anCt(c.id);f.cr=.12;f.ka=t[1]*(.84+.22*sk);f.max=Math.round(ANHP*t[0]*(.94+.1*sk));f.hp=f.max;f.mel=c.ba==='melee';f.mm=80+c.st[2]*6;return f}
  // начало раунда: все живы, стоят у своих ворот
  function anPlace(f){const A=f.A,T0=AN.F.filter(e=>e.tm===f.tm),k=T0.indexOf(f),n=T0.length,per=n>5?5:n,row=Math.floor(k/per),m=Math.min(per,n-row*per),x=(AN.R-3.2-(n>5?1.2:0)+(f.mel||f.me&&f.C.ba==='melee'?0:.9)-row*-1.5)*(f.tm?1:-1),z=((k%per)-(m-1)/2)*(n>2?2.1:3);
   A.pos.set(x*.96,0,z);A.face=f.tm?-PI/2:PI/2;A.vel.set(0,0,0);A.y=A.vy=0;A.dodge=0;A.ln=0;A.gh=0;f.q={stun:0,root:0,slow:0,vuln:0,sleep:0};f.dr={};f.bf={};f.kb.set(0,0,0);f.dead=false;f.dt=0;f.by=f.hot=f.tg=null;f.hp=f.max;f.inv=0;f.lk=0;

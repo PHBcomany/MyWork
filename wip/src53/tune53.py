@@ -8,7 +8,7 @@ for n in range(it):
     env=dict(os.environ,CT=json.dumps(ct)); ps=[]
     # каждая пара один раз: классы первого поделены между тремя браузерами
     for a,b in (('0,3','1,2,4,5,6,7,0,3'),('1,4','2,3,5,6,7,0,1,4'),('2,5,6,7','0,1,3,4,5,6,7,2')):
-        ps.append(subprocess.Popen(['node','sim53.js','now53.html',a,rounds,sk,'1'],cwd='/tmp/qa/town',env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
+        ps.append(subprocess.Popen(['node','sim53.js',(sys.argv[5] if len(sys.argv)>5 else 'now53.html'),a,rounds,sk,'1'],cwd='/tmp/qa/town',env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True))
     W=[0]*8; K=[0]*8; D=[0]*8; M={}
     for p in ps:
         out=p.communicate()[0]

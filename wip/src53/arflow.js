@@ -49,7 +49,8 @@
   if(P.y<=0&&!(P.pre>0)){P.airAt=0;if(P.slam){const s=P.slam;P.slam=null;if(!P.dead&&anCan())strike('airDn',s.dmg,s.Rr,s.col,s.sp,s.crit,wkT())}}placeHero(lvl);
   if(P.dead){P.h.rotation.x=Math.max(-PI/2,P.h.rotation.x-dt*5);P.h.position.y=.15}else{const u=P.h.userData;u.danger=1;P.h.rotation.z=q.stun>0?q.sleep>0?Math.sin(T*2)*.09:Math.sin(T*13)*.05:0;animHero(P.h,dt,mv,false);dust(lvl,dt)}
   updBuffs(dt);anTimers(ME,dt);
-  for(const f of A.F){if(f.me||f.peer)continue;anTimers(f,dt);const w=anWalkIn(f,dt);if(go&&!f.dead&&!(f.q.stun>0))anThink(f,dt);else{f.w.x=f.w.z=0;if(f.wn)f.wn=null}if(w){const h=f.A.h;h.position.set(f.pos.x,0,f.pos.z);h.rotation.set(0,f.A.face,0);h.userData.danger=1;h.userData.air=0;animHero(h,dt,w)}else anGo(f,dt);
+  // порядок ходов меняется каждый кадр: иначе первая команда всегда бьёт на миг раньше
+  if(!A.FR||A.FR.length!==A.F.length)A.FR=A.F.slice().reverse();A.odd=!A.odd;for(const f of A.odd?A.F:A.FR){if(f.me||f.peer)continue;anTimers(f,dt);const w=anWalkIn(f,dt);if(go&&!f.dead&&!(f.q.stun>0))anThink(f,dt);else{f.w.x=f.w.z=0;if(f.wn)f.wn=null}if(w){const h=f.A.h;h.position.set(f.pos.x,0,f.pos.z);h.rotation.set(0,f.A.face,0);h.userData.danger=1;h.userData.air=0;animHero(h,dt,w)}else anGo(f,dt);
    if(f.joy>0&&A.st==='end'&&(f.joy-=dt)<=0&&!f.dead&&f.A.y<=0){f.A.vy=6.4;f.A.y=.01;f.joy=rnd(.7,1.3)}}
   anApart(dt);anStuns(dt);anShots(dt);anDruid(dt);
   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.t+=dt;f.f(f.m,Math.min(1,f.t/f.d));if(f.t>=f.d){if(f.e)f.e();else lvl.remove(f.m);fx.splice(i,1)}}
