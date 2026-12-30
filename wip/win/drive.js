@@ -3,7 +3,7 @@ let pw; try { pw = require('playwright-core'); } catch (e) { pw = require('playw
 const { chromium } = pw;
 const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
-const { frost, draw, till, toDungeon, toHome, press, text, inDungeon, mapSay, decSay, decPut } = require('../play.js');
+const { arena, frost, draw, till, toDungeon, toHome, press, text, inDungeon, mapSay, decSay, decPut } = require('../play.js');
 const EXE = process.argv[2], wait = ms => new Promise(r => setTimeout(r, ms)), t0 = Date.now(), errs = [];
 const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/win.txt', s + '\n'); };
 const ps = c => execFileSync('powershell', ['-NoProfile', '-Command', c], { encoding: 'utf8' }).trim();
@@ -35,6 +35,8 @@ const size = () => p.evaluate(() => `${innerWidth}x${innerHeight} экран ${s
   ps("Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('{F11}')"); await wait(2000); log('ещё раз F11', await size());
   // пока идём, рисование выключено: без видеокарты герой шёл бы несколько минут
   await draw(p, false); await frost(p, log, async n => { await draw(p, true); await wait(6000); desk('ny_' + n); await draw(p, false); });
+  // арена с ботами: удары мышью и умения клавишами, как у игрока
+  await arena(p, log, async n => { await draw(p, true); await wait(5000); desk('ar_' + n); if (n === 'fight1') log('кадров в секунду, арена', await fps(4)); await draw(p, false); }, async () => { await p.mouse.move(700, 300); await p.mouse.down(); await wait(3500); await p.mouse.up(); for (let i = 1; i < 6; i++) { await p.keyboard.press('Digit' + i); await wait(700); } });
   await toDungeon(p, log); await press(p, '#modal .mbtn button', 'Войти на'); await wait(1500); await press(p, '#modal .mbtn button', 'Да, без свитка'); log('подземелье:', await inDungeon(p)); await till(p, ready); await draw(p, true); await wait(6000); desk('dungeon');
   await p.mouse.move(700, 300); await p.mouse.down(); await wait(6000); desk('fight'); await p.mouse.up(); for (let i = 1; i < 6; i++) { await p.keyboard.press('Digit' + i); await wait(1200); } desk('skills'); await p.keyboard.press('KeyK'); await wait(5000); desk('moves'); await p.keyboard.press('KeyK'); await wait(800); log('кадров в секунду, подземелье', await fps()); await map('dungeon');
   spawn(EXE, [], { detached: true, stdio: 'ignore' }).unref(); await wait(6000); log('окон игры после второго запуска:', count());

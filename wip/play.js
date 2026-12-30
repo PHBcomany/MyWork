@@ -112,6 +112,17 @@ async function frost(p, log, snap) {
   await till(p, () => !!document.querySelector('.chrow') || ['#ui-home', '#ui-city'].some(q => document.querySelector(q).classList.contains('on'))); await draw(p, false); if (await press(p, '.chrow')) { await wait(800); await press(p, '#chgo'); }
   await till(p, () => ['#ui-home', '#ui-city'].some(q => document.querySelector(q).classList.contains('on'))); await wait(2500); log('праздник, после перезапуска:', await nySay(p)); return !!ok;
 }
+// арена: распорядитель стоит сразу за порталом столицы. Бой 2 на 2 с ботами: гонг, удары, умения, потом «Сдаться» и назад в столицу
+const arSay = p => p.evaluate(() => { const e = document.querySelector('#ant'); return e && e.getBoundingClientRect().width > 2 ? e.innerText.replace(/\s*\n+\s*/g, ' / ') + ' · бойцов на панелях ' + document.querySelectorAll('#anl>*,#anr>*').length : ''; });
+async function arena(p, log, snap, hit) {
+  let h = ''; for (let i = 0; i < 6 && !/Арена: /.test(h); i++) { await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Арена: /, 30000); await wait(1200); h = await hint(p); } log('у арены:', h || 'никого'); if (!/Арена: /.test(h)) return false;
+  await press(p, '.hint.on'); const w = await till(p, () => { const e = document.querySelector('#modal.on #arw'); return e && e.innerText.replace(/\s*\n+\s*/g, ' / ').slice(0, 180); }, null, 15000); log('окно арены:', w || 'НЕ ОТКРЫЛОСЬ'); await snap('win');
+  await press(p, '#modal [data-an="2"]'); await wait(400); await pick(p, '#modal .mbtn button', 'В бой'); const t = Date.now(); const on = await till(p, () => { const e = document.querySelector('#ant'), l = [...document.querySelectorAll('#load')].pop(); return !!e && e.getBoundingClientRect().width > 2 && !!l && !l.classList.contains('on'); }, null, 90000); log('арена открылась:', on ? 'через ' + ((Date.now() - t) / 1000).toFixed(1) + ' с' : 'НЕ ДОЖДАЛСЯ'); if (!on) return false;
+  await wait(6000); log('бой:', await arSay(p)); await snap('fight1'); await hit(); await snap('fight2'); log('бой идёт:', await arSay(p));
+  const over = () => /Победа|Поражение|Ничья/.test((document.querySelector('#modal.on') || { innerText: '' }).innerText);
+  if (!await p.evaluate(over)) { await press(p, '#anq'); await wait(1200); log('сдаёмся:', await pick(p, '#modal .mbtn button', 'Сдаться', 8000)); } const e = await till(p, over, null, 60000); await wait(1500); log('итог:', e ? (await text(p, '#modal')).slice(0, 200) : 'НЕТ ТАБЛИЦЫ'); await snap('end');
+  await pick(p, '#modal .mbtn button', 'столиц', 8000); const c = await till(p, () => { const l = [...document.querySelectorAll('#load')].pop(); return document.querySelector('#ui-city').classList.contains('on') && !!l && !l.classList.contains('on'); }, null, 60000); await wait(2000); log('после боя в столице:', !!c); return !!(e && c);
+}
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
 // клавиатура телефона: программа сообщает странице, какую долю экрана она закрыла, а страница поднимает поле. Видно ли его?
 const kbWatch = p => p.evaluate(() => { const f = window.dgKb; if (f && !f.w) { window.dgKb = k => { window.__k = k; f(k); }; window.dgKb.w = 1; } return !!f; });
@@ -127,4 +138,4 @@ async function typeIn(p, sel, txt, tap, sh, log) {
   }
   return false;
 }
-module.exports = { quit, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+module.exports = { quit, arena, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };

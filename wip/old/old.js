@@ -43,6 +43,19 @@ async function play() {
   const b = await ev(`var e=document.querySelector('#jb');if(!e)return null;var r=e.getBoundingClientRect(),d=devicePixelRatio;return[(r.x+r.width/2)*d,(r.y+r.height/2)*d]`) || [200, 420];
   const hint = () => ev(`return [].slice.call(document.querySelectorAll('.hint.on')).map(function(e){return e.textContent.trim()}).join(' ')`); let h = ''; const stick = async (dx, dy, ms) => { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0] + dx)} ${Math.round(b[1] + dy)} ${ms}`); await wait(300); };
   const toGate = async () => { h = ''; let side = 110; for (let i = 0; i < 90 && !/Портал/.test(h); i++) { await stick(side, 0, 420); h = await hint(); if (i === 44) side = -side; } };
+  // арена: распорядитель стоит сразу за порталом. Бой 1 на 1 с ботом настоящими касаниями, «Сдаться», итоги, назад в столицу
+  try {
+    let a = ''; for (let i = 0; i < 90 && !/Арена: /.test(a); i++) { await stick(i < 45 ? 110 : -110, 0, 420); a = await hint(); } log('у арены:', a || 'никого');
+    if (/Арена: /.test(a)) {
+      const mod = () => ev(`var e=document.querySelector('#modal.on');return e?e.innerText.replace(/\\s*\\n+\\s*/g,' / ').slice(0,200):''`), inA = () => ev(`var e=document.querySelector('#ant');return e&&e.getBoundingClientRect().width>2?e.innerText.replace(/\\s*\\n+\\s*/g,' / '):''`), over = async () => /Победа|Поражение|Ничья/.test(await mod());
+      await tap('.hint.on'); await wait(2500); log('окно арены:', await mod() || 'НЕ ОТКРЫЛОСЬ'); cap('a1_window'); await tap('#modal [data-an="1"]'); await wait(500); const t0 = Date.now(); log('кнопка «В бой»:', await say('В бой') ? 'есть' : 'НЕТ');
+      while (Date.now() - t0 < 120000 && !await inA()) await wait(500); log('арена:', await until(open), '· всего', ((Date.now() - t0) / 1000).toFixed(1), 'с'); await wait(6000); log('бой:', await inA(), '·', await lay()); cap('a2_fight');
+      log('кадров в секунду на арене:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`));
+      await stick(110, 0, 1200); log('удар:', await touch('.mb.atk') || 'НЕТ КНОПКИ'); for (const i of [0, 1, 3]) { if (await over()) break; await touch('.mb.sk[data-k="' + i + '"]'); await wait(900); } cap('a3_fight'); log('бой идёт:', await inA());
+      if (!await over()) { await tap('#anq'); await wait(1500); log('сдаёмся:', await say('Сдаться') ? 'да' : 'НЕТ КНОПКИ'); } { const t = Date.now(); while (Date.now() - t < 60000 && !await over()) await wait(500); } await wait(2000); log('итог:', await mod() || 'НЕТ ТАБЛИЦЫ'); cap('a4_end');
+      await say('столиц'); log('после боя в столице:', await until(`document.querySelector('#ui-city').classList.contains('on')&&${open}`)); await wait(3000);
+    }
+  } catch (e) { log('СБОЙ арены', String(e.stack || e).slice(0, 300)); cap('a_fail'); }
   await toGate();
   // двор: окно «Стройка», картинки построек, огород за печати
   try {
@@ -85,4 +98,4 @@ async function pidOf(want) { let q = ''; for (let i = 0; i < 4; i++) { q = sh('a
   try { await play(); } catch (e) { log('СБОЙ игры', String(e.stack || e).slice(0, 300)); cap('fail'); }
   fs.writeFileSync(`shots/old_${tag}_log.txt`, L().split('\n').filter(s => /Capacitor|chromium|AndroidRuntime|FATAL|cr_/i.test(s)).map(s => s.slice(0, 260)).slice(0, 200).join('\n'));
 })().catch(e => log('СБОЙ', String(e.stack || e).slice(0, 300))).finally(() => process.exit(0));
-// версия 52: двор на старых телефонах
+// версия 53: арена и двор на старых телефонах

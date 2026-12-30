@@ -1,0 +1,6 @@
+// walkar.js <страница> : дойти обычными клавишами от начала столицы до распорядителя арены
+const { chromium } = require('/opt/node22/lib/node_modules/playwright'), P = require('/home/user/build/wip/play.js'); const page = process.argv[2];
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 900, height: 520 } }); p.on('pageerror', e => console.log('ОШИБКА', String(e).slice(0, 300)));
+  await p.addInitScript(() => localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' }))); await p.goto('http://127.0.0.1:8899/' + page); await P.till(p, () => !!document.querySelector('#clist .cbtn')); await P.draw(p, false);
+  await p.fill('#cname', 'Tester'); await p.click('#cnew button:has-text("Создать")'); await P.till(p, () => document.querySelector('#ui-city').classList.contains('on')); await P.wait(2500);
+  await P.key(p, 'KeyD', 'keydown'); let l = ''; const t = Date.now(); while (Date.now() - t < 25000) { const h = await P.hint(p); if (h !== l) { console.log(((Date.now() - t) / 1000).toFixed(1) + 'с', h || '—'); l = h; } if (/Арена/.test(h)) break; await P.wait(60); } await P.key(p, 'KeyD', 'keyup'); await b.close(); })();
