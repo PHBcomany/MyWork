@@ -1,0 +1,9 @@
+// petsk54u.js <страница> <папка> [виды] : картинки умений питомцев в подземелье и гибели
+const { go } = require('./tl54u.js'); const [, , page, dir, kinds = 'wolf,bear,fox,cat,boar,owl'] = process.argv; require('fs').mkdirSync(dir, { recursive: true });
+(async () => { const FL = { wolf: 23, bear: 5, fox: 13, cat: 13, boar: 13, owl: 63 }, CT = { wolf: 4, bear: 2, fox: 0, cat: 3, boar: 0, owl: 1 };
+  for (const k of kinds.split(',')) { const T = await go(page, { wolf: 0, bear: 1, fox: 4, cat: 6, boar: 7, owl: 2 }[k], { floor: FL[k], lv: 30, size: '960x540', gfx: 'high' });
+    await T.ev(([k, c]) => { H.reset(); const s = H.D.S, L = window.__TL, m = __PET.PET[k].hp(30); L.newCP(); s.cpet = { k, c, n: 'Искра', hp: m, max: m }; __adv(3); window.__E = (k === 'boar' ? [[.6, 3.6], [1.4, 4.4]] : [[1.4, 2.6], [-1.6, 3], [.2, 4.2], [2.6, 4]]).map(([x, z]) => H.dum(x, z, { free: k !== 'cat' && k !== 'boar', hp: 4e5, max: 4e5 })); H.P.inv = 99; }, [k, CT[k]]);
+    // ждать своё умение
+    const r = await T.ev(k => { let n = 0; const CPq = () => H.V.CP; for (; n < 700; n++) { H.P.inv = 9; __adv(1); const c = CPq(); if (!c) return 'нет питомца'; if (k === 'fox' ? c.at > .15 && n > 60 : c.sp ? c.sp.t > c.sp.d * .45 : c.lp && c.lp.t > (k === 'boar' ? .36 : .16)) break; } return [n, CPq().sp && CPq().sp.k, CPq().lp && CPq().lp.k]; }, k); console.log(k, JSON.stringify(r)); await T.ev(() => { document.querySelector('#toast').innerHTML = ''; }); await T.shot(`${dir}/sk_${k}.png`);
+    if (k === 'wolf' || k === 'cat') { await T.ev(() => { H.S.cpet.hp = H.S.cpet.max * .2; H.step(.5); }); await T.shot(`${dir}/low_${k}.png`); await T.ev(() => { H.S.cpet.hp = 3; for (let i = 0; i < 40 && H.S.cpet; i++) window.__TL.hurtCP(1e5); H.step(.7); }); await T.shot(`${dir}/die_${k}.png`); }
+    await T.end(); } })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });
