@@ -31,5 +31,5 @@ function arnDraw(){const el=$('#arw');if(!el||!ARW)return;const a=arS(),l=arL(a.
   <div class="arsz">${ARN.map(k=>{const w=a.n[k]||[0,0];return`<button class="arz${k===n?' on':''}" data-an="${k}"><span class="arf n${k}"><i>${ARIC(k)}</i><i>${ARIC(k)}</i></span><b>${k} на ${k}</b><em>${w[0]+w[1]?`побед ${w[0]}, поражений ${w[1]}`:'боёв ещё не было'}</em></button>`}).join('')}</div>
   <div class="gtm">${['На рейтинг','Лёгкая тренировка','Средняя','Сложная'].map((t,i)=>`<button class="gms${i===tr?' on':''}" data-at="${i}">${t}</button>`).join('')}</div>
   <p class="gth">${n===1?'Один на один, до двух побед.':n===2?'С вами союзник, до двух побед.':'Один раунд, до последнего бойца.'} ${tr?'Рейтинг не меняется.':'Соперников подбирают по вашему рейтингу.'}</p>
-  <p class="gte">Силы почти равны: уровень и сытость не важны, вещи добавляют не больше 12%. Зелья, еда, руны и питомцы остаются за воротами.</p>`;
+  <p class="gte">Силы почти равны: уровень и сытость не важны, вещи дают до 12%. Зелья, еда, руны и питомцы не участвуют.</p>`;
  el.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{ARW.n=+b.dataset.an;sfx('click');arnDraw()});el.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ARW.tr=+b.dataset.at;sfx('click');arnDraw()})}

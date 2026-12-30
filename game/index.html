@@ -11,7 +11,7 @@
 :root{color-scheme:dark;--bg:#0d0b12;--pn:rgba(20,16,28,.88);--ln:rgba(255,214,160,.16);--ink:#f4ebdc;--dim:#b9ab97;--gold:#e9b961;--ok:#7fd67a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
-body.touch{user-select:none;-webkit-user-select:none}
+body{user-select:none;-webkit-user-select:none}input,textarea{user-select:text;-webkit-user-select:text}img{-webkit-user-drag:none}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2,h3{font-family:Philosopher,Georgia,serif;margin:0;line-height:1.05;font-weight:700}
@@ -317,7 +317,7 @@ body:has(#inv.on) #mtog{display:none}
 .cell svg{width:56%;height:56%;fill:#fff3e0}
 .ply{display:inline-block;width:0;height:0;border:solid transparent;border-width:.42em 0 .42em .7em;border-left-color:currentColor;vertical-align:-.05em}.ply.l{transform:scaleX(-1)}.mvc .ply{display:inline-block;width:0;height:0;border-radius:0;background:none;margin:0 2px 0 4px}.pix{image-rendering:pixelated;width:70%;height:70%}.cell .pix{width:74%;height:74%;filter:drop-shadow(0 2px 0 #0008)}li .pix{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .dragg{position:fixed;z-index:50;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:10px;border:2px solid var(--r,#fff);background:#1b1624e0;display:grid;place-items:center;pointer-events:none;box-shadow:0 8px 24px #000a;transform:rotate(-4deg)}.dragg .pix{width:74%;height:74%;image-rendering:pixelated}.dragg b{position:absolute;right:3px;bottom:1px;font-size:11px}
-.cell.dragging{opacity:.35}.cell.dropok{box-shadow:0 0 0 2px #ffd76a,0 0 16px #ffd76a;opacity:1}.cell{touch-action:none;cursor:grab}
+.cell.dragging{opacity:.35}.hside.dropok{box-shadow:0 0 0 6px rgba(255,215,106,.07),0 0 0 8px rgba(255,215,106,.85);border-radius:4px}.cell.dropok{box-shadow:0 0 0 2px #ffd76a,0 0 16px #ffd76a;opacity:1}.cell{touch-action:none;cursor:grab}
 #crw{position:absolute;inset:0;background:#050308b0;display:none;place-items:center;z-index:9;padding:12px}#crw.on{display:grid}
 .crbox{width:min(900px,100%);max-height:100%;overflow:auto;padding:16px 18px}.crg{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-top:10px}
 .crl{max-height:56vh;overflow:auto;border:1px solid #3a3046;border-radius:10px;padding:6px;background:#0e0a14}.crl h4{margin:8px 6px 4px;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
@@ -3246,7 +3246,7 @@ function talOk(t){if((S.tal[t.id]||0)>=t.max||talFree()<=0)return false;if(t.req
 // ===== Окно сумки, экипировки и талантов =====
 let invMode='bag',invTab='hero',invSel=null,invWasPaused=false,invLookMode=false,invLook=null;
 function openInv(tab,mode){if(!S)return;invMode=mode||'bag';invTab=tab||'hero';if(invTab==='eq')invTab=invMode==='stash'?'bag':'hero';invLookMode=false;invLook=null;invSel=null;invWasPaused=paused;paused=true;P.hold=false;$('#inv').classList.add('on');renderInv()}
-function closeInv(){$('#inv').classList.remove('on');paused=invWasPaused&&$('#modal').classList.contains('on');if(cur&&cur.onInv)cur.onInv()}
+function closeInv(){if(dragOff)dragOff();$('#inv').classList.remove('on');paused=invWasPaused&&$('#modal').classList.contains('on');if(cur&&cur.onInv)cur.onInv()}
 function cellHtml(it,src,i){if(!it)return `<button class="cell empty" data-dsrc="${src}" data-di="${i}"></button>`;const on=invSel&&invSel.src===src&&invSel.i===i;
  return `<button class="cell ${on?'sel':''} ${canWear(it)||src!=='inv'&&src!=='stash'?'':'nouse'}" data-src="${src}" data-i="${i}" data-dsrc="${src}" data-di="${i}" style="--r:${RAR[it.r][1]}" title="${esc(it.n)}">${itemPix(it)}<b>${it.l}</b>${it.ench&&ENC[it.ench]?`<i class="enx" style="--c:${hx(ENC[it.ench].c)}"></i>`:''}${it.run?'<i class="run"></i>':''}</button>`}
 function selItem(){if(!invSel)return null;const{src,i}=invSel;return src==='eq'?S.eq[i]:src==='inv'?S.inv[i]:S.stash[i]}
@@ -3982,17 +3982,21 @@ function heroTab(el,t){const LS=SLOTS.filter(x=>ARMSL.includes(x[0])),RS=SLOTS.f
  prevOpen($('#hprev'))}
 function moveRes(k,toChest){S.cres=S.cres||{};const from=toChest?S.store:S.cres,to=toChest?S.cres:S.store,n=from[k]||0;if(n<=0)return;to[k]=(to[k]||0)+n;from[k]=0}
 function chestAll(toChest){S.cres=S.cres||{};let n=0;if(toChest){for(let i=S.inv.length-1;i>=0;i--){if(S.stash.length>=STASHN)break;const it=S.inv[i];delete it.run;S.stash.push(it);S.inv.splice(i,1);n++}for(const k of Object.keys(S.store))if(S.store[k]>0&&RES[k]&&!['gold','potion'].includes(k)){moveRes(k,true);n++}}else{while(S.stash.length&&S.inv.length<BAGN){S.inv.push(S.stash.shift());n++}for(const k of Object.keys(S.cres))if(S.cres[k]>0){moveRes(k,false);n++}}toast(n?(toChest?'Всё сложено в сундук':'Всё забрано в сумку'):'Нечего переносить');save();renderInv();if(cur&&cur.onInv)cur.onInv()}
-function resDrag(e,b){if(e.button>0)return;const k=b.dataset.res,src=b.dataset.rsrc;if(src==='bag'&&!(S.store[k]>0))return;const x0=e.clientX,y0=e.clientY;let g=null;
- const mv=ev=>{if(!g&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>6){g=document.createElement('div');g.className='dragg';g.innerHTML=b.innerHTML;document.body.appendChild(g)}if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'}};
- const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);const el=document.elementFromPoint(ev.clientX,ev.clientY),inChest=el&&el.closest&&el.closest('[data-chest]'),inBag=el&&el.closest&&el.closest('.bagc .grid6:not([data-chest])');if(g){g.remove();dragJust=true;setTimeout(()=>dragJust=false,50);if(src==='bag'&&inChest)moveRes(k,true);else if(src==='chest'&&inBag)moveRes(k,false);else{renderInv();return}}else moveRes(k,src==='bag');save();renderInv();if(cur&&cur.onInv)cur.onInv()};
- addEventListener('pointermove',mv);addEventListener('pointerup',up)}
-// перетаскивание мышкой: сумка, сундук, слоты экипировки
-let drag=null,dragJust=false;
-function dragStart(e,b){if(e.button>0)return;const src=b.dataset.src,i=src==='eq'?b.dataset.i:+b.dataset.i;drag={src,i,x:e.clientX,y:e.clientY,b,g:null,id:e.pointerId};
- const mv=ev=>{if(!drag)return;if(!drag.g&&Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)>6){drag.g=document.createElement('div');drag.g.className='dragg';drag.g.innerHTML=b.innerHTML;drag.g.style.setProperty('--r',b.style.getPropertyValue('--r'));document.body.appendChild(drag.g);b.classList.add('dragging')}
-  if(drag.g){drag.g.style.left=ev.clientX+'px';drag.g.style.top=ev.clientY+'px';$$('.cell.dropok').forEach(c=>c.classList.remove('dropok'));const t=dropAt(ev.clientX,ev.clientY);if(t)t.classList.add('dropok')}};
- const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);if(!drag)return;const d=drag;drag=null;if(d.g){d.g.remove();dragJust=true;setTimeout(()=>dragJust=false,50);const t=dropAt(ev.clientX,ev.clientY);if(t)dropItem(d.src,d.i,t.dataset.dsrc,t.dataset.dsrc==='eq'?t.dataset.di:+t.dataset.di);else renderInv()}};
- window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up)}
+function resDrag(e,b){const k=b.dataset.res,src=b.dataset.rsrc;if(src==='bag'&&!(S.store[k]>0))return;const end=()=>{save();renderInv();if(cur&&cur.onInv)cur.onInv()};
+ dragPtr(e,b,{drop(x,y){const el=document.elementFromPoint(x,y),q=s=>el&&el.closest&&el.closest(s);if(src==='bag'&&q('[data-chest]'))moveRes(k,true);else if(src==='chest'&&q('.bagc .grid6:not([data-chest])'))moveRes(k,false);else{renderInv();return}end()},tap(){moveRes(k,src==='bag');end()}})}
+// вещь тянут мышью или пальцем: сумка, сундук, слоты экипировки. Браузер сам умеет таскать картинки и тогда не сообщает, что кнопку отпустили: это выключено.
+// У курсора всегда не больше одной иконки: новое нажатие, отменённое касание, отпущенная за окном кнопка и закрытая сумка убирают прежнюю
+let dragOff=null,dragJust=false;for(const k of['dragstart','dragover','drop'])addEventListener(k,e=>e.preventDefault());
+function dragPtr(e,b,o){if(dragOff)dragOff();if(e.button>0)return;const id=e.pointerId,x0=e.clientX,y0=e.clientY,K=['pointermove','pointerup','pointercancel'];let g=null;
+ const ok=()=>$$('.dropok').forEach(c=>c.classList.remove('dropok')),off=()=>{for(const k of K)removeEventListener(k,ev,true);removeEventListener('blur',off);dragOff=null;if(g)g.remove();b.classList.remove('dragging');ok()};
+ const ev=q=>{if(q.pointerId!==id)return;const x=q.clientX,y=q.clientY,mv=q.type==='pointermove';if(q.type==='pointercancel'||!$('#inv').classList.contains('on')||mv&&q.pointerType==='mouse'&&!(q.buttons&1)){off();return}
+  if(mv){if(!g&&Math.hypot(x-x0,y-y0)>6){g=document.createElement('div');g.className='dragg';g.innerHTML=b.innerHTML;g.style.setProperty('--r',b.style.getPropertyValue('--r'));document.body.appendChild(g);b.classList.add('dragging')}
+   if(g){g.style.left=x+'px';g.style.top=y+'px';ok();const t=o.at&&o.at(x,y);if(t)t.classList.add('dropok')}return}
+  const had=!!g;off();if(had){dragJust=true;setTimeout(()=>dragJust=false,50);o.drop(x,y)}else if(o.tap)o.tap()};
+ dragOff=off;for(const k of K)addEventListener(k,ev,true);addEventListener('blur',off)}
+// надетую вещь можно отпустить в любом месте правой половины окна героя: она ляжет в сумку
+function dragStart(e,b){const src=b.dataset.src,i=src==='eq'?b.dataset.i:+b.dataset.i,at=(x,y)=>{const t=dropAt(x,y);if(t||src!=='eq')return t;const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.hside'):null};
+ dragPtr(e,b,{at,drop(x,y){const t=at(x,y),d=t&&t.dataset;if(t)dropItem(src,i,d.dsrc||'inv',d.dsrc==='eq'?d.di:d.dsrc?+d.di:S.inv.length);else renderInv()}})}
 function dropAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('[data-dsrc]'):null}
 function dropItem(src,i,ds,di){const get=()=>src==='eq'?S.eq[i]:src==='inv'?S.inv[i]:S.stash[i],it=get();if(!it){renderInv();return}
  const del=()=>{if(src==='inv')S.inv.splice(i,1);else if(src==='stash')S.stash.splice(i,1);else S.eq[i]=null};
@@ -9503,7 +9507,7 @@ function arnDraw(){const el=$('#arw');if(!el||!ARW)return;const a=arS(),l=arL(a.
   <div class="arsz">${ARN.map(k=>{const w=a.n[k]||[0,0];return`<button class="arz${k===n?' on':''}" data-an="${k}"><span class="arf n${k}"><i>${ARIC(k)}</i><i>${ARIC(k)}</i></span><b>${k} на ${k}</b><em>${w[0]+w[1]?`побед ${w[0]}, поражений ${w[1]}`:'боёв ещё не было'}</em></button>`}).join('')}</div>
   <div class="gtm">${['На рейтинг','Лёгкая тренировка','Средняя','Сложная'].map((t,i)=>`<button class="gms${i===tr?' on':''}" data-at="${i}">${t}</button>`).join('')}</div>
   <p class="gth">${n===1?'Один на один, до двух побед.':n===2?'С вами союзник, до двух побед.':'Один раунд, до последнего бойца.'} ${tr?'Рейтинг не меняется.':'Соперников подбирают по вашему рейтингу.'}</p>
-  <p class="gte">Силы почти равны: уровень и сытость не важны, вещи добавляют не больше 12%. Зелья, еда, руны и питомцы остаются за воротами.</p>`;
+  <p class="gte">Силы почти равны: уровень и сытость не важны, вещи дают до 12%. Зелья, еда, руны и питомцы не участвуют.</p>`;
  el.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{ARW.n=+b.dataset.an;sfx('click');arnDraw()});el.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ARW.tr=+b.dataset.at;sfx('click');arnDraw()})}
 function dungeonGate(d,md){if(!S)return;const L=MP.friends().map(p=>MP.run(p)).filter(r=>r);let me=0;for(let i=1;i<BIO.length;i++)if(runOpen(i,0))me=i;
  if(d==null){if(L.length){d=runD(L[0].f);md=L[0].md}else if(S.fg&&runOpen(S.fg[0],S.fg[1])){d=S.fg[0];md=S.fg[1]}else{d=me;md=0}}

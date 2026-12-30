@@ -138,4 +138,14 @@ async function typeIn(p, sel, txt, tap, sh, log) {
   }
   return false;
 }
-module.exports = { quit, arena, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+// окно героя: надетую вещь тянут мышью в сумку и обратно, потом быстрые щелчки со сдвигом. Иконка у курсора не должна застревать
+async function bag(p, log, snap) {
+  const c = s => p.evaluate(s => { const e = [...document.querySelectorAll(s)].find(x => x.getBoundingClientRect().width > 2); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, e.dataset.i || e.dataset.di || '']; }, s);
+  const say = () => p.evaluate(() => 'надето ' + document.querySelectorAll('.hsl .cell[data-src="eq"]').length + ', в сумке ' + document.querySelectorAll('.hside .cell[data-src="inv"]').length + ', лишних иконок ' + document.querySelectorAll('.dragg').length);
+  const drag = async (a, b, mid) => { const A = await c(a), B = await c(b); if (!A || !B) { log('сумка: НЕТ КЛЕТКИ', A ? b : a); return ''; } await p.mouse.move(A[0], A[1]); await p.mouse.down(); for (let i = 1; i <= 6; i++) { await p.mouse.move(A[0] + (B[0] - A[0]) * i / 6, A[1] + (B[1] - A[1]) * i / 6); await wait(60); } if (mid) { log('сумка, вещь у курсора:', await say()); await mid(); } await p.mouse.up(); await wait(600); return A[2]; };
+  await p.keyboard.press('KeyC'); await wait(1200); log('сумка:', await say()); const k = await drag('.hsl .cell[data-src="eq"]', '.hside .det', snap); log('сумка, после снятия:', await say());
+  await drag('.hside .cell[data-src="inv"]', '.hsl .cell.empty[data-di="' + k + '"]'); log('сумка, надели обратно:', await say());
+  const a = await c('.hsl .cell[data-src="eq"]'); for (let i = 0; a && i < 14; i++) { await p.mouse.move(a[0], a[1]); await p.mouse.down(); await p.mouse.move(a[0] + 4 + i * 2, a[1] + 4 + i); await p.mouse.up(); await wait(35); } await wait(400); log('сумка, после быстрых щелчков:', await say());
+  await p.keyboard.press('Escape'); await wait(600); log('сумка закрыта:', await p.evaluate(() => !document.querySelector('#inv').classList.contains('on') && !document.querySelector('.dragg')));
+}
+module.exports = { quit, arena, bag, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };

@@ -2,7 +2,7 @@
 import sys
 k, out = sys.argv[1:3]
 if k == 'drive':
-    s = open('/home/user/build/wip/emu/drive.js', encoding='utf-8').read(); a = "  let h = null; for (let i = 0; i < 90 && !/Портал/.test(h || ''); i++) {"
+    s = open('/home/user/build/wip/emu/drive.js', encoding='utf-8').read(); a = "  let h = await hint(); if (/Портал/.test(h))"
     assert s.count(a) == 1; i = s.index(a); j = s.index('\n', i); e = s.rindex('})().catch(')
     s = s[:j] + "\n  log('конец пробы, портал:', h); log('ошибки страницы', errs.length ? [...new Set(errs)].join(' | ') : 'нет');\n" + s[e:]
 else:

@@ -3,7 +3,7 @@
 set -e
 cd /tmp/qa/town
 A=/home/user/work53/base.html; n=0
-for p in p_bake p_arena p_arwin p_arnet p_arcup p_misc; do [ -f src53/$p.py ] || continue; n=$((n+1)); python3 src53/$p.py $A /tmp/qa/f53_$n.html; A=/tmp/qa/f53_$n.html; done
+for p in p_bake p_arena p_arwin p_arnet p_arcup p_drag p_misc; do [ -f src53/$p.py ] || continue; n=$((n+1)); python3 src53/$p.py $A /tmp/qa/f53_$n.html; A=/tmp/qa/f53_$n.html; done
 cp $A /tmp/qa/f53.html
 python3 /tmp/kit/chk.py /tmp/qa/f53.html /tmp/qa/town/chk53.js && node --check /tmp/qa/town/chk53.js && echo SYNTAX_OK
 python3 /tmp/kit/mkpage.py /tmp/qa/f53.html now53.html

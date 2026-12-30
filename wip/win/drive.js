@@ -3,7 +3,7 @@ let pw; try { pw = require('playwright-core'); } catch (e) { pw = require('playw
 const { chromium } = pw;
 const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
-const { arena, frost, draw, till, toDungeon, toHome, press, text, inDungeon, mapSay, decSay, decPut } = require('../play.js');
+const { arena, bag, frost, draw, till, toDungeon, toHome, press, text, inDungeon, mapSay, decSay, decPut } = require('../play.js');
 const EXE = process.argv[2], wait = ms => new Promise(r => setTimeout(r, ms)), t0 = Date.now(), errs = [];
 const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/win.txt', s + '\n'); };
 const ps = c => execFileSync('powershell', ['-NoProfile', '-Command', c], { encoding: 'utf8' }).trim();
@@ -33,6 +33,7 @@ const size = () => p.evaluate(() => `${innerWidth}x${innerHeight} экран ${s
   await map('city');
   ps("Add-Type -AssemblyName System.Windows.Forms; (New-Object -ComObject WScript.Shell).AppActivate('Данженс') | Out-Null; Start-Sleep -Milliseconds 500; [System.Windows.Forms.SendKeys]::SendWait('{F11}')"); await wait(2500); log('после F11', await size()); desk('full');
   ps("Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('{F11}')"); await wait(2000); log('ещё раз F11', await size());
+  await bag(p, log, async () => desk('drag'));
   // пока идём, рисование выключено: без видеокарты герой шёл бы несколько минут
   await draw(p, false); await frost(p, log, async n => { await draw(p, true); await wait(6000); desk('ny_' + n); await draw(p, false); });
   // арена с ботами: удары мышью и умения клавишами, как у игрока
