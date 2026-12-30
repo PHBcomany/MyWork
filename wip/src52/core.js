@@ -1,22 +1,28 @@
  // ---- покупка и стройка ----
  const penN=()=>(own('p1')?5:0)+(own('p2')?5:0);
- let RAISE=[],HOPA=null,LOTK=null;
+ let RAISE=[],HOPA=null,LOTK=null,LKA=null; // LKA: камера показывает стройку, даже если герой далеко
 /*LOTMAT*/
  // картинка для окна: дом или постройка сама по себе. Каждая рисуется один раз
- const PICC={};
- function picOf(g,bb,hs){const W=360,H=210,par=g.parent,vis=g.visible,op=g.position.clone(),scn=new THREE.Scene();let url='';try{scn.background=new THREE.Color(0x2b2638);scn.add(new THREE.HemisphereLight(0xdfe6ff,0x4a3a34,.95));const dl=new THREE.DirectionalLight(0xffe2b8,1.05);dl.position.set(3,5,4);scn.add(dl);
-   g.visible=true;scn.add(g);g.position.set(0,0,0);const c=bb.getCenter(new V3()),s=bb.getSize(new V3()),r=hs?6.7:Math.max(s.x/1.62,s.z*.86,s.y*1.25)*.5+.25,cm=new THREE.PerspectiveCamera(30,W/H,.1,120),d=r/Math.tan(PI/12)*1.14;if(hs){cm.position.set(c.x+d*.4,c.y+d*.52,c.z+d*.8);cm.lookAt(c.x,c.y-.35,c.z)}else{cm.position.set(c.x+d*.34,c.y+d*.66,c.z+d*.72);cm.lookAt(c.x,c.y-.14,c.z)}
-   const rt=new THREE.WebGLRenderTarget(W*2,H*2),a=LMU.a.value;LMU.a.value=0;R.setRenderTarget(rt);R.render(scn,cm);const px=new Uint8Array(W*H*16);R.readRenderTargetPixels(rt,0,0,W*2,H*2,px);R.setRenderTarget(null);rt.dispose();LMU.a.value=a;
-   const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const x=cv.getContext('2d'),im=x.createImageData(W*2,H*2);for(let y=0;y<H*2;y++)im.data.set(px.subarray((H*2-1-y)*W*8,(H*2-y)*W*8),y*W*8);x.putImageData(im,0,0);url=cv.toDataURL('image/jpeg',.9)}catch(e){console.warn(e);R.setRenderTarget(null)}
+ const PICC={};let PBG=null;
+ // камера отходит ровно настолько, чтобы вещь заняла весь кадр. D: с какой стороны смотрим, asp: ширина кадра к высоте
+ function picFit(cm,g,D,asp){const Q=[],v=new V3(),f=new V3(D[0],D[1],D[2]).normalize(),r=new V3(0,1,0).cross(f).normalize(),u=f.clone().cross(r),tn=Math.tan(cm.fov*PI/360);g.updateMatrixWorld(true);
+  g.traverseVisible(m=>{if(!m.isMesh||m.isInstancedMesh)return;const p=m.geometry.attributes.position,e=Math.max(1,p.count>>12);for(let i=0;i<p.count;i+=e){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);Q.push([v.dot(r),v.dot(u),v.dot(f)])}});
+  let d=30,x=0,y=0;for(let n=0;n<9;n++){let a=1e9,b=-1e9,c=1e9,e=-1e9;for(const q of Q){const k=(d-q[2])*tn,X=(q[0]-x)/k/asp,Y=(q[1]-y)/k;if(X<a)a=X;if(X>b)b=X;if(Y<c)c=Y;if(Y>e)e=Y}x+=(a+b)/2*d*tn*asp;y+=(c+e)/2*d*tn;d=Math.max(3,d*Math.max((b-a)/2,(e-c)/2)/.92)}
+  const o=r.multiplyScalar(x).addScaledVector(u,y);cm.position.copy(o).addScaledVector(f,d);cm.lookAt(o)}
+ function picOf(g,hs){const W=720,H=420,par=g.parent,vis=g.visible,op=g.position.clone(),scn=new THREE.Scene(),k=NYR?.76:1;let url='';try{if(!PBG){const c=document.createElement('canvas'),z=c.getContext('2d');c.width=180;c.height=105;const q=z.createRadialGradient(90,48,8,90,52,112);q.addColorStop(0,'#5b4c68');q.addColorStop(.55,'#392e47');q.addColorStop(1,'#231b2e');z.fillStyle=q;z.fillRect(0,0,180,105);PBG=new THREE.CanvasTexture(c)}
+   scn.background=PBG;scn.add(new THREE.HemisphereLight(0xdfe6ff,0x4a3a34,.95*k));const dl=new THREE.DirectionalLight(0xffe2b8,1.05*k);dl.position.set(3,5,4);scn.add(dl);
+   g.visible=true;scn.add(g);g.position.set(0,0,0);const cm=new THREE.PerspectiveCamera(30,W/H,.1,160);picFit(cm,g,hs?[.4,.52,.8]:[.34,.66,.72],W/H);
+   const g2=R.capabilities.isWebGL2,rt=g2?new THREE.WebGLMultisampleRenderTarget(W,H):new THREE.WebGLRenderTarget(W,H),a=LMU.a.value;LMU.a.value=0;R.setRenderTarget(rt);R.render(scn,cm);const px=new Uint8Array(W*H*4);R.readRenderTargetPixels(rt,0,0,W,H,px);R.setRenderTarget(null);rt.dispose();LMU.a.value=a;
+   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),im=x.createImageData(W,H);for(let y=0;y<H;y++)im.data.set(px.subarray((H-1-y)*W*4,(H-y)*W*4),y*W*4);x.putImageData(im,0,0);url=cv.toDataURL('image/jpeg',.9)}catch(e){console.warn(e);R.setRenderTarget(null)}
   if(par)par.add(g);else scn.remove(g);g.position.copy(op);g.visible=vis;return url}
- function lotPic(k){if(!PICC[k]){const L=LOT[k],m=lotMesh(L);m.geometry.computeBoundingBox();PICC[k]=picOf(L.g,m.geometry.boundingBox)}return PICC[k]}
- function hsPic(t){if(!PICC['h'+t]){const q=hsMk(t),g=new THREE.Group(),a=q.low.parent,b=q.up.parent,m=q.up.material;q.up.material=houseMat();g.add(q.low,q.up);PICC['h'+t]=picOf(g,new THREE.Box3(new V3(-7.1,0,-5.6),new V3(7.1,8.4,6.4)),1);q.up.material=m;for(const[o,r]of[[q.low,a],[q.up,b]])if(r)r.add(o);else g.remove(o)}return PICC['h'+t]}
- function plotPic(){if(!PICC.plot){const g=mkSg(plotD);PICC.plot=picOf(g,new THREE.Box3(new V3(-7.1,0,-6.1),new V3(7.1,1.6,5.4)),1);sc.remove(g);g.children.forEach(m=>m.geometry.dispose())}return PICC.plot}
+ function lotPic(k){if(!PICC[k]){const L=LOT[k];lotMesh(L);PICC[k]=picOf(L.g)}return PICC[k]}
+ function hsPic(t){if(!PICC['h'+t]){const q=hsMk(t),g=new THREE.Group(),a=q.low.parent,b=q.up.parent,m=q.up.material;q.up.material=houseMat();g.add(q.low,q.up);PICC['h'+t]=picOf(g,1);q.up.material=m;for(const[o,r]of[[q.low,a],[q.up,b]])if(r)r.add(o);else g.remove(o)}return PICC['h'+t]}
+ function plotPic(){if(!PICC.plot){const g=mkSg(plotD);PICC.plot=picOf(g,1);sc.remove(g);g.children.forEach(m=>m.geometry.dispose())}return PICC.plot}
  // части постройки по очереди падают на место. ms: сетки, box [x,z,полуширина,полуглубина,y], sp скорость, end: что сделать потом
  function raise(k,ms,box,sp,end){const m=lotMat(),L=[];for(const o of ms){const g=o.geometry;if(!g.attributes.aD)g.setAttribute('aD',new THREE.Float32BufferAttribute(o.userData.dl||new Float32Array(g.attributes.position.count),1));L.push([o,o.material,o.castShadow]);o.material=m;o.castShadow=false}RAISE.push({k,m,L,box,sp,end,t:0,n:0,s:.4})}
  const raising=k=>RAISE.some(q=>q.k===k);
- function raiseLot(k,sp,end){const L=LOT[k];if(!raising('@'+k))raise('@'+k,[lotMesh(L)],[L.cx,L.cz,L.hw,L.hd,L.y||0],sp||1,end)}
- function raiseHs(sp,end){const q=HMS[HMT];if(HS&&q&&!raising('@house'))raise('@house',[q.low,q.up],[HX,HZ-.6,6.6,4.8,0],sp||.62,end)}
+ function raiseLot(k,sp,end){const L=LOT[k];if(!raising('@'+k)){raise('@'+k,[lotMesh(L)],[L.cx,L.cz,L.hw,L.hd,L.y||0],sp||1,end);LKA={x:L.cx,z:L.cz,b:0,a:0,t:1.75/(sp||1)+.3}}}
+ function raiseHs(sp,end){const q=HMS[HMT];if(HS&&q&&!raising('@house')){raise('@house',[q.low,q.up],[HX,HZ-.6,6.6,4.8,0],sp||.62,end);LKA={x:HX,z:HZ-.6,b:1,a:0,t:2.35/(sp||.62)+.6}}}
  function raiseTick(dt){if(HOPA){const q=HOPA;q.t=Math.min(1,q.t+dt*(q.v||2.6));P.pos.x=lerp(q.x0,q.x1,q.t);P.pos.z=lerp(q.z0,q.z1,q.t);P.vel.set(0,0,0);P.y=Math.sin(q.t*PI)*(q.h||.9);if(q.t>=1){HOPA=null;P.y=0}}
   for(let i=RAISE.length-1;i>=0;i--){const q=RAISE[i],b=q.box;q.t+=dt*q.sp;q.m.userData.u.value=q.t;const big=b[2]>5,e=big?2.35:1.75;if((q.n-=dt)<=0&&q.t<e-.4){q.n=big?.07:.09;burst(sc,new V3(b[0]+rnd(-b[2],b[2]),.1+b[4],b[1]+rnd(-b[3],b[3])),0xa89878,3,1.2,1.2,big?.2:.14,.55,3);shake=Math.max(shake,.05)}
    if(big&&(q.s-=dt)<=0&&q.t<e-.5){q.s=.42;sfx('place')}

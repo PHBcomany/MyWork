@@ -99,6 +99,9 @@ cut(" const walls=[[-6.6,6.6,-5.4,-4.8],", " const blocked=(x,z)=>{", "")
 cut(" // каменные плиты дорожек одним вызовом\n", " let animals=[];", "")
 rep("Второй загон продаётся рядом.", "Второй загон продаётся на доске построек.")
 
+rep("const mb=new THREE.Group();mb.add(at(box(.12,1,.12,wd),0,.5,0),at(box(.5,.4,.7,M(0x355a9a)),0,1.1,0));const flag=at(box(.04,.3,.16,M(0xd23a2a)),.28,1.3,.1);mb.add(flag);mb.position.set(3.6,0,6.2);sh(mb);sc.add(mb);",
+    "const mb=mkSg(mbD,1),flag=at(box(.04,.34,.16,M(0xd23a2a)),.28,1.3,.1);mb.visible=true;flag.castShadow=true;mb.add(flag);mb.position.set(3.6,0,6.2);")
+
 # питомец лежит у своего домика, а без него у крыльца или у палатки
 cut(" let homePet=null;function syncPetHome(){", " let T=0,ember=0,cook=null,", r''' let homePet=null;function syncPetHome(){if(homePet){sc.remove(homePet);homePet=null}const c=S.cpet;if(!c)return;homePet=beastOf(c.k==='bear'?'bear':'dog');{const o=own('pet'),X=HS?HX:CP0[0],Z=HS?HZ:CP0[1],q=o?[LOT.pet.cx,LOT.pet.cz+1.05]:(HS?[[2.7,7.5],[-2.7,7.6],[3.4,8.6],[-3.6,8.4],[2.6,10],[-2,12],[2.6,12.6],[-3,9.6],[0,8.4]]:[[.9,3.3],[-1.2,3.4],[2.6,3.2],[-3.9,.4],[-3.8,-1.4],[3.6,-.6],[.4,4.6]]).map(e=>[X+e[0],Z+e[1]]).find(q=>!blocked(q[0],q[1])&&!DIT.some(t=>rHit(t.F,[q[0]-.5,q[0]+.5,q[1]-.6,q[1]+.6],0))&&!LK.some(n=>own(n)&&!LOT[n].inn&&boxHit(ldR('@'+n,LOT[n].cx,LOT[n].cz),[q[0]-.4,q[0]+.4,q[1]-.4,q[1]+.4])))||[X,Z+(HS?7.2:3)];homePet.position.set(q[0],o?.05:0,q[1])}homePet.rotation.y=.2;homePet.userData.ph=0;sc.add(homePet)}
 ''')
@@ -201,7 +204,7 @@ rep("'Готово':'<path d=\"M4.500 12.500l5 5L19.500 7\"/>'" if d.s.count("'�
 cut(" // ---- дела у украшений: посидеть, собрать яблоки", " function decInter(){", rd('place.js') + " // ---- дела у украшений: посидеть, собрать яблоки, бросить монету, сменить огонь или позу ----\n")
 
 # ---------------------------------------------------------------- вид «двор»
-rep("leave(){seatEnd();decOff()},enter(){setHero(sc);groundH=decGH;litMk();", "leave(){seatEnd();decOff();FOC.x=FOC.z=0;ofC.copy(off)},enter(){setHero(sc);groundH=decGH;litMk();")
+rep("leave(){seatEnd();decOff()},enter(){setHero(sc);groundH=decGH;litMk();", "leave(){seatEnd();decOff();LKA=null;FOC.x=FOC.z=0;ofC.copy(off)},enter(){setHero(sc);groundH=decGH;litMk();")
 rep("if(LK.filter(own).join()!==LOTK)yard();decSync();", "if(yardSig()!==LOTK)yard();decSync();")
 rep("if(!restoreSpot('home')||blocked(P.pos.x,P.pos.z)){P.pos.set(0,0,1);P.face=PI}P.dead=false;P.food=null;", "if(!restoreSpot('home')||blocked(P.pos.x,P.pos.z)){if(HS){P.pos.set(HX,0,HZ+1);P.face=PI}else{P.pos.set(BRP[0]-.4,0,BRP[1]+2.7);P.face=PI;if(blocked(P.pos.x,P.pos.z))decHop()}}P.dead=false;P.food=null;P.rs=0;")
 cut("  spot(k){if(k==='stone')return[0,18.5,2.7];", "  lots:LOT,buy:k=>buyLot(k),", r'''   // куда вести новичка: ещё не купленное продаётся на доске построек
@@ -211,7 +214,7 @@ cut("  spot(k){if(k==='stone')return[0,18.5,2.7];", "  lots:LOT,buy:k=>buyLot(k)
    hs:{win:hsWin,build:hsBuild,pic:hsPic,sell:plotSell,plotPic,at:()=>HS,camp:()=>HS?null:CP0,board:()=>BRP},land:{mode:landMode,at:landAt,why:landWhy,way:landWay,spot:ldSpot,put:landPut},
 ''')
 rep("lots:LOT,buy:k=>buyLot(k),lotModal:k=>lotModal(k),pic:k=>lotPic(k),yard:()=>yard(),", "lots:LOT,buy:k=>buyLot(k),pic:k=>lotPic(k),yard:()=>yard(),roads:()=>({PTH,HID,LP,WLB,cob:RDM&&RDM[0],slab:RDM&&RDM[1]}),")
-rep("follow(cam,DM?offD:off,Math.min(1,dt*5));", r'''{const L=DM&&DM.L,b=L&&ldBig(DM.k),e=Math.min(1,dt*3.2),f=L&&DM.x!=null&&(DM.pin||DM.dr!=null||isTouch())?.55:0;ofC.lerp(DM?L?b?offH:offL:offD:off,e);if(Math.abs(ofC.y-off.y)<.004&&!DM)ofC.copy(off);FOC.x=lerp(FOC.x,f?(DM.x-P.pos.x)*f:0,e);FOC.z=lerp(FOC.z,f?(DM.z-P.pos.z)*f:0,e);if(!f&&Math.abs(FOC.x)+Math.abs(FOC.z)<.01)FOC.x=FOC.z=0}follow(cam,ofC,Math.min(1,dt*5));''')
+rep("follow(cam,DM?offD:off,Math.min(1,dt*5));", r'''{const L=DM&&DM.L,K=DM?null:LKA,b=L?ldBig(DM.k):K&&K.b,e=Math.min(1,dt*3.2),f=K?.88:L&&DM.x!=null&&(DM.pin||DM.dr!=null||isTouch())?b?.82:.66:0;if(K){K.a+=dt;if(K.a>K.t||K.a>.7&&mv>.1)LKA=null}ofC.lerp(DM||K?L||K?b?offH:offL:offD:off,e);if(Math.abs(ofC.y-off.y)<.004&&!DM&&!K)ofC.copy(off);FOC.x=lerp(FOC.x,f?((K||DM).x-P.pos.x)*f:0,e);FOC.z=lerp(FOC.z,f?((K||DM).z-P.pos.z)*f:0,e);if(!f&&Math.abs(FOC.x)+Math.abs(FOC.z)<.01)FOC.x=FOC.z=0}follow(cam,ofC,Math.min(1,dt*5));''')
 rep("offD=new V3(0,15.5,11);", "offD=new V3(0,15.5,11),offL=new V3(0,18,13),offH=new V3(0,24,17),ofC=off.clone();")
 rep("fire.intensity=1+Math.sin(T*13)*.12+Math.sin(T*7)*.12;", "fire.intensity=HS&&!(DM&&DM.L&&DM.src==='@house')?1+Math.sin(T*13)*.12+Math.sin(T*7)*.12:0;")
 rep("burst(sc,new V3(-6.05+rnd(-.3,.3),.6,6.35),", "burst(sc,new V3(LOT.smith.cx-.95+rnd(-.3,.3),.6,LOT.smith.cz+.15),")

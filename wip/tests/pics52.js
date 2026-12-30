@@ -1,0 +1,4 @@
+// pics52.js <страница> <папка> [summer] : картинки домов, участка и построек, как их рисует игра
+const { start } = require('./lib52.js'), fs = require('fs'); const [, , page, dir, sm] = process.argv; (async () => { const T = await start(page, { summer: sm === 'summer' });
+  try { await T.yard({ own: [], hs: 0, g: 100 }); await T.w(600); const r = await T.ev(() => { const H = __dbg.views.home, o = {}, t = {}; const f = (n, g) => { const a = performance.now(); o[n] = g(); t[n] = Math.round(performance.now() - a); }; f('h0', () => H.hs.pic(0)); f('h1', () => H.hs.pic(1)); f('h2', () => H.hs.pic(2)); f('plot', () => H.hs.plotPic()); for (const k in H.lots) f(k, () => H.pic(k)); return [o, t]; });
+    for (const k in r[0]) fs.writeFileSync(`${dir}/${sm || 'w'}_${k}.jpg`, Buffer.from(r[0][k].split(',')[1], 'base64')); console.log(JSON.stringify(r[1])); } finally { await T.end(); } })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

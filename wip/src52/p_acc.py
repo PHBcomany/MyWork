@@ -22,7 +22,7 @@ function payG(n){if(gold2()<n)return false;const a=Math.min(n,gold());S.store.go
 // a.hs: дом [x,z,вид] или 0. a.hp: пустой участок под дом [x,z] или 0. a.lots: где стоят постройки, если не на прежних местах
 function landNorm(a,fresh){const R=v=>Math.round(+v*4)/4,num=v=>v!==null&&v!==''&&Number.isFinite(+v),ok=q=>Array.isArray(q)&&num(q[0])&&num(q[1])&&Math.abs(+q[0])<=26&&+q[1]>=-11&&+q[1]<=29,L={};
  if(a.hs===undefined)a.hs=fresh?0:[0,0,0];if(a.hs)a.hs=ok(a.hs)?[R(a.hs[0]),R(a.hs[1]),num(a.hs[2])?Math.max(0,Math.min(HTYPE.length-1,Math.floor(+a.hs[2]))):0]:[0,0,0];else a.hs=0;
- a.hp=!a.hs&&ok(a.hp)?[R(a.hp[0]),R(a.hp[1])]:0;if(a.lots&&typeof a.lots==='object')for(const k of HOMEK)if(a.own[k]&&ok(a.lots[k]))L[k]=[R(a.lots[k][0]),R(a.lots[k][1])];a.lots=L}
+ a.hp=!a.hs&&ok(a.hp)?[R(a.hp[0]),R(a.hp[1])]:0;if(a.lots&&typeof a.lots==='object')for(const k of HOMEK)if(a.own[k]&&ok(a.lots[k]))L[k]=[R(a.lots[k][0]),R(a.lots[k][1])];a.lots=L;a.hb=num(a.hb)?Math.max(0,Math.min(1e6,Math.floor(+a.hb))):0}
 // ===== Украшения дома: что продаётся за печати, сколько даёт уюта и сколько места занимает. Одни на всех героев =====''')
 
 # счёт приводится в порядок
