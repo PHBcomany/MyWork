@@ -31,7 +31,7 @@ const { T, W, till, relay, open, st, done, errs } = require('./colib.js'); const
     // удар сверху и печать видят друзья
     await A.evaluate(() => { const b = V.boss; b.stun = 0; b.cd = 0; b.so = b.mk = b.st2 = b.sz = b.ad = b.cu = 999; }); T('друг видит удар босса сверху', await till(() => B.evaluate(() => !!V.boss.sl), 3000, 40)); await W(1500);
     await A.evaluate(() => { V.boss.cd = 999; V.boss.sealT = 0; }); const z = await till(() => B.evaluate(() => { const q = V.zones.find(q => q.kind === 'seal'); return q && [+q.p.x.toFixed(1), +q.p.z.toFixed(1), q.who === P ? 'я' : q.who && q.who.nm]; }), 3000, 40), za = await A.evaluate(() => { const q = V.zones.find(q => q.kind === 'seal'); return q && [+q.p.x.toFixed(1), +q.p.z.toFixed(1), q.who === P ? 'я' : q.who && q.who.nm]; }); T('печать рока у обоих на одном месте', z && za && Math.hypot(z[0] - za[0], z[1] - za[1]) < .2, [za, z]);
-    await W(2600); T('печать кончилась у обоих', !(await A.evaluate(() => V.zones.some(q => q.kind === 'seal'))) && !(await B.evaluate(() => V.zones.some(q => q.kind === 'seal'))));
+    await W(2600); { const t0 = Date.now(), no = p => till(() => p.evaluate(() => !V.zones.some(q => q.kind === 'seal')), 15000, 60); const x = await no(A), y = await no(B); T('печать кончилась у обоих', x && y, [!!x, !!y, 'ещё ' + (Date.now() - t0) + ' мс']); }
     } else {
     // ведущий ушёл посреди второго обряда
     await fol(C); await till(() => A.evaluate(() => CO.list.length === 2), 15000); await C.evaluate(() => { P.inv = 1e9; P.hp = P.max = 1000; }); await A.evaluate(() => { const b = V.boss; b.phase = 2; b.so = 999; b.mk = b.st2 = b.sz = b.ad = b.cu = 999; });

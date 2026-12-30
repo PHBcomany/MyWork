@@ -1,0 +1,6 @@
+// herom.js <страница> : из каких сеток собран герой каждого класса
+const { start } = require('./lib52.js');
+(async () => { const T = await start(process.argv[2] || 'now52.html', { size: '640x360', gfx: 'high' });
+  const r = await T.ev(() => { const H = __hx, out = []; for (let i = 0; i < 8; i++) { const C = H.CL[i], h = H.hero(C); const L = []; let tri = 0; h.traverse(n => { if (n.isMesh || n.isLine) { const g = n.geometry, c = g.attributes.position ? g.attributes.position.count : 0, t = g.index ? g.index.count / 3 : c / 3; if (!c) return; tri += t; const m = n.material; L.push([n.type, c, t | 0, m.type.replace('Mesh', '').replace('Material', ''), m.transparent ? 'T' + m.opacity : '', m.roughness, m.metalness, m.vertexColors ? 'vc' : 'c' + m.color.getHexString(), m.side, n.visible ? 1 : 0, n.parent.children.length, m.emissiveIntensity]); } }); out.push([C.id, L.length, tri | 0, Object.keys(h.userData).filter(k => { const v = h.userData[k]; return v && (v.isObject3D || Array.isArray(v) && v.length && v[0] && v[0].isObject3D); }).join(','), L]); } return out; });
+  for (const q of r) { console.log(q[0], 'сеток', q[1], 'треугольников', q[2], q[3]); for (const m of q[4]) console.log('   ', m.join(' ')); }
+  await T.end(); })();
