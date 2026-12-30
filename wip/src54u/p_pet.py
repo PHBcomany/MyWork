@@ -32,4 +32,59 @@ d.rep(" dr(bd,v=>{LAZ(v,-12,10,B,FUR3(D,F,L,.62,-.6));", " dr(bd,(v,g)=>{LAZ(v,-
 d.rep("hB(v,-1,y,z-1,2,n,2,D.s);hB(v,-1,y+n,z-2,2,1,2,D.b)}},1,.08);\n u.st=8/24;", "hB(v,-1,y,z-1,2,n,2,D.s);hB(v,-1,y+n,z-2,2,1,2,D.b)}if(K){COLR(v,9,()=>[0,14.4,7,7.6,2.6],K[4]);if(K[6])for(const[x,y,z,a,l]of[[2.4,20,5,.35,8],[-2.6,19.6,2,-.4,7],[2.2,18.8,-2,.3,6.4],[-2,18.4,-5,-.32,5.6],[.4,19,8,0,6]])CRY(g,x,y,z,a,1,-.3,l*.62,1.5,t=>t>.8?0xfff2c0:hMix(0xd8741a,K[6],Math.min(1,t*1.3)))}},1,.08);\n u.st=8/24;")
 d.rep("// готовое тело вида хранится одно, копия стоит доли миллисекунды\n", rd('petm54.js') + "// готовое тело вида хранится одно, копия стоит доли миллисекунды\n")
 d.rep("beastOf=(k,kl=1)=>{let p=BEAP.get(k);if(!p)BEAP.set(k,p=rigBake(BEAF[k]()));return rigCopy(p,kl)};", "beastOf=(k,kl=1)=>{let p=BEAP.get(k);if(!p)BEAP.set(k,p=rigBake(BEAF[k]()));return rigCopy(p,kl)},petOf=(k,c,kl)=>{if(!PETM[k])k='wolf';c=PETC[k][c]?c:0;const q='@'+k+c;if(!BEAF[q])BEAF[q]=()=>petMk(k,c);return beastOf(q,kl)};")
+# ---- данные, старые сохранения ----
+PT = rd('pet54.js')
+def part(a, b):
+    i = PT.index(a) + len(a); return PT[i:PT.index(b, i)].lstrip('\n')
+DATA = PT[:PT.index('//@dungeon')]
+d.rep("// готовое тело вида хранится одно, копия стоит доли миллисекунды\n", DATA + "// готовое тело вида хранится одно, копия стоит доли миллисекунды\n")
+d.rep("function accNorm(){const old=", "function accNorm(){for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&c.S&&typeof c.S==='object')petNorm(c.S);const old=")
+d.rep("if(s.cpet)a.own.pet=1;", "if(s.cpet||(s.pets||[]).length)a.own.pet=1;")
+d.rep("if(s.cpet)own.pet=1;if(s.kOwned)own.cook=1}", "if(s.cpet||Array.isArray(s.pets)&&s.pets.length)own.pet=1;if(s.kOwned)own.cook=1}")
+
+# ---- подземелье: спутник ----
+d.cut(" const CPD={wolf:{n:'Волк'", " function updBuffs(dt){", part('//@dungeon', '//@pose'))
+d.cut(" // лапы идут в такт пройденному пути, тело чуть пружинит, хвост и голова живут своей жизнью\n function petPose(", " // питомец потерялся совсем: появляется рядом.", part('//@pose', '//@upd'))
+d.cut(" function updCP(dt){updBuffs(dt);updDruid(dt);", " // детёныш кабана семенит за героем с другой стороны", part('//@upd', '//@cub'))
+d.cut(" function addCub(p,k){const o=cpModel(k);", " // кого бить: ближайшего живого героя.", part('//@cub', '//@mate'))
+d.cut(" // боевой питомец друга: здесь только его вид, укусы считает хозяин\n const mpet=new Set();", " function fallen(on){", part('//@mate', '//@end'))
+d.rep("addCub(cpos(cand.shift()),Math.random()<.5?'wolf':'bear');", "addCub(cpos(cand.shift()),cubOf(Math.random()));")
+d.rep("if(cub&&!cub.off){cub.ph+=dt;cub.o.userData.tail.rotation.y=Math.sin(cub.ph*7)*.5;cub.o.rotation.y=Math.sin(cub.ph*.6)*1.2}if(cub&&cub.run){cub.o.position.y-=dt*2;if(cub.o.position.y<-1){lvl.remove(cub.o);cub.run=0}}", "cubTick(dt);")
+# враги выбирают питомца: своего или питомца друга
+d.rep("const onPet=!!(CP&&S.cpet&&e.st==='chase'&&!(e.tnT>TT)&&(e.taunt>0||H===P&&CP.p.distanceTo(e.pos)+1.5<e.pos.distanceTo(P.pos)*(TNK[C.id]?.6:1))),TP=onPet?CP.p:H.pos,d=e.pos.distanceTo(TP);e.onPet=onPet;",
+      "const TP=petT(e,H)||H.pos,onPet=e.onPet>0,d=e.pos.distanceTo(TP);")
+d.rep("(e.onPet&&CP?CP.p:H.pos).clone()", "(e.onPet===1&&CP?CP.p:e.onPet===2&&e.ptH.cv||H.pos).clone()")
+d.rep("  if(e.onPet&&CP&&!D.aoe){if(e.pos.distanceTo(CP.p)<D.rng+.6)hurtCP(e.dmg);return}", "  if(e.onPet===1&&CP&&!D.aoe){if(e.pos.distanceTo(CP.p)<D.rng+.6)hurtCP(e.dmg);return}\n  if(e.onPet===2&&!D.aoe){CO.push('a',e.id,e.ptH.peer,2);return}")
+d.rep("e.chg=0;if(e.onPet)hurtCP(e.dmg*1.5);else if(H===P)", "e.chg=0;if(e.onPet===1)hurtCP(e.dmg*1.5);else if(e.onPet===2)CO.push('a',e.id,e.ptH.peer,3);else if(H===P)")
+d.rep("else if(a[3]===CO.me){if(a[4])foeRam(f);else foeBite(f)}}", "else if(a[3]===CO.me){if(a[4]>1){if(CP&&f.pos.distanceTo(CP.p)<f.D.rng+1.3)hurtCP(f.dmg*(a[4]>2?1.5:1))}else if(a[4])foeRam(f);else foeBite(f)}}")
+d.rep("   if(t==='tn'){tauntFx(p);return}", "   if(t==='tn'){tauntFx(p);return}\n   if(t==='pd'){mateFall(p);return}\n   if(t==='pt'){if(CO.own&&p.co)for(const e of foes)if(e.hp>0&&Math.hypot(e.pos.x-p.co.position.x,e.pos.z-p.co.position.z)<6.3){e.taunt=4.5;e.tpH=p;aggro(e,p)}return}")
+# удары стража и круги на полу достают и питомца
+d.rep("if(s.t>1.3){if(P.pos.distanceTo(s.p)<3){", "if(s.t>1.3){petArea(s.p.x,s.p.z,3,(26+F)*BR);if(P.pos.distanceTo(s.p)<3){")
+d.rep("if(v.length()<5.4&&da<PI*.31){const ev=evade();", "if(CP){const x=CP.p.x-b.pos.x,z=CP.p.z-b.pos.z;if(Math.hypot(x,z)<5.4&&Math.abs(((Math.atan2(x,z)-b.sw.a+PI*5)%(PI*2))-PI)<PI*.31)hurtCP((20+F)*BR)}if(v.length()<5.4&&da<PI*.31){const ev=evade();")
+d.rep("shake=.7;if(b.pos.distanceTo(P.pos)<7.5){", "shake=.7;petArea(b.pos.x,b.pos.z,7.5,(18+F)*(b.rage?3:1)*BDX(F)*.7);if(b.pos.distanceTo(P.pos)<7.5){")
+d.rep("else{if(d<z.r){const ev=P.inv>0?'Уклонение':null;", "else{if(!(CP&&CP.D.fly))petArea(z.p.x,z.p.z,z.r,z.dmg);if(d<z.r){const ev=P.inv>0?'Уклонение':null;")
+d.rep("  if(d<z.r&&P.y<.3&&!P.dead){z.tick-=dt;", "  if(CP&&!CP.D.fly&&Math.hypot(CP.p.x-z.p.x,CP.p.z-z.p.z)<z.r&&(z.pk=(z.pk||0)-dt)<=0){z.pk=.6;hurtCP(z.dmg*.7)}\n  if(d<z.r&&P.y<.3&&!P.dead){z.tick-=dt;")
+# волчий вой, золото с лисой
+d.rep("tbV('crs')+tbV('trans'))/100", "tbV('crs')+tbV('trans')+tbV('howl'))/100")
+d.rep("function alGot(p,a){const k=num(a[2],0,4)|0;", "function alGot(p,a){const k=num(a[2],0,5)|0;if(k===5){if(!P.dead&&p.pos.distanceTo(P.pos)<9)tbOn('howl',num(a[4],0,8),num(a[3],0,15));return}")
+d.rep("S.bag.gold=(S.bag.gold||0)+Math.round((rnd(1,3)+F*.6)*luckM());", "S.bag.gold=(S.bag.gold||0)+Math.round((rnd(1,3)+F*.6)*luckM()*petG());")
+d.rep("  hot:['Лечение','heart',", "  howl:['Вой волка','up','#4a6a9a',v=>`урон +${v}%`],hot:['Лечение','heart',")
+d.rep("for(const k of['rage','frenzy','wing',", "for(const k of['howl','rage','frenzy','wing',")
+# панель спутника: значок окраса, тревога при малом здоровье, приказ «к ноге»
+d.rep("const t=`${c.n} · ${Math.max(0,Math.round(c.hp))}/${Math.round(c.max)}`;if(el._t!==t+c.k){el._t=t+c.k;$('#cpn').innerHTML=mico(c.k==='bear'?'bear':'wolf')+esc(t)}$('#cpb').style.width=Math.max(0,c.hp/c.max*100)+'%'",
+      "const t=`${c.n} · ${Math.max(0,Math.round(c.hp))}/${Math.round(c.max)}`,q=t+c.k+c.c+(c.hold?1:0),lo=c.hp<c.max*.35;if(el._t!==q){el._t=q;$('#cpn').innerHTML=petIco(c.k,c.c)+`<span>${esc(t)}</span><em class=\"${c.hold?'on':''}\">${c.hold?'к ноге':'в бою'}<kbd>Z</kbd></em>`}if(el._lo!==lo){el._lo=lo;el.classList.toggle('lo',lo)}$('#cpb').style.width=Math.max(0,c.hp/c.max*100)+'%'")
+d.rep("if(e.code==='KeyX'&&!e.repeat)views.dungeon.taunt()}", "if(e.code==='KeyX'&&!e.repeat)views.dungeon.taunt();if(e.code==='KeyZ'&&!e.repeat)views.dungeon.petHold()}")
+d.rep("feedPet,food:()=>pasRow()", "feedPet,petHold,food:()=>pasRow()")
+d.rep("P.petBuff=S.petBuff||null;if(S.petBuff&&S.cpet)toast(`Питомец сыт: ${S.petBuff.n}`);S.petBuff=null;", "P.petBuff=S.petBuff||null;if(S.petBuff&&S.cpet)toast(`Питомец сыт: ${S.petBuff.n}`);if(S.cpet){S.petBuff=null;P.petMd=S.cpet.md||0;S.cpet.md=0;S.cpet.hold=0}else P.petMd=0;")
+# карта и сеть
+d.rep("m.n=/кабан/.test(t)?'Кабанчик':'Зверёныш'", "m.n=it.k&&PET[it.k]?it.rare?'Редкий зверёныш':'Зверёныш':'Кабанчик'")
+d.rep("o.cp=[S.cpet.k==='bear'?1:0,r2(c.p.x),r2(c.p.z),r2(c.o.rotation.y),c.at>0?1:0];", "o.cp=[PETK.indexOf(S.cpet.k),r2(c.p.x),r2(c.p.z),r2(c.o.rotation.y),c.sp?2:c.lp?3:c.at>0?1:c.tg?4:0,S.cpet.c];")
+d.rep("p.cp=Array.isArray(r.cp)?[r.cp[0]?1:0,N1(r.cp[1],-200,200),N1(r.cp[2],-200,200),N1(r.cp[3],-1e4,1e4),r.cp[4]?1:0]:null;", "p.cp=Array.isArray(r.cp)?[N1(r.cp[0],0,5)|0,N1(r.cp[1],-200,200),N1(r.cp[2],-200,200),N1(r.cp[3],-1e4,1e4),N1(r.cp[4],0,4)|0,N1(r.cp[5],0,4)|0]:null;")
+d.rep("price:15,fn:()=>{S.cpet.hp=S.cpet.max;toast(`${S.cpet.n} здоров`)}", "price:15,fn:()=>{S.cpet.hp=S.cpet.max;toast(`${S.cpet.n}: здоровье полное`)}")
+# голоса
+d.rep("  v_bear:()=>{for(const d of[1,1.02])", "  v_howl:()=>{const j=rnd(.95,1.05);tone(290*j,'triangle',.14,.42,.2,500*j,0);tone(500*j,'triangle',.05,1.1,.2,390*j,.5);tone(292*j,'sawtooth',.14,.42,.035,503*j,0);tone(503*j,'sawtooth',.05,1,.035,392*j,.5)},\n  v_fox:()=>{const j=rnd(.94,1.06);for(const t of[0,.15]){tone(720*j,'triangle',.008,.08,.2,1050*j,t);noise('bandpass',1700,2,.004,.05,.16,900,t)}},\n  v_cat:()=>{const j=rnd(.94,1.06);noise('bandpass',620*j,2.4,.03,.3,.42,240,0,drive);tone(190*j,'sawtooth',.03,.3,.13,96*j,0,drive)},\n  v_owl:()=>{const j=rnd(.96,1.04);tone(395*j,'sine',.05,.16,.3,360*j,0);tone(398*j,'sine',.06,.46,.34,330*j,.27);tone(796*j,'sine',.06,.3,.05,660*j,.27)},\n  petdie:()=>{[[622,0],[523,.3],[415,.6],[311,.95]].forEach(([f,t],i)=>{tone(f,'triangle',.03,i>2?1.3:.5,.17,f*.985,t);tone(f/2,'sine',.03,i>2?1.3:.5,.12,null,t)})},\n  v_bear:()=>{for(const d of[1,1.02])")
+d.rep("</style>", """.cpet{pointer-events:auto;cursor:pointer}.cpet #cpn{display:flex;align-items:center}.cpet #cpn .pix{flex:none;margin-right:5px}.cpet #cpn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpet em{flex:none;font-style:normal;font-size:11px;margin-left:6px;padding:1px 5px;border-radius:5px;background:#0005;color:#c9b594}.cpet em.on{color:#ffd9a0;background:#5a3a1a}.cpet em kbd{margin-left:4px;font-size:10px;padding:0 3px}body.touch .cpet em kbd{display:none}
+.cpet.lo #cpn span{color:#ff8a7a}.cpet.lo .hp b{background:linear-gradient(90deg,#b02a2a,#ff6a4a)!important;animation:cplo .7s ease-in-out infinite alternate}@keyframes cplo{from{opacity:1}to{opacity:.45}}
+</style>""")
 d.save(sys.argv[2])
