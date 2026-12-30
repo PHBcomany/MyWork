@@ -18,6 +18,8 @@ async function attach() {
 }
 const until = async (js, ms = 90000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await ev(`return !!(${js})`)) return ((Date.now() - t) / 1000).toFixed(1) + ' с'; await wait(400); } return 'НЕ ДОЖДАЛСЯ'; };
 const open = "(function(){var l=document.querySelectorAll('#load');l=l[l.length-1];return l&&!l.classList.contains('on')})()", tap = q => ev(`var L=[].slice.call(document.querySelectorAll(${JSON.stringify(q)})).filter(function(x){return x.getBoundingClientRect().width>2});if(L[0])L[0].click();return L.length`);
+// настоящее касание: кнопки боя и двора на телефоне отвечают на палец, а не на щелчок
+const touch = async q => { const r = await ev(`var L=[].slice.call(document.querySelectorAll(${JSON.stringify(q)})).filter(function(x){return x.getBoundingClientRect().width>2});if(!L[0])return null;var r=L[0].getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]`); if (!r) return 0; await cmd('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Math.round(r[0]), y: Math.round(r[1]) }] }); await wait(80); await cmd('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); return 1; };
 const say = q => ev(`var L=[].slice.call(document.querySelectorAll('#modal button')).filter(function(x){return x.textContent.indexOf(${JSON.stringify(q)})>=0&&x.getBoundingClientRect().width>2});if(L[0])L[0].click();return L.length`);
 // кнопки, которые вылезли за экран или налезли друг на друга
 const lay = () => ev(`var W=innerWidth,H=innerHeight,L=[].slice.call(document.querySelectorAll('button')).filter(function(x){var r=x.getBoundingClientRect(),s=getComputedStyle(x);return r.width>4&&r.height>4&&s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>.1}),o=L.filter(function(x){var r=x.getBoundingClientRect();return r.right>W+3||r.left<-3});return L.length+' кнопок, за краем '+o.length+(o.length?': '+o.slice(0,4).map(function(x){return x.textContent.trim().slice(0,16)}).join(' | '):'')`);
@@ -45,7 +47,7 @@ async function play() {
   // двор: окно «Стройка», картинки построек, огород за печати
   try {
     log('к портальной арке:', h); await tap('.hint.on'); await wait(1500); const go = await say('Домой'); log('двор:', go ? await until(`document.querySelector('#ui-home').classList.contains('on')&&${open}`) : 'НЕТ КНОПКИ «Домой»'); await wait(4000); cap('y1_home');
-    await tap('.mb[data-x="b"]'); await wait(1200); cap('y2_open'); await wait(9000); cap('y3_build');
+    log('кнопка «Двор»:', await touch('.mb[data-x="b"]') ? 'нажата' : 'НЕТ'); await wait(1200); cap('y2_open'); await wait(9000); cap('y3_build');
     log('окно двора:', await ev(`var w=document.querySelector('#dwin');return w&&w.classList.contains('on')?'открыто, карточек '+w.querySelectorAll('.dlk').length:'ЗАКРЫТО'`), '·', await lay());
     log('картинки построек, яркость:', await ev(`var c=document.createElement('canvas');c.width=c.height=8;var x=c.getContext('2d');return [].slice.call(document.querySelectorAll('#dwl img')).slice(0,14).map(function(i){if(!i.src||!i.naturalWidth)return 'НЕТ';x.clearRect(0,0,8,8);x.drawImage(i,0,0,8,8);var d=x.getImageData(0,0,8,8).data,s=0,k;for(k=0;k<256;k+=4)s+=d[k]+d[k+1]+d[k+2];s=Math.round(s/64);return s<9?'ЧЁРНАЯ':s}).join(' ')`));
     await tap('.dlk[data-k="@g1"]'); await wait(2500); cap('y4_garden'); await tap('#dwa [data-a="buy"]'); await wait(2500); cap('y5_place');
