@@ -27,7 +27,7 @@
   if(A.st==='wait'){A.t+=dt;if(A.own&&(A.t>.8&&A.F.every(f=>!f.peer||f.was)||A.t>17)){for(const f of A.F)if(f.peer&&!f.was)anLeft(f);anRound()}return}
   if(A.st==='in'){const a=A.t;A.t-=dt;if(A.rd===1&&a>4.9&&A.t<=4.9)anMsg(ANTX[A.n],'rd',1.7);if(a>3.2&&A.t<=3.2){ANH.door=0;sfx('gate')}for(let k=3;k>0;k--)if(a>k&&A.t<=k){anMsg(String(k),'ct',.9);sfx('count')}
    if(A.t<=0){A.st='go';A.tt=0;A.cheer=1;for(const f of A.F)f.go0=null;anMsg('Бой!','go',.9);sfx('gong')}}
-  else if(A.st==='go'){A.tt+=dt;const ov=A.tt-A.W.t;if(ov>0){if(!A.hot){A.hot=1;anMsg('Жара!','hot',1.4);sfx('gong');toast('Песок раскалился: урон растёт с каждой секундой')}A.heat=1+ov*.04}
+  else if(A.st==='go'){A.tt+=dt;if(!A.tip&&A.tt>1.2){A.tip=1;tip1('arena',isTouch()?'Уклон спасает от любого удара, прыжок от стрел и шаров':'Уклон (Shift) спасает от любого удара, прыжок (Пробел) от стрел и шаров')}const ov=A.tt-A.W.t;if(ov>0){if(!A.hot){A.hot=1;anMsg('Жара!','hot',1.4);sfx('gong');toast('Песок раскалился: урон растёт с каждой секундой')}A.heat=1+ov*.04}
    const l=[0,1].map(t=>A.F.some(f=>f.tm===t&&!f.dead));if(A.own&&(!l[0]||!l[1]))anRoundEnd(l[0]?0:l[1]?1:-1)}
   else if(A.st==='end'){A.t-=dt;if(A.t<=0&&A.own){if(Math.max(...A.sc)>=A.W.win)anFinish();else anRound()}}}
  function anRoundEnd(w){const A=AN,my=w===A.ME.tm;A.st='end';A.t=w<0?1.8:2.8;A.heat=1;P.hold=false;if(w>=0)A.sc[w]++;const over=Math.max(...A.sc)>=A.W.win;if(over&&A.F.length)A.cheer=1.6;hitstop=Math.max(hitstop,.3);

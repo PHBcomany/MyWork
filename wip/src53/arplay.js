@@ -25,8 +25,10 @@
   else{const far=f.C.id==='bard'||f.C.id==='druid'?8.2:9.4,cl=4.6+f.sk*1.4,thr=tg.mel||d<3?cl:3.4;if(d>far||!los){x=nx;z=nz;if(!los){x=nx*.5-nz*f.sd;z=nz*.5+nx*f.sd}}else if(d<thr){x=-nx*.95-nz*f.sd*.45;z=-nz*.95+nx*f.sd*.45}else{x=-nz*f.sd*.7;z=nx*f.sd*.7}
    if(rr>AN.R-3){const k=(rr-(AN.R-3))/2.4*1.5,s=(-A.pos.z*nx+A.pos.x*nz)*f.sd>0?1:-1;x+=-A.pos.x/rr*k-A.pos.z/rr*.5*f.sd;z+=-A.pos.z/rr*k+A.pos.x/rr*.5*f.sd}}
   // столбы обходим стороной
-  for(const o of obst){const ex=o[0]-A.pos.x,ez=o[1]-A.pos.z,l=Math.hypot(ex,ez)||1;if(l<2.1&&(ex*x+ez*z)/l>.25){const s=ex*z-ez*x>0?1:-1;x+=-ez/l*-s*.9;z+=ex/l*-s*.9;x-=ex/l*.35;z-=ez/l*.35}}
-  const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}f.w.x=x;f.w.z=z;
+  // сторона обхода запоминается: иначе боец топчется перед столбом. Не сдвинулся за полсекунды: пробует другую
+  f.stT=(f.stT||0)-dt;if(f.stT<=0){if(f.st0&&f.stW>.3&&Math.hypot(A.pos.x-f.st0[0],A.pos.z-f.st0[1])<.3){f.avS=-(f.avS||1);f.avT=T+1.2;f.sd*=-1}f.stT=.55;f.st0=[A.pos.x,A.pos.z];f.stW=0}
+  for(const o of obst){const ex=o[0]-A.pos.x,ez=o[1]-A.pos.z,l=Math.hypot(ex,ez)||1;if(l<2.1&&(ex*x+ez*z)/l>.25){if(f.av!==o||!(f.avT>T)){f.avS=ex*z-ez*x>0?1:-1;f.av=o}f.avT=Math.max(f.avT||0,T+.45);const s=f.avS;x+=-ez/l*-s*.9;z+=ex/l*-s*.9;x-=ex/l*.35;z-=ez/l*.35}}
+  const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}f.w.x=x;f.w.z=z;if(d>(f.mel?2.2:0)&&!(f.q.stun>0||f.q.root>0||A.dodge>0))f.stW+=dt*Math.min(1,l)
   // уклон: от замеченного удара или от летящего снаряда
   if(f.wn){f.wn.t-=dt;if(f.wn.t<=0){const w=f.wn;f.wn=null;if(!(f.q.stun>0||f.q.root>0)&&f.dg<=0){const a=Math.atan2(A.pos.x-w.x,A.pos.z-w.z)+(f.mel?rnd(-.5,.5):f.sd*rnd(.9,1.5));let X=Math.sin(a),Z=Math.cos(a);if(rr>AN.R-2.5&&X*A.pos.x+Z*A.pos.z>0){X=-X;Z=-Z}anDodge(f,X,Z)}}}
   f.th-=dt;if(f.th>0)return;f.th=rnd(.1,.18)+(1-f.sk)*rnd(.05,.3);
