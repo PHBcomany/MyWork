@@ -5,7 +5,7 @@ from lib import Doc
 d=Doc(sys.argv[1],'arena')
 H=os.path.dirname(os.path.abspath(__file__))
 rd=lambda f:open(os.path.join(H,f),encoding='utf-8').read()
-code=''.join(rd(f) for f in ('arhall.js','arfight.js','arplay.js','arflow.js','arhud.js'))
+code=''.join(rd(f) for f in ('arhall.js','arfight.js','arplay.js','arflow.js','arnet.js','arhud.js'))
 d.rep(" views.dungeon={coop,",code+" views.dungeon={coop,")
 i=d.s.rfind('</style>')
 i=d.s.find('</style>'); d.s=d.s[:i]+rd('arena.css')+d.s[i:]

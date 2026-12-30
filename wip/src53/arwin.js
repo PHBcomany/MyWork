@@ -9,7 +9,7 @@ const arSk=r=>Math.max(.15,Math.min(1,.3+(r-1000)*.00078)),arGold=(l,n)=>Math.ro
 const ARST='M12 2.600l2.700 5.900 6.400.7-4.800 4.300 1.400 6.300L12 16.600l-5.700 3.200 1.400-6.300L2.900 9.200l6.400-.7z';
 const arCr=(l,s)=>`<span class="arcr" style="--c:${hx(ARL[l][2])};--s:${s||54}px"><svg viewBox="0 0 48 52"><path class="a" d="M24 2l19 6v17c0 12-8 20-19 25C13 45 5 37 5 25V8z"/><path class="b" d="M24 6.500l15 4.700V25c0 9.600-6.200 16-15 20.300C15.200 41 9 34.600 9 25V11.200z"/>${[[24],[17,31],[14,24,34],[14,24,34],[14,24,34],[24]][l].map((x,i,L)=>{const k=L.length===1?(l===5?1.15:.95):.56,y=L.length===3&&i===1?17:L.length===1?(l===5?11:13):20;return`<path class="s" transform="translate(${x-12*k} ${y}) scale(${k})" d="${ARST}"/>`}).join('')}</svg></span>`;
 // бой закончен: рейтинг меняют только бои с ботами на рейтинг, тренировка и бои с друзьями дают немного опыта
-function arnEnd(A){const a=arS(),win=A.win,o=A.o||{},n=A.n,me=A.ME.s,act=me.dmg+me.heal>150||me.kill>0,r0=a.r,l0=arL(r0),rated=!o.tr&&!o.fr;let g=0,sl=0,xp=0,x=win?.14:.05;S.st=S.st||{};a.dg++;const tired=a.dg>12?.5:1;
+function arnEnd(A){const a=arS(),win=A.win,o=A.o||{},n=A.n,me=A.me||A.ME.s,act=me.dmg+me.heal>150||me.kill>0,r0=a.r,l0=arL(r0),rated=!o.tr&&!o.fr;let g=0,sl=0,xp=0,x=win?.14:.05;S.st=S.st||{};a.dg++;const tired=a.dg>12?.5:1;
  if(rated){let d=win?(a.w+a.l<10?24:16)+Math.min(6,a.st*1.5):-(a.w+a.l<10?16:14)*(r0<1100?.6:1);a.r=Math.max(800,Math.round(r0+d));if(win){a.w++;a.st++;a.bs=Math.max(a.bs,a.st);sl=arSeal(a);a.dw++;S.st.arw=(S.st.arw||0)+1;S.st.ars=Math.max(S.st.ars||0,a.bs)}else{a.l++;a.st=0}a.b=Math.max(a.b,a.r);S.st.arr=Math.max(S.st.arr||0,a.b);const q=a.n[n]=Array.isArray(a.n[n])?a.n[n]:[0,0];q[win?0:1]++;if(act)g=Math.round((win?arGold(l0,n):6+l0)*tired)}
  else if(o.fr){S.st.arf=(S.st.arf||0)+1;x*=.6}else x*=.4;
  if(act&&!A.gaveUp)xp=Math.round(flXP(S.lv||1)*x*tired);if(g)S.store.gold=(S.store.gold||0)+g;if(sl)addSeals(sl);if(win&&rated)progEv('arena',0,1);else achCheck();if(xp)heroXP(xp);save();
@@ -22,7 +22,7 @@ function arO(n,tr){const a=arS();return{n,tr:tr||0,sk:tr?[0,.2,.55,.95][tr]:arSk
 let ARW=null;
 // окно арены: размер боя, лига, счёт и награда
 function arnWin(n){if(!S)return;const a=arS();ARW={n:n||(ARW&&ARW.n)||1,tr:ARW?ARW.tr:0};modal('Арена','<div class="arw" id="arw"></div>',[['В бой',()=>arnGo()],...(MP.friends().length||!MP.lan&&MP.canLan?[['Бой с друзьями',()=>arnFr(),'ghost']]:[]),['Отмена',null,'ghost']]);$('#modal .mbox').classList.add('gw');arnDraw();const b=$('#modal .mbtn button');if(b)b.focus({preventScroll:true})}
-function arnFr(){if(!MP.friends().length){MP.together();return}if(typeof arnLobby==='function')arnLobby(ARW?ARW.n:1)}
+function arnFr(){if(!MP.friends().length){MP.together();return}ARB.host(ARW?ARW.n:1)}
 function arnGo(){if(!ARW)return;const o=arO(ARW.n,ARW.tr);loadS('Арена',()=>go('arena',o))}
 const ARIC=k=>`<svg viewBox="0 0 24 24"><path d="M12 3.200a4.300 4.300 0 0 1 4.300 4.300c0 1.900-1 3.300-2.200 4.100 3.700.8 5.900 3.600 6.200 8.900H3.700c.3-5.300 2.500-8.100 6.200-8.900-1.200-.8-2.200-2.200-2.200-4.100A4.300 4.300 0 0 1 12 3.200z"/></svg>`.repeat(k);
 function arnDraw(){const el=$('#arw');if(!el||!ARW)return;const a=arS(),l=arL(a.r),nx=ARL[l+1],b=ARL[l][0]||800,p=nx?(a.r-b)/(nx[0]-b):1,n=ARW.n,q=a.n[n]||[0,0],sl=arSeal(a),tr=ARW.tr;
