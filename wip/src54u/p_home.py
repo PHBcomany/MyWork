@@ -24,11 +24,11 @@ d.rep("a.scale.setScalar(.6+.6*t.g/100);if(u.kid", "a.scale.setScalar((.6+.6*t.g
 d.rep("u.tm+=dt;u.mt-=dt;if(u.mt<=0){const r=Math.random();u.md=hun?", "u.tm+=dt;u.mt-=dt;if(u.hold>0){u.hold-=dt;u.md=3;u.mt=.6;u.fr=0}if(u.mt<=0){const r=Math.random();u.md=hun?")
 d.rep("if(k==='hen'&&dh<1.9&&u.fr<=0){", "if(k==='hen'&&dh<1.35&&P.mv>.8&&u.fr<=0&&!(u.hold>0)){")
 d.rep("farmPart(a,b,q,u,dt);if(B.tr)farmPart(a,B.tr,q,u,dt);", "farmPart(a,b,q,u,dt);if(B.tr)farmPart(a,B.tr,q,u,dt);if(B.ns)farmPart(a,B.ns,q,u,dt);if(dh<2.2&&!(u.hold>0)&&P.y<.5)farmPart(a,FHER,q,u,dt);")
-d.rep("let FVO=6;", "let FVO=6;const FHER={position:P.pos,rotation:{y:0},scale:{x:1},userData:{t:{k:'me'}}};")
+d.rep("let FVO=6;", "let FVO=6;const FHER={get position(){return P.pos},rotation:{y:0},scale:{x:1},userData:{t:{k:'me'}}};")
 # окно загона
 d.rep("<b>${g?F.n:t.n}</b>${g?ANT[k]:`растёт, ${Math.round(t.g)}%`}", "<b>${g?F.n:t.n}</b>${g?t.pd>0?`<u class=\"rdy\">готово: ${rname(F.prod).toLowerCase()} ×${t.pd}</u>`:nz(t.food,100)>30?`${PRDV[k][1]} через ${tmS(F.pt-(t.pt||0))}`:'от голода ничего не даёт':`растёт, ${Math.round(t.g)}%`}")
 d.rep("Сытая пара взрослых иногда приносит детёныша.</p>`", "Сытая пара взрослых иногда приносит детёныша. Зайдите в калитку: корову можно подоить, овцу остричь, яйца лежат в гнезде.</p>`")
-d.rep("[['Кормушка',feedAsk],['Питомцы',()=>petWin(),'ghost'],", "[...(T.some(t=>t.pd>0)?[['Забрать всё готовое',()=>{farmAll();penModal()}]]:[]),['Кормушка',feedAsk,T.some(t=>t.pd>0)?'ghost':''],['Питомцы',()=>petWin(),'ghost'],")
+d.rep("[['Кормушка',feedAsk],['Питомцы',()=>petWin(),'ghost'],", "[...(T.some(t=>t.pd>0)?[['Собрать всё',()=>{farmAll();penModal()}]]:[]),['Кормушка',feedAsk,T.some(t=>t.pd>0)?'ghost':''],['Питомцы',()=>petWin(),'ghost'],")
 d.rep("const ANT={hen:'несёт яйца',cow:'даёт молоко',sheep:'даёт шерсть',boar:'мясо и шкура'}", "const ANT={hen:'несёт яйца',cow:'даёт молоко',sheep:'даёт шерсть',boar:'находит грибы'}")
 d.rep("Сытые звери дают яйца, молоко и шерсть.','Загон']", "Сытые звери дают яйца, молоко и шерсть. В загон можно войти.','Загон']")
 

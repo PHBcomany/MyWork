@@ -36,13 +36,17 @@ d.rep("beastOf=(k,kl=1)=>{let p=BEAP.get(k);if(!p)BEAP.set(k,p=rigBake(BEAF[k]()
 PT = rd('pet54.js')
 def part(a, b):
     i = PT.index(a) + len(a); return PT[i:PT.index(b, i)].lstrip('\n')
-DATA = PT[:PT.index('//@dungeon')]
+HEAD_AT = PT.index('// в S.cpet тот, кто идёт с героем')
+DATA = PT[HEAD_AT:PT.index('//@dungeon')]
 HM = rd('peth54.js')
 def hpart(a, b):
     i = HM.index(a) + len(a); return HM[i:HM.index(b, i)].lstrip('\n')
 DATA += '// ===== Повадки питомцев: одинаковы в подземелье, дома и в окне =====\n' + '\n'.join(l[1:] if l.startswith(' ') else l for l in part('//@pose', '//@upd').split('\n')) + hpart('//@glob', '//@yard')
 d.rep("// готовое тело вида хранится одно, копия стоит доли миллисекунды\n", DATA + "// готовое тело вида хранится одно, копия стоит доли миллисекунды\n")
+# виды питомцев нужны уже при первом чтении сохранения, поэтому таблица стоит до него
+d.rep("function accNorm(){const old=", PT[:HEAD_AT] + "function accNorm(){const old=")
 d.rep("function accNorm(){const old=", "function accNorm(){for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&c.S&&typeof c.S==='object')petNorm(c.S);const old=")
+d.rep("tamed:[],gear:{w:0,a:0}", "tamed:[],pets:[],gear:{w:0,a:0}")
 d.rep("if(s.cpet)a.own.pet=1;", "if(s.cpet||(s.pets||[]).length)a.own.pet=1;")
 d.rep("if(s.cpet)own.pet=1;if(s.kOwned)own.cook=1}", "if(s.cpet||Array.isArray(s.pets)&&s.pets.length)own.pet=1;if(s.kOwned)own.cook=1}")
 

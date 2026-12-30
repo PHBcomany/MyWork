@@ -32,7 +32,7 @@ function petLove(r){const f=!r.md;r.md=1;sfx(PET[r.k].v);if(f){toast(`${r.n}: +1
 
 // ===== Окно «Питомцы»: кто идёт с героем, уход и новые питомцы =====
 const PTS={wolf:[2,4],bear:[5,2],fox:[2,4],cat:[2,5],boar:[4,3],owl:[2,2]};let PTW=null,PTV=null;
-function petWin(r,v){if(!S)return;const A=petAll(S);if(r&&!A.includes(r))r=null;PTW={v:v||(A.length?'own':'new'),r:r||S.cpet||(S.pets||[])[0]||null,kd:'wolf',ct:0,no:0};modal('Питомцы','<div class="gt pt" id="ptw"></div>',[['Взять с собой',()=>{}],['Закрыть',null,'ghost']]);$('#modal .mbox').classList.add('gw');petDraw()}
+function petWin(r,v){if(!S)return;S.pets=S.pets||[];const A=petAll(S);if(r&&!A.includes(r))r=null;PTW={v:v||(A.length?'own':'new'),r:r||S.cpet||(S.pets||[])[0]||null,kd:'wolf',ct:0,no:0};modal('Питомцы','<div class="gt pt" id="ptw"></div>',[['Взять с собой',()=>{}],['Закрыть',null,'ghost']]);$('#modal .mbox').classList.add('gw');petDraw()}
 const petPips=(t,n)=>`<span class="ptn">${t}<u>${[1,2,3,4,5].map(i=>`<b class="${i<=n?'on':''}"></b>`).join('')}</u></span>`;
 function petDraw(){const el=$('#ptw');if(!el||!PTW)return;const W=PTW,A=petAll(S),cap=petCap(),full=A.length>=cap;if(W.v==='own'&&!A.includes(W.r)){W.r=S.cpet||A[0]||null;if(!W.r)W.v='new'}
  const own1=W.v==='own',r=W.r,kd=own1?r.k:W.kd,ct=own1?r.c:W.ct,D=PET[kd],meat=S.store.meat||0,me=own1&&r===S.cpet,mx=own1?Math.max(r.max,D.hp(S.lv||1)):0,rare=ct===4,cl=PETC[kd];
