@@ -1,6 +1,9 @@
 package com.phb.dungeons;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.net.wifi.WifiManager;
 
 import com.getcapacitor.JSArray;
@@ -12,7 +15,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONArray;
 
-/** Действия для игры: открыть её для друзей в домашней сети, закрыть и найти открытые игры рядом. */
+/** Действия для игры: открыть её для друзей в домашней сети, закрыть и найти открытые игры рядом, обменяться с другом кодами. */
 @CapacitorPlugin(name = "Lan")
 public class LanPlugin extends Plugin {
     private final Object line = new Object();
@@ -61,6 +64,42 @@ public class LanPlugin extends Plugin {
                 call.reject(e.getMessage());
             }
         }, "lan-find").start();
+    }
+
+    /** Отправить код другу любой программой на телефоне: игрок сам выбирает какой и кому. */
+    @PluginMethod
+    public void share(PluginCall call) {
+        String text = call.getString("text", "");
+        if (text == null || text.isEmpty() || text.length() > 2000) {
+            call.reject("нечего отправлять");
+            return;
+        }
+        getActivity().runOnUiThread(() -> {
+            try {
+                Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+                getActivity().startActivity(Intent.createChooser(send, "Отправить другу"));
+                call.resolve();
+            } catch (RuntimeException e) {
+                call.reject(e.getMessage());
+            }
+        });
+    }
+
+    /** Скопированное сообщение друга. Игра спрашивает его, только когда игрок нажал кнопку, а поле для кода пустое. */
+    @PluginMethod
+    public void paste(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            String text = "";
+            try {
+                ClipboardManager clip = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                ClipData data = clip == null ? null : clip.getPrimaryClip();
+                CharSequence s = data == null || data.getItemCount() == 0 ? null : data.getItemAt(0).coerceToText(getContext());
+                if (s != null) text = s.subSequence(0, Math.min(s.length(), 4000)).toString();
+            } catch (RuntimeException e) {
+                // буфер закрыт: игрок вставит код в поле сам
+            }
+            call.resolve(new JSObject().put("text", text));
+        });
     }
 
     @Override
