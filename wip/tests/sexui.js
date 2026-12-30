@@ -35,7 +35,7 @@ const cut = sel => { const L = []; const box = document.querySelector(sel); if (
     await tap('#tface'); await p.waitForTimeout(300); const pt = await p.evaluate(() => document.querySelector('#ucls').textContent); T('портрет', pt === 'Воительница', pt);
     if (part === '2') { await p.screenshot({ path: out + '_hero.png' }); }
     await p.evaluate(() => { __dbg.save(); }); await p.waitForTimeout(300); await p.reload(); await p.waitForTimeout(1500);
-    const s1 = await p.evaluate(() => ({ g: __dbg.DB.chars[0].S.app.g, line: (document.querySelector('#who') || document.body).textContent.match(/Воительница[^·]*·[^·]*/)?.[0] })); T('после повторного запуска', s1.g === 'f', s1);
+    const s1 = await p.evaluate(() => ({ g: __dbg.DB.chars[0].S.app.g, line: ((document.querySelector('#who') || document.body).textContent.match(/Воительница[^·]*·[^·]*/) || [])[0] })); T('после повторного запуска', s1.g === 'f', s1);
     await p.evaluate(() => __dbg.go('chars')); await p.waitForTimeout(800); const ch = await p.evaluate(() => [document.querySelector('#chname').textContent, document.querySelector('.chinfo b').textContent, document.querySelector('.chrow span:not(.av)').textContent]); T('выбор героя', ch.every(t => /Воительница/.test(t)), ch);
     if (part === '2') { await p.waitForTimeout(500); await p.screenshot({ path: out + '_list.png' }); console.log('обрезано в списке', JSON.stringify(await p.evaluate(cut, '#ui-chars'))); }
   } catch (e) { bad++; console.log('СБОЙ', String(e.stack || e).slice(0, 600)); }

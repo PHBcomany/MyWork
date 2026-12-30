@@ -15,7 +15,7 @@ const INIT = `(() => {
   const p = await ctx.newPage();
   p.on('pageerror', e => errs.push(String(e.stack || e).slice(0, 500)));
   p.on('console', m => { if (/error|warning/.test(m.type()) && !/GPU stall|GL Driver|fonts\.g|ERR_/.test(m.text())) errs.push('console: ' + m.text().slice(0, 300)); });
-  await p.addInitScript(INIT); await p.goto('file://' + page); await p.waitForTimeout(700);
+  await p.addInitScript(INIT); await p.goto('http://127.0.0.1:8899/' + page.split('/').pop()); await p.waitForTimeout(700);
   const cls = { dun1: 0, dun2: 2, death: 4 }[part] || 0;
   await p.evaluate(i => { document.querySelector(`#clist .cbtn[data-i="${i}"]`).click(); document.querySelector('#cname').value = 'Тест'; document.querySelector('#cnew').requestSubmit(); }, cls);
   await p.waitForTimeout(500);

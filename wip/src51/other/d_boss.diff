@@ -1,0 +1,144 @@
+--- base.html	2026-12-30 00:18:36.212866356 +0000
++++ boss.html	2026-12-30 00:18:36.296866361 +0000
+@@ -347,7 +347,9 @@
+ .hbtn .dot{display:none;position:absolute;right:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}.hbtn .dot.on{display:block}
+ .xp{height:5px;border-radius:3px;background:#2a2233;margin-top:4px;overflow:hidden}.xp b{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6aff,#c09aff)}
+ #bcast{position:relative;height:18px;margin-top:6px;border-radius:5px;background:#2a1a1a;overflow:hidden;display:none}#bcast.on{display:block}
+-#bcast i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c0502a,#ffb04a)}#bcast span{position:relative;z-index:1;font-size:12px;line-height:18px;font-weight:600}
++#bcast i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c0502a,#ffb04a)}
++#rcast{position:absolute;left:50%;top:150px;transform:translateX(-50%);width:min(360px,50%);text-align:center;display:none;padding:10px 14px}#rcast h3{font-size:16px;color:#d8c8ff}#rcb{position:relative;height:14px;margin-top:6px;border-radius:5px;background:#1e1a2c;overflow:hidden}#rcb i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#6a5ad0,#d28cff)}
++body.touch #rcast{top:70px;width:40%}#bcast span{position:relative;z-index:1;font-size:12px;line-height:18px;font-weight:600}
+ @media(max-width:900px){.invg{grid-template-columns:1fr}.det{border-left:0;padding-left:0}.grid6{grid-template-columns:repeat(6,minmax(0,1fr))}.cell{width:100%;height:auto;aspect-ratio:1}.tal{grid-template-columns:1fr}}
+ @media(max-width:820px){
+ #clist{left:8px;right:8px;top:8px;bottom:auto;width:auto;flex-direction:row;overflow-x:auto;padding:6px}
+@@ -756,6 +758,7 @@
+     <div class="top pn p"><div class="por" id="dpor"></div><div><h3 id="floor" style="font-size:19px"></h3><div class="sm dim" id="fsub"></div><div class="hp"><b id="hpb"></b></div><div class="xp"><b id="xpb"></b></div><div class="cpet" id="cph" hidden><span id="cpn"></span><div class="hp"><b id="cpb"></b></div></div><div class="pas-row" id="pas"></div><div class="hbtn"><button class="p" data-inv="bag">Сумка <kbd>I</kbd></button><button class="p" data-inv="tal">Таланты <kbd>T</kbd><i class="dot"></i></button></div></div></div>
+     <div class="side pn p"><h3>Добыча похода</h3><div class="sm dim">Потеряете при смерти</div><ul id="bag"></ul><div id="dq" class="sm"></div></div>
+     <div id="bintro"></div><div id="bossbar" class="pn"><h3>Хранитель Глубин <span id="bph" class="sm"></span></h3><div class="hp"><b id="bhp"></b></div><div id="bcast"><span></span><i></i></div></div>
++    <div id="rcast" class="pn"><h3>Чтение свитка возврата</h3><div id="rcb"><i></i></div></div>
+     <div class="hint p" id="dhint"></div>
+     <div id="bar" class="pn p"></div>
+     <div class="help pn"><b>WASD</b> — идти · <b>ЛКМ</b> — атака · <b>1–5</b> — способности<br><b>Пробел</b> — прыжок · <b>Shift</b> — рывок · <b>Q</b> — зелье · <b>F</b> — собрать · <b>G</b> — покормить питомца · <b>M</b> — карта<br>Бейте в прыжке, сразу после рывка и с разбега: это особые приёмы. <b>K</b> — все приёмы класса</div>
+@@ -3766,7 +3769,19 @@
+ // свиток возврата: как выход из подземелья, но герой попадает домой
+ function scrollHome(){const n=bagHome();
+  toast(`Свиток возврата: добыча ${n} шт. на складе · поход ${fmtRun()}`);save();go('home','tp')}
+-function useScroll(){if(!S||!((S.store.scroll||0)>0)){toast('Свитка возврата нет: его пишут у пюпитра писца');return}S.store.scroll--;scrollHome()}
++const RECALL_T=8,RECALL_R=4.5,RECALL_MAX=5;
++let rch=null,rcOut=null,rcN=0;
++function useScroll(){if(rch){toast('Свиток уже читается');return}if(!S||!((S.store.scroll||0)>0)){toast('Свитка возврата нет: его пишут у пюпитра писца');return}rch={t:0};CO.push('rs');sfx('ecast');$('#rcast').style.display='block';$('#rcb i').style.width='0';toast(`Чтение свитка: ${RECALL_T} с. Урон прервёт чтение`)}
++function cancelRecall(){if(!rch)return;rch=null;CO.push('rx');$('#rcast').style.display='none';floater(P.pos,'Чтение прервано','hurt');toast('Чтение свитка прервано уроном')}
++function updRecall(dt){if(!rch)return;if(cur!==views.dungeon||P.dead){rch=null;$('#rcast').style.display='none';return}rch.t+=dt;$('#rcb i').style.width=Math.min(1,rch.t/RECALL_T)*100+'%';if(rch.t>=RECALL_T){rch=null;$('#rcast').style.display='none';completeRecall()}}
++function completeRecall(){const c=P.pos,f=views.dungeon.F,near=[];
++ for(const p of CO.list){const d=Math.hypot(p.pos.x-c.x,p.pos.z-c.z);if(d<=RECALL_R)near.push({t:p.peer,d})}
++ near.sort((a,b)=>a.d-b.d);const ids=[CO.me,...near.slice(0,RECALL_MAX-1).map(n=>n.t)];
++ const i=++rcN;rcOut={i,f,t:ids};setTimeout(()=>{if(rcOut&&rcOut.i===i)rcOut=null},2500);
++ S.store.scroll--;scrollHome();toast(ids.length>1?`Свиток возврата: домой с вами ${ids.length-1} из группы`:'Свиток возврата: вы дома')}
++// ===== Печать рока: круг на герое, который её получил =====
++function sealHere(){if(zones.some(z=>z.kind==='seal'))return;addZone(P.pos.clone(),1.9,2.4,'seal',0);toast('Печать рока! Уйдите с фиолетового круга за 2 с: попадание снимет 30% здоровья')}
++function recallFromLeader(f){if(!views.dungeon||views.dungeon.F!==f||cur!==views.dungeon||P.dead)return;toast('Свиток возврата: группа призвала вас домой');scrollHome()}
+ function useRune(){if(!S||!((S.store.rune||0)>0)){toast('Руны силы нет: её пишут у пюпитра писца');return}S.store.rune--;P.rune={t:60,m:1.25};toast('Руна силы: +25% к урону на 60 секунд');save();if(cur&&cur.renderStore)cur.renderStore()}
+ function closeCraft(){$('#crw').classList.remove('on');paused=false}
+ function recPix(r){if(r.dish)return dishIc(r.dish);if(r.px)return pxImg(r.px[0],r.px[1]);if(r.pic)return pix(r.pic[0],r.pic[1]);const[sl,il,rr,k]=r.gear;return itemPix({s:sl,l:il,r:rr,c:C.id,k,n:r.n,a:sl==='back'?'cape':sl==='weapon'||sl==='ring'||sl==='off'?null:ARM[C.id]})}
+@@ -5358,7 +5373,7 @@
+   for(let k=0;k<N*N;k++)if(dist[k]<0)g[k]=0;
+   rooms=rooms.map(r=>Object.assign({},r,{ks:r.ks.filter(k=>dist[k]>0)})).filter(r=>r.ks.length>4&&Math.min(...r.ks.map(k=>dist[k]))>5);return{g,dist,st,far:q[q.length-1],cells:q,rooms}}
+  const cpos=k=>new V3(wx(k%N),0,wx(k/N|0));
+- function clear(){clearParts();if(P.step){P.step=null;P.y=0}if(lvl){for(const o of lvl.children.slice())if(o.userData.mate)lvl.remove(o);sc.remove(lvl);lvl.traverse(o=>{if(o.geometry&&o.geometry!==PGEO&&!o.userData.keep)o.geometry.dispose()})}nodes=[];foes=[];dying=[];fx=[];for(const m of SWL)m.visible=false;for(const k in FPL)for(const m of FPL[k])m.visible=false;shots=[];eshots=[];traps=[];zones=[];inter=[];boss=null;torches=[];babe=null;timers=[];lava=null;clearFl()}
++ function clear(){clearParts();rch=null;$('#rcast').style.display='none';if(P.step){P.step=null;P.y=0}if(lvl){for(const o of lvl.children.slice())if(o.userData.mate)lvl.remove(o);sc.remove(lvl);lvl.traverse(o=>{if(o.geometry&&o.geometry!==PGEO&&!o.userData.keep)o.geometry.dispose()})}nodes=[];foes=[];dying=[];fx=[];for(const m of SWL)m.visible=false;for(const k in FPL)for(const m of FPL[k])m.visible=false;shots=[];eshots=[];traps=[];zones=[];inter=[];boss=null;torches=[];babe=null;timers=[];lava=null;clearFl()}
+  // предметы этажа: сетка общая у всех одинаковых, материал один. Клетки с украшениями помним: там не вырастет руда
+  let hole=-1;const dcell=new Set(),solid=[];
+  // крупный предмет не пускает в себя, но и не держит: идущий прямо на него обходит его по кругу с той стороны, где есть проход. Если места нет, пропускает. Ответ 1: прямо к цели мимо предмета не пройти, нужен обход по клеткам
+@@ -5593,7 +5608,7 @@
+   RS(7);const exit=cpos(L.far),under=k=>obst.some(o=>Math.hypot(wx(k%N)-o[0],wx(k/N|0)-o[1])<o[2]+.8),cand=shk(L.cells.filter(k=>L.dist[k]>4&&k!==L.far&&!dcell.has(k)&&!(lava&&lava[k])&&!under(k)));
+   if(f%10!==0){const st=stairsAt(L.far);inter.push({p:exit,r:1.9,label:`Спуститься на этаж ${f+1}`,act(){leaveBy('stairs',exit,st.rotation.y,()=>descend(),0,1.35)}})}
+   if(f%5===0&&f%10!==0)addPortal(cpos(cand.shift()));
+-  if(f%10===0){const BK=BOSSES[((f/10|0)-1)%BOSSES.length],o=SV(1,()=>rigCopy(rigBake(golem(BK)),1.28));o.children[0].userData.keep=0;$('#bintro').classList.remove('on');$('#bossbar h3').firstChild.textContent=BK.n+' ';boss={o,nm:BK.n,bk:BK,hp:(6000+900*f)*HPX(),max:(6000+900*f)*HPX(),cd:3,sl:null,sw:null,dead:0,ph:0,mats:mats(o),fl:0,pos:cpos(Math.floor(N/2)*N+Math.floor(N/2)),phase:1,pc:6,pl:4,rf:2,at:0,cast:null};o.position.copy(boss.pos);lvl.add(o);
++  if(f%10===0){const BK=BOSSES[((f/10|0)-1)%BOSSES.length],o=SV(1,()=>rigCopy(rigBake(golem(BK)),1.28));o.children[0].userData.keep=0;$('#bintro').classList.remove('on');$('#bossbar h3').firstChild.textContent=BK.n+' ';boss={o,nm:BK.n,bk:BK,hp:(9000+1350*f)*HPX(),max:(9000+1350*f)*HPX(),cd:3,sl:null,sw:null,dead:0,ph:0,mats:mats(o),fl:0,pos:cpos(Math.floor(N/2)*N+Math.floor(N/2)),phase:1,pc:6,pl:4,rf:2,at:0,cast:null,sealT:9,bdr:.8};o.position.copy(boss.pos);lvl.add(o);
+    const au=new THREE.Mesh(new THREE.RingGeometry(.4,3.1,24),new THREE.MeshBasicMaterial({color:boss.bk.core,transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false}));au.rotation.x=-PI/2;au.visible=false;lvl.add(au);boss.aura=au;
+    bossUI(1);$('#bph').textContent='· фаза 1';$('#bcast').classList.remove('on')}else bossUI(0);
+   RS(9);const nN=f%10===0?0:14+Math.min(8,f);for(let i=0;i<nN&&cand.length;i++)addNode(pick(B.res),cpos(cand.shift()));
+@@ -5688,7 +5703,7 @@
+   sfx('kill');RUNK++;mvNudge();e.dy=.7;dying.push(e);{const p=e.pos.clone().setY(GH(e.pos.x,e.pos.z)+(e.D.fly?1.2:.7));burst(lvl,p,e.D.col,18,3,4.5,.15,.85);puff(lvl,p,0xffe8c0,.6,2.6,.24);sparks(lvl,p,[0xfff2d0,e.D.col],10,{sp:8,life:.36,up:2})}
+   let k=pick(e.D.loot);const n=Math.round((1+(Math.random()<.4))*RMX());if((k==='hide'||k==='bone')&&!hasProf('skinp')){const alt=e.D.loot.filter(x=>x!=='hide'&&x!=='bone');k=alt.length?pick(alt):null}if(k)S.bag[k]=(S.bag[k]||0)+n;S.bag.gold=(S.bag.gold||0)+Math.round(rnd(1,3)+F*.6);qProg('kill',e.t,1);if(k)floater(e.pos,`+${n} ${rname(k)}`,'loot');if(hasProf('skinp'))addXP('skinp',8);heroXP(e.max/4,1);hitstop=Math.max(hitstop,.04);
+   if(Math.random()<.1+F*.005){const it=lootItem(F,F*.01);if(addItem(it,1)){floater(e.pos.clone().add(new V3(0,.6,0)),it.n,'loot');burst(lvl,e.pos.clone().setY(1),parseInt(RAR[it.r][1].slice(1),16),14,1.5,4,.1,.9,-1);toast(`Добыча: ${it.n} (${RAR[it.r][0].toLowerCase()}, ур. ${it.l})`)}}renderBag()}
+- function hurtBoss(d){if(!boss||boss.dead||boss.hp<=0)return;boss.agg=1;if(boss.vuln>0)d*=1.3;const crit=FCR>0||Math.random()<critCh();if(crit){d*=1.8;hitstop=Math.max(hitstop,.05)}if(boss.hp/boss.max<.3)d*=1+tal('exec')/100;if(tal('leech')&&!P.dead)P.hp=Math.min(P.max,P.hp+d*tal('leech')/100);sfx('hit',{crit});shake=Math.max(shake,crit?.3:.12);boss.fl=.15;
++ function hurtBoss(d){if(!boss||boss.dead||boss.hp<=0)return;boss.agg=1;if(boss.vuln>0)d*=1.3;d*=boss.bdr||1;const crit=FCR>0||Math.random()<critCh();if(crit){d*=1.8;hitstop=Math.max(hitstop,.05)}if(boss.hp/boss.max<.3)d*=1+tal('exec')/100;if(tal('leech')&&!P.dead)P.hp=Math.min(P.max,P.hp+d*tal('leech')/100);sfx('hit',{crit});shake=Math.max(shake,crit?.3:.12);boss.fl=.15;
+   floater(boss.pos.clone().add(new V3(0,2,0)),Math.round(d)+(crit?'!':''),crit?'crit':'');hitFx(boss,crit,d);if(CO.own)bossTake(d);else{CO.hit(0,d,crit?1:0);boss.hp=Math.max(1,boss.hp-d/CO.k())}}
+  // урон боссу от своего героя или от друга: если за время каста набралось достаточно, каст сбит
+  function bossTake(d){boss.agg=1;boss.hp-=d/CO.k();const bc=boss.cast;if(bc&&bc.intr){bc.acc+=d;if(bc.acc>=bc.intr){CO.push('ci');castStop()}}if(boss.hp<=0)killBoss()}
+@@ -6101,6 +6116,9 @@
+    if(boss&&!boss.dead){const b=w.b;if(b===0){killBoss(!boss.sy)}else if(Array.isArray(b)){const en=num(b[7],0,360);if(boss.en==null||Math.abs(boss.en-en)>1.5)boss.en=en;boss.q={x:num(b[0],-1300,1300)/20,z:num(b[1],-1300,1300)/20,r:num(b[3],-70,70)/20,ph:Math.round(num(b[4],1,3))};if(!boss.sy){boss.sy=1;boss.pos.set(boss.q.x,0,boss.q.z);boss.o.rotation.y=boss.q.r}boss.hp=Math.max(1,num(b[2],1,1e4)/1e4*boss.max-(pend.get(0)||0)/kk);const sn=num(b[5],0,99)/10;if(sn>0&&!(boss.stun>0)){boss.cast=null;$('#bcast').classList.remove('on')}boss.stun=sn;if(b[6]&&!boss.rage){boss.rage=1;shake=1}}}},
+   // события от друга p. Ход врагов принимаем только от того, кто ведёт этаж
+   event(p,a){const t=a[1],n=(i,lo,hi)=>num(a[i],lo==null?-1e6:lo,hi==null?1e6:hi),v=(i,j)=>new V3(n(i,-70,70),0,n(j,-70,70));
++   if(t==='sl'){if(a[2]===CO.me)sealHere();return}
++   if(t==='rs'){floater(p.pos.clone().add(new V3(0,2.2,0)),'Читает свиток','heal');return}
++   if(t==='rx'){floater(p.pos.clone().add(new V3(0,2.2,0)),'Чтение прервано','hurt');return}
+    if(t==='at'){attackVis(p,[0,0,n(2)|0,n(3,0,TQL.length-1)|0,n(4,-10,10),n(5,.05,3),n(6,0,0xffffff)|0,n(7,0,40),n(8,.1,2)]);return}
+    if(t==='ca'){castVis(p,n(2,0,4)|0,n(3,-10,10),n(4,-70,70),n(5,-70,70));return}
+    if(t==='bz'){boltsVis((Array.isArray(a[2])?a[2]:[]).slice(0,12).map(q=>num(q,-70,70)));return}
+@@ -6133,7 +6151,7 @@
+   take(){told.clear();for(const e of foes){e.wind=0;e.tel=0;e.dash=0;e.chg=0;e.tg=null;e.hb=null;e.cd=rnd(.4,1.2)}if(boss){boss.tg=null;boss.agg=boss.hp<boss.max?1:0}},
+   get wait(){return CO.wait},floor(){return biome(F).n}};
+  function alone(e){return e.pos.distanceTo(P.pos)>16}
+- function hurtP(d,src){if(P.dead)return false;if(P.inv>0&&src!=='lava'){floater(P.pos,'Уклонение','heal');return false}const m=mods();d*=m.def*(50/(50+gstats().arm))*(1-tal('dr')/100)*(1-stat(3)*.02);P.hp-=d;sfx('hurt');P.h.userData.fl=.2;shake=Math.max(shake,.2);floater(P.pos,'-'+Math.round(d),'hurt');if(P.hp<=0){if(tal('revive')&&!P.revived){P.revived=1;P.hp=P.max*.3;P.inv=1.2;floater(P.pos,'Второе дыхание!','crit');burst(lvl,P.pos.clone().setY(1),0xffe070,30,2,5,.12,1,-1);return true}die()}return true}
++ function hurtP(d,src,raw){if(P.dead)return false;if(P.inv>0&&src!=='lava'){floater(P.pos,'Уклонение','heal');return false}const m=mods();if(!raw)d*=m.def*(50/(50+gstats().arm))*(1-tal('dr')/100)*(1-stat(3)*.02);P.hp-=d;if(rch&&d>0)cancelRecall();sfx('hurt');P.h.userData.fl=.2;shake=Math.max(shake,.2);floater(P.pos,'-'+Math.round(d),'hurt');if(P.hp<=0){if(tal('revive')&&!P.revived){P.revived=1;P.hp=P.max*.3;P.inv=1.2;floater(P.pos,'Второе дыхание!','crit');burst(lvl,P.pos.clone().setY(1),0xffe070,30,2,5,.12,1,-1);return true}die()}return true}
+  const evade=()=>P.y>.45?'Прыжок!':P.inv>0?'Уклонение':null;
+  function die(){P.dead=true;sfx('die');P.hp=0;P.gather=null;P.hold=false;P.dodge=0;CO.now=1;burst(lvl,P.pos.clone().setY(1),0x8a1a1a,20,2,3,.12,1);if(CO.list.some(H=>!H.dead)){CO.wait=1;CO.wt=0;fallen(1)}else dieEnd()}
+  // друзей рядом нет или игрок сам решил очнуться: поход закончен. now: окно показываем сразу
+@@ -6170,7 +6188,7 @@
+   b.sz-=dt;if(b.sz<=0&&ph===3&&!busy){b.sz=24;const p=rp();addZone(p,2,4,'safe',(48+F*2)*BR);castB('Обвал свода · в зелёный круг!',4,'none')}
+   // адды, которые лечат босса
+   b.ad-=dt;if(b.ad<=0&&ph>1&&foes.filter(e=>e.summ).length<3){b.ad=22;for(let k=0;k<2;k++){const p=rp();const e=addFoe(b.bk.add,p,true);e.summ=1}CO.say(`${b.bk.addN}! Убейте их, пока они лечат босса`)}
+-  const hl=foes.filter(e=>e.summ&&e.hp>0);if(hl.length){b.hp=Math.min(b.max,b.hp+b.max*.006*hl.length*dt);if(Math.random()<dt*6*hl.length){const e=pick(hl);burst(lvl,e.pos.clone().lerp(b.pos,Math.random()).setY(1.5),0x6aff8a,1,.2,.5,.1,.4,0)}}
++  const hl=foes.filter(e=>e.summ&&e.hp>0);if(hl.length){b.hp=Math.min(b.max,b.hp+b.max*.0025*hl.length*dt);if(Math.random()<dt*6*hl.length){const e=pick(hl);burst(lvl,e.pos.clone().lerp(b.pos,Math.random()).setY(1.5),0x6aff8a,1,.2,.5,.1,.4,0)}}
+   // фирменные приёмы боссов
+   b.sg=(b.sg==null?6:b.sg)-dt;if(b.sg<=0&&!busy){const K=b.bk.k;
+    if(K==='ice'){b.sg=ph===3?5:7;const dv=H.pos.clone().sub(b.pos).setY(0).normalize();CO.say('Ледяные шипы! Уйдите с линии');for(let k=1;k<=8;k++){const p=b.pos.clone().addScaledVector(dv,k*1.6);if(cell(p.x,p.z))addZone(p,1.1,.6+k*.08,'rock',(20+F*1.2)*BR)}}
+@@ -6182,13 +6200,15 @@
+    else if(K==='root'){b.sg=ph===3?6:8;CO.say('Корни рвутся из земли! Уйдите с линий');const d0=H.pos.clone().sub(b.pos).setY(0).normalize();for(const an of[-.45,0,.45]){const dv=d0.clone().applyAxisAngle(new V3(0,1,0),an);for(let k=1;k<=7;k++){const p=b.pos.clone().addScaledVector(dv,k*1.7);if(cell(p.x,p.z))addZone(p,1,.7+k*.09,'rock',(19+F*1.1)*BR)}}if(foes.filter(e=>e.t==='thorn'&&e.summ).length<2){const e=addFoe('thorn',rp(),true);e.summ=1}}
+    else if(K==='crystal'){b.sg=ph===3?6:9;CO.say('Кристаллы смыкаются! Найдите просвет');const gap=Math.floor(rnd(0,10)),c=H.pos.clone();for(let k=0;k<10;k++){if(k===gap)continue;const a=k/10*PI*2,p=c.clone().add(new V3(Math.cos(a)*2.8,0,Math.sin(a)*2.8));if(cell(p.x,p.z))addZone(p,1,1.2,'rock',(20+F*1.1)*BR)}later(1.3,()=>{if(boss&&!boss.dead&&cell(c.x,c.z))addZone(c,1.4,.9,'rock',(26+F*1.3)*BR)})}
+    else b.sg=999}
++  // печать рока: телеграф под героем, попадание снимает 30% текущего здоровья (уклонение спасает)
++  b.sealT-=dt;if(b.sealT<=0&&!b.cast&&!b.sl&&!b.sw&&!zones.some(z=>z.kind==='seal')){b.sealT=ph===3?8:ph===2?11:14;const sealW=CO.list.length?pick([P,...CO.list]):P;if(sealW===P)sealHere();else{CO.push('sl',sealW.peer);floater(sealW.pos.clone().add(new V3(0,2.2,0)),'Печать рока','crit')}}
+   // проклятие: снимается зельем или лечащим умением
+   b.cu-=dt;if(b.cu<=0&&ph>1){b.cu=16;CO.push('cu');cursed()}}
+  function cursed(){if(P.dead)return;P.curse=8;const cn=boss&&boss.bk?boss.bk.cur:'Проклятие пепла';floater(P.pos,cn,'hurt');toast(cn+': выпейте зелье или используйте лечение, чтобы снять')}
+- function updCurse(dt){if(P.curse>0&&!P.dead){P.curse-=dt;P.ct=(P.ct||0)-dt;if(P.ct<=0){P.ct=1;hurtP(3+F*.3,'lava');burst(lvl,P.pos.clone().setY(1),0x8a5aff,4,1,1,.08,.4)}}}
++ function updCurse(dt){updRecall(dt);if(P.curse>0&&!P.dead){P.curse-=dt;P.ct=(P.ct||0)-dt;if(P.ct<=0){P.ct=1;hurtP(3+F*.3,'lava');burst(lvl,P.pos.clone().setY(1),0x8a5aff,4,1,1,.08,.4)}}}
+  function castB(n,d,f,intr){if(CO.own)CO.push('c',n,d,f,intr?1:0);sfx('ecast');boss.cast={n,t:0,d,f,intr:intr||0,acc:0};$('#bcast i').style.background=intr?'linear-gradient(90deg,#ffd76a,#ff5a2a)':'';$('#bcast span').textContent=n;$('#bcast i').style.width='0';$('#bcast').classList.add('on')}
+  // круги на полу одинаковы у всех, урон каждый считает своему герою. who: за кем идёт метка, loc: круг уже есть у остальных
+- function addZone(p,r,tele,kind,dmg,life,who,loc){if(CO.own&&!loc)CO.push('z',r2(p.x),r2(p.z),r,tele,kind,r2(dmg),life||0,who?(who===P?CO.me:who.peer):'');if(kind==='mark'&&who===P)floater(P.pos,'Метка! Отбегите от луж','crit');const zc={soak:0xffc23a,safe:0x4aff8a,mark:0xb05aff,rock:0xff5a2a}[kind]||(boss&&boss.bk?boss.bk.pool:0xff2a1a);const g=new THREE.Group(),fill=new THREE.Mesh(new THREE.CircleGeometry(r,24),new THREE.MeshBasicMaterial({color:zc,transparent:true,opacity:.18,depthWrite:false})),edge=new THREE.Mesh(new THREE.RingGeometry(r*.92,r,24),new THREE.MeshBasicMaterial({color:zc,transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false}));
++ function addZone(p,r,tele,kind,dmg,life,who,loc){if(CO.own&&!loc)CO.push('z',r2(p.x),r2(p.z),r,tele,kind,r2(dmg),life||0,who?(who===P?CO.me:who.peer):'');if(kind==='mark'&&who===P)floater(P.pos,'Метка! Отбегите от луж','crit');const zc={soak:0xffc23a,safe:0x4aff8a,mark:0xb05aff,rock:0xff5a2a,seal:0xd28cff}[kind]||(boss&&boss.bk?boss.bk.pool:0xff2a1a);const g=new THREE.Group(),fill=new THREE.Mesh(new THREE.CircleGeometry(r,24),new THREE.MeshBasicMaterial({color:zc,transparent:true,opacity:.18,depthWrite:false})),edge=new THREE.Mesh(new THREE.RingGeometry(r*.92,r,24),new THREE.MeshBasicMaterial({color:zc,transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false}));
+   fill.rotation.x=edge.rotation.x=-PI/2;g.add(fill,edge);g.position.copy(p).setY(.06);lvl.add(g);const z={p:p.clone().setY(0),r,tele,T:tele,kind,dmg,life:life||0,g,fill,tick:0,who};
+   if(kind==='rock'){z.K=boss&&boss.bk?boss.bk.k:'stone';if(!HAZ[z.K].up){z.rock=hazMesh(z.K);z.rock.position.copy(p).setY(9);z.rock.scale.setScalar(.7+r*.35);lvl.add(z.rock)}}zones.push(z);return z}
+  function updZones(dt){for(let i=zones.length-1;i>=0;i--){const z=zones[i];const d=Math.hypot(P.pos.x-z.p.x,P.pos.z-z.p.z);
+@@ -6201,7 +6221,7 @@
+     lvl.remove(z.g);zones.splice(i,1)}continue}
+   if(z.tele>0){z.tele-=dt;const k=1-z.tele/z.T;z.fill.scale.setScalar(.15+.85*k);z.fill.material.opacity=.15+.25*k;if(z.rock)z.rock.position.y=Math.max(0,9*(1-ease(k)));else if(z.K&&Math.random()<dt*14*k)burst(lvl,z.p.clone().add(new V3(rnd(-z.r,z.r)*.6,.1,rnd(-z.r,z.r)*.6)),HAZ[z.K].c[0],1,.4,1.6,.09,.5);
+    if(z.tele<=0){if(z.kind==='pool'){z.fill.material.color.setHex(boss&&boss.bk?boss.bk.pool:0xff7a1a);z.fill.material.opacity=.55;z.fill.scale.setScalar(1);z.edge=1}
+-    else{if(d<z.r){const ev=P.inv>0?'Уклонение':null;if(ev)floater(P.pos,ev,'heal');else hurtP(z.dmg)}shake=Math.max(shake,.4);{const hc=HAZ[z.K||'stone'].c;burst(lvl,z.p.clone().setY(.3),hc[0],10,3,4,.15,.8);burst(lvl,z.p.clone().setY(.4),hc[1],6,3,4,.12,.8)}if(z.rock)lvl.remove(z.rock);else if(z.K)hazUp(z.p,z.K,z.r);lvl.remove(z.g);zones.splice(i,1)}}continue}
++    else{if(d<z.r){const ev=P.inv>0?'Уклонение':null;if(ev)floater(P.pos,ev,'heal');else if(z.kind==='seal')hurtP(P.hp*.3,'seal',true);else hurtP(z.dmg)}shake=Math.max(shake,.4);{const hc=HAZ[z.K||'stone'].c;burst(lvl,z.p.clone().setY(.3),hc[0],10,3,4,.15,.8);burst(lvl,z.p.clone().setY(.4),hc[1],6,3,4,.12,.8)}if(z.rock)lvl.remove(z.rock);else if(z.K)hazUp(z.p,z.K,z.r);lvl.remove(z.g);zones.splice(i,1)}}continue}
+   z.life-=dt;if(Math.random()<dt*8)burst(lvl,z.p.clone().add(new V3(rnd(-z.r,z.r)*.7,.1,rnd(-z.r,z.r)*.7)),boss&&boss.bk?boss.bk.core:0xff6a1a,1,.2,2,.08,.6,-1);
+   if(d<z.r&&P.y<.3&&!P.dead){z.tick-=dt;if(z.tick<=0){z.tick=.5;hurtP(z.dmg,'lava')}}
+   if(z.life<1)z.fill.material.opacity=.55*Math.max(0,z.life);if(z.life<=0){lvl.remove(z.g);zones.splice(i,1)}}}
+@@ -8266,7 +8286,9 @@
+    bar.style.display='block';const n=peers.size;bar.textContent=n?`Онлайн ещё ${n}: `+[...peers.values()].slice(0,4).map(p=>p.nm).join(', '):'Онлайн: только вы'}
+   function onG(q2){for(const q of q2.left){const p=gp.get(q.peer);if(p){junk(p);gp.delete(q.peer);if(p.hi){addMsg('grp','',`${p.nm} больше не в игре`,0,1);toast(`${p.nm} больше не в игре`)}}}
+    for(const q of q2.peers){if(q.sameTab){CO.me=q.peer;continue}if(q.kind!=='viewer')continue;let p=gp.get(q.peer);const r=q.presence||{};if(!p){p={h:null,key:'',peer:q.peer,pos:new V3(),dodge:0,yy:0,y:0,face:0,C:CL[0]};gp.set(q.peer,p);lookT=3;lastG=''}
+-    if(!r.n)continue;readG(r,p);say1(p,r,'g'+q.peer,'grp');
++    if(!r.n)continue;readG(r,p);
++    if(p.hi&&r.rc&&typeof r.rc==='object'&&r.rc.i!==p.rcDone){p.rcDone=r.rc.i;if(Array.isArray(r.rc.t)&&r.rc.t.includes(CO.me))recallFromLeader(r.rc.f)}else if(!p.hi)p.rcDone=r.rc&&r.rc.i;
++    say1(p,r,'g'+q.peer,'grp');
+     if(!p.hi){p.hi=1;addMsg('grp','',`${p.nm} в игре`,0,1);toast(performance.now()-joinedAt>2500?`${p.nm} присоединяется к игре`:`С вами ${p.nm}, ${where(p)}`);if(r.gv&&r.gv!==GAMEV)toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, иначе подземелья не совпадут`)}
+     else if(p.fk&&p.fk!==CO.fk&&cur===views.dungeon&&p.sd===CO.sd&&p.md===CO.md&&p.f===views.dungeon.F&&!p.bad){p.bad=1;toast('Этаж у вас и у друга построен по-разному. Поставьте одну и ту же версию игры')}
+     notice(p);ptT=0;tgT=Math.min(tgT,.15)}
+@@ -8312,7 +8334,7 @@
+    if(plan&&cur!==views.dungeon&&now-plan.t>20000){plan=null;lastG=''}if((gtT-=rd)<=0){gtT=.35;gateSync();cardTick(now)}}
+   function send(away){if(!grp)return;CO.now=0;const v=plan&&cur===views.dungeon?plan.from:vname(),lk=myLook();if(lk!==lastLook){lastLook=lk;lookT=3}
+    const o={v,c:S?S.c:0,n:S?myName():'',lv:S?S.lv||1:1,x:r2(P.pos.x),z:r2(P.pos.z),fa:r2(P.face),m:r2(P.mv||0),hp:P.max?r2(Math.max(0,P.hp/P.max)):1,gv:GAMEV};
+-   if(P.y>.03||P.y<-.03)o.y=r2(P.y);if(v==='city'&&nyNet())o.ny=nyNet();if(myGSay)o.say=myGSay;if(lookT>0)o.ap=lk;if(away||document.hidden)o.aw=1;if(P.dead)o.dd=1;if(plan)o.go=[plan.sd,plan.md,plan.f,plan.st];
++   if(P.y>.03||P.y<-.03)o.y=r2(P.y);if(v==='city'&&nyNet())o.ny=nyNet();if(myGSay)o.say=myGSay;if(lookT>0)o.ap=lk;if(away||document.hidden)o.aw=1;if(P.dead)o.dd=1;if(rcOut)o.rc=rcOut;if(plan)o.go=[plan.sd,plan.md,plan.f,plan.st];
+    if(v==='dungeon'){o.fk=CO.fk;o.fl=views.dungeon.F;o.sd=CO.sd;o.md=CO.md;o.ek=CO.ek;o.q=++seq;if(P.h&&P.h.userData.danger)o.dg=1;if(P.gather)o.ga=1;const c=views.dungeon.CP;if(c&&S.cpet)o.cp=[S.cpet.k==='bear'?1:0,r2(c.p.x),r2(c.p.z),r2(c.o.rotation.y),c.at>0?1:0];
+     if(CO.list.length){if(CO.ev.length)o.ev=CO.ev;if(CO.own){o.w=views.dungeon.coop.snap();const ak={};for(const p of CO.list)if(p.hn)ak[p.peer]=p.hn;o.ak=ak}else{if(CO.hits.length)o.hits=CO.hits;o.to=CO.ow.peer}}}
+    const js=JSON.stringify(o);if(js!==lastG){lastG=js;grp.presence(o).catch(()=>{})}}
