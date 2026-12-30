@@ -986,6 +986,8 @@ const HOMEB={
  ench:['Стол чар',20,'Кольца и чары на оружие, нагрудник и сапоги.','Стол чар','ench'],
  g3:['Третий огород',20,'Ещё три грядки.','Огород'],
  p2:['Второй загон',20,'Ещё одно место для зверей со своей кормушкой. Вместе в двух загонах живут десять зверей.','Загон']};
+// Участок (пустое место во дворе) и строительство: золото. Золото берётся сначала у героя, потом из копилки
+const PLOT_COST=1500,BUILD_GOLD=1200;
 // ===== Украшения дома: что продаётся за печати, сколько даёт уюта и сколько места занимает. Одни на всех героев =====
 // s раздел, n имя, c печати, u уют, w и d полразмера в метрах, t описание, b твёрдые части [x0,x1,z0,z1] (нет: вся площадь, []: можно ходить),
 // in: место в комнате, mx: сколько штук, ox и oz: сдвиг рисунка, чтобы середина была в середине, a: что можно делать, g и h: свет и сияние [x,y,z,радиус или размер,цвет,сила]
@@ -1049,7 +1051,7 @@ function accNorm(){const old=DB.acc&&typeof DB.acc==='object'?DB.acc:null,num=(v
     (s.beds||[]).forEach((t,i)=>{if(t>=0&&i<9)a.own['g'+(Math.floor(i/3)+1)]=1});const n=(s.tamed||[]).length;if(n)a.own.p1=1;if(n>1)a.own.p2=1;if(s.cpet)a.own.pet=1;
     if(s.kOwned||xp.cook>0)a.own.cook=1;for(const k of['alch','smith','skin','ench','insc'])if((s.order||[]).includes(k)||s.prof&&pf[k]||xp[k]>0)a.own[k]=1}
    if(!old||!old.homeLv){a.seals=HOMEK.reduce((n,k)=>n+(a.own[k]?0:HOMEB[k][1]),0);a.hello=1}}}
- a.seals=num(a.seals,0);a.gold=num(a.gold,0);a.best=num(a.best,0);if(!Array.isArray(a.bk))a.bk=[];if(!a.ach||typeof a.ach!=='object'){a.ach={};for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&c.S&&c.S.ach)for(const k in c.S.ach)a.ach[k]=1}const o={};for(const k of HOMEK)if(a.own&&a.own[k])o[k]=1;a.own=o;decNorm(a);nyNorm(a,num);if(!a.id)a.id=rid();DB.acc=a;DB.pt=DB.pt||DB.at||0;for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&!c.id){c.id=rid();c.at=DB.at||0}}
+ a.seals=num(a.seals,0);a.gold=num(a.gold,0);a.best=num(a.best,0);if(!Array.isArray(a.bk))a.bk=[];if(!a.ach||typeof a.ach!=='object'){a.ach={};for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&c.S&&c.S.ach)for(const k in c.S.ach)a.ach[k]=1}const o={};for(const k of HOMEK)if(a.own&&a.own[k])o[k]=1;a.own=o;decNorm(a);nyNorm(a,num);if(!a.id)a.id=rid();{const pp=a.pos&&typeof a.pos==='object'?a.pos:{};a.pos={};for(const k of HOMEK){const q=pp[k];if(Array.isArray(q)&&Number.isFinite(+q[0])&&Number.isFinite(+q[1]))a.pos[k]=[+q[0],+q[1]]}const pq=a.plot&&typeof a.plot==='object'?a.plot:{};a.plot={};for(const k of HOMEK)if(pq[k]||a.own[k])a.plot[k]=1}DB.acc=a;DB.pt=DB.pt||DB.at||0;for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&!c.id){c.id=rid();c.at=DB.at||0}}
 accNorm();
 function addSeals(n,why){if(!(n>0))return;DB.acc.seals+=n;sfx('seal');if(why)toast(`+${n} ${plS(n)} очага: ${why}`);save()}
 const qSeals=q=>q.src==='hearth'?3:q.t==='boss'?5:1;
@@ -4343,7 +4345,7 @@ const nyRim=(b,X,Z,y,n)=>{for(let i=0;i<n*2;i++){const e=i%4,w=rnd(.25,.85),d=rn
  const fire=new THREE.PointLight(0xffb068,1.2,11,1.4);fire.position.set(3.75,1.25,-3.5);sc.add(fire);
  const CF=new V3(-4.6,0,10.2),CA=new V3(3.3,0,-2),AN=new V3(-4.15,0,6.35),FD=new V3(9.6,0,5),FD2=new V3(15.4,0,5);
  const BEDP=[[-10.2,5],[-10.2,7],[-10.2,9],[-16.3,5],[-16.3,7],[-16.3,9],[-16.3,13.4],[-16.3,15.4],[-16.3,17.4]],PENS=[[6,12,5.5,11],[13.5,19,5.5,11]];
- function lot(k,x0,x1,z0,z1,draw,o){const g=new THREE.Group(),cx=(x0+x1)/2,cz=(z0+z1)/2;g.position.set(cx,o&&o.y||0,cz);g.userData.dyn=1;g.visible=false;sc.add(g);LOT[k]=Object.assign({k,g,draw,cx,cz,x0,x1,z0,z1,hw:(x1-x0)/2,hd:(z1-z0)/2,sx:0,sz:0,wl:[],in:()=>[]},o||{})}
+ function lot(k,x0,x1,z0,z1,draw,o){const g=new THREE.Group(),cx=(x0+x1)/2,cz=(z0+z1)/2;g.position.set(cx,o&&o.y||0,cz);g.userData.dyn=1;g.visible=false;sc.add(g);LOT[k]=Object.assign({k,g,draw,cx,cz,ox:cx,oz:cz,x0,x1,z0,z1,hw:(x1-x0)/2,hd:(z1-z0)/2,sx:0,sz:0,wl:[],in:()=>[]},o||{})}
  function lotMesh(L){if(L.mesh)return L.mesh;const B=hbd();L.draw(lb(B,0,0,0),B,L);const m=L.mesh=B.mesh();m.geometry.setAttribute('aD',new THREE.Float32BufferAttribute(B.dl,1));m.userData.keep=1;L.g.add(m);m.updateMatrixWorld(true);camSort(m,[14,13,7],HSV);return m}
  // ---- огород: каменный бордюр, три грядки из досок, плетень и своё украшение ----
  const gardenD=n=>(b,B,{hw,hd})=>{const H=.32,bx=n===1?-.05:0,edge=(len,f)=>{let t=-len/2;while(t<len/2-.05){let w=rnd(.5,.8);if(len/2-t-w<.4)w=len/2-t;f(t+w/2,w-.03);t+=w}};
@@ -4459,7 +4461,7 @@ const nyRim=(b,X,Z,y,n)=>{for(let i=0;i<n*2;i++){const e=i%4,w=rnd(.25,.85),d=rn
   berry:(b,s,c)=>{b(0,.16+s*.05,0,.26+s*.05,.24+s*.08,.26+s*.05,hv(0x2f7a3a,.1),4,31);b(.05,.32+s*.09,-.03,.18,.12,.18,hv(0x46943f,.1),4,31);if(s>1)for(let i=0;i<7;i++){const a=i*.9;b(Math.sin(a)*.19,.16+(i%3)*.11,Math.cos(a)*.19,.075,.075,.075,hv(c,.1),4)}},
   mint:(b,s,c)=>{for(let i=0;i<3+s;i++){const a=i*1.7,x=Math.sin(a)*.09,z=Math.cos(a)*.09,h=.16+s*.09+rnd(0,.05);b(x,h/2,z,.035,h,.035,0x3f8a4a,4,31);b(x,h*.55,z,.15,.035,.08,hv(c,.08),4);b(x,h*.95,z,.08,.035,.15,hv(c,.08),4);if(s>1)b(x,h+.05,z,.05,.08,.05,0xc8b0ff,4,31)}}};
  const plantGeo=(k,s)=>{const q=k+s;if(PLG[q])return PLG[q];const B=HB(),f=plantDraw[k]||plantDraw.carrot,c=PLANTS[k][1];for(const r of[-.31,.31])for(let i=0;i<5;i++){const x=-1.02+i*.51+rnd(-.05,.05),z=r+rnd(-.04,.04),a=rnd(0,6.3),z0=rnd(.88,1.12),l=lb(B,x,z,a);f((X,y,Z,w,h,d,col,kk,m)=>l(X*z0,y*z0,Z*z0,w*z0,h*z0,d*z0,col,kk,m),s,c)}return PLG[q]=B.mesh().geometry};
- const beds=BEDP.map(([x,z],i)=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),houseMat());m.matrixAutoUpdate=false;m.visible=false;m.castShadow=true;m.receiveShadow=true;m.userData.dyn=1;m.userData.x=x;m.userData.z=z;sc.add(m);return m});
+ const beds=BEDP.map(([x,z],i)=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),houseMat());m.matrixAutoUpdate=false;m.visible=false;m.castShadow=true;m.receiveShadow=true;m.userData.dyn=1;m.userData.x=x;m.userData.z=z;m.position.set(x,0,z);m.updateMatrix();sc.add(m);return m});
  // ---- живые части построек ----
  const dynG=(k,o,x,y,z)=>{o.userData.dyn=1;LOT[k].g.add(at(o,x,y,z));return o};
  // костёр: языки пламени, мясо на вертеле, котёл
@@ -4481,12 +4483,12 @@ const nyRim=(b,X,Z,y,n)=>{for(let i=0;i<n*2;i++){const e=i%4,w=rnd(.25,.85),d=rn
  function signArt(){const x=SGC.getContext&&SGC.getContext('2d');if(!x)return;const W=256,H=160;x.textAlign='center';x.textBaseline='middle';LK.forEach((k,i)=>{const X=(i%4)*W,Y=(i>>2)*H;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.translate(X,Y);let s=i*37+11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
    for(let p=0;p<4;p++){const v=196+r()*26|0;x.fillStyle=`rgb(${v},${v*.76|0},${v*.5|0})`;x.fillRect(0,p*40,W,40);for(let q=0;q<7;q++){x.fillStyle='rgba(90,50,20,.16)';x.fillRect(r()*W|0,p*40+4+r()*32|0,30+r()*70|0,2)}x.fillStyle='rgba(60,32,14,.55)';x.fillRect(0,p*40+38,W,2)}
    x.fillStyle='#a5322a';x.fillRect(0,0,W,44);x.fillStyle='#7e221d';x.fillRect(0,40,W,4);x.fillStyle='#ffe9bf';x.font='700 27px Philosopher, Georgia, serif';x.fillText('ПРОДАЁТСЯ',W/2,23);
-   const nm=HOMEB[k][3],pr=HOMEB[k][1];x.fillStyle='#3a1f0e';let fs=31;x.font=`700 ${fs}px Philosopher, Georgia, serif`;while(x.measureText(nm).width>W-24&&fs>18){fs--;x.font=`700 ${fs}px Philosopher, Georgia, serif`}x.fillText(nm,W/2,75);
+   const nm=HOMEB[k][3],pr=PLOT_COST;x.fillStyle='#3a1f0e';let fs=31;x.font=`700 ${fs}px Philosopher, Georgia, serif`;while(x.measureText(nm).width>W-24&&fs>18){fs--;x.font=`700 ${fs}px Philosopher, Georgia, serif`}x.fillText(nm,W/2,75);
    x.font='700 42px Rubik, system-ui, sans-serif';const w=x.measureText(pr).width,cx=W/2-22;x.fillText(pr,cx,125);const gx=cx+w/2+28,gy=122;x.fillStyle='#7a4a12';x.beginPath();x.arc(gx,gy+2,22,0,7);x.fill();x.fillStyle='#f0b83c';x.beginPath();x.arc(gx,gy,21,0,7);x.fill();x.fillStyle='#d8912a';x.beginPath();x.arc(gx,gy,16,0,7);x.fill();x.fillStyle='#fff0c0';x.beginPath();x.moveTo(gx,gy-13);x.quadraticCurveTo(gx+12,gy-1,gx+7,gy+8);x.quadraticCurveTo(gx,gy+14,gx-7,gy+8);x.quadraticCurveTo(gx-11,gy,gx-4,gy-5);x.quadraticCurveTo(gx-1,gy-7,gx,gy-13);x.fill();
    x.restore()});SGT.needsUpdate=true}
  signArt();try{document.fonts&&document.fonts.ready.then(signArt)}catch(e){}
  let SGW=null,SGF=null;const SA=.52,SV=[0,Math.cos(SA),-Math.sin(SA)],SW=[0,Math.sin(SA),Math.cos(SA)];
- function signs(){for(const m of[SGW,SGF])if(m){sc.remove(m);m.geometry.dispose()}SGW=SGF=null;const ks=LK.filter(k=>!own(k));if(!ks.length)return;const B=HB(),P=[],N=[],U=[],I=[];
+ function signs(){for(const m of[SGW,SGF])if(m){sc.remove(m);m.geometry.dispose()}SGW=SGF=null;const ks=LK.filter(k=>!plot(k));if(!ks.length)return;const B=HB(),P=[],N=[],U=[],I=[];
   for(const k of ks){const L=LOT[k],X=L.cx+L.sx,Z=L.cz+L.sz,y0=L.y||0,b=lb(B,X,Z,0),p=(a,v,w)=>[X+a,y0+.98+SV[1]*v+SW[1]*w,Z+SV[2]*v+SW[2]*w];
    if(!L.bare){const q=lb(B,L.cx,L.cz,0),w=L.hw,h=L.hd;q(0,.012,0,2*w-.5,.02,2*h-.5,0x94764e,4,16);for(let i=0;i<12;i++)q(rnd(-w+.4,w-.4),.024+i*.0012,rnd(-h+.4,h-.4),rnd(.5,1.4),.012,rnd(.4,1.1),hv(pick([0xa6865a,0x846643,0xb09268]),.06),4,16);if(NYR)for(let i=0;i<9;i++)q(rnd(-w+.5,w-.5),.045+i*.0012,rnd(-h+.5,h-.5),rnd(.5,1.5),.03,rnd(.4,1.1),snC(.03),8,31);
     for(const e of[-1,1]){q(0,.36,e*(h-.12),2*w-.24,.03,.03,0xe0cfa4,4);q(e*(w-.12),.36,0,.03,.03,2*h-.24,0xe0cfa4,4);for(const f of[-1,1]){q(e*(w-.12),.24,f*(h-.12),.11,.48,.11,W3,2,31);q(e*(w-.12),.5,f*(h-.12),.15,.06,.15,0xc23a34,4)}}
@@ -4505,25 +4507,85 @@ const nyRim=(b,X,Z,y,n)=>{for(let i=0;i<n*2;i++){const e=i%4,w=rnd(.25,.85),d=rn
    const par=L.g.parent;L.g.visible=true;scn.add(L.g);const op=L.g.position.clone();L.g.position.set(0,0,0);const sv=beds.map(b=>b.visible);ms.geometry.computeBoundingBox();const bb=ms.geometry.boundingBox,c=bb.getCenter(new V3()),s=bb.getSize(new V3()),r=Math.max(s.x/1.62,s.z*.86,s.y*1.25)*.5+.25,cm=new THREE.PerspectiveCamera(30,W/H,.1,80),d=r/Math.tan(PI/12)*1.14;cm.position.set(c.x+d*.34,c.y+d*.66,c.z+d*.72);cm.lookAt(c.x,c.y-.14,c.z);
    const rt=new THREE.WebGLRenderTarget(W*2,H*2),a=LMU.a.value;LMU.a.value=0;R.setRenderTarget(rt);R.render(scn,cm);const px=new Uint8Array(W*H*16);R.readRenderTargetPixels(rt,0,0,W*2,H*2,px);R.setRenderTarget(null);rt.dispose();LMU.a.value=a;par.add(L.g);L.g.position.copy(op);L.g.visible=vis;
    const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const x=cv.getContext('2d'),im=x.createImageData(W*2,H*2);for(let y=0;y<H*2;y++)im.data.set(px.subarray((H*2-1-y)*W*8,(H*2-y)*W*8),y*W*8);x.putImageData(im,0,0);return cv.toDataURL('image/jpeg',.9)}catch(e){console.warn(e);return''}}
- function lotModal(k){const h=HOMEB[k],pr=h[4],p=pr&&PROFS[pr],n=DB.acc.seals,ok=n>=h[1],pic=lotPic(k);
-  modal(h[0],`${pic?`<img class="lotp" src="${pic}" alt="">`:''}<div class="lott"><p>${h[2]}</p><p class="lotc"><b>${h[1]}</b> ${SEAL} <span class="dim">у вас ${n}</span></p>${p&&!hasProf(pr)?`<p class="sm dim">Работать здесь сможет герой с профессией «${p.n}». Ей учит ${p.who} в столице за ${p.cost} золота.</p>`:''}<p class="sm dim">Постройка останется у всех ваших героев.</p></div>`,
-   [ok?[`Купить за ${h[1]} ${plS(h[1])}`,()=>buyLot(k)]:[`Не хватает: ${h[1]-n} ${plS(h[1]-n)}`,()=>sealsInfo(()=>lotModal(k)),'ghost'],...(ok?[['Где взять печати',()=>sealsInfo(()=>lotModal(k)),'ghost']]:[]),['Не сейчас',null,'ghost']])}
- function buyLot(k){const h=HOMEB[k];if(own(k)||DB.acc.seals<h[1])return;DB.acc.seals-=h[1];DB.acc.own[k]=1;P.h.userData.cs=.32;sfx('build');yard();const L=LOT[k],m=lotMat();lotMesh(L).material=m;L.mesh.castShadow=false;RAISE.push({k,m,t:0,n:0});if(k==='p1'||k==='p2')syncAnimals();if(k==='pet')syncPetHome();
+ function lotModal(k){const h=HOMEB[k],n=gold()+DB.acc.gold,ok=n>=PLOT_COST;
+ modal(h[0],`<div class="lott"><p>${h[2]}</p><p class="lotc">Участок: <b>${PLOT_COST}</b> ${COIN}</p><p class="sm dim">Сначала вы покупаете участок и выбираете для него место во дворе. Участок пустой, ничего не построено. Строительство потом стоит ${BUILD_GOLD} ${COIN} и ${h[1]} ${plS(h[1])}.</p><p class="sm dim">У вас: <b>${n}</b> ${COIN}</p></div>`,
+ [ok?[`Выбрать место за ${PLOT_COST} ${COIN}`,()=>startPlace(k,0)]:[`Не хватает: ${PLOT_COST-n} ${COIN}`,null,'ghost'],['Не сейчас',null,'ghost']])}
+// участок уже купен, но постройки ещё нет: выбираем, что строить, и подтверждаем
+function buildModal(k){const h=HOMEB[k],n=DB.acc.seals,g=gold()+DB.acc.gold,pr=h[4],p=pr&&PROFS[pr],ok=n>=h[1]&&g>=BUILD_GOLD,need=[];
+ if(n<h[1])need.push(`печати: ${h[1]-n}`);if(g<BUILD_GOLD)need.push(`золото: ${BUILD_GOLD-g}`);
+ modal(h[0],`<div class="lott"><p>${h[2]}</p><p class="lotc">Строительство: <b>${BUILD_GOLD}</b> ${COIN} и <b>${h[1]}</b> ${SEAL}</p><p class="sm dim">У вас: ${g} ${COIN} и ${n} ${SEAL}</p>${p&&!hasProf(pr)?`<p class="sm dim">Работать здесь сможет герой с профессией «${p.n}». Ей учит ${p.who} в столице за ${p.cost} золота.</p>`:''}<p class="sm dim">Постройка останется у всех ваших героев. Место можно выбрать заново, пока здесь ничего не построено.</p></div>`,
+ [ok?[`Построить за ${BUILD_GOLD} ${COIN}`,()=>buyLot(k)]:[`Не хватает: ${need.join(', ')}`,null,'ghost'],['Выбрать другое место',()=>startPlace(k,1),'ghost'],['Не сейчас',null,'ghost']])}
+ function buyLot(k){const h=HOMEB[k];if(!plot(k)||own(k))return;if(DB.acc.seals<h[1]||!canGold(BUILD_GOLD)){toast(!canGold(BUILD_GOLD)?`Нужно ${BUILD_GOLD} золота`:`Нужно ${h[1]} ${plS(h[1])}`);return}spendGold(BUILD_GOLD);DB.acc.seals-=h[1];DB.acc.own[k]=1;P.h.userData.cs=.32;sfx('build');yard();const L=LOT[k],m=lotMat();lotMesh(L).material=m;L.mesh.castShadow=false;RAISE.push({k,m,t:0,n:0});if(k==='p1'||k==='p2')syncAnimals();if(k==='pet')syncPetHome();
   if(blocked(P.pos.x,P.pos.z)){let b=null;for(let r=.3;r<7&&!b;r+=.25)for(let i=0;i<20;i++){const a=PI/2+(i%2?1:-1)*(i>>1)*PI/10,x=P.pos.x+Math.cos(a)*r,z=P.pos.z+Math.sin(a)*r;if(!blocked(x,z)){b=[x,z];break}}if(b)HOPA={x0:P.pos.x,z0:P.pos.z,x1:b[0],z1:b[1],t:0}}
   save();fsDone();achCheck()}
- function raiseTick(dt){if(HOPA){const q=HOPA;q.t=Math.min(1,q.t+dt*2.6);P.pos.x=lerp(q.x0,q.x1,q.t);P.pos.z=lerp(q.z0,q.z1,q.t);P.vel.set(0,0,0);P.y=Math.sin(q.t*PI)*.9;if(q.t>=1){HOPA=null;P.y=0}}
+ function raiseTick(dt){if(PL)placeTick();if(HOPA){const q=HOPA;q.t=Math.min(1,q.t+dt*2.6);P.pos.x=lerp(q.x0,q.x1,q.t);P.pos.z=lerp(q.z0,q.z1,q.t);P.vel.set(0,0,0);P.y=Math.sin(q.t*PI)*.9;if(q.t>=1){HOPA=null;P.y=0}}
   for(let i=RAISE.length-1;i>=0;i--){const q=RAISE[i],L=LOT[q.k];q.t+=dt;q.m.userData.u.value=q.t;if((q.n-=dt)<=0&&q.t<1.35){q.n=.09;burst(sc,new V3(L.cx+rnd(-L.hw,L.hw),.1+(L.y||0),L.cz+rnd(-L.hd,L.hd)),0xa89878,3,1.2,1.2,.14,.55,3);shake=Math.max(shake,.05)}
    if(q.t>1.75){L.mesh.material=houseMat();L.mesh.castShadow=true;q.m.dispose();RAISE.splice(i,1);sfx('seal');shake=Math.max(shake,.12);const h=HOMEB[q.k];toast(`${h[0]}: построено! Осталось ${DB.acc.seals} ${plS(DB.acc.seals)}`);for(let j=0;j<4;j++)burst(sc,new V3(L.cx+rnd(-L.hw,L.hw)*.8,.7,L.cz+rnd(-L.hd,L.hd)*.8),0xffd060,8,2,4,.09,.9,5);renderStore()}}}
  // двор в согласии со счётом: что стоит, что продаётся, где стены, свет и точки действия
  const WL=[],WLB=[];
- function yard(){LOTK=LK.filter(own).join();for(const k of LK){const L=LOT[k],o=own(k);if(o)lotMesh(L);L.g.visible=o}signs();yardSt()}
+ // ===== Участки: постройку можно поставить в любом свободном месте двора =====
+// Участок покупается за золото и занимает место, которое выбирает игрок. Пустой участок ничего не закрывает.
+// Постройка на нём стоит BUILD_GOLD золота и печати. Места, привязанные к постройке (загон, грядки, котёл, кормушка, огни, домик питомца), едут вместе с ней.
+const plot=k=>!!(own(k)||(DB.acc&&DB.acc.plot&&DB.acc.plot[k]));
+const canGold=n=>gold()+DB.acc.gold>=n;
+// золото: сначала у героя, потом из копилки
+function spendGold(n){if(!canGold(n))return false;const h=Math.min(n,gold());S.store.gold=gold()-h;DB.acc.gold-=n-h;return true}
+// точка, которая едет вместе с постройкой: её координаты считаются от стартового места
+function shp(k,x,y,z){const L=LOT[k];return[x+L.cx-L.ox,y,z+L.cz-L.oz]}
+function shp2(k,x,z){const L=LOT[k];return[x+L.cx-L.ox,z+L.cz-L.oz]}
+// вещи, которые стоят на фиксированных местах внутри постройки
+const MOVE_FIX={cook:()=>[CF],alch:()=>[CA],smith:()=>[AN],p1:()=>[FD],p2:()=>[FD2]};
+const MOVE_LIGHT={cook:()=>[cfl],smith:()=>[fgl]};
+// переставляет постройку в новое место: все координаты сдвигаются на одну и ту же разницу, повтор с тем же местом ничего не меняет
+function moveLot(k,tx,tz){const L=LOT[k];if(!L)return;const dx=tx-L.cx,dz=tz-L.cz;if(Math.abs(dx)<1e-6&&Math.abs(dz)<1e-6)return;
+ L.cx=tx;L.cz=tz;L.x0+=dx;L.x1+=dx;L.z0+=dz;L.z1+=dz;L.g.position.x=tx;L.g.position.z=tz;
+ for(const w of L.wl){w[0]+=dx;w[1]+=dx;w[2]+=dz;w[3]+=dz}
+ for(const v of MOVE_FIX[k]?MOVE_FIX[k]():[]){v.x+=dx;v.z+=dz}
+ for(const l of MOVE_LIGHT[k]?MOVE_LIGHT[k]():[]){l.position.x+=dx;l.position.z+=dz}
+ if(LOTI&&LOTI[k])for(const it of LOTI[k]){it.p.x+=dx;it.p.z+=dz}
+ if(L.pm)L.pm.position.set(tx,.025,tz);
+ if(/^g[123]$/.test(k)){const j=(+k[1]-1)*3;for(let i=j;i<j+3;i++){BEDP[i][0]+=dx;BEDP[i][1]+=dz;const m=beds[i];if(m){m.userData.x=BEDP[i][0];m.userData.z=BEDP[i][1];m.position.set(BEDP[i][0],0,BEDP[i][1]);m.updateMatrix()}}}
+ if(k==='p1'||k==='p2'){const P1=PENS[k==='p1'?0:1];P1[0]+=dx;P1[1]+=dx;P1[2]+=dz;P1[3]+=dz;delete P1.tr;try{syncAnimals()}catch(e){console.warn(e)}}
+ if(k==='pet'){try{syncPetHome()}catch(e){console.warn(e)}}
+}
+function applyPlots(){if(!DB.acc||!DB.acc.pos)return;for(const k of LK){const q=DB.acc.pos[k];if(q)moveLot(k,q[0],q[1])}}
+// пустой участок: зелёная табличка-рамка на земле
+function plotMark(L){if(L.pm)return L.pm;const m=new THREE.Mesh(new THREE.BoxGeometry(2*L.hw-.16,.05,2*L.hd-.16),M(0x7a5a36));m.position.set(L.cx,.025,L.cz);m.receiveShadow=true;sc.add(m);L.pm=m;return m}
+function plotEntry(k){const L=LOT[k],h=HOMEB[k];return{p:new V3(L.cx,0,L.cz),r:Math.min(2.6,Math.max(1.6,Math.min(L.hw,L.hd)+.8)),lot:k,get label(){return`Участок: ${h[0].toLowerCase()} · построить за ${BUILD_GOLD} золота и ${h[1]} ${plS(h[1])}`},act(){buildModal(k)}}}
+// ---- выбор места: игрок встаёт туда, где хочет, и нажимает «Здесь» ----
+let PL=null;
+const PLM={ok:new THREE.MeshBasicMaterial({color:0x6ad46a,transparent:true,opacity:.45,depthWrite:false}),bad:new THREE.MeshBasicMaterial({color:0xe05a4a,transparent:true,opacity:.45,depthWrite:false})};
+// можно ли поставить постройку k центром в (x, z): без дома, дорожек, стен и других построек, на ровной земле
+function plotOK(k,x,z){const L=LOT[k],hw=L.hw+.12,hd=L.hd+.12;
+ if(x-hw<-24||x+hw>24||z-hd<-10.5||z+hd>27.5)return false;
+ if(x+hw>-7.7&&x-hw<7.7&&z+hd>-7.8&&z-hd<7.8)return false;
+ for(const j of LK){if(j===k)continue;const M2=LOT[j];if(x+hw>M2.x0-.05&&x-hw<M2.x1+.05&&z+hd>M2.z0-.05&&z-hd<M2.z1+.05)return false}
+ for(const w of WL){if(x+hw>w[0]&&x-hw<w[1]&&z+hd>w[2]&&z-hd<w[3])return false}
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const sx=x+i*(L.hw-.1),sz=z+j*(L.hd-.1);if(blocked(sx,sz)||onPath(sx,sz,.55)||homeGH(sx,sz)>0)return false}
+ return true}
+function startPlace(k,mv){closeModal();endPlace();const L=LOT[k];
+ const g=new THREE.Mesh(new THREE.BoxGeometry(2*L.hw,.06,2*L.hd),PLM.ok);g.userData.dyn=1;sc.add(g);
+ PL={k,mv:!!mv,g,ok:0,x:L.cx,z:L.cz};
+ const b=document.createElement('div');b.id='plbar';b.innerHTML=`<span>${esc(HOMEB[k][0])}: встаньте туда, где нужна постройка, и нажмите «Здесь»</span><button data-pl="ok">Здесь</button><button data-pl="no" class="ghost">Отмена</button>`;document.body.appendChild(b);
+ b.querySelector('[data-pl=ok]').onclick=placeConfirm;b.querySelector('[data-pl=no]').onclick=endPlace;
+ sfx('click')}
+function placeTick(){if(!PL)return;const x=Math.round(P.pos.x*2)/2,z=Math.round(P.pos.z*2)/2;PL.x=x;PL.z=z;PL.ok=plotOK(PL.k,x,z)?1:0;PL.g.position.set(x,.04,z);PL.g.material=PL.ok?PLM.ok:PLM.bad}
+function placeConfirm(){if(!PL)return;const{k,mv,x,z}=PL;
+ if(!plotOK(k,x,z)){toast('Здесь нельзя: нужна ровная свободная земля без дорожки и других построек');return}
+ if(!mv){if(!spendGold(PLOT_COST)){toast(`Нужно ${PLOT_COST} золота`);return}DB.acc.plot[k]=1;sfx('coin')}
+ DB.acc.pos[k]=[x,z];moveLot(k,x,z);endPlace();yard();save();
+ toast(mv?`${HOMEB[k][0]}: место выбрано`:`Участок куплен. Подойдите к нему и постройте: ${HOMEB[k][0].toLowerCase()}`)}
+function endPlace(){if(PL){if(PL.g.parent)PL.g.parent.remove(PL.g);PL.g.geometry.dispose();PL=null}const b=$('#plbar');if(b)b.remove()}
+addEventListener('keydown',e=>{if(!PL)return;if(e.code==='Enter'){e.preventDefault();e.stopImmediatePropagation();placeConfirm()}else if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();endPlace()}},true);
+
+function yard(){try{applyPlots()}catch(e){console.warn(e)}LOTK=LK.filter(own).join();for(const k of LK){const L=LOT[k],o=own(k),p=plot(k);if(o)lotMesh(L);L.g.visible=o;if(p)plotMark(L);if(L.pm)L.pm.visible=p&&!o}signs();yardSt()}
  function yardSt(){
-  WLB.length=0;WLB.push(...walls);for(const k of LK){const L=LOT[k];if(own(k))WLB.push(...L.wl);else{const x=L.cx+L.sx,z=L.cz+L.sz;WLB.push([x-.8,x+.8,z-.2,z+.1])}}WL.length=0;WL.push(...WLB,...DWL);
-  inter.length=0;inter.push(...baseI);for(const k of LK){const L=LOT[k];if(own(k))inter.push(...(LOTI[k]||[]));else inter.push({p:new V3(L.cx+L.sx,0,L.cz+L.sz),r:Math.min(3.1,Math.max(1.9,Math.min(L.hw,L.hd)+.9)),lot:k,get label(){return`Продаётся: ${HOMEB[k][0].toLowerCase()} · ${HOMEB[k][1]} ${plS(HOMEB[k][1])} (у вас ${DB.acc.seals})`},act(){lotModal(k)}})}
+  WLB.length=0;WLB.push(...walls);for(const k of LK){const L=LOT[k];if(own(k))WLB.push(...L.wl);else if(!plot(k)){const x=L.cx+L.sx,z=L.cz+L.sz;WLB.push([x-.8,x+.8,z-.2,z+.1])}}WL.length=0;WL.push(...WLB,...DWL);
+  inter.length=0;inter.push(...baseI);for(const k of LK){const L=LOT[k];if(own(k))inter.push(...(LOTI[k]||[]));else if(plot(k))inter.push(plotEntry(k));else inter.push({p:new V3(L.cx+L.sx,0,L.cz+L.sz),r:Math.min(3.1,Math.max(1.9,Math.min(L.hw,L.hd)+.9)),lot:k,get label(){return`Продаётся участок: ${HOMEB[k][0].toLowerCase()} · ${PLOT_COST} ${COIN} (у вас ${gold()+DB.acc.gold})`},act(){lotModal(k)}})}
   decInter();homeMapCv=null;yardLight()}
  const YL={G:[],H:[],hal:null};
- function yardLight(){try{const G=[...YL.G],H=[...YL.H];if(own('cook')){G.push([CF.x,.6,CF.z,5.4,0xffbc70,.6]);H.push([CF.x,.7,CF.z,2.4,0xff7a30])}if(own('smith')){G.push([-5.9,.8,6.6,3.6,0xffa858,.6]);H.push([-6.05,.6,6.35,1.3,0xff8a3a])}if(own('ench')){G.push([-14,1,-2.5,4.6,0xb070ff,.75]);H.push([-14,1.7,-2.65,1.3,0xb080ff],[-15.32,1.75,-3.72,.8,0xa060ff],[-12.68,1.75,-3.72,.8,0xa060ff])}if(own('insc')){G.push([-14.4,1,1.2,2.6,0xffbc60,.5]);H.push([-14.48,1.5,.9,.7,0xffc070])}
-   const u=sc.userData,z=own('alch')?[[3.3,.6,-2,3,0x90e070,.35]]:[];for(const t of DIT){const g=(t.D.g||[]).slice(),h=(t.D.h||[]).slice();if(t.k==='braz'){const c=BRZ[(t.q[4]||0)%4][1];g.push([0,1,0,4.4,c,1]);h.push([0,1.2,0,1.9,c])}for(const q of g){const a=rot4(t.r,q[0],q[2]);(t.D.in?z:G).push([t.x+a[0],q[1],t.z+a[1],q[3],q[4],q[5]])}for(const q of h){const a=rot4(t.r,q[0],q[2]);H.push([t.x+a[0],t.y+q[1],t.z+a[1],q[3],q[4]])}}for(const t of[u.lm,u.lmI])if(t)t.dispose();u.lm=lightMap(G,-34,-34,68);u.lmI=lightMap([...G,...z,[3.75,1,-3.6,6,0xffb870,.6],[-1.75,1.2,-3.6,5,0xffb868,1],[-4.6,1.2,1.5,4,0xffa858,.7],[2.5,1.2,2,4.4,0xffa858,.6]],-34,-34,68);const hm=u.hal&&u.hal.material;if(u.hal){sc.remove(u.hal);u.hal.geometry.dispose()}u.hal=halos(sc,H,hm)}catch(e){console.warn(e)}}
+ function yardLight(){try{const G=[...YL.G],H=[...YL.H];if(own('cook')){G.push([CF.x,.6,CF.z,5.4,0xffbc70,.6]);H.push([CF.x,.7,CF.z,2.4,0xff7a30])}if(own('smith')){G.push([...shp('smith',-5.9,.8,6.6),3.6,0xffa858,.6]);H.push([...shp('smith',-6.05,.6,6.35),1.3,0xff8a3a])}if(own('ench')){G.push([...shp('ench',-14,1,-2.5),4.6,0xb070ff,.75]);H.push([...shp('ench',-14,1.7,-2.65),1.3,0xb080ff],[...shp('ench',-15.32,1.75,-3.72),.8,0xa060ff],[...shp('ench',-12.68,1.75,-3.72),.8,0xa060ff])}if(own('insc')){G.push([...shp('insc',-14.4,1,1.2),2.6,0xffbc60,.5]);H.push([...shp('insc',-14.48,1.5,.9),.7,0xffc070])}
+   const u=sc.userData,z=own('alch')?[[...shp('alch',3.3,.6,-2),3,0x90e070,.35]]:[];for(const t of DIT){const g=(t.D.g||[]).slice(),h=(t.D.h||[]).slice();if(t.k==='braz'){const c=BRZ[(t.q[4]||0)%4][1];g.push([0,1,0,4.4,c,1]);h.push([0,1.2,0,1.9,c])}for(const q of g){const a=rot4(t.r,q[0],q[2]);(t.D.in?z:G).push([t.x+a[0],q[1],t.z+a[1],q[3],q[4],q[5]])}for(const q of h){const a=rot4(t.r,q[0],q[2]);H.push([t.x+a[0],t.y+q[1],t.z+a[1],q[3],q[4]])}}for(const t of[u.lm,u.lmI])if(t)t.dispose();u.lm=lightMap(G,-34,-34,68);u.lmI=lightMap([...G,...z,[3.75,1,-3.6,6,0xffb870,.6],[-1.75,1.2,-3.6,5,0xffb868,1],[-4.6,1.2,1.5,4,0xffa858,.7],[2.5,1.2,2,4.4,0xffa858,.6]],-34,-34,68);const hm=u.hal&&u.hal.material;if(u.hal){sc.remove(u.hal);u.hal.geometry.dispose()}u.hal=halos(sc,H,hm)}catch(e){console.warn(e)}}
  const mb=new THREE.Group();mb.add(at(box(.12,1,.12,wd),0,.5,0),at(box(.5,.4,.7,M(0x355a9a)),0,1.1,0));const flag=at(box(.04,.3,.16,M(0xd23a2a)),.28,1.3,.1);mb.add(flag);mb.position.set(3.6,0,6.2);sh(mb);sc.add(mb);
  const pl=new THREE.PointLight(0xa878ff,1.5,9,1.4);pl.position.set(0,2.4,18.3);sc.add(pl);
  const TG=[0,1,2,3].map(treeGeo),treeG=new THREE.Group();
@@ -4552,7 +4614,7 @@ const nyRim=(b,X,Z,y,n)=>{for(let i=0;i<n*2;i++){const e=i%4,w=rnd(.25,.85),d=rn
   M.querySelectorAll('[data-kl]').forEach(b=>b.onclick=()=>{const t=T[+b.dataset.kl],F=FARM[t.k||'boar']||FARM.boar;modal(`${F.n}: забить?`,`<p>Вы получите: мясо ${F.meat}${F.hide?`, шкура ${F.hide}`:''}. Вернуть зверя будет нельзя.</p>`,[['Оставить',penModal],['Забить',()=>{const i=S.tamed.indexOf(t);if(i<0)return;S.tamed.splice(i,1);S.store.meat=(S.store.meat||0)+F.meat;if(F.hide)S.store.hide=(S.store.hide||0)+F.hide;toast(`+${F.meat} мяса${F.hide?`, +${F.hide} шкуры`:''}`);syncAnimals();renderStore();save();penModal()},'bad']])})}
  const APOS=new WeakMap();function syncAnimals(){const put=[];animals.forEach(a=>{APOS.set(a.userData.t,[a.position.x,a.position.z,a.rotation.y,a.userData.pb]);sc.remove(a);a.traverse(o=>{if(o.isMesh&&o.material.name!=='sh'){o.material.dispose();o.customDepthMaterial&&o.customDepthMaterial.dispose()}})});animals=S.tamed.map((t,i)=>{const b=(FARM[t.k||'boar']||FARM.boar).mk(t.g),pw=PENS.filter((_,j)=>own('p'+(j+1))),pb=pw.length?pw[i%pw.length]:PENS[0];if(!pb.tr){const m=PENS.indexOf(pb)?-1:1;pb.tr={position:{x:(pb[0]+pb[1])/2+m*((pb[1]-pb[0])/2-.75),z:pb[3]-1.35},rotation:{y:0},scale:{x:1},userData:{t:{k:'tr'}}}}
   {const o=APOS.get(t),ok=o&&o[3]===pb,T=pb.tr.position;let X=0,Z=0,far=-1;if(ok){X=o[0];Z=o[1]}else for(let k=0;k<16;k++){const x=rnd(pb[0]+1.3,pb[1]-1.3),z=rnd(pb[2]+1.3,pb[3]-1.3);let d=Math.hypot(x-T.x,z-T.z);for(const q of put)if(q[2]===pb)d=Math.min(d,Math.hypot(q[0]-x,q[1]-z));if(d>far){far=d;X=x;Z=z}}put.push([X,Z,pb]);b.position.set(X,0,Z);b.rotation.y=ok?o[2]:rnd(0,7)}b.userData.pb=pb;b.userData.t=t;b.userData.kid=!t.k&&t.g<60;const hg=at(box(.12,.4,.12,G(0xff4a3a,2)),0,1.3,0);hg.add(at(box(.12,.12,.12,G(0xff4a3a,2)),0,-.34,0));b.add(hg);b.userData.hg=hg;sc.add(b);return b})}
- let homePet=null;function syncPetHome(){if(homePet){sc.remove(homePet);homePet=null}const c=S.cpet;if(!c)return;homePet=beastOf(c.k==='bear'?'bear':'dog');{const o=own('pet'),q=o?[14.5,-1.25]:[[2.7,7.5],[-2.7,7.6],[3.4,8.6],[-3.6,8.4],[2.6,10],[-2,12],[2.6,12.6]].find(q=>!DIT.some(t=>rHit(t.F,[q[0]-.5,q[0]+.5,q[1]-.6,q[1]+.6],0)))||[0,7.2];homePet.position.set(q[0],o?.05:0,q[1])}homePet.rotation.y=.2;homePet.userData.ph=0;sc.add(homePet)}
+ let homePet=null;function syncPetHome(){if(homePet){sc.remove(homePet);homePet=null}const c=S.cpet;if(!c)return;homePet=beastOf(c.k==='bear'?'bear':'dog');{const o=own('pet'),q=o?shp2('pet',14.5,-1.25):[[2.7,7.5],[-2.7,7.6],[3.4,8.6],[-3.6,8.4],[2.6,10],[-2,12],[2.6,12.6]].find(q=>!DIT.some(t=>rHit(t.F,[q[0]-.5,q[0]+.5,q[1]-.6,q[1]+.6],0)))||[0,7.2];homePet.position.set(q[0],o?.05:0,q[1])}homePet.rotation.y=.2;homePet.userData.ph=0;sc.add(homePet)}
  let T=0,ember=0,cook=null,brew=null,breed=0;
  const COOK_T=7,cookQ=k=>k<.5?['Сыровато',.4]:k<.62?['Хорошо',1]:k<=.74?['Идеально',1.5]:k<=.86?['Хорошо',1]:['Подгорело',.35];
  const MC=[[0,0xd86a6a],[.45,0xc88050],[.62,0xb8662a],[.74,0x8a4a1e],[.9,0x3a2418],[1.1,0x1a1210]],mcol=new THREE.Color(),mc2=new THREE.Color();
