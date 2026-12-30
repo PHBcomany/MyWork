@@ -39,7 +39,24 @@ async function play() {
   await tap('#mtog'); await wait(1000); await tap('#mjour,[data-w="jour"]'); await wait(1500); cap('5_window'); sh('adb shell input keyevent KEYCODE_BACK'); await wait(1200);
   // к порталу столицы и в подземелье
   const b = await ev(`var e=document.querySelector('#jb');if(!e)return null;var r=e.getBoundingClientRect(),d=devicePixelRatio;return[(r.x+r.width/2)*d,(r.y+r.height/2)*d]`) || [200, 420];
-  const hint = () => ev(`return [].slice.call(document.querySelectorAll('.hint.on')).map(function(e){return e.textContent.trim()}).join(' ')`); let h = '', side = 110; for (let i = 0; i < 90 && !/Портал/.test(h); i++) { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0] + side)} ${Math.round(b[1])} 420`); await wait(300); h = await hint(); if (i === 44) side = -side; }
+  const hint = () => ev(`return [].slice.call(document.querySelectorAll('.hint.on')).map(function(e){return e.textContent.trim()}).join(' ')`); let h = ''; const stick = async (dx, dy, ms) => { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0] + dx)} ${Math.round(b[1] + dy)} ${ms}`); await wait(300); };
+  const toGate = async () => { h = ''; let side = 110; for (let i = 0; i < 90 && !/Портал/.test(h); i++) { await stick(side, 0, 420); h = await hint(); if (i === 44) side = -side; } };
+  await toGate();
+  // двор: окно «Стройка», картинки построек, огород за печати
+  try {
+    log('к портальной арке:', h); await tap('.hint.on'); await wait(1500); const go = await say('Домой'); log('двор:', go ? await until(`document.querySelector('#ui-home').classList.contains('on')&&${open}`) : 'НЕТ КНОПКИ «Домой»'); await wait(4000); cap('y1_home');
+    await tap('.mb[data-x="b"]'); await wait(1200); cap('y2_open'); await wait(9000); cap('y3_build');
+    log('окно двора:', await ev(`var w=document.querySelector('#dwin');return w&&w.classList.contains('on')?'открыто, карточек '+w.querySelectorAll('.dlk').length:'ЗАКРЫТО'`), '·', await lay());
+    log('картинки построек, яркость:', await ev(`var c=document.createElement('canvas');c.width=c.height=8;var x=c.getContext('2d');return [].slice.call(document.querySelectorAll('#dwl img')).slice(0,14).map(function(i){if(!i.src||!i.naturalWidth)return 'НЕТ';x.clearRect(0,0,8,8);x.drawImage(i,0,0,8,8);var d=x.getImageData(0,0,8,8).data,s=0,k;for(k=0;k<256;k+=4)s+=d[k]+d[k+1]+d[k+2];s=Math.round(s/64);return s<9?'ЧЁРНАЯ':s}).join(' ')`));
+    await tap('.dlk[data-k="@g1"]'); await wait(2500); cap('y4_garden'); await tap('#dwa [data-a="buy"]'); await wait(2500); cap('y5_place');
+    const land = () => ev(`var a=JSON.parse(localStorage.getItem('dungeons.v2')||'{}').acc||{};return (a.own||{}).g1?'огород стоит '+JSON.stringify((a.lots||{}).g1||'на обычном месте')+', печатей '+a.seals:''`);
+    log('место огорода:', await ev(`return document.querySelector('#dbar').innerText.replace(/\\s+/g,' ')`)); let g = '';
+    for (let i = 0; i < 6 && !g; i++) { await tap('#dbb [data-d="put"]'); await wait(6500); g = await land(); if (!g) await stick([0, 110, 0, -110][i % 4], [110, 0, -110, 0][i % 4], 900); }
+    log('после покупки:', g || 'ОГОРОД НЕ ВСТАЛ'); cap('y6_done'); log('кадров в секунду во дворе:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`));
+  } catch (e) { log('СБОЙ двора', String(e.stack || e).slice(0, 300)); cap('y_fail'); }
+  // назад в столицу: новый герой после запуска стоит там
+  await ev(`setTimeout(function(){location.reload()},50);return 1`); await wait(9000); log('игра открылась снова:', await until(`(document.querySelector('.chrow')||document.querySelector('#ui-city').classList.contains('on')||document.querySelector('#ui-home').classList.contains('on'))&&${open}`)); await wait(3000);
+  await toGate();
   log('подсказка:', h); await tap('.hint.on'); await wait(1500); cap('6_portal'); await say('подземелья'); await wait(1500); cap('6_gate'); const t0 = Date.now(); await say('Войти на'); await wait(1500); for (let i = 0; i < 4 && !await ev(`return document.querySelector('#ui-dungeon').classList.contains('on')`); i++) { await say('Войти'); await wait(1500); }
   log('подземелье:', await until(`document.querySelector('#ui-dungeon').classList.contains('on')&&${open}`)); log('этаж открылся через', ((Date.now() - t0) / 1000).toFixed(1), 'с'); await wait(4000); cap('7_dungeon'); log('подземелье,', await lay()); await map('dungeon', '#gmap'); log('полосы телефона в подземелье:', bars());
   log('кадров в секунду:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`));
@@ -66,4 +83,4 @@ async function pidOf(want) { let q = ''; for (let i = 0; i < 4; i++) { q = sh('a
   try { await play(); } catch (e) { log('СБОЙ игры', String(e.stack || e).slice(0, 300)); cap('fail'); }
   fs.writeFileSync(`shots/old_${tag}_log.txt`, L().split('\n').filter(s => /Capacitor|chromium|AndroidRuntime|FATAL|cr_/i.test(s)).map(s => s.slice(0, 260)).slice(0, 200).join('\n'));
 })().catch(e => log('СБОЙ', String(e.stack || e).slice(0, 300))).finally(() => process.exit(0));
-// проверка второй сборки версии 47
+// версия 52: двор на старых телефонах
