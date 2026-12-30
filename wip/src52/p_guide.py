@@ -52,4 +52,7 @@ cut("function decHello(){decNew();", "function dwDraw(){", r'''function decHello
  if(!A.lh){see(()=>{A.lh=1;A.dh=1;save();const old=A.hs&&!A.hb;modal(old?'Ваш двор теперь можно перестроить':'Доска построек',`<img class="lotp" src="${views.home.hs.pic(old?1:0)}" alt=""><div class="lott">${old?`<p>Дом, огороды, загоны и мастерские переставляют куда угодно, это бесплатно. Кнопка «Переставить» в окне «Двор и дом».</p><p>Дом бывает трёх видов, у каждого своя польза. Сменить вид стоит ${HCOST} ${COIN}.</p>`:`<p>У портала стоит доска построек. Участок под дом стоит ${HLAND} ${COIN}, сам дом ${HCOST} ${COIN}. Место и вид дома выбираете вы.</p><p>Огороды, загоны и мастерские продаются там же за печати очага.</p>`}<p class="sm dim">${isTouch()?'Окно открывает кнопка «Двор» справа внизу.':'Окно открывает клавиша B или доска у портала.'}</p></div>`,[['Открыть окно',()=>decWin('land')],['Понятно',null,'ghost']])});return}
  if(!A.dh&&document.body.classList.contains('dnw')){A.dh=1;see(()=>toast(isTouch()?'Двор и комнату можно украсить. Кнопка «Двор» справа внизу':'Двор и комнату можно украсить. Кнопка с домиком или клавиша B',7000))}}
 ''')
+# картинка в окне не должна вытеснять текст на невысоком экране
+rep('.lotp{display:block;width:100%;aspect-ratio:12/7;', '.lotp{display:block;width:100%;max-height:36vh;aspect-ratio:12/7;')
+rep('.lotp{margin:3px 0 0!important;aspect-ratio:auto!important;', '.lotp{margin:3px 0 0!important;max-height:none;aspect-ratio:auto!important;')
 d.save(sys.argv[2])
