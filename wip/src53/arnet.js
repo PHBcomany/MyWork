@@ -15,12 +15,12 @@
  function anFlags(f,q){for(let i=0;i<5;i++){const k=ANCK[i],b=1<<(i===2?4:i>2?i-1:i);f.q[k]=q&b?Math.max(f.q[k],.3):0}if(q&16)f.q.stun=Math.max(f.q.stun,.3)}
  const anBits=f=>(f.q.stun>0?1:0)|(f.q.root>0?2:0)|(f.q.slow>0?4:0)|(f.q.vuln>0?8:0)|(f.q.sleep>0?16:0)|(f.dead?32:0);
  function anNet(dt){const A=AN,N=A.net;if(!N)return;const now=performance.now(),G=MP._gp;
-  if(N.last&&now-N.last>3500&&A.st!=='res'&&A.F.some(f=>f.peer)){anOut('Игра была свёрнута, дальше за вас сражается бот');return}N.last=now;
-  for(const f of A.F)if(f.peer){const p=f.p,has=G.get(f.peer)===p,q=has&&p.v==='arena'&&p.an&&p.an.i===N.id?p.an:null;if(q)f.was=1;f.awy=q&&!p.aw&&now-p.at<2500?0:(f.awy||0)+dt;
-   if(!has||f.was&&!q||f.awy>(f.was?2.5:16)){if(A.st!=='res'){if(f.was&&p.an&&p.an.s)N.sv[f.peer]=p.an.s;anLeft(f)}continue}
-   if(!q)continue;if(q.s)N.sv[f.peer]=q.s;const t=f.nt,sm=q.r===A.rd;t.x=p.tx;t.z=p.tz;t.y=p.ty||0;t.f=p.tf;t.m=p.m;if(sm&&A.st!=='in'&&A.st!=='wait'){f.hp=f.dead?0:Math.max(1,p.hp*f.max);anFlags(f,q.q);anGone(f,q.q&32,dt)}}
+  if(N.last&&now-N.last>3000&&A.st!=='res'&&A.F.some(f=>f.peer)){anOut('Игра была свёрнута, дальше за вас сражается бот');return}N.last=now;
+  for(const f of A.F)if(f.peer){const p=f.p,has=G.get(f.peer)===p,q=has&&p.v==='arena'&&p.an&&p.an.i===N.id?p.an:null;if(q)f.was=1;f.awy=q&&!p.aw&&now-p.at<1500?0:(f.awy||0)+dt;
+   if(!has||f.was&&!q||f.awy>(f.was?2:16)){if(A.st!=='res'){if(f.was&&p.an&&p.an.s)N.sv[f.peer]=p.an.s;anLeft(f)}continue}
+   if(!q)continue;if(q.b&&A.st!=='res'&&q.b.some(b=>b[0]===A.ME.i)){anOut('Связь прерывалась, дальше за вас сражается бот');return}if(q.s)N.sv[f.peer]=q.s;const t=f.nt,sm=q.r===A.rd;t.x=p.tx;t.z=p.tz;t.y=p.ty||0;t.f=p.tf;t.m=p.m;if(sm&&A.st!=='in'&&A.st!=='wait'){f.hp=f.dead?0:Math.max(1,p.hp*f.max);anFlags(f,q.q);anGone(f,q.q&32,dt)}}
   const ld=N.ord.find(id=>id===CO.me||A.F.some(f=>f.peer===id))||CO.me,own=ld===CO.me;if(own!==A.own){A.own=own;for(const f of A.F)if(f.bot)f.far=own?0:1}
-  if(!own){const p=G.get(ld),q=p&&p.v==='arena'&&p.an&&p.an.i===N.id?p.an:null;if(q){if(q.n!==N.sn){N.sn=q.n;if(q.b)for(const b of q.b){const f=A.F[b[0]];if(!f)continue;if(f.me){if(A.st!=='res')anOut('Связь прерывалась, дальше за вас сражается бот');return}if(f.peer){anLeft(f)}const t=f.nt||(f.nt={});t.x=b[1];t.z=b[2];t.y=b[3];t.f=b[4];t.m=b[5];f.nq=b[7];f.nr=q.r;if(q.r===A.rd&&!f.dead)f.hp=Math.max(1,b[6]/1000*f.max)}anSync(q)}
+  if(!own){const p=G.get(ld),q=p&&p.v==='arena'&&p.an&&p.an.i===N.id?p.an:null;if(q){if(q.n!==N.sn){N.sn=q.n;if(q.b)for(const b of q.b){const f=A.F[b[0]];if(!f)continue;if(f.me)continue;if(f.peer){anLeft(f)}const t=f.nt||(f.nt={});t.x=b[1];t.z=b[2];t.y=b[3];t.f=b[4];t.m=b[5];f.nq=b[7];f.nr=q.r;if(q.r===A.rd&&!f.dead)f.hp=Math.max(1,b[6]/1000*f.max)}anSync(q)}
     if(A.net&&A.st==='go')for(const f of A.F)if(f.bot&&f.far&&f.nr===A.rd){anFlags(f,f.nq);anGone(f,f.nq&32,dt)}}}
   if(A.net&&A.st==='res'){const k=JSON.stringify(N.sv);if(k!==N.sk){N.sk=k;anTabNow()}}}
  // весть о павшем могла не дойти: через полсекунды верим его здоровью
@@ -57,7 +57,7 @@
  function anGive(e,k,m,d,nm){e.bf[k]=[d,m];if(k==='spd'){if(e.me)P.dcd=0;else e.dg=Math.min(e.dg,.3)}if(nm&&(e.me||AN.n<3))anTxt(e,nm,'crit',.7)}
  // что рассказываем друзьям о бое и что читаем от них
  function anTell1(){const A=AN,N=A&&A.net;if(!N)return null;const o={i:N.id,r:A.rd,q:anBits(A.ME)};if(A.own){o.m=[ANST.indexOf(A.st),r1(A.t),r1(A.tt),A.sc[0],A.sc[1]];o.b=A.F.filter(f=>f.bot).map(f=>[f.i,r2(f.pos.x),r2(f.pos.z),r2(f.A.y),r2(f.A.face),r1(Math.min(1.3,Math.hypot(f.A.vel.x,f.A.vel.z)/5.6)),Math.round(f.hp/f.max*1000),anBits(f)])}
-  if(A.st==='end'||A.st==='res')o.s=A.F.map(f=>[f.i,Math.round(f.s.dmg),Math.round(f.s.heal),f.s.kill,f.s.die]).filter(q=>q[1]||q[2]||q[3]||q[4]);return o}
+  if(A.st==='end'||A.st==='res'||(N.sm=(N.sm||0)+1)%12===0)o.s=A.F.map(f=>[f.i,Math.round(f.s.dmg),Math.round(f.s.heal),f.s.kill,f.s.die]).filter(q=>q[1]||q[2]||q[3]||q[4]);return o}
  function anRead(r){if(!r||typeof r!=='object')return null;const I=(v,b)=>num(v,0,b)|0,o={n:++anSeq,i:String(r.i||'').slice(0,80),r:I(r.r,99),q:I(r.q,63)};if(Array.isArray(r.m))o.m=[I(r.m[0],4),num(r.m[1],-9,30),num(r.m[2],0,900),I(r.m[3],3),I(r.m[4],3)];
   if(Array.isArray(r.b))o.b=r.b.slice(0,20).filter(Array.isArray).map(b=>[I(b[0],19),num(b[1],-24,24),num(b[2],-20,20),num(b[3],0,4),num(b[4],-1e3,1e3),num(b[5],0,1.3),num(b[6],0,1000),I(b[7],63)]);if(Array.isArray(r.s))o.s=r.s.slice(0,20).filter(Array.isArray).map(b=>[I(b[0],19),I(b[1],1e6),I(b[2],1e6),I(b[3],99),I(b[4],99)]);return o}
  // итоги складываем: каждый считал то, что досталось его бойцам

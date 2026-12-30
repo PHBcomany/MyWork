@@ -2,12 +2,12 @@
 const ARB=(()=>{const pf=()=>performance.now(),SK=[.2,.55,.95],SW='<svg viewBox="0 0 24 24"><path d="M8 4l-5 4.500L8 13V10h8V7H8zM16 11l5 4.500L16 20v-3H8v-3h8z"/></svg>';
  // B: мой сбор. host 1: собираю я. L: [[номер игрока, сторона]], g: зерно начатого боя, play: герой уже на арене
  let B=null,card=null,no='',nid=0,dk='',dT=0;const box=document.createElement('div');box.id='acall';box.className='pn';document.querySelector('#stage').appendChild(box);
- const gp=()=>MP._gp,live=p=>!!p&&gp().get(p.peer)===p&&p.hi&&!p.aw,alien=p=>!!p.gv&&p.gv!==GAMEV,side=id=>{const q=B&&B.L.find(q=>q[0]===id);return q?q[1]:-1},cnt=t=>B.L.filter(q=>q[1]===t).length,sz=n=>`${n} на ${n}`,free=()=>!!S&&!!cur&&!!cur.walk&&!ANON&&cur!==views.dungeon&&!P.dead&&!LDN;
+ const gp=()=>MP._gp,live=p=>!!p&&gp().get(p.peer)===p&&p.hi&&!p.aw,stay=p=>!!p&&gp().get(p.peer)===p&&p.hi&&pf()-p.at<25000,win=()=>$('#modal').classList.contains('on')&&!!$('#arlb'),alien=p=>!!p.gv&&p.gv!==GAMEV,side=id=>{const q=B&&B.L.find(q=>q[0]===id);return q?q[1]:-1},cnt=t=>B.L.filter(q=>q[1]===t).length,sz=n=>`${n} на ${n}`,free=()=>!!S&&!!cur&&!!cur.walk&&!ANON&&cur!==views.dungeon&&!P.dead&&!LDN;
  function host(n){if(!S||ANON||!CO.me)return;B={host:1,to:CO.me,id:CO.me+'.'+(++nid),n:n||1,b:1,g:0,done:0,play:0,L:[[CO.me,0]],t:pf(),lv:S.lv||1};open();MP.push()}
  function join(p){if(!live(p)||!p.arh||p.arh.g||!free())return;if(alien(p)){toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, чтобы биться вместе`);return}cardOff();no=p.arh.id;B={host:0,to:p.peer,nm:p.nm,id:p.arh.id,n:p.arh.n,b:p.arh.b,g:0,done:0,play:0,L:p.arh.L,tm:-1,t:pf(),miss:0,lv:1};
   if($('#inv').classList.contains('on'))closeInv();if($('#vend').classList.contains('on'))closeVend();if($('#crw').classList.contains('on'))closeCraft();if(dwOn())dwOff();if(BM.on)bmClose();open();MP.push()}
  // q 1: молча
- function leave(q){if(!B)return;const h=B.host,w=!!$('#arlb');B=null;dk='';if(w)closeModal();if(!q&&h&&MP.friends().length)toast('Сбор на арену распущен');MP.push()}
+ function leave(q){if(!B)return;const h=B.host,w=win();B=null;dk='';if(w)closeModal();if(!q&&h&&MP.friends().length)toast('Сбор на арену распущен');MP.push()}
  function open(){dk='';modal('Бой с друзьями','<div class="arw arlb" id="arlb"></div>',B.host?[['Начать бой',()=>start()],['Распустить сбор',null,'ghost']]:[['Выйти из сбора',null,'ghost']]);$('#modal .mbox').classList.add('gw');B.seen=1;draw()}
  function start(){if(!B||!B.host)return;if(B.L.length<2){toast('Пока никто не присоединился. Подождите друга или выберите бой с ботами');open();return}B.g=1+(Math.random()*1e9|0);B.lv=S.lv||1;MP.push();enter()}
  function enter(){const b=B;b.play=1;b.seen=0;b.done=b.g;cardOff();closeModal();const o={n:b.n,fr:1,sk:SK[b.b],seed:b.g,lv:b.lv,net:{id:b.id+':'+b.g,host:b.to,L:b.L.map(q=>q.slice())}};loadS('Арена',()=>{if(B===b)go('arena',o)})}
@@ -23,15 +23,15 @@ const ARB=(()=>{const pf=()=>performance.now(),SK=[.2,.55,.95],SW='<svg viewBox=
   if(card){const p=card.p;if(!live(p)||!p.arh||p.arh.id!==card.id||p.arh.g||!free()||now-card.t>4e4)cardOff()}
   else if(!B&&free()&&!$('#call').classList.contains('on')&&!$('#tcall').classList.contains('on'))for(const p of gp().values())if(live(p)&&p.arh&&!p.arh.g&&p.arh.id!==no&&!alien(p)){show(p);break}
   if(!B)return;
-  if(!B.play&&B.seen&&!$('#arlb')&&!LDN){leave();return}
-  if(B.host){let ch=0;if(!B.play){for(const q of B.L.slice()){if(q[0]===CO.me)continue;const p=gp().get(q[0]);if(!live(p)||!p.arj||p.arj.id!==B.id){q.out=(q.out||0)+1;if(q.out>8){B.L.splice(B.L.indexOf(q),1);ch=1;if(p)toast(`${p.nm} выходит из сбора`)}continue}q.out=0;const w=p.arj.tm;if(w>=0&&w!==q.w){q.w=w;if(w!==q[1]&&cnt(w)<B.n){q[1]=w;ch=1}}}
-    for(const p of gp().values())if(live(p)&&p.arj&&p.arj.id===B.id&&side(p.peer)<0){const w=p.arj.tm>=0?p.arj.tm:B.n===1?1:cnt(0)<=cnt(1)?0:1,t=cnt(w)<B.n?w:cnt(1-w)<B.n?1-w:-1;if(t>=0){const q=[p.peer,t];q.w=p.arj.tm;B.L.push(q);ch=1;sfx('chime');toast(`${p.nm} выходит на арену`)}}}
+  if(!B.play&&B.seen&&!win()&&!LDN){leave();return}
+  if(B.host){let ch=0;if(!B.play){for(const q of B.L.slice()){if(q[0]===CO.me)continue;const p=gp().get(q[0]);if(!stay(p)||!p.arj||p.arj.id!==B.id){q.out=(q.out||0)+1;if(q.out>8){B.L.splice(B.L.indexOf(q),1);ch=1;if(p)toast(`${p.nm} выходит из сбора`)}continue}q.out=0;const w=p.arj.tm;if(w>=0&&w!==q.w){q.w=w;if(w!==q[1]&&cnt(w)<B.n){q[1]=w;ch=1}}}
+    for(const p of gp().values())if(live(p)&&p.arj&&p.arj.id===B.id&&side(p.peer)<0){const w=p.arj.tm>=0?p.arj.tm:B.n===1?1-side(CO.me):side(CO.me),t=cnt(w)<B.n?w:cnt(1-w)<B.n?1-w:-1;if(t>=0){const q=[p.peer,t];q.w=p.arj.tm;B.L.push(q);ch=1;sfx('chime');toast(`${p.nm} выходит на арену`)}}}
    if(ch)MP.push()}
-  else{const p=gp().get(B.to);if(!live(p)||!p.arh||p.arh.id!==B.id){B.miss=(B.miss||0)+1;if(B.miss>12){const nm=B.nm;leave(1);if(!ANON)toast(`${nm}: сбор на арену закончен`)}return}
+  else{const p=gp().get(B.to);if(!stay(p)||!p.arh||p.arh.id!==B.id){B.miss=(B.miss||0)+1;if(B.miss>12){const nm=B.nm;leave(1);if(!ANON)toast(`${nm}: сбор на арену закончен`)}return}
    B.miss=0;Object.assign(B,{n:p.arh.n,b:p.arh.b,L:p.arh.L,g:p.arh.g,lv:p.arh.lv});const inn=side(CO.me)>=0;if(inn)B.wt=0;else if((B.wt=(B.wt||0)+1)>30&&!B.play){leave(1);toast('Все места на арене заняты');return}
    if(B.g&&B.g!==B.done&&inn&&!LDN&&(!B.play||ANON)){if(ANON&&views.arena.AN&&views.arena.AN.st!=='res')return;enter();return}}
   draw()}
- function draw(){const el=$('#arlb');if(!el||!B)return;const me=CO.me,my=Math.max(0,side(me)),H=B.host,who=id=>{if(id===me)return{nm:(DB.chars[DB.cur]||{}).name||'Вы',C,lv:S.lv||1,me:1};const p=gp().get(id);return p?{nm:p.nm,C:p.C,lv:p.lv}:null};
+ function draw(){const el=$('#arlb');if(!el||!B||!win())return;const me=CO.me,my=Math.max(0,side(me)),H=B.host,who=id=>{if(id===me)return{nm:(DB.chars[DB.cur]||{}).name||'Вы',C,lv:S.lv||1,me:1};const p=gp().get(id);return p?{nm:p.nm,C:p.C,lv:p.lv}:null};
   const col=t=>{const R=B.L.filter(q=>q[1]===t),f=B.n-R.length;return R.map(q=>{const w=who(q[0]);return w?`<div class="arp${w.me?' me1':''}"><span class="ci" style="--c:${hx(w.C.col)}">${svg(w.C.ic)}</span><b>${esc(w.nm)}</b><em>${w.lv} ур.</em>${H||w.me?`<button class="arsw" data-mv="${esc(q[0])}" aria-label="Сменить сторону">${SW}</button>`:''}</div>`:''}).join('')+(f>0?`<div class="arp bot"><i>${ARIC(1)}</i><b>${f>1?`Боты: ${f}`:'Бот'}</b></div>`:'')},
    out=MP.friends().filter(p=>side(p.peer)<0),bots=B.n*2-B.L.length,
    h=`<div class="gtm">${ARN.map(n=>`<button class="gms${n===B.n?' on':''}" data-n="${n}"${H?'':' disabled'}>${sz(n)}</button>`).join('')}</div>
