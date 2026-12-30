@@ -37,6 +37,10 @@ PT = rd('pet54.js')
 def part(a, b):
     i = PT.index(a) + len(a); return PT[i:PT.index(b, i)].lstrip('\n')
 DATA = PT[:PT.index('//@dungeon')]
+HM = rd('peth54.js')
+def hpart(a, b):
+    i = HM.index(a) + len(a); return HM[i:HM.index(b, i)].lstrip('\n')
+DATA += '// ===== Повадки питомцев: одинаковы в подземелье, дома и в окне =====\n' + '\n'.join(l[1:] if l.startswith(' ') else l for l in part('//@pose', '//@upd').split('\n')) + hpart('//@glob', '//@yard')
 d.rep("// готовое тело вида хранится одно, копия стоит доли миллисекунды\n", DATA + "// готовое тело вида хранится одно, копия стоит доли миллисекунды\n")
 d.rep("function accNorm(){const old=", "function accNorm(){for(const c of Array.isArray(DB.chars)?DB.chars:[])if(c&&c.S&&typeof c.S==='object')petNorm(c.S);const old=")
 d.rep("if(s.cpet)a.own.pet=1;", "if(s.cpet||(s.pets||[]).length)a.own.pet=1;")
@@ -44,7 +48,7 @@ d.rep("if(s.cpet)own.pet=1;if(s.kOwned)own.cook=1}", "if(s.cpet||Array.isArray(s
 
 # ---- подземелье: спутник ----
 d.cut(" const CPD={wolf:{n:'Волк'", " function updBuffs(dt){", part('//@dungeon', '//@pose'))
-d.cut(" // лапы идут в такт пройденному пути, тело чуть пружинит, хвост и голова живут своей жизнью\n function petPose(", " // питомец потерялся совсем: появляется рядом.", part('//@pose', '//@upd'))
+d.cut(" // лапы идут в такт пройденному пути, тело чуть пружинит, хвост и голова живут своей жизнью\n function petPose(", " // питомец потерялся совсем: появляется рядом.", '')
 d.cut(" function updCP(dt){updBuffs(dt);updDruid(dt);", " // детёныш кабана семенит за героем с другой стороны", part('//@upd', '//@cub'))
 d.cut(" function addCub(p,k){const o=cpModel(k);", " // кого бить: ближайшего живого героя.", part('//@cub', '//@mate'))
 d.cut(" // боевой питомец друга: здесь только его вид, укусы считает хозяин\n const mpet=new Set();", " function fallen(on){", part('//@mate', '//@end'))
@@ -87,4 +91,27 @@ d.rep("</style>", """.cpet{pointer-events:auto;cursor:pointer}.cpet #cpn{display
 .cpet em{flex:none;font-style:normal;font-size:11px;margin-left:6px;padding:1px 5px;border-radius:5px;background:#0005;color:#c9b594}.cpet em.on{color:#ffd9a0;background:#5a3a1a}.cpet em kbd{margin-left:4px;font-size:10px;padding:0 3px}body.touch .cpet em kbd{display:none}
 .cpet.lo #cpn span{color:#ff8a7a}.cpet.lo .hp b{background:linear-gradient(90deg,#b02a2a,#ff6a4a)!important;animation:cplo .7s ease-in-out infinite alternate}@keyframes cplo{from{opacity:1}to{opacity:.45}}
 </style>""")
+# ---- дом: все питомцы во дворе, выбор спутника, уход ----
+d.cut("// питомец у будки: сперва поворачивает голову", "function golem(BK){", '')
+d.cut(" function adoptPet(k,cost){", " const ANT={hen:", '')
+d.cut(" const petRow=()=>", " function penModal(){", '')
+d.rep("function penModal(){const T=S.tamed,c=S.cpet,full=", "function penModal(){const T=S.tamed,full=")
+d.cut("   ${c?`<div class=\"sec\">Боевой питомец</div>", "  const M=$('#modal');petBind(penModal);", "`,\n   [['Кормушка',feedAsk],['Питомцы',()=>petWin(),'ghost'],['Закрыть',null,'ghost']]);\n")
+d.rep("  const M=$('#modal');petBind(penModal);", "  const M=$('#modal');")
+d.cut(" let homePet=null;function syncPetHome(){", " let T=0,ember=0,cook=null,", hpart('//@yard', '//@css'))
+d.rep("litHide();if(homePet)syncPetHome()}", "litHide();syncPetHome()}")
+d.rep("if(homePet)homePet.visible=k!=='@pet';yardSt()}", "for(const h of HPT)h.o.visible=h.me||k!=='@pet';yardSt()}")
+d.rep("if(homePet)homePet.visible=true}", "for(const h of HPT)h.o.visible=true}")
+d.rep("crowd:()=>[...animals,homePet,up]", "pets:petApi,crowd:()=>[...animals,...HPT.map(h=>h.o),up]")
+d.rep("if(homePet)petIdle(homePet,dt,S.cpet&&S.cpet.k);", "petYard(dt);")
+d.rep("P.seat?SEATI:nearest(inter);this.near=n;showHint($('#hhint'),n)", "P.seat?SEATI:nearest(inter)||petNear();this.near=n;showHint($('#hhint'),n)")
+d.rep("b.put(a.position.x,.01,a.position.z,blobR(a));b.end()", "b.put(a.position.x,.01,a.position.z,blobR(a));for(const h of HPT)if(h.o.visible)b.put(h.o.position.x,(h.gy||0)+.01,h.o.position.z,h.kd==='bear'?.95:.72);b.end()")
+d.cut(" function petModal(){const c=S.cpet;", " let skT=0;const houseFx=", '')
+d.rep("pet:['Дом питомца',10,'Будка и миска боевого питомца. Накормите его перед походом, и он станет сильнее.','Дом питомца'],", "pet:['Дом питомца',10,'Место для пяти питомцев. Здесь выбирают, кто пойдёт с вами в поход, заводят новых, кормят и дают имена.','Дом питомца'],")
+d.rep("get label(){return S.cpet?`Дом питомца: ${S.cpet.n}${S.petBuff?' (сыт)':''}`:'Дом питомца'},act(){petModal()}", "get label(){const n=petAll(S).length;return n?`Дом питомца: питомцы, ${n} из 5`:'Дом питомца: завести питомца'},act(){petWin()}")
+d.rep("<span>Питомцы</span><b>${ch.S.tamed.length}</b>", "<span>Питомцы</span><b>${petAll(ch.S).length}</b>")
+# живой показ: общая сцена для вещей и питомцев
+d.rep("function dwLive(el,k){if(!pvInit())return;const X=WVW||(WVW=(()=>{", "function wvScene(){return WVW||(WVW=(()=>{")
+d.rep("return{sc,f,cam:new THREE.PerspectiveCamera(26,1,.1,80),lp:0}})());\n if(X.t)X.sc.remove(X.t.g);", "return{sc,f,cam:new THREE.PerspectiveCamera(26,1,.1,80),lp:0}})())}\nfunction dwLive(el,k){if(!pvInit())return;const X=wvScene();if(PTV&&PTV.g.parent)PTV.g.parent.remove(PTV.g);\n if(X.t)X.sc.remove(X.t.g);")
+d.rep("</style>", hpart('//@css', '//@end') + "</style>")
 d.save(sys.argv[2])
