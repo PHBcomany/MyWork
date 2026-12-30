@@ -25,6 +25,8 @@ s=s[:i]+"""#rcast{position:absolute;left:50%;bottom:112px;transform:translateX(-
 body.touch #rcast{bottom:14px;width:36%;padding:6px 12px}body.touch #rcast h3{font-size:14px}
 """+s[j:]
 
+i=s.index("</style>")   # узкий телефон: имя босса в одну строку, подсказки ниже полосы
+s=s[:i]+"@media(max-width:740px){body.touch #bossbar h3{font-size:12.5px;line-height:1.15}body.touch #bossbar h3 .sm{display:block;font-size:10px}body.touch #bossbar{padding:4px 9px 6px;min-width:190px}body.touch #toast{top:88px}}\n"+s[i:]
 # ---------- 2. круги рун, свиток в руках, модель опоры ----------
 rep("const QG=new THREE.PlaneGeometry(2,2);QG.rotateX(-PI/2);","const QG=new THREE.PlaneGeometry(2,2);QG.rotateX(-PI/2);")
 rep("// ===== Герой читает","// ===== Герой читает",0)
@@ -44,6 +46,9 @@ rep("if(u.grip&&!u.air&&!(sw0>0)&&!(cs0>0)&&!(u.hi>0)){","if(u.grip&&!u.air&&!(s
 rep(" if(s.k==='stairs'){const r=s.r1-"," if(s.k==='lift'){P.y=s.y*q*q*(3-2*q);P.face+=dt*(3+15*q*q);s.sc=q<.62?1:Math.max(.04,1-(q-.62)/.38);if(Math.random()<dt*70){const a=rnd(0,PI*2);burst(cur.sc,new V3(s.x+Math.cos(a)*.7,(P.gh||0)+P.y+rnd(-.2,1.4),s.z+Math.sin(a)*.7),pick([0xc4a8ff,0xf0e8ff]),1,.3,2.4,.08,.6,-1)}if(q>=1)go()}\n else if(s.k==='stairs'){const r=s.r1-")
 
 # ---------- 5. подземелье: чтение, обряд, печать ----------
+rep("au.visible=false;lvl.add(au);boss.aura=au;","au.visible=false;lvl.add(au);boss.aura=au;MAKE.tot();")   # опору лепим при входе, а не посреди боя
+rep("const bossUI=on=>{$('#bossbar').style.display=on?'block':'none';","const bossUI=on=>{TOMX=on?1:3;$('#bossbar').style.display=on?'block':'none';")
+rep("function toast(t,ms){t=tkx(t);const d=document.createElement('div');d.textContent=t;{const q=$('#toast');while(q.children.length>(isTouch()?1:3))","let TOMX=3;function toast(t,ms){t=tkx(t);const d=document.createElement('div');d.textContent=t;{const q=$('#toast');while(q.children.length>(isTouch()?1:TOMX))")
 rep("function clear(){clearParts();rch=null;$('#rcast').style.display='none';","function clear(){clearParts();rch=null;rcl=[];rit=null;MOOD=0;MOODQ=-1;HB0=null;rcUI(null);if(P.h)P.h.userData.rd=0;")
 rep(" let zones=[];\n"," let zones=[];\n"+src('ruin.js')+"\n"+src('recall.js')+"\n")
 rep("if(rch&&d>0)cancelRecall();","if(rch&&d>0)readStop('герой получил удар');")

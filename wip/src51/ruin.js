@@ -4,8 +4,10 @@
  const TOTC={stone:[0x8b857c,0x6e6862,0x9a948a],spore:[0xd2416c,0xe8d4b8,0xb8385e],ice:[0x7ad0f8,0xa8e8ff,0x5ab6ee],fire:[0x56464a,0x3e3236,0xff8a2a],bone:[0xe6dcc0,0xcabf9e,0x8a8270],shadow:[0x4a3c6a,0x2e2540,0xb070ff],root:[0x7a5a38,0x64482c,0x86c04c],crystal:[0x7adcff,0xff7ac0,0x9a8aff]};
  const shut=()=>!!(boss&&!boss.dead&&boss.cast&&boss.cast.f==='ruin'),tots=()=>foes.filter(e=>e.D.tot&&e.hp>0),MID=()=>new V3(wx(N/2),0,wx(N/2));
  const totD=()=>{const K=boss&&boss.bk?boss.bk.k:'stone';return Object.assign({},MOB.tot,{K,col:TOTC[K][0]})};
+ // место для опоры: не в камнях и не в лаве, вокруг есть где встать и бить
+ const totOk=(p,any)=>{if(!cell(p.x,p.z)||blocked(p.x,p.z)||inProp(p.x,p.z,.9)||onLava(p))return false;let n=0;const q=new V3();for(let i=0;i<8;i++){q.set(p.x+Math.sin(i*PI/4)*1.9,0,p.z+Math.cos(i*PI/4)*1.9);if(cell(q.x,q.z)&&!onLava(q))n++}return n>=(any?3:6)};
  // хозяин этажа ставит опоры и начинает обряд
- function ruinGo(b){const C0=MID(),L=[],a0=rnd(0,PI*2);for(let k=0;k<3;k++){let q=null;for(let j=0;j<60&&!q;j++){const a=a0+k*PI*2/3+(j%2?1:-1)*Math.ceil(j/2)*.06,r=7.2-(j>>4)*.5,p=new V3(C0.x+Math.sin(a)*r,0,C0.z+Math.cos(a)*r);if(cell(p.x,p.z)&&!blocked(p.x,p.z)&&!inProp(p.x,p.z,.9)&&!L.some(o=>o.distanceTo(p)<4))q=p}if(q)L.push(q)}
+ function ruinGo(b){const C0=MID(),L=[],a0=rnd(0,PI*2);for(let k=0;k<3;k++){let q=null;for(let j=0;j<72&&!q;j++){const a=a0+k*PI*2/3+(j%2?1:-1)*Math.ceil((j%24)/2)*.09,r=7.2-(j/24|0)*.9,p=new V3(C0.x+Math.sin(a)*r,0,C0.z+Math.cos(a)*r);if(totOk(p,j>40)&&!L.some(o=>o.distanceTo(p)<4))q=p}if(q)L.push(q)}
   if(!L.length)return;for(const p of L)addFoe('tot',p,true);castB(b.bk.rit,RUD,'ruin');CO.say(`${b.bk.tn} питают щит! Разбейте их за ${RUD} секунд`);b.sg=2.5}
  // опора живая: не ходит и не бьёт, поднимается из пола и светится
  function totTick(e,dt){const u=e.o.userData;if(e.rs==null){e.rs=0;e.ax=e.pos.x;e.az=e.pos.z;if(rch==null)shake=Math.max(shake,.3)}e.rs=Math.min(1,e.rs+dt*1.5);e.pos.set(e.ax,0,e.az);e.kb.set(0,0,0);e.wind=e.dash=e.tel=e.flee=0;e.st='chase';

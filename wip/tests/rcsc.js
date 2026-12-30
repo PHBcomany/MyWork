@@ -1,0 +1,8 @@
+// rcsc.js <страница> : рост героя после свитка (дома и у друга)
+const { T, W, till, relay, open, st, done, errs } = require('./colib.js'); const page = process.argv[2];
+(async () => { const r = await relay(); const [A, B] = await Promise.all([open(page, 'Лира', 0), open(page, 'Борис', 4)]);
+  for (const p of [A, B]) await p.evaluate(q => MP.joinLan('127.0.0.1', q), r.port); await W(400); await A.evaluate(() => { P.inv = 1e9; __dbg.goL('dungeon', 3); }); await till(() => A.evaluate(() => !!V.F && CO.fk)); await W(300); await B.evaluate(() => MP.follow(MP.friends()[0])); await till(() => A.evaluate(() => CO.list.length === 1), 15000);
+  for (const p of [A, B]) await p.evaluate(() => { P.inv = 1e9; S.store.scroll = 2; }); await A.evaluate(() => { for (const e of V.foes.slice()) V.__hurtFoe(e, 1e9); }); await B.evaluate(q => P.pos.set(q[0] + 1.5, 0, q[1]), await A.evaluate(() => [P.pos.x, P.pos.z])); await W(300);
+  await A.keyboard.press('KeyR'); const seq = []; const z = () => A.evaluate(() => [Object.keys(__dbg.views).find(k => __dbg.views[k] === __dbg.cur), +P.h.scale.x.toFixed(2), +P.y.toFixed(2), P.step ? P.step.k : '', P.h.visible, CO.list.map(f => f.h ? +f.h.scale.x.toFixed(2) : 0).join()]);
+  await till(() => A.evaluate(() => __dbg.cur !== V), 12000); for (let i = 0; i < 8; i++) { seq.push(await z()); await W(150); } await W(1200); const e = await z(), f = await B.evaluate(() => [Object.keys(__dbg.views).find(k => __dbg.views[k] === __dbg.cur), +P.h.scale.x.toFixed(2), +P.y.toFixed(2)]); T('герой дома в полный рост', e[1] > .97 && e[4], [seq, e]); T('друг дома в полный рост', f[1] > .97, f);
+  await r.close(); await done(); })().catch(e => { console.log('СБОЙ', e, errs.slice(0, 5)); process.exit(2); });
