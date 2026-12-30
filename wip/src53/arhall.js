@@ -1,13 +1,15 @@
  // ===== Арена: круглое поле, трибуны, ворота и зрители =====
  // поле лежит вокруг нуля, запад (−x) у синих, восток (+x) у красных. Всё неподвижное собрано в восемь секторов
  const ANR=13,ANRB=16,ANBL=0x3f6fd6,ANRD=0xc9402c,ANGL=0xe9b961;
- const ANE={blue:["............",".....yyy....","...yyyy.....","..yyyy......","..yyy.....w.",".yyyy...www.",".yyyy....w..","..yyy.......","..yyyy......","...yyyyy.y..",".....yyyy...","............"],
+ const ANE={blue:["............",".....yyy....","...yyyy.....","..yyyy......","..yyy...ww..",".yyyy...ww..",".yyyy.......","..yyy.......","..yyyy......","...yyyyy.y..",".....yyyy...","............"],
   red:[".....r......","....rr......","....rrr.r...","..r.rrrrr...","..rrrrrrr...","..rryyrrr...",".rryyyyrr...",".rrywwyyrr..",".rrywwwyrr..","..rrwwyyr...","...rryyrr...",".....rr....."]};
  const ANP={blue:{y:0xffe08a,w:0xfff6d8},red:{r:0xff8a2a,y:0xffd860,w:0xfff6c8}};
+ // свою сторону каждый видит синей: ANX=1, если герой выходит из восточных ворот
+ let ANX=0;
  const anH=(x,y,s)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263)+Math.imul(s|0,1274126177)|0;h=Math.imul(h^h>>>13,1103515245);return((h^h>>>16)>>>0)/4294967296};
  const anSm=(x,y,s)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,p=a*a*(3-2*a),q=b*b*(3-2*b);return(anH(i,j,s)*(1-p)+anH(i+1,j,s)*p)*(1-q)+(anH(i,j+1,s)*(1-p)+anH(i+1,j+1,s)*p)*q};
  // пол: песок с граблями, каменное кольцо у стены, в середине мозаика из синей и красной половин. Кисть 6 см
- const anFM={};function anFloorM(R){if(anFM[R])return anFM[R];const Z=512,K=16,cv=document.createElement('canvas');cv.width=cv.height=Z;const x=cv.getContext&&cv.getContext('2d'),m=new THREE.MeshLambertMaterial({color:0xffffff});if(!x||!x.createImageData)return anFM[R]=m;
+ const anFM={};function anFloorM(R){if(anFM[R*2+ANX])return anFM[R*2+ANX];const Z=512,K=16,cv=document.createElement('canvas');cv.width=cv.height=Z;const x=cv.getContext&&cv.getContext('2d'),m=new THREE.MeshLambertMaterial({color:0xffffff});if(!x||!x.createImageData)return anFM[R*2+ANX]=m;
   const im=x.createImageData(Z,Z),D=im.data,M=R>14?5.4:4.7,q=M-.95,W=R-1.55,nS=Math.round(2*PI*(R-.75)/1.15),nL=Math.round(2*PI*(M-.58)/.62),hex=c=>[c>>16&255,c>>8&255,c&255],
    SA=[[0xa47a4c,0xb18956,0xbd9763,0xc8a470]].map(l=>l.map(hex))[0],ST=[0xa99a86,0x9c8d7a,0xb5a792,0xa3907a].map(hex),BL=[0x2f57b0,0x3a68c8,0x2a4c9e,0x4a7ad8].map(hex),RD=[0xa8332a,0xc04234,0x962a24,0xd05440].map(hex),GD=[0xd9a441,0xe9b961,0xc89234].map(hex),DK=[0x2a2c38,0x333646,0x24252f].map(hex),GR=[0x9ab04a,0xb8c45a].map(hex);
   const pic=(rows,X,Y,cx,cy)=>{const i=Math.floor((X-cx)*K/3+6),j=Math.floor((Y-cy)*K/3+6);return i>=0&&j>=0&&i<12&&j<12?rows[j][i]:'.'};
@@ -23,8 +25,8 @@
     else{// волна делит середину: синие с запада, красные с востока
      const d1=Math.hypot(X,Y-q/2)-q/2,d2=Math.hypot(X,Y+q/2)-q/2,blue=d1<0?1:d2<0?0:X<0,ed=X>=0&&Y>=0?Math.abs(d1):X<=0&&Y<=0?Math.abs(d2):Math.min(Math.abs(d1),Math.abs(d2),9),w=X>=0&&Y>=-.05||X<=0&&Y<=.05?ed:9;
      const ri=Math.floor(r/.26),nk=Math.max(5,Math.round(2*PI*(ri+.5)*.26/.3)),t=a/(2*PI)*nk+anH(ri,0,8),k=Math.floor(t),jn=(t-k)*2*PI*r/nk<.055||r/.26-ri<.2;
-     c=(blue?BL:RD)[anH(ri,k%nk,blue?11:12)*4|0];f=(.9+.16*anH(ri,k,4))*(jn?.7:1);
-     const p=blue?pic(ANE.blue,X,Y,-q*.5+.02,q*.03):pic(ANE.red,X,Y,q*.5,-q*.03);if(p!=='.'){c=hex(ANP[blue?'blue':'red'][p]);f=jn?.86:1}
+     {const own=blue?!ANX:!!ANX;c=(own?BL:RD)[anH(ri,k%nk,blue?11:12)*4|0];f=(.9+.16*anH(ri,k,4))*(jn?.7:1);
+     const p=pic(ANE[own?'blue':'red'],X,Y,blue?-q*.5+.02:q*.5,blue?q*.03:-q*.03);if(p!=='.'){c=hex(ANP[own?'blue':'red'][p]);f=jn?.86:1}}
      if(w<.1){c=GD[1];f=jn?.85:1.05}
      if(r<1.5){// пятиконечная звезда в медальоне
       const g=2*PI/5,b=Math.abs(((Math.atan2(X,-Y)%g)+g*1.5)%g-g/2),R1=1.2,x2=.52*Math.cos(g/2),y2=.52*Math.sin(g/2),px=r*Math.cos(b),py=r*Math.sin(b),S5=(x2-R1)*py-y2*(px-R1)>0;
@@ -33,7 +35,7 @@
     let v=anSm(X*.42+40,Y*.42+40,2)*.62+anSm(X*1.5+9,Y*1.5+9,6)*.38;const g=(r*1.15+anSm(X*.3+7,Y*.3+3,21)*1.6)%1;if(g<.13&&anSm(a*r*.55,r,31)>.34)v-=.17;else if(g<.24&&anSm(a*r*.55,r,31)>.34)v+=.1;if(Math.abs(Y)<1.5+anSm(X*.8+3,1,14)*.7&&Math.abs(X)>M)v-=.1;
     v+=(anH(i>>1,j>>1,17)-.5)*.13;c=SA[Math.max(0,Math.min(3,v*4.4|0))];f=.97+.06*anH(i,j,18);const e=anH(i>>1,j>>1,23);if(e<.004){c=ST[1];f=.9}else if(e<.006)f=.7}
    const s=1-.3*Math.max(0,Math.min(1,(r-(R-1.7))/1.7));D[o]=Math.min(255,c[0]*f*s);D[o+1]=Math.min(255,c[1]*f*s);D[o+2]=Math.min(255,c[2]*f*s);D[o+3]=255}
-  x.putImageData(im,0,0);const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;m.map=t;return anFM[R]=m}
+  x.putImageData(im,0,0);const t=new THREE.CanvasTexture(cv);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;m.map=t;return anFM[R*2+ANX]=m}
  // зритель: рубаха белая, её красит цвет каждого, всё остальное своего цвета. k: 0 смотрит, 1 руки вверх, 2 с флажком
  const ANCG=[];function anMan(k){if(ANCG[k])return ANCG[k];const v=VB(),W=0xffffff,S=[0xe0a878,0xc98e60,0xecbc90][k],H=[0x4a3020,0x2c2226,0xa87838][k];
   v.b(-3,0,-1,6,2,5,0x4a3a34).b(-3,2,-2,6,5,4,W).b(-2,7,-1,4,1,2,S).b(-2,8,-2,4,4,4,S).b(-2,11,-2,4,2,4,H).b(-2,9,-3,4,3,1,H).s(-1,9,2,0x2a1a14).s(1,9,2,0x2a1a14);
@@ -46,11 +48,11 @@
    THREE.Material.prototype.onBeforeCompile.call(m,s)};m.customProgramCacheKey=()=>'crowd';return ANCM=m};
  let ANH=null;
  function anDrop(){if(!ANH)return;const H=ANH;ANH=null;if(H.g.parent)H.g.parent.remove(H.g);H.g.traverse(o=>{if(o.isInstancedMesh&&o.dispose)o.dispose();if(o.geometry&&!o.userData.keep)o.geometry.dispose()})}
- function anHall(R){if(ANH&&ANH.R===R&&ANH.q===GFXT)return ANH;anDrop();const LO=GFXT==='low',G=new THREE.Group(),n=R>14?40:32,st=2*PI/n,B8=[];for(let i=0;i<8;i++)B8.push(HB(0));const gt=n/2,Y=[0,1,0],rows=LO?5:6,r0=R+.78,dr=1.02,up=.7;
+ function anHall(R){if(ANH&&ANH.R===R&&ANH.q===GFXT&&ANH.x===ANX)return ANH;anDrop();const LO=GFXT==='low',G=new THREE.Group(),n=R>14?40:32,st=2*PI/n,B8=[];for(let i=0;i<8;i++)B8.push(HB(0));const gt=n/2,Y=[0,1,0],rows=LO?5:6,r0=R+.78,dr=1.02,up=.7;
   const S1=[0xb7a184,0xab9477,0xc2ad8f],S2=0x8f7a62,S3=0xb9a789,WD=0x8a5f38,PL=0x6e2f44,hgt=a=>{const s=Math.sin(a);return s>.55?1.15:s>.1?1.55:2.05};
   const put=(b,a,r,y,lu,lv,lw,col,k,m,o,du)=>{const s=Math.sin(a),c=Math.cos(a);du=du||0;return b.ob([c*r-s*du,y,s*r+c*du],[-s,0,c],Y,[-c,0,-s],lu,lv,lw,col,k==null?0:k,Object.assign({m:m||63},o||{}))};
   const seats=[];
-  for(let i=0;i<n;i++){const a=i*st,b=B8[Math.floor(((i+.5)/n*8+.5)%8)],T=2*Math.tan(st/2),H=hgt(a),e=(i&1)*.008,dg=Math.min(i,n-i),dw=Math.abs(i-gt),gate=dg<2||dw<2,near=dg<=1||dw<=1,col=i%2?S1[0]:S1[1],nor=Math.abs(i-n*.75)<2.5,team=Math.cos(a)<0?ANBL:ANRD,tk=Math.cos(a)<0?'blue':'red';
+  for(let i=0;i<n;i++){const a=i*st,b=B8[Math.floor(((i+.5)/n*8+.5)%8)],T=2*Math.tan(st/2),H=hgt(a),e=(i&1)*.008,dg=Math.min(i,n-i),dw=Math.abs(i-gt),gate=dg<2||dw<2,near=dg<=1||dw<=1,col=i%2?S1[0]:S1[1],nor=Math.abs(i-n*.75)<2.5,tk=(Math.cos(a)<0)!==!!ANX?'blue':'red',team=tk==='blue'?ANBL:ANRD;
    if(!gate){// стена, цоколь, карниз и полотнище на ней
     put(b,a,R+.36,H/2,T*(R+.7)+.02,H,.66,col,0,1|16);put(b,a,R+.3,.16,T*(R+.64)+.02,.32,.8,S2,0,1|16);put(b,a,R+.34,H+.09,T*(R+.8)+.02,.2+e,.9,S3,4,1|2|16);
     if(nor){}else if(i%2===0){const h=H-.42;put(b,a,R-.005,H-.1-h/2,1.02,h,.05,team,4,1|4|8|32);put(b,a,R-.02,H-.13,1.16,.1,.09,ANGL,4,1|4|8|16|32);put(b,a,R-.02,H-.1-h,1.02,.07,.07,ANGL,4,1|4|8|32);if(H>1.4){const s=Math.sin(a),c=Math.cos(a);b.emb([c*(R-.035),H-.18-h/2,s*(R-.035)],[-s,0,c],Y,[-c,0,-s],ANE[tk],ANP[tk],.92)}}
@@ -62,7 +64,7 @@
    // пилястра на стыке сегментов
    const a2=a+st/2,g2=dg<2&&i!==1||dw<2&&i!==gt+1;if(!(dg<2&&i!==1&&i!==n-2)&&!(dw<2&&i!==gt+1&&i!==gt-2)||0){const H2=Math.max(H,hgt(a+st));put(b,a2,R+.26,H2/2+.12,.5,H2+.24,.92,S1[2],0,1|4|8|16);put(b,a2,R+.22,H2+.3,.66,.16,1.06,S3,4,1|4|8|16|32);put(b,a2,R+.2,.24,.62,.48,1.04,S2,0,1|4|8|16)}}
   // ворота на запад и восток: две башни, арка, герб над ней
-  const gates=[];for(const w of[1,0]){const a=w?PI:0,b=B8[w?4:0],s=0,c=w?-1:1,tc=w?ANBL:ANRD,tk=w?'blue':'red',X=[0,0,c],W=[-c,0,0],bx=(u,r,y,lu,lv,lw,col,k,m,o)=>put(b,a,r,y,lu,lv,lw,col,k,m,o,u);
+  const gates=[];for(const w of[1,0]){const a=w?PI:0,b=B8[w?4:0],s=0,c=w?-1:1,tk=!!w!==!!ANX?'blue':'red',tc=tk==='blue'?ANBL:ANRD,X=[0,0,c],W=[-c,0,0],bx=(u,r,y,lu,lv,lw,col,k,m,o)=>put(b,a,r,y,lu,lv,lw,col,k,m,o,u);
    for(const q of[-1,1]){bx(q*2.72,R+1.15,2.35,2.1,4.7,2.3,S1[q>0?0:1],0,1|4|8|16);bx(q*2.72,R+1.05,.25,2.34,.5,2.5,S2,0,1|4|8|16);bx(q*2.72,R+1.15,4.78,2.4,.26,2.6,S3,4);for(const p of[-.9,0,.9])bx(q*2.72+p,R+.05,5.2,.52,.62,.5,S1[2],0,1|2|4|8|16);for(const p of[-.9,.9])bx(q*2.72+p,R+2.2,5.2,.52,.62,.5,S1[2],0,1|4|8|16);
     bx(q*2.72,R-.03,2.9,1.15,2.7,.06,tc,4,1|4|8|32);bx(q*2.72,R-.05,4.28,1.34,.12,.12,ANGL,4,1|4|8|16|32);bx(q*2.72,R-.05,1.58,1.15,.09,.09,ANGL,4,1|4|8|32);b.emb([c*(R-.07),3,q*2.72*c],X,Y,W,ANE[tk],ANP[tk],1.05)}
    for(const q of[-1,1]){const rc=w?[0x2f55ae,0x3a66c8]:[0xa8372a,0xc04a38];for(let e=0;e<5;e++)bx(q*2.72,R+1.15,5.62+e*.3,1.75-e*.36,.3,1.95-e*.4,rc[e&1],1,1|2|4|8|16);bx(q*2.72,R+1.15,7.2,.2,.34,.2,ANGL,4)}
@@ -95,7 +97,7 @@
   const cap=LO?90:GFXT==='mid'?200:320,CL3=[[],[],[]],bcl=[0x4a78d8,0x6a94e0,0x3a5aa8,0x8aa8d8],rcl=[0xd8503a,0xe07a4a,0xa8382c,0xd89a5a],ncl=[0xe8dcc0,0x7a9a58,0xc8a050,0x8a6a9a,0x5a8a90];
   seats.sort((p,q)=>p[4]-q[4]);const den=Math.min(.86,cap/Math.max(1,seats.length)*1.02);let cnt=0;for(const s of seats){if(anH(s[3]*7+s[5],s[4],41)>den+(s[4]<2?.12:0)||cnt>=cap)continue;cnt++;const k=anH(s[3],s[4]*3+s[5],43);CL3[k<.5?0:k<.8?1:2].push(s)}
   CL3.forEach((L,k)=>{if(!L.length)return;const im=new THREE.InstancedMesh(anMan(k),anCrowdM(),L.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new V3(),z=new V3(),c=new THREE.Color();L.forEach((s,i)=>{const[a,r,y,x,j,e]=s,cs=Math.cos(a),h=anH(x+e*50,j,47);q.setFromEuler(new THREE.Euler(0,Math.atan2(-cs,-Math.sin(a))+(h-.5)*.5,0));m.compose(v.set(cs*r,y,Math.sin(a)*r),q,z.setScalar(.92+h*.2));im.setMatrixAt(i,m);const P0=Math.abs(cs)<.3||h<.3?ncl:cs<0?bcl:rcl;im.setColorAt(i,c.setHex(P0[anH(x,j+e*9,53)*P0.length|0]))});im.frustumCulled=false;im.userData._cr=1e9;im.userData.dyn=1;im.userData.keep=1;im.castShadow=false;G.add(im)});
-  return ANH={R,q:GFXT,g:G,gates,flames,pil,door:0,n:cnt}}
+  return ANH={R,x:ANX,q:GFXT,g:G,gates,flames,pil,door:0,n:cnt}}
  // свет арены: золотой вечер. Огни подземелья гаснут, низкое солнце светит с юго-запада и тянет длинные тени
  let ANS=null,anLit=0;
  function anLight(on){if(on){if(!ANS){ANS=new THREE.DirectionalLight(0xffc98c,.86);ANS.shadow.mapSize.set(1024,1024);Object.assign(ANS.shadow.camera,{left:-19,right:19,top:19,bottom:-19,near:1,far:60});sc.add(ANS);sc.add(ANS.target)}

@@ -3,7 +3,8 @@
 set -e
 B=/home/user/build; cd $B
 mkdir -p wip/src53 wip/tests
-cp /tmp/qa/town/src53/*.py /tmp/qa/town/src53/*.js wip/src53/
+cp /tmp/qa/town/src53/*.py /tmp/qa/town/src53/*.js /tmp/qa/town/src53/*.css wip/src53/
+for f in /tmp/qa/town/src53/*.webp /tmp/qa/tune53.py; do [ -f $f ] && cp $f wip/src53/; done
 cp /tmp/qa/town/mk53.sh /tmp/qa/save53.sh wip/src53/
 for f in $(ls -t /tmp/qa/town/*53.js /tmp/qa/town/baket.js /tmp/qa/town/herom.js /tmp/qa/town/clsinfo.js /tmp/qa/town/rco.js /tmp/qa/town/lvco.js /tmp/qa/town/bldt.js /tmp/qa/news52.py 2>/dev/null) ; do case $f in */chk53.js) ;; *) cp $f wip/tests/ ;; esac; done
 git add wip/src53 wip/tests
