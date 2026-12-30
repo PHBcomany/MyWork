@@ -18,5 +18,10 @@ const where = p => till(p, () => ['#ui-home', '#ui-city'].some(q => document.que
   log('обычный перезапуск:', await session(9343, where));
   fs.rmSync(path.join(dir, 'Local Storage'), { recursive: true, force: true }); log('память страницы пропала:', await session(9344, where), '| прошлая копия:', names(prev));
   fs.rmSync(path.join(dir, 'Local Storage'), { recursive: true, force: true }); fs.writeFileSync(file, '{"chars":[{"na'); log('пропала память и испорчен файл:', await session(9345, where), '| файл:', names(file));
+  // файл правят вне игры: прогресс начинается заново, окно об этом говорит, дальше всё работает как обычно
+  const say = p => till(p, () => { const m = document.querySelector('#modal'); return m && m.classList.contains('on') && m.innerText.replace(/\s+/g, ' ').slice(0, 160); }, null, 9000);
+  { const t = fs.readFileSync(file, 'utf8'), u = t.replace(/"gold":\d+/, '"gold":777777'); log('файл подписан:', /"sig":"[0-9a-z]+"\}$/.test(t), '| правка внесена:', u !== t); fs.writeFileSync(file, u); }
+  log('файл правили вне игры:', await session(9346, async p => [await where(p), await say(p) || 'ОКНА НЕТ'].join(' | ')));
+  log('новый герой после сброса:', await session(9347, p => hero(p, 'Забава', 3)), '| файл:', names(file)); log('и ещё один запуск:', await session(9348, async p => [await where(p), await say(p) || 'окна нет'].join(' | ')));
   log('ошибки страницы:', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет');
 })().catch(e => log('СБОЙ', e.stack || e, [...new Set(errs)].join('\n'))).finally(() => { fs.rmSync(dir, { recursive: true, force: true }); process.exit(0); });
