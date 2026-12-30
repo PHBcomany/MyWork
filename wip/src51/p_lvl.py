@@ -25,7 +25,9 @@ rep("l20:12,m1000:3,","l20:12,l35:14,l50:18,l75:24,l100:40,m1000:3,")
 rep("const L=Math.max(1,S.lv||1);S.stock=","const L=Math.max(1,Math.min(S.lv||1,(S.best||0)+3));S.stock=")
 # ---------- 2. глубина: здоровье и урон врагов, броня, боссы ----------
 rep(" function addFoe0(t,p,alerted){const D=t==='tot'?totD():MOB[t],o=MAKE[t](),s=1+.3*(F-1);",src('lvfx.js')+"\n function addFoe0(t,p,alerted){const D=t==='tot'?totD():MOB[t],o=MAKE[t](),s=FHP(F);")
-rep("dmg:D.dmg*1.5*(1+.17*(F-1))*DMX()","dmg:D.dmg*1.5*FDM(F)*DMX()")
+rep("dmg:D.dmg*1.5*(1+.17*(F-1))*DMX()","dmg:D.dmg*1.5*FDM(F)*DMX()*(F%10?1:.7)")
+# помощники босса слабее обычных врагов: иначе половина боя уходит на них
+rep("const HPM=4*HPX(),e={o,t,D,","const HPM=(F%10?4:1.7)*HPX(),e={o,t,D,")
 rep("(9000+1350*f)*HPX()","bossHP(f)*HPX()",2)
 rep("d*=m.def*(50/(50+gstats().arm))*","d*=m.def*armK(F)*")
 rep("const gearMul=()=>1+gstats().dmg/40+tal('dmgp')/100;","const gearMul=()=>(1+gstats().dmg/40)*(1+tal('dmgp')/100);")
@@ -37,7 +39,7 @@ rep("hurtP((30+F*1.5)*(b.rage?3:1)*1.4)","hurtP((30+F*1.5)*(b.rage?3:1)*1.4*BDX(
 rep("'rock',16+F)","'rock',(16+F)*BDX(F))",2)
 rep("'pool',4+F*.3,","'pool',(4+F*.3)*BDX(F)*.7,",2)
 rep("hurtP(3+F*.3,'lava')","hurtP((3+F*.3)*BDX(F)*.7,'lava')")
-rep("hurtP(3+F*.25,'lava')","hurtP((3+F*.25)*BDX(F)*.7,'lava')")
+rep("hurtP(3+F*.25,'lava')","hurtP((3+F*.25)*BDX(F)*.4,'lava')")
 # ---------- 3. опыт ----------
 rep("heroXP(e.max/4,1);","heroXP(foeXP(e),1);if(lvLow(F)<.7)tip1('lowxp','Этот этаж ниже уровня героя, опыта здесь меньше. Спускайтесь глубже');{const q=tal('kheal'),w=tal('kmana');if(q&&!P.dead)P.hp=Math.min(P.max,P.hp+P.max*q/100);if(w)P.mp=Math.min(P.mmax||100,(P.mp||0)+(P.mmax||100)*w/100)}")
 rep("heroXP(300,1);","heroXP(bossXP(),1);")
@@ -60,4 +62,19 @@ rep("Между рунами ${RCD} секунд.","Между рунами ${RC
 # ---------- 5. новый уровень: золотой столб света, его видят и друзья ----------
 rep(" function boostFx(H,k){const b=BST[k];"," function boostFx(H,k){if(k==='lvl'){if(!lvl)return;const me=H===P,g=new THREE.Group(),a=runeMesh('recall',0xffd25a),s=shaft(0xffe49a,.01);g.add(a,s);g.userData._cr=1e9;addFx(g,1.7,(o,t)=>{o.position.set(H.pos.x,GH(H.pos.x,H.pos.z)+.06,H.pos.z);const e=1-Math.pow(1-Math.min(1,t*2.2),3),f=t<.5?1:1-(t-.5)/.5;a.scale.setScalar(Math.max(.01,2.1*e));a.rotation.y=t*2;a.material.opacity=f;s.scale.set(1.1,.2+1.1*e,1.1);s.material.opacity=.6*f});wave(H.pos.clone().setY(0),3.4,0xffd25a,.7);burst(lvl,H.pos.clone().setY(.6),0xffe08a,30,2.2,5.4,.12,1.2,-1);lightHit(0xffe0a0,2.2,.6);if(me){CO.push('ru','lvl');CO.now=1}else floater(H.pos.clone().add(new V3(0,1,0)),'Новый уровень!','crit');return}const b=BST[k];")
 rep("if(Object.keys(BST).includes(k)&&p.h&&k!=='mapsc')boostFx(p,k);return}","if((k==='lvl'||Object.keys(BST).includes(k))&&p.h&&k!=='mapsc')boostFx(p,k);return}")
+# ---------- 6. восстановление здоровья считается от его запаса, иначе на глубине оно ничего не значит ----------
+rep("P.hp+dt*3);if(!P.dead)P.hp=Math.min(P.max,P.hp+m.regen*dt)}","P.hp+dt*Math.max(3,P.max*.018));if(!P.dead)P.hp=Math.min(P.max,P.hp+m.regen*dt*Math.max(1,P.max*.005))}")
+rep("['Свет в крови','Восстанавливает 2 ед. в секунду','regen',2]","['Свет в крови','Восстанавливает 1% здоровья в секунду','regen',2]")
+rep("['Тёплый свет','Восстанавливает 3 ед. в секунду','regen',3]","['Тёплый свет','Восстанавливает 1,5% здоровья в секунду','regen',3]")
+rep("f.eff==='regen'?`+${f.val} здоровья в секунду`","f.eff==='regen'?`+${String(f.val/2).replace('.',',')}% здоровья в секунду`")
+rep("views.dungeon={coop,","views.dungeon={coop,__bal:()=>({arm:armK(F),gm:gearMul(),db:dmgBase(),at:mods().atk,df:mods().def}),")
+# один удар босса в обычном режиме снимает не больше трети здоровья
+rep("if(!raw&&P.hp<P.max*.34)d*=1-Math.min(60,tal('low'))/100;P.hp-=d;","if(!raw&&P.hp<P.max*.34)d*=1-Math.min(60,tal('low'))/100;if(!raw&&F%10===0&&!HEROIC)d=Math.min(d,P.max*.33);P.hp-=d;")
+# ярость через семь минут, а не через шесть: здоровья у боссов стало больше
+rep("Math.ceil(boss.en==null?360:boss.en)","Math.ceil(boss.en==null?420:boss.en)")
+rep("const en=num(b[7],0,360)","const en=num(b[7],0,420)")
+rep("Math.ceil(b.en==null?360:b.en)","Math.ceil(b.en==null?420:b.en)")
+rep("{en:b.en==null?360:b.en,so:16","{en:b.en==null?420:b.en,so:16")
+# Костяной Король поднимает по одному мертвецу, в третьей фазе по двое: иначе жрец и бард не успевают до самого босса
+rep("if(foes.filter(e=>e.summ).length<4)for(let k=0;k<2;k++){const e=addFoe(pick(['skel','ghoul'])","if(foes.filter(e=>e.summ).length<3)for(let k=0;k<(ph===3?2:1);k++){const e=addFoe(pick(['skel','ghoul'])")
 open(sys.argv[2],'w',encoding='utf-8').write(s); print('уровни: готово',len(s))

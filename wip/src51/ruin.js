@@ -21,7 +21,7 @@
   fx.push({m:e.o,t:0,d:.5,f:(o,k)=>{o.position.y=GH(p.x,p.z)-3.8*k*k;o.rotation.z=.24*k;o.rotation.x=.12*k}});if(!quiet&&shut()){const n=tots().length;if(!n){if(CO.own){CO.push('ci');castStop()}}else if(CO.own)CO.say(`Опора разбита! Осталось: ${n}`)}}
  // щит разбит: босс открыт
  function ruinWin(){const b=boss,p=b.pos.clone();b.stun=5;b.vuln=5;sfx('shbrk');shake=1;hitstop=.12;wave(p,10,b.bk.core,.8);lightHit(b.bk.core,3,.5);burst(lvl,p.clone().setY(2.6),b.bk.core,46,8,5,.2,1.1);sparks(lvl,p.clone().setY(2.4),[0xffffff,b.bk.core],26,{sp:14,life:.6,up:2});floater(p.setY(1.2),'Щит разбит!','crit');toast(`Щит разбит! ${b.nm} оглушён, весь урон по нему +30%`);
-  if(!P.dead){S.st=S.st||{};S.st.ruin=(S.st.ruin||0)+1;try{achCheck()}catch(e){}}}
+  if(!P.dead){const a=Math.min(P.max-P.hp,P.max*.2);if(a>1){P.hp+=a;floater(P.pos,'+'+Math.round(a),'heal');burst(lvl,P.pos.clone().setY(1),0x8affb0,16,1.5,3,.1,.8,-1)}S.st=S.st||{};S.st.ruin=(S.st.ruin||0)+1;try{achCheck()}catch(e){}}}
  function ruinOff(){for(const e of tots())killFoe(e,1)}
  // не успели: удар по всему залу
  function ruinHit(b){const K=b.bk.k,c=TOTC[K],p=b.pos.clone();ruinOff();sfx('ruin');shake=1.2;hitstop=.08;lightHit(b.bk.core,3.4,.7);for(let i=0;i<3;i++)later(i*.12,()=>wave(p,8+i*4,i%2?0xffffff:b.bk.core,.7));for(let i=0;i<34;i++){const a=i*2.4,r=1.5+i*.33;burst(lvl,new V3(p.x+Math.cos(a)*r,.2,p.z+Math.sin(a)*r),i%2?c[i%c.length]:b.bk.core,3,2.4,6,.2,1)}
