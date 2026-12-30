@@ -9411,7 +9411,9 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    e.querySelector('.mx').onclick=e.querySelector('#tdx').onclick=close;e.querySelector('#tdy').onclick=ready;e.querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{tab=b.dataset.tb;sel=null;sfx('click');draw()});
    e.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>tap(b.dataset.w,b.dataset.t,b.dataset.k));
    e.querySelectorAll('[data-q],[data-g]').forEach(b=>b.onpointerdown=v=>{v.preventDefault();const g=b.dataset.g,k=g||b.dataset.q,f=n=>{if(g)gset(k==='all'?1e9:me.g+k*(n>28?250:n>10?50:10));else amt(k==='all'?1e9:+k,1)};f(0);if(k!=='all'&&D)hold={f,n:0,t:pf()+380,t0:pf()}});
-   const m=e.querySelector('#tdm');m.onkeydown=v=>{v.stopPropagation();if(v.key==='Enter'||v.key==='Escape')m.blur()};m.oninput=()=>{const n=Math.min(num(m.value.replace(/\D/g,''),0,GMAX),gold());if(D.s===2){D.me.g=n;D.v++;D.ok=0;D.pk=pk(D.me);stat()}};m.onblur=()=>{if(D)m.value=D.me.g};if(fc){m.focus();try{m.setSelectionRange(9,9)}catch(_){}}}
+   const m=e.querySelector('#tdm');m.onkeydown=v=>{v.stopPropagation();if(v.key==='Enter'||v.key==='Escape')m.blur()};m.oninput=()=>{const n=Math.min(num(m.value.replace(/\D/g,''),0,GMAX),gold());if(D.s===2){D.me.g=n;D.v++;D.ok=0;D.pk=pk(D.me);stat()}};m.onblur=()=>{if(D)m.value=D.me.g};if(fc){if(m.value==='0')m.value='';m.focus();try{m.setSelectionRange(9,9)}catch(_){}}
+   // первая же цифра заменяет ноль и прежнее число: иначе набранные 15 превращались в 150
+   let nw=0;m.onfocus=()=>{nw=1;if(m.value==='0')m.value=''};m.onclick=()=>{if(nw){nw=0;try{m.select()}catch(_){}}}}
   // одинаковые блюда лежат стопкой
   const DG=()=>{const M=new Map();for(const d of S.dishes||[]){const k=fk(d),q=M.get(k);if(q)q.n++;else M.set(k,{k,d,n:1})}return[...M.values()]};
   function gset(n){if(!D||D.s!==2)return;n=Math.max(0,Math.min(n,gold(),GMAX));if(n===D.me.g)return;D.me.g=n;sfx('click');chg()}
