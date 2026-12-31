@@ -1,0 +1,21 @@
+runco|runco.js /tmp/qa/town/now54u.html
+rco1|rco.js /tmp/qa/town/now54u.html 1
+rco2|rco.js /tmp/qa/town/now54u.html 2
+rcsc|rcsc.js /tmp/qa/town/now54u.html
+sexco|sexco.js /tmp/qa/town/now54u.html /tmp/qa/run54x/sexco
+lvco|lvco.js /tmp/qa/town/now54u.html /tmp/qa/run54x/lvco.png
+fart|fart.js now54u.html /tmp/qa/run54x
+ruint|ruint.js now54u.html /tmp/qa/run54x/ruin 10
+readt|readt.js now54u.html /tmp/qa/run54x/read 0,4
+craftt|craftt.js now54u.html /tmp/qa/run54x/craft
+lvlt1|lvlt.js now54u.html 1
+lvlt2|lvlt.js now54u.html 2
+bal|bal.js now54u.html 1,5,12,25
+bossdur|bossdur.js now54u.html 0,4 10
+sexui1|sexui.js now54u.html /tmp/qa/run54x/sexui 1
+sexui2|sexui.js now54u.html /tmp/qa/run54x/sexui 2
+savems|savems.js now54u.html
+relo|relo.js /tmp/qa/town/now54u.html 6
+mbt|mbt.js now54u.html /tmp/qa/run54x/mbt.png
+mbc|mbc.js now54u.html
+mball|mball.js now54u.html /tmp/qa/run54x/mball

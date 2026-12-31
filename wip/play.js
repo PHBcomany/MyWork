@@ -123,6 +123,12 @@ async function arena(p, log, snap, hit) {
   if (!await p.evaluate(over)) { await press(p, '#anq'); await wait(1200); log('сдаёмся:', await pick(p, '#modal .mbtn button', 'Сдаться', 8000)); } const e = await till(p, over, null, 60000); await wait(1500); log('итог:', e ? (await text(p, '#modal')).slice(0, 200) : 'НЕТ ТАБЛИЦЫ'); await snap('end');
   await pick(p, '#modal .mbtn button', 'столиц', 8000); const c = await till(p, () => { const l = [...document.querySelectorAll('#load')].pop(); return document.querySelector('#ui-city').classList.contains('on') && !!l && !l.classList.contains('on'); }, null, 60000); await wait(2000); log('после боя в столице:', !!c); return !!(e && c);
 }
+// герой в проверке новичок, а машина медленная: пока набираем чат, враги могут его победить. Тогда он очнётся в столице, и проверка пойдёт дальше
+async function wake(p, log, who) {
+  const fell = () => { const m = document.querySelector('#modal'); return m.classList.contains('on') && /Вы пали/.test(m.innerText) ? 'окно' : document.querySelector('#fallen').classList.contains('on') ? 'лежит' : ''; };
+  const a = await p.evaluate(fell); if (!a) return false; log(who + ': герой упал'); if (a === 'лежит') { await press(p, '#fallen button'); await till(p, () => { const m = document.querySelector('#modal'); return m.classList.contains('on') && /Вы пали/.test(m.innerText); }, null, 20000); }
+  await pick(p, '#modal .mbtn button', 'Очнуться'); log(who + ': очнулся в столице:', !!await till(p, () => { const l = [...document.querySelectorAll('#load')].pop(); return document.querySelector('#ui-city').classList.contains('on') && !!l && !l.classList.contains('on'); })); await wait(1500); return true;
+}
 const inDungeon = p => till(p, () => document.querySelector('#ui-dungeon').classList.contains('on') && document.querySelector('#floor').textContent);
 // клавиатура телефона: программа сообщает странице, какую долю экрана она закрыла, а страница поднимает поле. Видно ли его?
 const kbWatch = p => p.evaluate(() => { const f = window.dgKb; if (f && !f.w) { window.dgKb = k => { window.__k = k; f(k); }; window.dgKb.w = 1; } return !!f; });
@@ -148,4 +154,4 @@ async function bag(p, log, snap) {
   const a = await c('.hsl .cell[data-src="eq"]'); for (let i = 0; a && i < 14; i++) { await p.mouse.move(a[0], a[1]); await p.mouse.down(); await p.mouse.move(a[0] + 4 + i * 2, a[1] + 4 + i); await p.mouse.up(); await wait(35); } await wait(400); log('сумка, после быстрых щелчков:', await say());
   await p.keyboard.press('Escape'); await wait(600); log('сумка закрыта:', await p.evaluate(() => !document.querySelector('#inv').classList.contains('on') && !document.querySelector('.dragg')));
 }
-module.exports = { quit, arena, bag, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, mapSay, decSay, decPut };
+module.exports = { quit, arena, bag, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, wake, mapSay, decSay, decPut };

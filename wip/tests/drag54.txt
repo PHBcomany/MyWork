@@ -1,0 +1,32 @@
+co2|co2.js /tmp/qa/town/now54u.html
+tabs|tabs.js now54u.html
+cover|cover.js now54u.html mid
+boot|boot.js now54u.html
+uipc|ui44.js now54u.html /tmp/qa/run54d/uipc 1280 720
+uiph|ui44.js now54u.html /tmp/qa/run54d/uiph 915 412 touch
+touch42|touch42.js /tmp/qa/town/now54u.html
+first|first.js now54u.html /tmp/qa/run54d/first
+ph_city|phone43.js now54u.html /tmp/qa/run54d/ph1 город
+ph_home|phone43.js now54u.html /tmp/qa/run54d/ph2 дом
+ph_dun|phone43.js now54u.html /tmp/qa/run54d/ph3 подземелье
+rew|rew.js now54u.html /tmp/qa/run54d/rew
+shop43|shop43.js now54u.html /tmp/qa/run54d/shop
+same|same.js /tmp/qa/town/now54u.html
+phone3|phone3.js /tmp/qa/town/now54u.html /tmp/qa/run54d/ph_
+full_home|full.js /tmp/qa/town/now54u.html home
+full_death|full.js /tmp/qa/town/now54u.html death
+full_save|full.js /tmp/qa/town/now54u.html save
+side|side44.js now54u.html /tmp/qa/run54d/side.png
+first44|first44.js fin54u.html 6
+petw|petway.js /tmp/qa/town/now54u.html 4,25,46,67 wolf 1 25
+money|money.js /tmp/qa/town/now54u.html
+kbd1|kbd.js now54u.html
+kbd2|kbd.js now54u.html /tmp/qa/run54d/kb 640x360
+eat|eat48.js now54u.html /tmp/qa/run54d/eat.jpg
+rcsc|rcsc.js /tmp/qa/town/now54u.html
+readt|readt.js now54u.html /tmp/qa/run54x/read 0,4
+craftt|craftt.js now54u.html /tmp/qa/run54x/craft
+sexui1|sexui.js now54u.html /tmp/qa/run54x/sexui 1
+savems|savems.js now54u.html
+relo|relo.js /tmp/qa/town/now54u.html 6
+mbt|mbt.js now54u.html /tmp/qa/run54x/mbt.png
