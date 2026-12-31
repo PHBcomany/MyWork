@@ -66,10 +66,14 @@ const key = (p, code, type) => p.evaluate(([code, type]) => dispatchEvent(new Ke
 async function walk(p, code, re, ms = 120000) { await key(p, code, 'keydown'); const t = Date.now(); let h = ''; while (Date.now() - t < ms) { h = await hint(p); if (re.test(h)) break; await wait(150); } await key(p, code, 'keyup'); return h; }
 // окно может открыться только на следующем кадре, а кадр на машине проверки бывает дольше секунды: ждём кнопку, а не время
 const pick = async (p, sel, re, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await press(p, sel, re)) return true; await wait(250); } return false; };
+const frames = (p, n) => p.evaluate(n => new Promise(r => { const f = () => n-- > 0 ? requestAnimationFrame(f) : r(); f(); }), n);
+const rate = p => p.evaluate(() => new Promise(r => { let n = 0; const t = performance.now(), f = () => { const d = performance.now() - t; d > 4000 ? r((n / d * 1000).toFixed(1)) : (n++, requestAnimationFrame(f)); }; requestAnimationFrame(f); }));
 // портал столицы и кнопка what в его окне. Рядом стоит Веста: на медленной машине герой делает лишний шаг, и подсказка меняется. Тогда возвращаемся
 async function portal(p, log, what) {
   for (let i = 0; i < 6; i++) {
-    log('портал в столице:', await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Портал/)); await wait(1500); const h = await hint(p); if (!/Портал/.test(h)) { log('прошёл мимо, рядом:', h || 'никого'); continue; }
+    log('портал в столице:', await walk(p, i % 2 ? 'KeyA' : 'KeyD', /Портал/, 45000)); await wait(1500); let h = await hint(p);
+    // машина проверки бывает так занята, что за один кадр герой уходит дальше: возвращаемся по одному кадру и каждый раз смотрим, кто рядом
+    if (!/Портал/.test(h)) { log('прошёл мимо, рядом:', h || 'никого', '· кадров в секунду:', await rate(p)); const c = i % 2 ? 'KeyD' : 'KeyA'; for (let k = 0; k < 12 && !/Портал/.test(h); k++) { await key(p, c, 'keydown'); await frames(p, 2); await key(p, c, 'keyup'); await frames(p, 2); h = await hint(p); } log('вернулся на шаг:', h || 'никого'); if (!/Портал/.test(h)) continue; }
     await press(p, '.hint.on'); if (await pick(p, '#modal button', what, 6000)) return true; log('открылось другое окно:', (await text(p, '#modal')).slice(0, 80)); await press(p, '#modal .mx'); await wait(1000);
   }
   return false;
@@ -154,4 +158,4 @@ async function bag(p, log, snap) {
   const a = await c('.hsl .cell[data-src="eq"]'); for (let i = 0; a && i < 14; i++) { await p.mouse.move(a[0], a[1]); await p.mouse.down(); await p.mouse.move(a[0] + 4 + i * 2, a[1] + 4 + i); await p.mouse.up(); await wait(35); } await wait(400); log('сумка, после быстрых щелчков:', await say());
   await p.keyboard.press('Escape'); await wait(600); log('сумка закрыта:', await p.evaluate(() => !document.querySelector('#inv').classList.contains('on') && !document.querySelector('.dragg')));
 }
-module.exports = { quit, arena, bag, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, wake, mapSay, decSay, decPut };
+module.exports = { frames, rate, quit, arena, bag, frost, isNY, calm, kbWatch, kbSee, typeIn, attach, attachPhone, wait, till, text, press, hint, draw, hero, key, walk, pick, toDungeon, toHome, inDungeon, wake, mapSay, decSay, decPut };

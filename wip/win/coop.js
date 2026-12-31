@@ -1,6 +1,6 @@
 // две копии настоящей игры на одном компьютере: одна открывает игру, другая находит её и входит
 const { spawn, execFileSync } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
-const { attach, wait, till, text, press, draw, hero, key, pick, toDungeon, inDungeon } = require('../play.js');
+const { attach, wait, till, text, press, draw, hero, key, pick, toDungeon, inDungeon, rate } = require('../play.js');
 const EXE = process.argv[2], t0 = Date.now(), errs = []; const log = (...a) => { const s = ((Date.now() - t0) / 1000).toFixed(1) + 's ' + a.join(' '); console.log(s); fs.appendFileSync('shots/coop.txt', s + '\n'); };
 const EXTRA = process.platform === 'linux' ? ['--no-sandbox'] : [];
 // одно окно закрывает другое целиком: Windows перестаёт рисовать нижнее, а проверке нужны оба
@@ -11,7 +11,7 @@ const QUICK = process.env.QUICK || process.platform === 'win32'; // на маш�
 const shot = async (p, n) => { if (QUICK) return; try { await draw(p, true); await wait(3000); await p.screenshot({ path: `shots/coop_${n}.png`, timeout: 60000 }); log('снимок', n); } catch (e) { log('снимок не вышел', n, String(e).slice(0, 100)); } await draw(p, false).catch(() => { }); };
 (async () => {
   run('a', 9333); const A = (await attach(9333, errs, 'A')); run('b', 9334); const B = (await attach(9334, errs, 'B')); const a = A.p, b = B.p;
-  log('двор A', await hero(a, 'Лира', 0), 'двор B', await hero(b, 'Борис', 2));
+  log('двор A', await hero(a, 'Лира', 0), 'двор B', await hero(b, 'Борис', 2)); log('кадров в секунду:', await rate(a), await rate(b));
   await key(a, 'KeyO', 'keydown'); await wait(1500); log('окно A:', await text(a, '#modal')); await press(a, '#tg button', 'Открыть'); await till(a, () => /открыта/.test(document.querySelector('#tg').innerText)); await wait(500); log('A открыл игру:', await text(a, '#tg')); await shot(a, '1open');
   await key(b, 'KeyO', 'keydown'); log('B нашёл игру:', !!await till(b, () => !!document.querySelector('#tg [data-n]'), null, 30000), await text(b, '#tg')); await shot(b, '2find'); await press(b, '#tg [data-n]'); log('B вошёл:', !!await till(b, () => /игре друга/.test(document.querySelector('#tg').innerText) && /Лира/.test(document.querySelector('#tg').innerText)), await text(b, '#tg')); log('A видит:', !!await till(a, () => /Борис/.test(document.querySelector('#tg').innerText)), await text(a, '#tg'));
   for (const p of [a, b]) await press(p, '#modal .mx'); await wait(500);
