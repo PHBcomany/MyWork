@@ -1,0 +1,3 @@
+// news55t.js <страница> <папка> : чёткий снимок окна талантов на 150 уровне для картинки «Что нового»
+const { start } = require('./lib52.js'); const [, , page = 'off55.html', dir = '/tmp/qa/w55/news'] = process.argv; require('fs').mkdirSync(dir, { recursive: true });
+(async () => { const T = await start(page, { stay: 1, summer: 1, gfx: 'low', size: '1280x720', dsf: 2, cls: 4, g: 9000 }); await T.yard(); await T.ev(() => { const D = __dbg, S = D.S; S.tv = 2; S.lv = 150; S.hxp = 0; S.tal = {}; for (const t of D.TALS().flatMap(x => x.t)) S.tal[t.id] = t.max; D.openInv('tal'); }); await T.w(700); await T.shot(dir + '/tal.png'); await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

@@ -1,0 +1,3 @@
+// news55a.js <страница> <папка> : арена 5 на 5 крупно: все стоят на полу
+const { start } = require('./arl53.js'); const [, , page = 'off55.html', dir = '/tmp/qa/w55/news'] = process.argv; require('fs').mkdirSync(dir, { recursive: true });
+(async () => { const T = await start(page, { size: '1280x720', gfx: 'mid', cls: 4, lv: 40, dsf: 2 }); await T.ev(() => { __dbg.go('arena', { n: 5, sk: 1, seed: 7, lv: 40 }); }); await T.adv(.5); await T.ev(() => { __dbg.views.arena.AN.t = .05; }); await T.adv(1); for (let i = 0; i < 4; i++) { await T.adv(1.6); await T.shot(dir + '/ar' + i + '.png'); } await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });
