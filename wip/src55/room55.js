@@ -3,7 +3,7 @@
  // Сами игры соединяются напрямую, как «Друг далеко». Адреса устройств идут шифром и только тому, с кем соединяемся.
  // Комната подписывает каждое объявление своим ключом: чужой не может её переименовать, подменить или закрыть
  const ROOMS=(()=>{
-  const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io/mqtt'],
+  const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker-cn.emqx.io:8084/mqtt','wss://public:public@public.cloud.shiftr.io/'],
    TOP='dungeons-5f1c9e/1/',MAXP=10,SB=window.crypto&&crypto.subtle,OK=!!(SB&&FAR.ok&&window.TextEncoder&&window.WebSocket),now=()=>performance.now(),PLC=['city','home','dungeon','arena'];
   const te=OK?new TextEncoder():null,td=OK?new TextDecoder():null,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un=s=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
    rid=n=>b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[-_]/g,'x').slice(0,n),cut=(v,n)=>String(v==null?'':v).replace(/[<>"&\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,'').trim().slice(0,n),lim=(v,a,b)=>{v=Math.floor(+v);return v>a?v<b?v:b:a},wait=ms=>new Promise(z=>setTimeout(z,ms));
@@ -18,13 +18,13 @@
   const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mkCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>ABC[x&31]).join(''),okCode=t=>{const c=String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===6&&[...c].every(x=>ABC.includes(x))?c:''},shCode=c=>c.slice(0,3)+' '+c.slice(3),
    codeOf=async c=>{const k=await SB.importKey('raw',te.encode(c),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await SB.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dungeons-room'),iterations:40000},k,256));return{tp:'c/'+b64(b.slice(0,10)),sc:b64(b.slice(10))}};
   // ---- серверы сообщений: говорим сразу с несколькими, хватит любого одного ----
-  const W=BRK.map(u=>({u,ok:0,ws:null,n:0,at:0,pg:0,rx:0,b:null})),SUB=new Set(['r']),st1=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},
+  const W=BRK.map(u=>{const m=/^(wss?:\/\/)(?:(\w+):(\w+)@)?(.+)$/.exec(u);return{u:m[1]+m[4],lg:m[2]?[m[2],m[3]]:null,ok:0,ws:null,n:0,at:0,pg:0,rx:0,b:null}}),SUB=new Set(['r']),st1=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},
    pk=(h,b)=>{const L=[];let n=b.length;do{let d=n&127;n>>=7;if(n)d|=128;L.push(d)}while(n);const o=new Uint8Array(1+L.length+b.length);o[0]=h;o.set(L,1);o.set(b,1+L.length);return o},
    put=(w,d)=>{try{w.ws.send(d)}catch(e){}},subs=(w,L)=>put(w,pk(130,[0,1,...[].concat(...L.map(t=>[...st1(TOP+t),0]))])),live=()=>W.some(w=>w.ok);
-  let on=0,warm=0,my=null,jn=null,bad=null,whoT=-1e9,rate=0,net=null,probing=0,busy='',find=null,back=0,ownT=0,seenR=0,card=null,cardAt=-1e9,sum=0,hid=0,hiT=0;
+  let on=0,warm=0,qn=0,my=null,jn=null,bad=null,whoT=-1e9,rate=0,net=null,probing=0,busy='',find=null,back=0,ownT=0,seenR=0,card=null,cardAt=-1e9,sum=0,hid=0,hiT=0;
   const RM=new Map(),ON=new Map(),SEEN=new Map(),WAIT=new Map(),SID=OK?rid(10):'';
   function dial(w){w.at=0;let ws;try{ws=new WebSocket(w.u,['mqtt'])}catch(e){w.n=9;return}w.ws=ws;ws.binaryType='arraybuffer';w.b=new Uint8Array(0);const T=setTimeout(()=>{if(!w.ok)try{ws.close()}catch(e){}},9000);
-   ws.onopen=()=>{if(w.ws===ws)put(w,pk(16,[0,4,77,81,84,84,4,2,0,75,...st1('dg'+rid(18))]))};ws.onmessage=e=>{if(w.ws===ws&&e.data instanceof ArrayBuffer)eat(w,new Uint8Array(e.data))};ws.onerror=()=>{};
+   ws.onopen=()=>{if(w.ws===ws)put(w,pk(16,[0,4,77,81,84,84,4,w.lg?194:2,0,75,...st1('dg'+rid(18)),...(w.lg?[...st1(w.lg[0]),...st1(w.lg[1])]:[])]))};ws.onmessage=e=>{if(w.ws===ws&&e.data instanceof ArrayBuffer)eat(w,new Uint8Array(e.data))};ws.onerror=()=>{};
    // обрыв: пробуем снова, с каждым разом реже
    ws.onclose=()=>{clearTimeout(T);if(w.ws!==ws)return;w.ws=null;w.n=w.ok?1:w.n+1;w.ok=0;w.at=now()+[0,4e3,15e3,6e4,24e4][Math.min(w.n,4)]*(.8+Math.random()*.4)}}
   function drop(w){const s=w.ws;w.ws=null;w.ok=0;w.n=1;w.at=now()+500;try{s.close()}catch(e){}}
@@ -35,7 +35,7 @@
    w.b=b.slice(p)}
   const pub=(t,x,w)=>{const d=pk(48,[...st1(TOP+t),...te.encode(x)]);for(const q of w?[w]:W)if(q.ok)put(q,d)},sub=t=>{if(SUB.has(t))return;SUB.add(t);for(const w of W)if(w.ok)subs(w,[t])},unsub=t=>{if(!t||t==='r'||!SUB.delete(t))return;for(const w of W)if(w.ok)put(w,pk(162,[0,2,...st1(TOP+t)]))};
   // «я в игре», а с q ещё и «какие комнаты открыты?»: на это хозяева комнат отвечают сразу
-  function who(q,w){whoT=now();pub('r',JSON.stringify(q?{w:SID,q:1+Math.floor(now()/3e3)%1000}:{w:SID}),w)}
+  function who(q,w){whoT=now();pub('r',JSON.stringify(q?{w:SID,q:qn=qn%999+1}:{w:SID}),w)}
   function start(){on=1;for(const w of W)if(!w.ws&&!w.at)dial(w)}
   function stop(){on=0;warm=0;for(const w of W){const s=w.ws;w.ws=null;w.ok=0;w.n=0;w.at=0;if(s)try{s.close()}catch(e){}}RM.clear();ON.clear();cardOff()}
   // одно и то же приходит с нескольких серверов: слушаем первое
@@ -119,14 +119,17 @@
    // у обоих «жёсткая» сеть и нет посредника: скорее всего, не соединимся. Честно говорим об этом заранее, но войти не запрещаем
    tight=r=>net&&(r.t&3)===2&&net.nat===2&&!(r.t&4&&net.v6)&&!(r.t&8)&&!net.mid;
   const row=r=>{const c=CL[r.c],no=r.g!==GAMEV?r.g>GAMEV?'нужна новая версия':'старая версия':r.q>=MAXP?'мест нет':'';return`<div class="tgr rmr" style="--c:${hx(c.col)}"><i class="rmi">${svg(c.ic)}</i><div><b>${esc(r.n)}</b><span>${clsN(c,{g:r.s?'f':'m'})}, ${r.l} ур. · ${pl(r)}${tight(r)?' · сеть может не пустить':''}</span></div><em>${PPL}${r.q}/${MAXP}</em>${no?`<span class="rmx">${no}</span>`:`<button class="btn" data-rm="${esc(r.i)}">Войти</button>`}</div>`};
-  function page(host){
+  // игры в той же сети Wi‑Fi видны и без Интернета. Если комната этого героя уже есть в списке, второй раз её не показываем
+  const WF='<svg viewBox="0 0 24 24"><circle cx="12" cy="18" r="2.2"/><path d="M6.6 13.4a8 8 0 0 1 10.8 0l1.7-1.9a10.5 10.5 0 0 0-14.2 0zM2.9 9.2a13.6 13.6 0 0 1 18.2 0l1.7-1.9a16.1 16.1 0 0 0-21.6 0z"/></svg>',
+   nrow=g=>`<div class="tgr rmr" style="--c:#6fb4e8"><i class="rmi">${WF}</i><div><b>${esc(g.n)}</b><span>Рядом, в вашей сети Wi‑Fi</span></div><em>${PPL}${g.q}/${MAXP}</em><button class="btn" data-n="${g.i}">Войти</button></div>`;
+  function page(host,near){
    if(jn)return`<div class="rmj"><p>Вхожу в комнату героя <b>${esc(jn.r.n)}</b></p>${['Проверяю сеть','Жду ответа хозяина','Соединяю игры'].map((t,i)=>`<div class="rms${i<jn.st?' ok':i===jn.st?' now':''}"><i></i>${t}</div>`).join('')}<p class="sm dim">Обычно хватает десяти секунд.</p><div class="tgb"><button class="btn ghost" data-a="rx">Отменить</button></div></div>`;
    if(bad)return`<div class="rmj"><p class="tgw">${esc(bad.t)}</p>${bad.far?`<p>${HARD}</p>`:''}<div class="tgb">${bad.r?'<button class="btn" data-a="rr">Попробовать ещё раз</button>':''}<button class="btn ghost" data-a="rb">К списку комнат</button></div></div>`;
    if(busy)return`<p class="tgw">${esc(busy)}</p>`;if(find)return`<p class="tgw">Ищу комнату ${shCode(find.c)}…</p><div class="tgb"><button class="btn ghost" data-a="rx">Отменить</button></div>`;
    if(SET.rooms===false)return'<p>Комнаты выключены в настройках. Вы не видите чужие комнаты, а другие не видят, что вы в игре.</p><div class="tgb"><button class="btn" data-a="rs">Включить комнаты</button></div>';
-   const L=rooms(),n=ON.size,ok=live(),dn=!ok&&W.every(w=>w.n>0);
+   const L=rooms(),n=ON.size,ok=live(),dn=!ok&&W.every(w=>w.n>0),N=(near||[]).map((g,i)=>({n:cut(g.name,18)||'Игра',i,q:lim(g.n,1,MAXP)})).filter(g=>!L.some(r=>r.n===g.n));
    return`<div class="rmo ${ok?'on':dn?'bad':''}"><i></i><span>${ok?n?`Сейчас в игре ещё ${n} ${ruN(n,'игрок','игрока','игроков')}`:'Вы в сети. Других игроков пока не видно':dn?'Список комнат не открывается. Проверьте Интернет':'Подключаюсь к списку комнат…'}</span>${dn?'<button class="btn ghost sm" data-a="rn">Ещё раз</button>':''}</div>`
-    +`<div class="rml">${L.length?L.map(row).join(''):`<p class="dim">${ok?'Открытых комнат нет.'+(host?' Создайте свою: её сразу увидят все, кто в игре.':''):'Здесь появятся комнаты других игроков.'}</p>`}</div>`
+    +`<div class="rml">${L.length||N.length?N.map(nrow).join('')+L.map(row).join(''):`<p class="dim">${ok?'Открытых комнат нет.'+(host?' Создайте свою: её сразу увидят все, кто в игре.':''):'Здесь появятся комнаты других игроков.'}</p>`}</div>`
     +(host?`<div class="tgb"><button class="btn" data-a="ro">Создать комнату</button><button class="btn ghost" data-a="rc">Комната по коду</button></div><p class="sm dim">Комнату видят все, кто сейчас в игре, и входят одной кнопкой. Комнату по коду видит только тот, кому вы сказали код.</p>`:'<p class="sm dim">Войти в комнату можно и отсюда. Свою комнату открывают в установленной игре: на Windows или Android.</p>')
     +`<div class="sec">Есть код от друга?</div><div class="tgi"><input id="tgk" placeholder="Код комнаты, например KM7 2PR" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="btn ghost" data-a="rk">Войти</button></div><p class="sm dim">Игры соединяются напрямую, поэтому участники одной комнаты могут узнать сетевой адрес друг друга.</p>`}
   // верх окна у хозяина

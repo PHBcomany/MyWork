@@ -9,14 +9,14 @@ d = Doc(sys.argv[1], 'room')
 # ---------- прямое соединение: посредник, вид сети, номер вошедшего игрока ----------
 d.rep(" // Свой адрес в Интернете игра узнаёт у общедоступных серверов STUN, сама игра через них не идёт\n",
       " // Свой адрес в Интернете игра узнаёт у общедоступных серверов STUN, сама игра через них не идёт.\n"
-      " // Если обе сети не пускают чужих, данные идут через посредника Open Relay Project (TURN). Он бесплатный и общий для всех, данные видит только шифром\n")
+      " // Если обе сети не пускают чужих, помогает только посредник (TURN): данные идут через него, видит он их только шифром. Пока адрес посредника не вписан\n")
 d.rep("'stun:stun.fitauto.ru:3478','stun:stun.telnyx.com:3478'],\n",
       "'stun:stun.fitauto.ru:3478','stun:stun.telnyx.com:3478'],\n"
-      "   MID=['turn:staticauth.openrelay.metered.ca:80','turn:staticauth.openrelay.metered.ca:443?transport=tcp','turns:staticauth.openrelay.metered.ca:443?transport=tcp'],MKEY='openrelayprojectsecret',\n")
-# пароль посредника считается по дате: берём с запасом в месяц, часы у игрока могут отставать
+      "   MID=[],MUSR='',MKEY='',\n")
+# посредник бывает двух видов: с постоянными именем и паролем (MUSR, MKEY) или с общим ключом (только MKEY), тогда вход считается по дате
 d.rep("  // пять байтов это семь букв и цифр: такой код мессенджеры не портят\n",
-      "  // вход к посреднику: имя со сроком и подпись к нему. Срок с запасом в месяц: часы у игрока могут отставать\n"
-      "  let mk=null;const mid=async()=>{if(!FAR.MID.length||!(window.crypto&&crypto.subtle&&window.TextEncoder))return[];try{const t=Math.floor(Date.now()/1000);if(!mk||mk.t<t){const E=new TextEncoder(),u=(t+2592000)+':dungeons',k=await crypto.subtle.importKey('raw',E.encode(MKEY),{name:'HMAC',hash:'SHA-1'},false,['sign']),s=await crypto.subtle.sign('HMAC',k,E.encode(u));mk={t:t+43200,u,c:btoa(String.fromCharCode(...new Uint8Array(s)))}}return[{urls:FAR.MID,username:mk.u,credential:mk.c}]}catch(e){return[]}};\n"
+      "  // вход к посреднику: имя и пароль. Без имени это имя со сроком и подпись к нему, срок с запасом в месяц: часы у игрока могут отставать\n"
+      "  let mk=null;const mid=async()=>{if(!FAR.MID.length)return[];if(MUSR)return[{urls:FAR.MID,username:MUSR,credential:MKEY}];if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return[];try{const t=Math.floor(Date.now()/1000);if(!mk||mk.t<t){const E=new TextEncoder(),u=(t+2592000)+':dungeons',k=await crypto.subtle.importKey('raw',E.encode(MKEY),{name:'HMAC',hash:'SHA-1'},false,['sign']),s=await crypto.subtle.sign('HMAC',k,E.encode(u));mk={t:t+43200,u,c:btoa(String.fromCharCode(...new Uint8Array(s)))}}return[{urls:FAR.MID,username:mk.u,credential:mk.c}]}catch(e){return[]}};\n"
       "  // пять байтов это семь букв и цифр: такой код мессенджеры не портят\n")
 d.rep("for(let k=b[i++]|0;k>0&&k<9&&i<b.length;k--)", "for(let k=b[i++]|0;k>0&&k<14&&i<b.length;k--)")
 d.rep("o.L.push({s:h&1,p,ip:", "o.L.push({s:h&5,p,ip:")
@@ -62,7 +62,7 @@ d.rep("${lan.host&&FAR.ok&&!far?farHost():''}<div class=\"tgb\">",
       "${lan.host&&ROOMS.OK&&!far?'<div class=\"sec\">Пустить всех, кто в игре?</div><p>Откройте комнату: её увидят все игроки и войдут одной кнопкой.</p><div class=\"tgb\"><button class=\"btn\" data-a=\"ro\">Открыть комнату</button><button class=\"btn ghost\" data-a=\"rc\">Комната по коду</button></div>':''}${lan.host&&FAR.ok&&!far?farHost():''}<div class=\"tgb\">")
 d.rep("   else if(L0()||ONLINE){h=!ONLINE?FAR.ok&&L0()?`<div class=\"tabs tgt\"><button data-a=\"v0\"${tgV?'':' class=\"on\"'}>Рядом, по Wi‑Fi</button><button data-a=\"v1\"${tgV?' class=\"on\"':''}>Далеко, через Интернет</button></div>`:'':",
       "   else if(L0()||ONLINE){if(tgV===2&&!ROOMS.OK)tgV=0;h=!ONLINE?FAR.ok&&L0()?`<div class=\"tabs tgt\">${ROOMS.OK?`<button data-a=\"v2\"${tgV===2?' class=\"on\"':''}>Комнаты</button>`:''}<button data-a=\"v0\"${tgV?'':' class=\"on\"'}>По Wi‑Fi</button><button data-a=\"v1\"${tgV===1?' class=\"on\"':''}>Через сообщение</button></div>`:'':")
-d.rep("    if(tgV&&FAR.ok&&L0()&&!ONLINE)h+=farPage();", "    if(tgV===2&&L0()&&!ONLINE)h+=ROOMS.page(1);else if(tgV&&FAR.ok&&L0()&&!ONLINE)h+=farPage();")
+d.rep("    if(tgV&&FAR.ok&&L0()&&!ONLINE)h+=farPage();", "    if(tgV===2&&L0()&&!ONLINE)h+=ROOMS.page(1,near);else if(tgV&&FAR.ok&&L0()&&!ONLINE)h+=farPage();")
 d.rep("   else h='<p>По Wi‑Fi можно играть в установленной игре:", "   else if(ROOMS.OK)h=ROOMS.page(0);\n   else h='<p>По Wi‑Fi можно играть в установленной игре:")
 d.rep("const F=[['#tgi',byAddr],['#tgc',byCode],['#tfa',farTake],['#tfj',farJoin]],", "const F=[['#tgi',byAddr],['#tgc',byCode],['#tfa',farTake],['#tfj',farJoin],['#tgk',ROOMS.byCode]],")
 d.rep("el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const g=near[+b.dataset.n];if(g)joinLan(g.ip,g.port)});",
