@@ -380,6 +380,17 @@ if __name__ == '__main__':
             V.append('--k-%s:%s' % (n, v))
         open('%s/theme_%s.css' % (out, k), 'w').write(':root{' + ';'.join(V) + '}\n')
         print(k, T['name'], 'картинки', tot, 'знаков')
+    # общие значки: стрелка «лучше надетой» и галочка
+    def bits(rows, pal, k=2):
+        g = G(len(rows[0]), len(rows))
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                if c != '.':
+                    g.p(x, y, pal[c])
+        return uri(g.img(k))
+    up = bits(['....k....', '...kwk...', '..kwggk..', '.kwggggk.', 'kggggggGk', 'kkkggGkkk', '..kggGk..', '..kGGGk..', '..kkkkk..'], {'k': (12, 28, 12), 'w': (214, 255, 190), 'g': (104, 214, 84), 'G': (52, 142, 48)})
+    ck = bits(['........kk', '.......kwk', '......kwgk', 'kk...kwggk', 'kwk.kwggk.', 'kgwkwggk..', '.kggggk...', '..kggk....', '...kk.....'], {'k': (12, 28, 12), 'w': (214, 255, 190), 'g': (104, 214, 84)})
+    open(out + '/common.css', 'w').write(':root{--i-up:%s;--i-ck:%s}\n' % (up, ck))
     # лист образцов крупно
     W = Image.new('RGBA', (1200, 760), (70, 60, 60, 255))
     y = 10

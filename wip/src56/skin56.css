@@ -15,7 +15,7 @@ h2,h3{font-family:Philosopher,Georgia,serif;letter-spacing:.3px}.pn h2{color:var
 .btn.ghost{background:none;border:var(--b) solid transparent;border-image:var(--i-bg) 12 fill/calc(var(--b)*4) stretch;color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.55);box-shadow:none}.btn.ghost:active{border-image-source:var(--i-bgp)}
 .btn.bad{background:none;border:var(--b) solid transparent;border-image:var(--i-bb) 12 fill/calc(var(--b)*4) stretch;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}.btn.bad:active{border-image-source:var(--i-bbp)}
 .btn:disabled{opacity:.5;filter:grayscale(.6)}.btn:disabled:active{border-image-source:var(--i-bt)}.btn.ghost:disabled:active{border-image-source:var(--i-bg)}
-button:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid #fff8;outline-offset:1px}
+button:focus,.cell:focus,input:focus{outline:none}body.kbnav button:focus,body.kbnav .cell:focus,body.kbnav input:focus{outline:3px solid #fff;outline-offset:1px}
 /* закрыть: красный брусок в углу каждого окна */
 .mx,.ihd #invx,.ihd #crx{position:absolute;top:0;right:0;z-index:3;width:42px;height:42px;min-height:0;padding:0 0 3px;display:grid;place-items:center;border:3px solid transparent;border-image:var(--i-bb) 12 fill/12px stretch;border-radius:0;background:none;color:#fff;font:700 17px/1 system-ui,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.45);box-shadow:none}.mx:hover{filter:brightness(1.12)}.mx:active,.ihd #invx:active,.ihd #crx:active{transform:none;border-image-source:var(--i-bbp)}
 .mbox .mx,.tdb .mx,.dwb .mx,#bigmap .mx{top:4px;right:4px}
@@ -29,7 +29,7 @@ button:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid #
 /* --- поля ввода, ползунки, флажки, полосы прокрутки --- */
 input[type=text],input:not([type]),#cnew input,.tgi input,.ptin,#tdm,#chat .chf input,#chat .gcode,input[type=number],input[type=search]{border:3px solid transparent!important;border-image:var(--i-in) 9 fill/9px stretch!important;border-radius:0!important;background:none!important;color:var(--ink)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:4px 0;background:none;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:18px;border:6px solid transparent;border-image:var(--i-gr) 6 fill/6px stretch;background:linear-gradient(var(--gold),var(--gold)) 0 0/var(--v,50%) 100% no-repeat}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border:6px solid transparent;border-image:var(--i-gr) 6/6px stretch;background:linear-gradient(var(--gold),var(--gold)) 0 0/var(--v,50%) 100% no-repeat padding-box,#0c0910 padding-box}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:30px;margin-top:-12px;border:3px solid transparent;border-image:var(--i-bt) 12 fill/8px stretch;background:none;border-radius:0}
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:26px!important;height:26px!important;margin:0;flex:none;border:3px solid transparent;border-image:var(--i-in) 9 fill/6px stretch;background:none;cursor:pointer;position:relative}
 input[type=checkbox]:checked::after{content:'';position:absolute;left:3px;top:3px;right:3px;bottom:3px;background:var(--gold);box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.3)}
