@@ -1,6 +1,7 @@
 // комнаты с настоящими серверами списка, обе игры на одной машине: h открывает комнату, g видит её в списке и входит одной кнопкой, потом хозяин закрывает
 const { wait, till, text, press, key } = require('../play.js');
-const openWin = async p => { if (!await p.evaluate(() => !!document.querySelector('#tg'))) { await key(p, 'KeyO', 'keydown'); await wait(1500); } await press(p, '#tg [data-a="v2"]'); };
+// окно закрыто, а его содержимое ещё лежит на странице: смотрим, видно ли само окно
+const openWin = async p => { const on = () => p.evaluate(() => !!document.querySelector('#modal.on #tg')); if (!await on()) { await key(p, 'KeyO', 'keydown'); await wait(1500); } if (!await on()) { await press(p, '#mfr'); await wait(1500); } if (!await on()) console.log('ОКНО «ИГРАТЬ ВМЕСТЕ» НЕ ОТКРЫЛОСЬ'); await press(p, '#tg [data-a="v2"]'); await wait(300); };
 module.exports = async (h, g, hn, gn, log, cap = async () => { }) => {
   for (const [p, n] of [[h, 'хозяин ' + hn], [g, 'гость ' + gn]]) { await openWin(p); const st = await till(p, () => { const e = document.querySelector('#tg .rmo.on'); return e && e.innerText.trim(); }, null, 60000); log('КОМНАТЫ', n + ':', st || 'СПИСОК НЕ ОТКРЫЛСЯ: ' + await text(p, '#tg')); }
   await press(h, '#tg [data-a="ro"]'); log('комната открыта:', !!await till(h, () => /комната открыта/.test(document.querySelector('#tg').innerText), null, 40000), (await text(h, '#tg')).slice(0, 120));
