@@ -31,7 +31,10 @@ jobs:
         env: { LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
           if [ "$RUNNER_OS" = Linux ]; then (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &); export DISPLAY=:77; sleep 2; fi
-          node wip/far/net.js ${{ matrix.role }}
+          # only.txt: что проверяем (net rooms), пусто значит всё
+          ONLY="$(cat wip/far/only.txt 2>/dev/null || true)"
+          case "$ONLY" in *net*|"") node wip/far/net.js ${{ matrix.role }};; esac
+          case "$ONLY" in *rooms*|"") DPORT=9345 node wip/far/rooms.js ${{ matrix.role }};; esac
       - name: Журнал в отдельную ветку
         if: always()
         shell: bash
