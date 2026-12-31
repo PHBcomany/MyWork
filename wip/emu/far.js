@@ -5,7 +5,7 @@ const sh = c => execSync(c, { encoding: 'utf8', maxBuffer: 1 << 28 }), t0 = Date
 const cap = n => { try { fs.writeFileSync(`shots/far_${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 1 << 28 })); log('снимок', n); } catch (e) { log('снимок не вышел', n); } };
 const tap = async (p, sel, re) => { const b = await p.evaluate(([sel, re]) => { const e = [...document.querySelectorAll(sel)].find(x => x.getBoundingClientRect().width > 2 && !x.disabled && (!re || new RegExp(re).test(x.textContent))); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), d = devicePixelRatio; return { x: Math.round((r.x + r.width / 2) * d), y: Math.round((r.y + r.height / 2) * d) }; }, [sel, re || '']); if (!b) { log('НЕТ КНОПКИ', sel, re || ''); return false; } sh(`adb shell input tap ${b.x} ${b.y}`); log('касание', re || sel); await wait(1300); return true; };
 let pc = 0;
-setTimeout(() => { log('ВРЕМЯ ВЫШЛО', [...new Set(errs)].join('\n')); if (pc) try { process.kill(-pc, 'SIGKILL'); } catch (e) { } process.exit(1); }, 11 * 60000).unref();
+setTimeout(() => { log('ВРЕМЯ ВЫШЛО', [...new Set(errs)].join('\n')); if (pc) try { process.kill(-pc, 'SIGKILL'); } catch (e) { } process.exit(1); }, 15 * 60000).unref();
 const top = () => { try { return (sh('adb shell dumpsys activity activities').match(/(?:topResumedActivity|mResumedActivity)[^\n]*/) || [''])[0].trim().slice(0, 160); } catch (e) { return '?'; } };
 (async () => {
   sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(9000);
@@ -21,5 +21,8 @@ const top = () => { try { return (sh('adb shell dumpsys activity activities').ma
   c1 = await F.invite(P); log('телефон зовёт:', c1 ? c1.length + ' букв, ' + F.kinds(c1) : 'НЕТ КОДА ' + await F.toasts(P)); await draw(P, true); await wait(2500); cap('4invite'); await draw(P, false); c2 = c1 && await F.reply(C, c1); log('ответ компьютера:', c2 ? c2.length + ' букв, ' + F.kinds(c2) : 'НЕТ ' + await F.toasts(C)); t = Date.now(); if (c2) await F.take(P, c2); log('телефон видит:', await F.met(P), 'компьютер видит:', await F.met(C), 'через', Date.now() - t, 'мс'); await draw(P, true); await wait(2500); cap('5together2');
   // телефон свернули на 20 секунд: связь держится или честно пропадает
   sh('adb shell input keyevent KEYCODE_HOME'); await wait(20000); log('телефон свёрнут 20 с, у компьютера:', await text(C, '#party')); sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(6000); log('телефон вернулся, у компьютера:', await text(C, '#tg'));
+  // 3. комнаты через настоящие серверы списка: сначала открывает компьютер, потом телефон
+  await press(P, '#tg [data-a="out"]'); await wait(3000); for (const p of [P, C]) await press(p, '#modal .mx'); await wait(800); const rs = require('../far/roomstep.js'), shot = n => async k => { await draw(P, true); await wait(2500); cap(n + k); await draw(P, false); };
+  await rs(C, P, 'Борис', 'Лира', log, shot('6pc_')); await rs(P, C, 'Лира', 'Борис', log, shot('7ph_'));
   log('ошибки страницы:', errs.length ? '\n' + [...new Set(errs)].join('\n') : 'нет'); log('игра на компьютере закрыта:', await quit(C, 9336));
 })().catch(e => { log('СБОЙ', e.stack || e, '\n' + [...new Set(errs)].join('\n')); cap('far_fail'); }).finally(() => { if (pc) try { process.kill(-pc, 'SIGKILL'); } catch (e) { } process.exit(0); });

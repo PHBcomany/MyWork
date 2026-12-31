@@ -14,7 +14,8 @@ const told = p => p.evaluate(() => { if (!window.__ts) { window.__ts = []; new M
 (async () => {
   run('a', 9333); const A = (await attach(9333, errs, 'A')); run('b', 9334); const B = (await attach(9334, errs, 'B')); const a = A.p, b = B.p;
   log('двор A', await hero(a, 'Лира', 0), 'двор B', await hero(b, 'Борис', 2)); log('кадров в секунду:', await rate(a), await rate(b));
-  await key(a, 'KeyO', 'keydown'); await wait(1500); log('окно A:', await text(a, '#modal')); await press(a, '#tg button', 'Открыть'); await till(a, () => /открыта/.test(document.querySelector('#tg').innerText)); await wait(500); log('A открыл игру:', await text(a, '#tg')); await shot(a, '1open');
+  if (!process.env.NOROOMS) await require('../far/roomstep.js')(a, b, 'Лира', 'Борис', log);
+  await key(a, 'KeyO', 'keydown'); await wait(1500); log('окно A:', await text(a, '#modal')); await press(a, '#tg [data-a="v0"]'); await press(a, '#tg button', 'Открыть'); await till(a, () => /открыта/.test(document.querySelector('#tg').innerText)); await wait(500); log('A открыл игру:', await text(a, '#tg')); await shot(a, '1open');
   await key(b, 'KeyO', 'keydown'); log('B нашёл игру:', !!await till(b, () => !!document.querySelector('#tg [data-n]'), null, 30000), await text(b, '#tg')); await shot(b, '2find'); await told(b); let inn = false; const t1 = Date.now();
   // сеть машины проверки иногда замирает на десятки секунд: игра честно пишет «не отвечает», и человек нажал бы «Войти» ещё раз
   for (let i = 0; i < 5 && !inn; i++) { await press(b, '#tg [data-n]'); inn = !!await till(b, () => /игре друга/.test(document.querySelector('#tg').innerText) && /Лира/.test(document.querySelector('#tg').innerText), null, 15000); if (!inn) log('не вошёл, нажатие', i + 1, '· игра сказала:', await told(b) || 'ничего'); }

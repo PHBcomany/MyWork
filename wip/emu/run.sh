@@ -64,7 +64,7 @@ far() {
   adb install -r Dungeons-android.apk
   adb shell pm clear com.phb.dungeons; sleep 6
   (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
-  DISPLAY=:77 timeout 700 node wip/emu/far.js
+  DISPLAY=:77 timeout 940 node wip/emu/far.js
 }
 # only.txt со словами xfer, drive, gms, twice, crash, black и config: только эти проверки, без всего сценария
 if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in far) far;; xfer) xfer;; drive) adb shell am start -W -n com.phb.dungeons/.MainActivity; timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt;; gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi

@@ -1,0 +1,12 @@
+// комнаты с настоящими серверами списка, обе игры на одной машине: h открывает комнату, g видит её в списке и входит одной кнопкой, потом хозяин закрывает
+const { wait, till, text, press, key } = require('../play.js');
+const openWin = async p => { if (!await p.evaluate(() => !!document.querySelector('#tg'))) { await key(p, 'KeyO', 'keydown'); await wait(1500); } await press(p, '#tg [data-a="v2"]'); };
+module.exports = async (h, g, hn, gn, log, cap = async () => { }) => {
+  for (const [p, n] of [[h, 'хозяин ' + hn], [g, 'гость ' + gn]]) { await openWin(p); const st = await till(p, () => { const e = document.querySelector('#tg .rmo.on'); return e && e.innerText.trim(); }, null, 60000); log('КОМНАТЫ', n + ':', st || 'СПИСОК НЕ ОТКРЫЛСЯ: ' + await text(p, '#tg')); }
+  await press(h, '#tg [data-a="ro"]'); log('комната открыта:', !!await till(h, () => /комната открыта/.test(document.querySelector('#tg').innerText), null, 40000), (await text(h, '#tg')).slice(0, 120));
+  const t = Date.now(), row = await till(g, n => [...document.querySelectorAll('#tg .rmr [data-rm]')].some(b => b.closest('.rmr').querySelector('b').textContent === n), hn, 60000); log('гость видит комнату в списке:', !!row, 'через', Date.now() - t, 'мс |', (await text(g, '#tg')).slice(0, 160)); await cap('spisok'); if (!row) { await press(h, '#tg [data-a="out"]'); return false; }
+  await g.evaluate(n => { const r = [...document.querySelectorAll('#tg .rmr')].find(r => r.querySelector('b').textContent === n && r.querySelector('[data-rm]')); r.querySelector('[data-rm]').click(); }, hn);
+  const t2 = Date.now(), ok = await till(g, n => { const e = document.querySelector('#tg'); return /Вы в комнате/.test(e.innerText) && [...e.querySelectorAll('.tgr b')].some(b => b.textContent === n) ? 'да' : /ещё раз/.test(e.innerText) ? 'ОТКАЗ: ' + e.innerText.replace(/\s+/g, ' ').slice(0, 200) : 0; }, hn, 90000); log('ВОШЁЛ В КОМНАТУ:', ok || 'НЕТ: ' + (await text(g, '#tg')).slice(0, 200), 'через', Date.now() - t2, 'мс');
+  await wait(2500); log('хозяин видит гостя:', new RegExp(gn).test(await text(h, '#tg')) ? 'да' : 'НЕТ: ' + (await text(h, '#tg')).slice(0, 200)); await cap('vmeste');
+  await press(h, '#tg [data-a="out"]'); log('гость узнал о закрытии:', await till(g, () => { const t = [...document.querySelectorAll('#toast div')].map(e => e.textContent).join(' / '); return /закрыта|пропала/.test(t) && t; }, null, 30000) || 'НЕТ'); await wait(1500);
+  for (const p of [h, g]) await press(p, '#modal .mx'); await wait(500); return ok === 'да'; };
