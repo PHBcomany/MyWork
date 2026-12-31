@@ -1,0 +1,20 @@
+// заготовки, большие зелья, двойные эликсиры и руны, обед из двух блюд
+Object.assign(PXI,{
+bar:'..............|..............|..............|....AAAAAAAA..|...AAAAAAAAbb.|..AAAAAAAAbbb.|.AAAAAAAAbbbb.|.aawaaaaabbbb.|.aawwaaaabbb..|.aaaaaaaabb...|.aaaaaaaab....|..............|..............|..............',
+extr:'....gg........|...gGGg.tttt..|..gGgGg.tTTt..|...gg..wwwwWW.|..wwwwwwwwWW..|.waaaaaaaaaaW.|.waAAaaaaaabW.|.waAwaaaaaabW.|.waAaaaaaaabW.|.waaaaaaaaabW.|.waaaaaaaabbW.|.wbbaabbbbbbW.|..WWWWWWWWWW..|..............',
+thrd:'..............|..nnnnnnnnnn..|..NNNNNNNNNN..|...AAAAaaab...|...aaaaAAAb...|...AAAAaaab...|...aaaaAAAb...|...AAAAaaabaa.|...aaaaAAAb.a.|...AAAAaaab.a.|..nnnnnnnnnna.|..NNNNNNNNNN..|..............|..............',
+broth:'...h......h...|....h....h....|...h......h...|..............|.TTTTTTTTTTTT.|TaAAaagaaAaaaT|TaaaayyaaaaabT|.tTTTTTTTTTTT.|.ttlttttttTTT.|.ttttttttTTTT.|..ttttttTTTT..|...ttttTTTT...|....TTTTTT....|..............',
+band:'..............|....wwwwww....|..wwWWWWWWww..|.wwWwwwwwwWww.|.wWwwWWWWwwWw.|.wWwWwwwwWwWw.|.wWwWwllwWwWw.|.wWwwWWWWwwWw.|.wwWwwwwwwWwww|..wwWWWWWWwwww|....wwwwwwwWWw|........wggGWw|.........wwwww|..............',
+oil:'......yy......|.....yYYy.....|......ww......|......wW......|.....waaW.....|....waAaaW....|...waAAaaaW...|..waAAwaaaaW..|..waAaaaaabW..|..waaaaaaabW..|..wbaaaaabbW..|...wbbbbbbW...|....WWWWWW....|..............',
+plate:'..............|..SSSSSSSSSS..|.SAAAAAAAAAbS.|.SAyAAaaaaybS.|.SAAAaaaaaabS.|.SAAaaAAaaabS.|.SAaaAaabaabS.|.SAaaaaabaabS.|.SAaaabbaabbS.|.SAaaaaaaabbS.|.SAyaaaaabybS.|.SbbbbbbbbbbS.|..SSSSSSSSSS..|..............',
+strap:'..............|.....aaaaaa...|...aaAAAAAaab.|..aAl.....lab.|.aAl.......ab.|.aA.......lab.|.aAl.yyyyy.ab.|.aA.yYaaaYyab.|..aAlyaAay.b..|...aayaaayb...|....byYYYyy...|.....yyyyy....|..............|..............',
+dust:'..y........A..|......A.......|...A......y...|......w....A..|....w...A.....|........w.....|......AA......|....AAaaaA....|...AaawaaaA...|..AaaaaaaawAb.|.AawaaaaaaaaAb|.aaaaaaaaaaabb|..bbbbbbbbbbb.|..............',
+ink:'..........wwW.|.........wwwW.|........wwwW..|.......wwwW...|.......wwW....|..nnnnwWW.....|..NNNnwNNN....|....wwwwWW....|..wwaaaaaaWW..|..waAAaaaaaW..|..waAaaaaabW..|..waaaaaabbW..|..WWWWWWWWWW..|..............',
+gem:'..............|....yyyyyy....|...yAAAAAAy...|..yAwAAAaaby..|.yAAAAaaaaaby.|.yyyyyyyyyyyy.|.yaaaAaaabbby.|..yaaaAaabby..|...yaaaabby...|....yaaaby....|.....yaby.....|......yy......|..............|..............',
+kit2:'..............|....nnnnnn....|...n......n...|..yyyyyyyyyy..|.aaaaaaaaaaaa.|.aAAaaggaaaab.|.aAaagGGgaaab.|.aaaagGggaaab.|.aaaaaggaaabb.|.yyyyyYYyyyyy.|.aaaaayyaabbb.|.abbbbbbbbbbb.|..bbbbbbbbbb..|..............',
+potB:'.....nnnn.....|.....tnnt.....|....wwwwWW....|.....wwWW.....|....waaaaW....|..wwaaaaaaWW..|.waAAaaaaaabW.|.waAAaaaaaabW.|.waAaaaaaaabW.|.waaaaaaaabbW.|.waaaaaaabbbW.|..wbaabbbbbW..|...wWWWWWWW...|..............',
+potG:'.....yyyy.....|.....yYYy.....|....wwwwWW....|.y...wwWW...y.|.yy.waaaaW.yy.|..YwaaaaaaWY..|.waAAwaaaaabW.|.waAAaaaaaabW.|.wyyyyyyyyyyW.|.wYyYyYyYyYYW.|.waaaaaaabbbW.|..wbaabbbbbW..|...yYYYYYYy...|..............',
+elix2:'......yy......|.....yYYy.....|.....wwwW.....|......wW......|.....wacW.....|....waacdW....|....wAacdW....|...waAaccdW...|...waAaccdW...|...waaaccdW...|...waaaccdW...|....wWWWWW....|...YyyyyyyY...|..............',
+runx2:'..............|....yyyyyy....|...yssssssy...|..ysaassccsyY.|..ysaAsssdcyY.|..yssaasccsyY.|..ysaasssdcyY.|..yssaAsccsyY.|..ysaassdcsyY.|..ysssssSSSyY.|...ySSSSSSyY..|....yyyyyyY...|.....YYYYY....|..............',
+scrF:'..............|.ttttttttttt..|ttlllllllllTT.|TTlllllllllTT.|.Tllaallaall..|..llaallaal...|..lllaallaal..|..llaallaall..|..laallaalll..|..lllllllll...|..lllllllll...|.ttttttttttt..|ttlllllllllTT.|TTTTTTTTTTTTT.',
+feast:'..............|....aaaa......|..aaAAaaa.cc..|.aaAAaaaabccc.|.aaaaaabbccdc.|.aaabaabbcdcc.|..abbbbbcccc..|.wwbbbb.cccc..|.wW.dg.Gg.dd..|ssssssssssssss|.sSSSSSSSSSSs.|..SSSSSSSSSS..|..............|..............'});

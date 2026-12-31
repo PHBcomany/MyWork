@@ -15,5 +15,5 @@ open(p,'w',encoding='utf-8').write(s)
 P
 python3 - <<'P'
 p='/tmp/qa/town/now55.html'; s=open(p,encoding='utf-8').read(); a='window.__beasts=typeof BEAF'
-assert s.count(a)==1; s=s.replace(a,'window.__PET={PET,PETK,petWin,petTrick,petAct,petMain,PTW:()=>PTW,PTV:()=>PTV,LOVE,petRest,petPose,petNew,petNorm,petAll,petCap,petIco,petName:petKind};window.__petOf=typeof petOf==="undefined"?null:petOf;window.__PETC=typeof PETC==="undefined"?null:PETC;'+a); open(p,'w',encoding='utf-8').write(s)
+assert s.count(a)==1; s=s.replace(a,'window.__PET={PET,PETK,petWin,petTrick,petAct,petMain,PTW:()=>PTW,PTV:()=>PTV,LOVE,petRest,petPose,petNew,petNorm,petAll,petCap,petIco,petName:petKind};window.__petOf=typeof petOf==="undefined"?null:petOf;window.__PETC=typeof PETC==="undefined"?null:PETC;window.__resPix=resPix;window.__srcT=typeof srcT==="undefined"?null:srcT;window.__PR=PR;window.__potK=typeof potK==="undefined"?null:potK;window.__makeItem=makeItem;window.__itemVal=itemVal;'+a); open(p,'w',encoding='utf-8').write(s)
 P

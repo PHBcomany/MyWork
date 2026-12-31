@@ -3,7 +3,7 @@
 set -e
 B=/home/user/build; cd $B
 mkdir -p wip/src55 wip/tests
-cp /tmp/qa/town/src55/*.py /tmp/qa/town/src55/*.js wip/src55/
+cp /tmp/qa/town/src55/*.py /tmp/qa/town/src55/*.js /tmp/qa/town/src55/*.css wip/src55/
 cp /tmp/qa/town/mk55.sh /tmp/qa/save55.sh wip/src55/
 for f in /tmp/qa/town/*55.js /tmp/qa/town/talshot.js /tmp/qa/news5*.py /tmp/qa/town/src55/*.md; do case $f in */chk55.js) ;; *) [ -f $f ] && cp $f wip/tests/ ;; esac; done
 git add wip/src55 wip/tests
