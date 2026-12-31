@@ -162,6 +162,14 @@ d.rep("d:'Кольца до 88 уровня для любого класса у 
 d.rep("['c100','Мастер своего дела','Создайте 100 предметов','craft',100,700],", "['c100','Мастер своего дела','Создайте 100 предметов','craft',100,700],['mx10','Смешал и попробовал','Создайте 10 заготовок или смешанных рецептов','mix',10,200],['mx100','Мастер смешения','Создайте 100 заготовок или смешанных рецептов','mix',100,1500],")
 d.rep("l75:24,l100:40,l125:45,", "l75:24,mx10:4,mx100:20,l100:40,l125:45,")
 
+# ---- удобрение: над каждой грядкой зелёный вихрь и свой звук. Заодно звук готового дома: он был назван именем, которого нет ----
+d.rep("  gather:()=>{noise(", "  grow:()=>{[392,494,587,784,988].forEach((f,i)=>{tone(f,'triangle',.012,.34,.1,f*1.06,i*.08);noise('bandpass',2100+i*260,1.4,.004,.1,.1,null,i*.08+.02)})},\n  gather:()=>{noise(")
+d.rep("views.home={sc,cam,ui:'#ui-home',", "function fert(L){P.h.userData.cs=.32;for(const i of L){const x=BEDP[i][0],z=BEDP[i][1];burst(sc,new V3(x,.5,z),0x8affa0,18,1.5,3.6,.13,1.1,-1);burst(sc,new V3(x,.9,z),0xffe88a,9,1.1,2.6,.1,.9,-1)}}\n views.home={sc,cam,ui:'#ui-home',fert,")
+d.rep("raiseHs(.62,()=>{sfx('level');", "raiseHs(.62,()=>{sfx('lvl');")
+
+# ---- мастер с двумя профессиями (Ниара) показывал один и тот же разговор дважды, лавка открывалась со второго раза ----
+d.rep("for(const k in PROFS){const sh=PROFS[k].tr,orig=SHOPS[sh];SHOPS[sh]=()=>profTalk(sh,orig)}", "for(const sh of new Set(Object.values(PROFS).map(p=>p.tr))){const orig=SHOPS[sh];SHOPS[sh]=()=>profTalk(sh,orig)}")
+
 # ---- вид окна крафта ----
 d.rep("</style>", rd('craft55.css') + "\n</style>")
 d.save(sys.argv[2])

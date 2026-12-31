@@ -62,14 +62,14 @@ function payR(r){for(const k in r.need)if(k[0]==='~')dishTake(k.slice(1),r.need[
 // Вещь своей работы нельзя продать дороже материалов, а разбор возвращает половину: иначе золото печаталось бы из товара лавок
 const needVal=r=>Object.entries(r.need).reduce((a,[k,n])=>a+(k[0]==='~'?8:PR(k))*n,0),sellVal=it=>{const v=Math.round(itemVal(it)/4);return it.mv>0?Math.min(v,it.mv):v};
 function craftIt(r,rr){const it=makeItem(r.gear[0],r.gear[1],rr,C.id,r.gear[3]);it.mv=Math.max(1,Math.round(needVal(r)*.9));(S.inv.length<BAGN?S.inv:S.stash).push(it);return it}
-function fertGo(r){if(canMake(r)<1){toast('Не хватает материалов');return}const n=(S.beds||[]).filter(t=>t>=0&&t<1).length;if(!n){toast('На грядках ничего не растёт. Сначала посадите семена');return}
- payR(r);S.beds=S.beds.map(t=>t>=0&&t<1?1:t);const x=addXP('herb',rXP(r));closeCraft();sfx('grow');toast(`Созрело на грядках: ${n} · опыт +${x}`);save();if(window.renderStoreG)renderStoreG()}
+function fertGo(r){if(canMake(r)<1){toast('Не хватает материалов');return}const L=[];(S.beds||[]).forEach((t,i)=>{if(t>=0&&t<1)L.push(i)});if(!L.length){toast('На грядках ничего не растёт. Сначала посадите семена');return}
+ payR(r);for(const i of L)S.beds[i]=1;const x=addXP('herb',rXP(r));try{achCheck()}catch(e){}closeCraft();sfx('grow');if(cur===views.home)cur.fert(L);toast(`Созрело на грядках: ${L.length} · опыт +${x}`);save();if(window.renderStoreG)renderStoreG()}
 
 // ---- где взять то, чего не хватает ----
-const SHR={},SRCF={egg:'несут куры во дворе',milk:'дают коровы во дворе',wool:'дают овцы во дворе',apple:'растут на яблонях дома',meat:'с диких зверей и в лавке мясника',core:'падает с боссов и с разбора легендарных вещей',star:'в жилах глубже 20 этажа',cinder:'с огненных врагов'};
+const SHR={},SRCF={egg:'несут куры во дворе',milk:'дают коровы во дворе',wool:'дают овцы во дворе',apple:'растёт на яблонях дома',meat:'с диких зверей и в лавке мясника',core:'падает с боссов и с разбора легендарных вещей',star:'в жилах глубже 20 этажа',cinder:'с огненных врагов'};
 function srcT(k){const O=[],nm=L=>L.length>3?L.slice(0,3).join(', ')+' и другие':L.join(', ');
  if(k[0]==='~'){const n=k.slice(1),kt=KETTLE.some(r=>r.n===n);return`${n}: ${kt?'варится в котле над костром':'готовится на костре'}`+(FOOD.some(r=>r.n===n&&!r.easy)&&!kt?' или покупается в таверне':'')}
- const P0=[...new Set([...ALC_R,...INSC_R,...LECH_R,...MIX_R].filter(r=>r.out===k&&(r.mz||!RES[k]||!['mine','herb','skin'].includes(RES[k][2]))).map(r=>PRN[r.pr].toLowerCase()))];if(P0.length)O.push('делает '+P0.join(' и '));
+ const P0=[...new Set([...ALC_R,...INSC_R,...LECH_R,...MIX_R].filter(r=>r.out===k&&(r.mz||!RES[k]||!['mine','herb','skin'].includes(RES[k][2]))).map(r=>PRN[r.pr].toLowerCase()))];if(P0.length)O.push((P0.length>1?'делают ':'делает ')+P0.join(' и '));
  if(k==='potion')O[0]='делают алхимия и лекарское дело';
  if(SRCF[k])O.push(SRCF[k]);else{const b=BIO.filter(b=>b.res.includes(k)).map(b=>b.n);if(b.length)O.push('подземелья: '+nm(b));const m=Object.values(MOB).filter(m=>(m.loot||[]).includes(k)).map(m=>m.n.toLowerCase());if(m.length)O.push('с врагов: '+nm(m));if(PLANTS[k]&&!b.length)O.push('растёт на грядках')}
  const s=SHR[k];if(s)O.push(`продаёт ${s[0]} за ${s[1]} з.`);return`${nName(k)}: ${O.join(' · ')||'добывается в подземельях'}`}
