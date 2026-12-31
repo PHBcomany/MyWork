@@ -10658,12 +10658,12 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
  // ===== Друг далеко: две игры соединяются напрямую через Интернет, свой сервер не нужен =====
  // Игроки обмениваются двумя кодами любым сообщением: приглашение туда, ответ обратно. В коде адреса устройства и ключ этого соединения.
  // Свой адрес в Интернете игра узнаёт у общедоступных серверов STUN, сама игра через них не идёт.
- // Если обе сети не пускают чужих, данные идут через посредника Open Relay Project (TURN). Он бесплатный и общий для всех, данные видит только шифром
+ // Если обе сети не пускают чужих, помогает только посредник (TURN): данные идут через него, видит он их только шифром. Пока адрес посредника не вписан
  const FAR=(()=>{const RTC=window.RTCPeerConnection,ICE=['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478','stun:stun.fitauto.ru:3478','stun:stun.telnyx.com:3478'],
-   MID=['turn:staticauth.openrelay.metered.ca:80','turn:staticauth.openrelay.metered.ca:443?transport=tcp','turns:staticauth.openrelay.metered.ca:443?transport=tcp'],MKEY='openrelayprojectsecret',
+   MID=[],MUSR='',MKEY='',
    AB='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',IB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',DG=[0,2,3,5,6,7];
-  // вход к посреднику: имя со сроком и подпись к нему. Срок с запасом в месяц: часы у игрока могут отставать
-  let mk=null;const mid=async()=>{if(!FAR.MID.length||!(window.crypto&&crypto.subtle&&window.TextEncoder))return[];try{const t=Math.floor(Date.now()/1000);if(!mk||mk.t<t){const E=new TextEncoder(),u=(t+2592000)+':dungeons',k=await crypto.subtle.importKey('raw',E.encode(MKEY),{name:'HMAC',hash:'SHA-1'},false,['sign']),s=await crypto.subtle.sign('HMAC',k,E.encode(u));mk={t:t+43200,u,c:btoa(String.fromCharCode(...new Uint8Array(s)))}}return[{urls:FAR.MID,username:mk.u,credential:mk.c}]}catch(e){return[]}};
+  // вход к посреднику: имя и пароль. Без имени это имя со сроком и подпись к нему, срок с запасом в месяц: часы у игрока могут отставать
+  let mk=null;const mid=async()=>{if(!FAR.MID.length)return[];if(MUSR)return[{urls:FAR.MID,username:MUSR,credential:MKEY}];if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return[];try{const t=Math.floor(Date.now()/1000);if(!mk||mk.t<t){const E=new TextEncoder(),u=(t+2592000)+':dungeons',k=await crypto.subtle.importKey('raw',E.encode(MKEY),{name:'HMAC',hash:'SHA-1'},false,['sign']),s=await crypto.subtle.sign('HMAC',k,E.encode(u));mk={t:t+43200,u,c:btoa(String.fromCharCode(...new Uint8Array(s)))}}return[{urls:FAR.MID,username:mk.u,credential:mk.c}]}catch(e){return[]}};
   // пять байтов это семь букв и цифр: такой код мессенджеры не портят
   const pack=b=>{let s='';for(let i=0;i<b.length;i+=5){const n=Math.min(5,b.length-i);let v=0,q='';for(let j=0;j<n;j++)v=v*256+b[i+j];for(let j=0;j<DG[n];j++){q=AB[v%62]+q;v=Math.floor(v/62)}s+=q}return s};
   const unpack=s=>{const b=[];for(let i=0;i<s.length;i+=7){const q=s.slice(i,i+7),n=DG.indexOf(q.length),p=[];if(n<1)return null;let v=0;for(const c of q)v=v*62+AB.indexOf(c);for(let j=0;j<n;j++){p.unshift(v%256);v=Math.floor(v/256)}if(v)return null;b.push(...p)}return b};
@@ -10967,7 +10967,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
  // Сами игры соединяются напрямую, как «Друг далеко». Адреса устройств идут шифром и только тому, с кем соединяемся.
  // Комната подписывает каждое объявление своим ключом: чужой не может её переименовать, подменить или закрыть
  const ROOMS=(()=>{
-  const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io/mqtt'],
+  const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker-cn.emqx.io:8084/mqtt','wss://public:public@public.cloud.shiftr.io/'],
    TOP='dungeons-5f1c9e/1/',MAXP=10,SB=window.crypto&&crypto.subtle,OK=!!(SB&&FAR.ok&&window.TextEncoder&&window.WebSocket),now=()=>performance.now(),PLC=['city','home','dungeon','arena'];
   const te=OK?new TextEncoder():null,td=OK?new TextDecoder():null,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un=s=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
    rid=n=>b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[-_]/g,'x').slice(0,n),cut=(v,n)=>String(v==null?'':v).replace(/[<>"&\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,'').trim().slice(0,n),lim=(v,a,b)=>{v=Math.floor(+v);return v>a?v<b?v:b:a},wait=ms=>new Promise(z=>setTimeout(z,ms));
@@ -10982,13 +10982,13 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mkCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>ABC[x&31]).join(''),okCode=t=>{const c=String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return c.length===6&&[...c].every(x=>ABC.includes(x))?c:''},shCode=c=>c.slice(0,3)+' '+c.slice(3),
    codeOf=async c=>{const k=await SB.importKey('raw',te.encode(c),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await SB.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('dungeons-room'),iterations:40000},k,256));return{tp:'c/'+b64(b.slice(0,10)),sc:b64(b.slice(10))}};
   // ---- серверы сообщений: говорим сразу с несколькими, хватит любого одного ----
-  const W=BRK.map(u=>({u,ok:0,ws:null,n:0,at:0,pg:0,rx:0,b:null})),SUB=new Set(['r']),st1=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},
+  const W=BRK.map(u=>{const m=/^(wss?:\/\/)(?:(\w+):(\w+)@)?(.+)$/.exec(u);return{u:m[1]+m[4],lg:m[2]?[m[2],m[3]]:null,ok:0,ws:null,n:0,at:0,pg:0,rx:0,b:null}}),SUB=new Set(['r']),st1=s=>{const b=te.encode(s);return[b.length>>8,b.length&255,...b]},
    pk=(h,b)=>{const L=[];let n=b.length;do{let d=n&127;n>>=7;if(n)d|=128;L.push(d)}while(n);const o=new Uint8Array(1+L.length+b.length);o[0]=h;o.set(L,1);o.set(b,1+L.length);return o},
    put=(w,d)=>{try{w.ws.send(d)}catch(e){}},subs=(w,L)=>put(w,pk(130,[0,1,...[].concat(...L.map(t=>[...st1(TOP+t),0]))])),live=()=>W.some(w=>w.ok);
-  let on=0,warm=0,my=null,jn=null,bad=null,whoT=-1e9,rate=0,net=null,probing=0,busy='',find=null,back=0,ownT=0,seenR=0,card=null,cardAt=-1e9,sum=0,hid=0,hiT=0;
+  let on=0,warm=0,qn=0,my=null,jn=null,bad=null,whoT=-1e9,rate=0,net=null,probing=0,busy='',find=null,back=0,ownT=0,seenR=0,card=null,cardAt=-1e9,sum=0,hid=0,hiT=0;
   const RM=new Map(),ON=new Map(),SEEN=new Map(),WAIT=new Map(),SID=OK?rid(10):'';
   function dial(w){w.at=0;let ws;try{ws=new WebSocket(w.u,['mqtt'])}catch(e){w.n=9;return}w.ws=ws;ws.binaryType='arraybuffer';w.b=new Uint8Array(0);const T=setTimeout(()=>{if(!w.ok)try{ws.close()}catch(e){}},9000);
-   ws.onopen=()=>{if(w.ws===ws)put(w,pk(16,[0,4,77,81,84,84,4,2,0,75,...st1('dg'+rid(18))]))};ws.onmessage=e=>{if(w.ws===ws&&e.data instanceof ArrayBuffer)eat(w,new Uint8Array(e.data))};ws.onerror=()=>{};
+   ws.onopen=()=>{if(w.ws===ws)put(w,pk(16,[0,4,77,81,84,84,4,w.lg?194:2,0,75,...st1('dg'+rid(18)),...(w.lg?[...st1(w.lg[0]),...st1(w.lg[1])]:[])]))};ws.onmessage=e=>{if(w.ws===ws&&e.data instanceof ArrayBuffer)eat(w,new Uint8Array(e.data))};ws.onerror=()=>{};
    // обрыв: пробуем снова, с каждым разом реже
    ws.onclose=()=>{clearTimeout(T);if(w.ws!==ws)return;w.ws=null;w.n=w.ok?1:w.n+1;w.ok=0;w.at=now()+[0,4e3,15e3,6e4,24e4][Math.min(w.n,4)]*(.8+Math.random()*.4)}}
   function drop(w){const s=w.ws;w.ws=null;w.ok=0;w.n=1;w.at=now()+500;try{s.close()}catch(e){}}
@@ -10999,7 +10999,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    w.b=b.slice(p)}
   const pub=(t,x,w)=>{const d=pk(48,[...st1(TOP+t),...te.encode(x)]);for(const q of w?[w]:W)if(q.ok)put(q,d)},sub=t=>{if(SUB.has(t))return;SUB.add(t);for(const w of W)if(w.ok)subs(w,[t])},unsub=t=>{if(!t||t==='r'||!SUB.delete(t))return;for(const w of W)if(w.ok)put(w,pk(162,[0,2,...st1(TOP+t)]))};
   // «я в игре», а с q ещё и «какие комнаты открыты?»: на это хозяева комнат отвечают сразу
-  function who(q,w){whoT=now();pub('r',JSON.stringify(q?{w:SID,q:1+Math.floor(now()/3e3)%1000}:{w:SID}),w)}
+  function who(q,w){whoT=now();pub('r',JSON.stringify(q?{w:SID,q:qn=qn%999+1}:{w:SID}),w)}
   function start(){on=1;for(const w of W)if(!w.ws&&!w.at)dial(w)}
   function stop(){on=0;warm=0;for(const w of W){const s=w.ws;w.ws=null;w.ok=0;w.n=0;w.at=0;if(s)try{s.close()}catch(e){}}RM.clear();ON.clear();cardOff()}
   // одно и то же приходит с нескольких серверов: слушаем первое
