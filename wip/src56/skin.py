@@ -226,6 +226,21 @@ def ring(n, o, hi, mid, lo):
     return g
 
 
+# ---- загрузка: восемь кубиков по кругу, восемь кадров в ряд
+def loader(o, hi, a, b, dim):
+    import math
+    n = 24
+    g = G(n * 8, n)
+    for f in range(8):
+        for i in range(8):
+            w = -math.pi / 2 + i * math.pi / 4
+            x = int(round(10 + math.cos(w) * 8.4)); y = int(round(10 + math.sin(w) * 8.4))
+            t = max(0, 1 - ((f - i) % 8) / 6)
+            c, h, l = mix(dim, a, t), mix(sh(dim, .16), hi, t), mix(sh(dim, -.3), b, t)
+            g.r(f * n + x - 1, y - 1, 6, 6, o); g.r(f * n + x, y, 4, 4, c); g.r(f * n + x, y, 4, 1, h); g.r(f * n + x, y, 1, 4, h); g.r(f * n + x, y + 3, 4, 1, l); g.r(f * n + x + 3, y, 1, 4, l)
+    return g
+
+
 # ---- переключатель 16x9
 def switch(on, o, tr, hi, a, b, lo):
     g = G(18, 10)
@@ -359,6 +374,7 @@ def build(k):
         'ti': tile(*T['tile']),
         'rw': row(*T['row']), 'ro': rowon(*T['rowon']), 'in': row(*T['inp']),
         'rg': ring(22, *T['ring']), 'rG': ring(30, *T['ring2']),
+        'ld': loader(pr[0], pr[1], pr[2], pr[3], T['slot'][3]),
         's0': switch(False, T['slot'][0], T['slot'][3], *T['ghost'][1:5]), 's1': switch(True, T['slot'][0], T['on'], *T['prim'][1:5]),
     }
     return P

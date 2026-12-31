@@ -38,11 +38,13 @@ body.touch #micro{padding:3px}body.touch #micro button{border:2px solid transpar
 .talhd{margin-bottom:5px}.talhd h3{display:none}.talhd .sm.dim{font-size:12px;line-height:1.25}.talhd .tbar{height:12px;margin-top:3px}.pts{font-size:13px;line-height:1.2}.pts b{font-size:21px;margin-right:4px}.tal .br{padding:4px 4px 6px}.brh{margin-bottom:5px}
 /* окна */
 .mbox{padding:3px 9px 8px}.mbox h2{margin:0 0 6px;padding:0 42px 5px 0;font-size:21px;line-height:27px}.mbtn .btn{min-height:40px;padding:4px 14px 7px;font-size:14.5px}.btn{padding:5px 14px 8px}
-.dwb{padding:2px 8px 5px}.tdb{padding:2px 8px 5px}.vbox{padding:2px 8px 5px}
-.vh{padding:0 44px 5px 0}.vt .vav{width:38px;height:38px}.vt .vh .mx{top:-2px;right:-3px}.vt .vc{min-height:56px;padding:0 5px 1px 1px}.vi{width:48px;height:48px;border-width:5px;border-image-width:5px}.vi img,.vi .pix{width:40px;height:40px;margin:-1px}.vs{width:48px;height:48px;border-width:5px;border-image-width:5px}.vs img{width:40px;height:40px;margin:-1px}.vbag,.vt .vbag{grid-template-columns:repeat(auto-fill,48px)!important;gap:6px!important}.vt .vbag:last-child{row-gap:21px!important}.vt .vtabs button{height:36px;padding:0 11px 3px}
+.dwb{padding:2px 8px 5px}.tdb{padding:2px 8px 8px}.vbox{padding:2px 8px 5px}
+.gtp,.pt .gtp{height:max(60px,min(calc(100vh - 282px),150px))}.gtp div{padding:14px 9px 5px}.gtp h3{font-size:18px}
+.vh{padding:0 44px 5px 0}.vt .vav{width:38px;height:38px}.vt .vh .mx{top:-2px;right:-3px}.vt .vc{min-height:58px;padding:3px 6px 5px 2px}.vi{width:48px;height:48px;border-width:5px;border-image-width:5px}.vi img,.vi .pix{width:40px;height:40px;margin:-1px}.vs{width:48px;height:48px;border-width:5px;border-image-width:5px}.vs img{width:40px;height:40px;margin:-1px}.vbag,.vt .vbag{grid-template-columns:repeat(auto-fill,48px)!important;gap:6px!important}.vt .vbag:last-child{row-gap:21px!important}.vt .vtabs button{height:36px;padding:0 11px 3px}
 /* создание героя */
 #clist{width:min(212px,26vw);padding:0 2px;justify-content:space-between;gap:0}#clist .cbtn{flex:1 1 auto;min-height:32px;max-height:46px;padding:0 4px;font-size:14.5px;line-height:1.1}.cbtn .ci{width:30px;height:30px;margin-right:7px}.cbtn span{margin:1px 0 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbtn>div{min-width:0}
 #cinfo{padding:2px 9px 6px}#cinfo h1{font-size:25px}#cnew{padding:1px;gap:5px}
 }
 @media(max-height:375px){.cbtn span{display:none}.cbtn .ci{width:26px;height:26px}}
 .bk{display:none;align-items:center;height:32px;margin:0 0 6px;padding:0 11px 3px 8px;font:600 13px/1 Rubik,sans-serif;color:var(--k-ink);border:2px solid transparent;border-image:var(--i-bg) 12 fill/8px stretch;border-radius:0;background:none}
+@media(max-width:700px){body.touch #bossbar{min-width:0;width:calc(100% - 478px)}}

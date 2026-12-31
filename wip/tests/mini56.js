@@ -1,0 +1,9 @@
+// mini56.js <страница> <папка> <ШxВ> <touch|pc> [тема] : мини-игры, загрузка, итог арены, костёр
+const L = require('./lib52.js'), fs = require('fs'); const [, , page = 'off56.html', dir, size = '1280x720', kind = 'pc', skin = 'a'] = process.argv; fs.mkdirSync(dir, { recursive: true });
+(async () => { const touch = kind === 'touch', T = await L.start(page, { size, touch, gfx: 'mid', own: 'all', hs: [1, 0, 0], seals: 340, g: 1840, bank: 900, cls: 0 });
+  await T.yard(); await T.ev(k => { const D = __dbg, S = D.S; S.lv = 40; if (window.__SET) __SET.skin = k; S.known = null; for (const p of ['cook', 'alch', 'smith', 'skin', 'ench', 'insc', 'mine', 'herb', 'jew', 'lech', 'skinp']) { S.prof = S.prof || {}; S.prof[p] = 900; } for (const [k] of Object.entries(D.RES)) S.store[k] = Math.max(S.store[k] || 0, 60); }, skin);
+  const shot = n => T.shot(`${dir}/${n}.png`), info = [];
+  for (const p of ['smith', 'alch', 'ench', 'insc', 'jew', 'cook']) { await T.ev(p => { document.querySelectorAll('#mg').forEach(e => e.remove()); __dbg.openCraft(p); }, p); await T.w(250);
+    const r = await T.ev(() => { const a = document.querySelector('#crl .crf [data-t="*"]'); if (a) a.click(); const c = document.querySelector('#crl .rc:not(.lock)'); if (c) c.click(); const b = document.querySelector('#crgo'); if (b && !b.disabled) b.click(); return [c ? c.textContent.slice(0, 40) : null, b ? b.disabled : null, !!document.querySelector('#mg')]; }); await T.w(700); info.push([p, r]); await shot('mg_' + p); await T.ev(() => { const g = document.querySelector('#mg'); if (g) g.remove(); const x = document.querySelector('#crw.on #crx'); if (x) x.click(); for (const b of document.querySelectorAll('#modal.on .mx')) b.click(); }); }
+  console.log(JSON.stringify(info));
+  await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });
