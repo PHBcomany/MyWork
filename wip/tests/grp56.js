@@ -1,0 +1,6 @@
+// grp56.js : какие группы рецептов есть у каждой профессии
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+  await p.addInitScript(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); }); await p.goto('http://127.0.0.1:8899/off56.html'); await p.waitForSelector('#clist .cbtn');
+  await p.evaluate(() => { document.querySelector('#clist .cbtn[data-i="0"]').click(); document.querySelector('#cname').value = 'Лира'; document.querySelector('#cnew').requestSubmit(); }); await p.waitForTimeout(700);
+  console.log(await p.evaluate(() => { const A = __dbg.allRecs(null), o = {}; for (const r of A) { const q = o[r.pr] = o[r.pr] || {}; q[r.tn] = q[r.tn] || [0, 99, 0, []]; q[r.tn][0]++; q[r.tn][1] = Math.min(q[r.tn][1], r.lv); q[r.tn][2] = Math.max(q[r.tn][2], r.lv); } return Object.entries(o).map(([k, v]) => k + ': ' + Object.entries(v).map(([t, x]) => `${t} ${x[0]} (${x[1]}–${x[2]})`).join(', ')).join('\n'); })); await b.close(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

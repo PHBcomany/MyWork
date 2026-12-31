@@ -1,0 +1,48 @@
+/* ===== 56: телефон. Рамки тоньше, ячейки 48, подробности всегда справа и на виду ===== */
+/* кнопки боя: круг из кубиков поверх значка */
+.mb{border:0;background:none}.mb .ic,.mb .cd{left:4%;top:4%;width:92%;height:92%;border-radius:50%}.mb .ic{position:absolute;box-shadow:none}.mb .cd{position:absolute;right:auto;bottom:auto}.mb::before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;background:var(--i-rg) 0 0/100% 100% no-repeat;pointer-events:none}.mb.atk::before{background-image:var(--i-rG)}
+.mb.sk{overflow:visible}.mb.sk .ic{overflow:hidden}.mb.sk .ic.sk2,.mb .ic.pas{border-radius:50%;box-shadow:none!important}.mb .n{z-index:2;right:-3px;top:-5px;min-width:18px;height:19px;padding:0 4px;border:0;border-radius:0;background:#17111b;box-shadow:0 0 0 2px var(--k-ln2);font:700 12px/18px Rubik,sans-serif}.mb b{z-index:2;font-weight:600;text-shadow:0 0 2px #000,1px 0 1px #000,-1px 0 1px #000,0 1px 1px #000}.mb.atk b{bottom:13px;font-size:13px}
+.mb .ic .pix{width:60%;height:60%}
+#jb{border:0;background:rgba(17,13,21,.34)}#jb::before,#jk::before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:var(--i-rG) 0 0/100% 100% no-repeat;pointer-events:none}#jb::before{opacity:.6}#jk{position:relative;background:var(--gold);box-shadow:inset 6px 6px 0 rgba(255,255,255,.25),inset -6px -6px 0 rgba(0,0,0,.22)}#jk{overflow:hidden}
+body.touch #pur{top:107px;left:14px}body.pon #party{top:170px}body.touch.pon #party{top:136px}body.touch #fsb{top:136px}
+body.touch #toast div{padding:2px 9px 3px;font-size:13px;line-height:1.3}
+body.touch .side{--h:1.5px;padding:1px 5px 3px}body.touch .side h3{font-size:14.5px;margin:0}body.touch #ui-dungeon .top{padding:0 8px 2px}
+body.touch .hint{--h:1.5px;padding:3px 13px 5px 8px;background:rgba(60,41,18,.94);background-clip:padding-box;box-shadow:none}
+body.touch #micro{padding:3px}body.touch #micro button{border:2px solid transparent;border-image:var(--i-bg) 12 fill/8px stretch;border-radius:0;background:none}body.touch #micro button:active,body.touch.mopen #mtog{border-image-source:var(--i-bt);background:none;color:var(--k-tabink)}body.touch #micro .pix{width:32px;height:32px}body.touch #micro #mhelp{display:none}body.touch.mopen #mtog svg{fill:var(--k-tabink)}
+#mtog .pix{width:32px;height:32px;display:block;margin:auto}
+
+@media(max-height:520px){
+:root{--u:2px;--b:2px}
+#inv,#crw,#vend,#dwin{padding:4px}.ibox,#inv.wtal .ibox,.crbox{padding:1px 7px 4px}
+.ihd{min-height:38px;margin:0 0 6px;padding-right:46px}.tabs{gap:3px}.tabs button{min-height:36px;padding:2px 11px 5px;font-size:14.5px}
+.mx,.ihd #invx,.ihd #crx,.mbox .mx,.tdb .mx,.dwb .mx,#bigmap .mx,.gw .mx{width:38px;height:38px;border-width:2px;border-image-width:8px}.mbox .mx,.tdb .mx,.dwb .mx,#bigmap .mx,.gw .mx{top:1px;right:1px}
+.mon{font-size:14px}.mon span{margin-left:10px}
+/* ячейки */
+.cell,.hsl .cell{width:48px!important;height:48px!important;border-width:5px;border-image-width:5px}.cell .pix{width:40px;height:40px;margin:-1px}.cell.dish .fdi{width:38px;height:38px}.cell.dish .fdi .pix{width:40px;height:40px;margin:-1px}.cell b{font-size:11.5px}
+.bagc .grid6,.bagc .grid6.st,.invg.bagonly .grid6,.hside .grid6{grid-template-columns:repeat(auto-fill,48px);gap:5px;justify-content:start}
+.invg.bagonly{grid-template-columns:minmax(0,1fr) minmax(232px,37%)}.invg.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(200px,29%)}
+.invg.bagonly>.det,.hside{padding:0 2px 2px 11px}.bagc{padding-right:9px}.bagc.chest{padding-left:10px}
+.bgt button{height:34px;margin:0 4px 5px 0;padding:0 7px 2px 3px}.bgt button:not(.on) span{display:none}.bgh{min-height:30px;margin:2px 0 4px}.bgh h3,.invg .bgh h3,.hside .bgh h3{font-size:17px;margin-right:7px}.bga button{height:32px;padding:0 8px 2px;font-size:12.5px}
+.two>[data-zone=bag] .bga,.two .bgh>.sm{display:none}.two .bgt button{padding:0 3px 2px}.two .bgt i{display:none}.two .bgt .pix{width:22px;height:22px}.chest .bgh{flex-wrap:wrap}.chest .bga{margin:0;width:100%}.chest .bga button{flex:1 1 0;margin:0 0 0 5px;padding:0 2px 2px;justify-content:center}.chest .bga button:first-child{margin-left:0}
+/* карточка вещи */
+.icp{width:58px;height:58px;border-width:5px;border-image-width:5px;margin-right:9px}.icp .pix{width:48px;height:48px}.icd h3{font-size:16.5px;margin-bottom:1px}.ich{margin-bottom:5px}.icd p{margin:5px 0;font-size:13.5px}.icd .sm,.icd .sm.dim{font-size:12.5px}.isr{height:26px;font-size:13.5px}.isr .pix{width:20px;height:20px;margin-right:6px}.isr em{width:52px}.ikv{margin-top:6px;font-size:13px}.icd .mbtn{margin-top:8px;gap:5px}.icd .mbtn .btn{min-height:40px;padding:4px 11px 7px;font-size:14px}.lg{min-height:25px;font-size:13px}.jkr{height:36px;margin-bottom:4px;font-size:13.5px}
+/* герой: по пять ячеек с боков, посередине сам герой и его характеристики */
+.herow{grid-template-columns:48px minmax(0,1fr) 48px minmax(236px,37%);gap:9px}.hsn{display:none}.hcol{gap:7px;overflow:visible}.hsl{padding:0}.hsl.lk{border:0;box-shadow:0 0 0 3px var(--gold)}.hmid{grid-column:auto;order:0}#hprev,.hmid #hprev{height:auto;min-height:90px;border-width:5px;border-image-width:5px}.hnm{margin-top:4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hxp{height:17px;margin:3px 0 4px}.hxp span{line-height:17px;font-size:11px}
+.hmid .stats{display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 4px}.hmid .stats h4,.hmid .stats span{display:none}.hmid .stats div{height:24px;margin:0 2px 2px;padding:0 6px 0 2px;font-size:12.5px;line-height:1}.hmid .stats .pix{width:18px;height:18px;margin-right:3px}.hmid .btn{min-height:34px;padding:2px 8px 5px;font-size:13px}
+.hside{grid-column:auto;border-left:3px solid rgba(0,0,0,.4)}.hside .det{margin-top:0;padding:0;border:0;box-shadow:none}.hside.sel .bgh,.hside.sel .grid6{display:none}.hside .bk{display:flex}
+/* крафт */
+#crw{grid-template-rows:100%}.crg{display:grid;grid-template-columns:minmax(0,47%) minmax(0,1fr);margin:0}#crl{margin:0 9px 0 0;grid-template-columns:112px minmax(0,1fr)}.crh{margin:0 0 4px;font-size:12.5px}.crh b{font-size:16px;line-height:20px;margin-right:6px}.crh .hxp{margin-left:9px}
+.crf{padding-right:5px}.crf button{min-height:38px;margin-bottom:3px;padding:1px 5px 3px;font-size:12.5px;line-height:1.1}.crf i{font-size:10.5px;padding-left:3px;margin-left:auto}.crls{padding:0 3px 0 1px}.rc{min-height:44px;padding:0 5px 1px 1px;font-size:13px;line-height:1.15}.ri{width:36px;height:36px;margin-right:6px;border-width:3px;border-image-width:3px}.ri .pix{width:30px;height:30px}.rc .q{margin-left:4px;font-size:12.5px}
+.crd{padding-left:11px}.crd>.mbtn{margin-top:5px;gap:5px}.crd>.mbtn .btn{min-height:40px;padding:3px 11px 6px;font-size:14px}.crs h3{font-size:16.5px}.crs h4{margin:7px 0 4px;font-size:15px}.crs p,.crs p.sm{margin:4px 0!important;font-size:13px}.reag{margin:0 0 5px;gap:4px}.reag div{padding:1px 5px 2px 2px;font-size:12.5px;line-height:1.2}.reag .pix{width:28px;height:28px}.crsr{margin-bottom:4px;padding:3px 7px 4px;font-size:12.5px}
+.mvl{max-height:none}.mvl h3{margin:3px 0 0}.mvc{padding:1px 8px 3px 3px;font-size:13px}.mvs{gap:4px}
+.talhd{margin-bottom:5px}.talhd h3{display:none}.talhd .sm.dim{font-size:12px;line-height:1.25}.talhd .tbar{height:12px;margin-top:3px}.pts{font-size:13px;line-height:1.2}.pts b{font-size:21px;margin-right:4px}.tal .br{padding:4px 4px 6px}.brh{margin-bottom:5px}
+/* окна */
+.mbox{padding:3px 9px 8px}.mbox h2{margin:0 0 6px;padding:0 42px 5px 0;font-size:21px;line-height:27px}.mbtn .btn{min-height:40px;padding:4px 14px 7px;font-size:14.5px}.btn{padding:5px 14px 8px}
+.dwb{padding:2px 8px 5px}.tdb{padding:2px 8px 5px}.vbox{padding:2px 8px 5px}
+.vh{padding:0 44px 5px 0}.vt .vav{width:38px;height:38px}.vt .vh .mx{top:-2px;right:-3px}.vt .vc{min-height:56px;padding:0 5px 1px 1px}.vi{width:48px;height:48px;border-width:5px;border-image-width:5px}.vi img,.vi .pix{width:40px;height:40px;margin:-1px}.vs{width:48px;height:48px;border-width:5px;border-image-width:5px}.vs img{width:40px;height:40px;margin:-1px}.vbag,.vt .vbag{grid-template-columns:repeat(auto-fill,48px)!important;gap:6px!important}.vt .vbag:last-child{row-gap:21px!important}.vt .vtabs button{height:36px;padding:0 11px 3px}
+/* создание героя */
+#clist{width:min(212px,26vw);padding:0 2px;justify-content:space-between;gap:0}#clist .cbtn{flex:1 1 auto;min-height:32px;max-height:46px;padding:0 4px;font-size:14.5px;line-height:1.1}.cbtn .ci{width:30px;height:30px;margin-right:7px}.cbtn span{margin:1px 0 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cbtn>div{min-width:0}
+#cinfo{padding:2px 9px 6px}#cinfo h1{font-size:25px}#cnew{padding:1px;gap:5px}
+}
+@media(max-height:375px){.cbtn span{display:none}.cbtn .ci{width:26px;height:26px}}
+.bk{display:none;align-items:center;height:32px;margin:0 0 6px;padding:0 11px 3px 8px;font:600 13px/1 Rubik,sans-serif;color:var(--k-ink);border:2px solid transparent;border-image:var(--i-bg) 12 fill/8px stretch;border-radius:0;background:none}

@@ -16,7 +16,7 @@ for k in 'abc':
     t = open(os.path.join(SK, 'theme_%s.css' % k), encoding='utf-8').read().strip()
     assert t.startswith(':root{'), k
     th += (':root,.sk-a{' if k == 'a' else '.sk-%s{' % k) + t[len(':root{'):] + '\n'
-css = open(os.path.join(SK, 'common.css'), encoding='utf-8').read() + th + R('skin56.css') + '\n' + R('ui56.css')
+css = open(os.path.join(SK, 'common.css'), encoding='utf-8').read() + th + R('skin56.css') + '\n' + R('ui56.css') + '\n' + R('win56.css') + '\n' + R('phone56.css')
 i = d.s.index('</style>')
 d.s = d.s[:i] + css.rstrip() + '\n' + d.s[i:]
 
@@ -55,6 +55,16 @@ d.rep("PV.cam.aspect=w/hh;PV.cam.updateProjectionMatrix();", "PV.cam.aspect=w/hh
 d.rep('<rect x="2" y="2" width="92" height="92" rx="16" fill="url(#${id}b)"/>', '<rect width="96" height="96" fill="url(#${id}b)"/>')
 d.rep('<rect x="4" y="4" width="88" height="88" rx="14" fill="none" stroke="#e8c070" stroke-width="3" opacity=".85"/><path d="M10 14q38-10 76 0" stroke="#fff" stroke-width="2" fill="none" opacity=".25"/></svg>', '<path d="M0 0H96V5H5V96H0z" fill="#fff" opacity=".2"/><path d="M96 0V96H0V91H91V0z" fill="#000" opacity=".28"/></svg>')
 
+# ---------- окно крафта ----------
+d.cut("let crNeed=null;const crTr={};", " $$('#crd [data-nk]').forEach(b=>b.onclick=", R('craft56.js'))
+d.rep("crH=H||crH;crSel=null;paused=true;", "crH=H||crH;crSel=null;crKey='';paused=true;")
+
+# ---------- торговец: закрыть крестиком, золото в шапке, уровень вещи и стрелка «лучше надетой» на ячейке ----------
+d.rep("""<button class="${tc?'mx':'btn ghost'}" id="vx" aria-label="Закрыть">${tc?'✕':'Закрыть'}</button></div>""", """${tc?'':`<span class="mon vgold"><span title="Ваше золото">${COIN}${gold()}</span></span>`}<button class="mx" id="vx" aria-label="Закрыть">✕</button></div>""")
+d.rep("""<div class="vgold">Ваше золото: <b>${gold()}</b> ${COIN}</div><div class="dim sm vft">""", """<div class="dim sm vft">""")
+d.rep("""style="--r:${RAR[it.r][1]}">${itemPix(it)}</button>`).join('')||'<span class="dim sm">Пусто</span>';""", """style="--r:${RAR[it.r][1]}">${itemPix(it)}<b>${it.l}</b>${itUp(it)?'<i class="upg"></i>':''}</button>`).join('')||'<span class="dim sm">Пусто</span>';""")
+d.rep("""<span class="vi">${ic}${g.n>1?`<b>${g.n}</b>`:''}</span>""", """<span class="vi" style="${it?`--r:${RAR[it.r][1]}`:''}">${ic}${g.n>1?`<b>${g.n}</b>`:''}${it&&itUp(it)?'<i class="upg"></i>':''}</span>""")
+
 # ---------- окна ----------
 d.cut("function modal(title,html,btns){", "// клавиатура телефона ложится поверх игры", '''function modal(title,html,btns){html=tkx(html);const m=$('#modal'),cx=btns.some(b=>!b[1]),cl=b=>!b[1]&&b[0]==='Закрыть';m.innerHTML=`<div class="mbox pn p">${cx?'<button class="mx" aria-label="Закрыть">✕</button>':''}<h2>${title}</h2><div class="mbody">${html}</div><div class="mbtn${btns.every(cl)?' no':''}">${btns.map((b,i)=>`<button data-i="${i}" class="btn ${b[2]||''}${cl(b)?' mcl':''}">${b[0]}</button>`).join('')}</div></div>`;m.classList.add('on');document.body.classList.remove('mopen');paused=true;P.hold=false;
  m.querySelectorAll('.mbtn button').forEach(el=>el.onclick=()=>{const f=btns[+el.dataset.i][1];closeModal();f&&f()});if(cx)m.querySelector('.mx').onclick=closeModal;const f=m.querySelector('.mbtn button:not(.mcl)')||m.querySelector('.mx');f&&f.focus()}
@@ -88,6 +98,13 @@ d.s = d.s[:i] + b + d.s[j:]
 # строка этажей вместо длинной надписи, совет о подземелье один раз сообщением
 d.rep("(B.tip?' · '+B.tip:'');\n", "'';floorRow(f);biomeTip(B);\n")
 d.rep("$('#nyq').innerHTML=' · <b>Q</b> — снежок'", "$('#nyq').innerHTML='<kbd>Q</kbd>снежок'")
+# над этажом только временные эффекты: еда, отдых, эликсир. Пассивные умения описаны в «Приёмах»
+d.rep("$('#pas').innerHTML=C.ps.map(b=>`<span class=\"ic pas\" data-n=\"Пассивка: ${b[0]}, ${b[1]}\">${svg(BI[b[2]])}</span>`).join('')+(P.food?", "$('#pas').innerHTML=(P.food?")
+d.rep("<em>${tch?`Перезарядка ${mvSec(s[2])}`:`Клавиша ${i+1}, перезарядка ${mvSec(s[2])}`}</em><span>${s[1]}</span></button>`).join('')}</div></div></div>`;", "<em>${tch?`Перезарядка ${mvSec(s[2])}`:`Клавиша ${i+1}, перезарядка ${mvSec(s[2])}`}</em><span>${s[1]}</span></button>`).join('')}</div><h3>Действуют всегда</h3><div class=\"mvg\">${C.ps.map(b=>`<div class=\"mvr ps\"><span class=\"ic pas\">${svg(BI[b[2]])}</span><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div></div></div>`;")
+# еда и свиток рисуются теми же пиксельными картинками, что в сумке
+d.rep("{i:svg('pot'),c:0x7a5a2a,l:'Еда'", "{i:pxImg('bowl',0xb8653a,{c:'#f08a2c',d:'#62ba4c'}),c:0x7a5a2a,l:'Еда'")
+d.rep('<span class="ic" style="--c:${a[2]}">${svg(a[1])}</span><i class="n"></i><i class="key">${a[4]}</i>', '<span class="ic" style="--c:${a[2]}">${a[0]===\'s\'?resPix(\'scroll\'):svg(a[1])}</span><i class="n"></i><i class="key">${a[4]}</i>')
+d.rep('<span class="ic" style="--c:${col}">${svg(ic)}</span>${cd?', '<span class="ic" style="--c:${col}">${x===\'s\'?resPix(\'scroll\'):svg(ic)}</span>${cd?')
 # квадратная карта
 d.rep("x.beginPath();x.arc(c,c,c-2,0,7);x.clip();x.fillStyle=V.bg", "x.beginPath();x.rect(0,0,W,W);x.clip();x.fillStyle=V.bg")
 d.rep("const d=Math.hypot(X-c,Z-c);if(d>c+8+(m.R||0)*k&&!m.edge)continue;", "const d=Math.max(Math.abs(X-c),Math.abs(Z-c));if(d>c+8+(m.R||0)*k&&!m.edge)continue;")

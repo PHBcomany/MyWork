@@ -10,5 +10,5 @@ if 'const ROOMS=' in s:
     assert n == 1, n
     a = 'window.__beasts=typeof BEAF'
     if s.count(a) == 1 and 'window.ROOMS=ROOMS' not in s:
-        s = s.replace(a, 'window.ROOMS=ROOMS;window.__SET=SET;' + a)
+        s = s.replace(a, 'window.ROOMS=ROOMS;window.__SET=SET;window.__PXI=PXI;window.__pxImg=pxImg;window.__itemPix=itemPix;' + a)
 open(p, 'w', encoding='utf-8').write(s)

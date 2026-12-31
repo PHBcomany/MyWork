@@ -19,3 +19,14 @@ Object.assign(PXI,{
  mi_mut:'..............|.......SS.....|......SSS.....|.....SSSS...r.|.SSSSSSSi..rr.|.SSSSSSSi.rr..|.SSSSSSSirr...|.SSSSSSSrr....|.SSSSSSrri....|.iiiiirrii....|.....rrii.....|....rrSii.....|...rr...ii....|..............',
  mi_help:'..............|....yyyyyy....|...yyyyyyyY...|..yyyY..yyyY..|..yyY....yyY..|.........yyY..|........yyyY..|......yyyyY...|.....yyyYY....|.....yyY......|.....YYY......|..............|.....yyY......|.....YYY......'
 });
+// оружие и щит без гарды и без крестов: клинок сразу входит в рукоять, парное оружие лежит рядом
+{const HD=(t,d,a)=>t>=a&&(d===0||d===1)?d?'N':'n':0,DK=(t,d)=>t>=-1&&t<=9&&Math.abs(d)<=(t>7?0:1)?EDGE(t,d):t>=-3&&t<-1&&Math.abs(d)<=1?d<0?'y':d?'Y':'c':t<-8&&t>=-10&&Math.abs(d)<=1?'Y':t<-2?HD(t,d,-8):0,ND=(t,d)=>t>=-3&&d===0?t>8?'w':t>2?'A':'a':t<-3&&t>=-5&&Math.abs(d)<=1?d<0?'y':'c':t<-5&&d===0&&t>=-10?'n':0;
+Object.assign(PXI,{
+ sword:DIA((t,d)=>t>=-4&&Math.abs(d)<=(t>11?0:t>9?1:2)?EDGE(t,d):t>=-6&&t<-4&&Math.abs(d)<=2?d<0?'y':d?'Y':'c':t<-11&&Math.abs(d)<=1?'y':t<-5?HD(t,d,-11):0),
+ sabre:DIA((t,d)=>{const e=d+Math.round((t-3)*(t-3)/38)-1;return t>=-5&&t<13&&Math.abs(e)<=(t>9?0:t>-3?2:1)?EDGE(t,e):t>=-7&&t<-4&&Math.abs(d)<=1?d<0?'y':'Y':t<-11&&Math.abs(d)<=1?'c':t<-6?HD(t,d,-11):0}),
+ dirk:DIA((t,d)=>t>=-2&&t<=10&&Math.abs(d)<=(t>8?0:t>6?1:2)?EDGE(t,d):t>=-4&&t<-2&&Math.abs(d)<=2?d<0?'y':d?'Y':'c':t<-9&&t>=-11&&Math.abs(d)<=1?'Y':t<-3?HD(t,d,-9):0),
+ dagger:DIA((t,d)=>DK(t,d+4)||DK(t,d-4)),
+ needles:DIA((t,d)=>ND(t,d+4)||ND(t,d-4)),
+ shieldw:'.yyyyyyyyyyyy.|.yAAaaaaaabby.|.yAaaaaaaaaby.|.yAcaaaaaacby.|.yAccaaaaccby.|.yAaccaaccaby.|.yAaaccccaaby.|.yAaaaccaaaby.|.yAcaaaaaacby.|..yccaaaaccy..|..yAccaaccby..|...yAccccby...|....yyccyy....|......yy......',
+ ess:'.......vv.....|..c...vvwv....|......vwvv....|.....vvwvvv...|.....vwwvvV...|....vvwvvvV.c.|....vwwvvvV...|....vwvvvvV...|....vvvvvVV...|.....vvvVV....|.....vvvVV....|..c...vVV.....|......vV......|..............'
+})}
