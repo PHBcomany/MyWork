@@ -25,6 +25,8 @@ body.touch #bfs{bottom:74px;transform:translateX(-50%) scale(.84);transform-orig
 .slot.chg .cd,.mb.chg .cd{opacity:.42}.mb.sk .n{right:auto;left:50%;top:1px;transform:translateX(-50%)}
 .ubar u{position:absolute;top:0;bottom:0;text-decoration:none;background:linear-gradient(#fff4cc,#ecca62 50%,#b8882a);opacity:.92;box-shadow:inset 1px 0 0 #fff8,0 0 6px #ffd87080;transition:left .15s,width .15s}
 .ubar u[hidden]{display:none}
+/* у танков на кнопку больше: в небольшом окне панель умений не должна прятаться под меню справа и под кнопкой чата */
+@media(min-width:821px) and (max-width:1080px){body:not(.touch) .slot{width:51px;height:51px}body:not(.touch) .slot.big{width:56px;height:56px}body:not(.touch) #bar{gap:4px;left:calc(50% - 22px)}}
 </style>""")
 # щит виден и у друга
 d.rep("if(q)o.dn=q}", "if(q)o.dn=q}if(P.shd>0&&!ANON)o.sh=P.shc|0;")
