@@ -104,4 +104,4 @@ async function pidOf(want) { let q = ''; for (let i = 0; i < 4; i++) { q = sh('a
   try { await play(); } catch (e) { log('СБОЙ игры', String(e.stack || e).slice(0, 300)); cap('fail'); }
   fs.writeFileSync(`shots/old_${tag}_log.txt`, L().split('\n').filter(s => /Capacitor|chromium|AndroidRuntime|FATAL|cr_/i.test(s)).map(s => s.slice(0, 260)).slice(0, 200).join('\n'));
 })().catch(e => log('СБОЙ', String(e.stack || e).slice(0, 300))).finally(() => process.exit(0));
-// версия 54: таланты, питомцы, живой двор; список заданий есть у героя сразу (второй прогон)
+// версия 54: последний прогон перед выпуском
