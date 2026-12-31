@@ -35,7 +35,7 @@
    w.b=b.slice(p)}
   const pub=(t,x,w)=>{const d=pk(48,[...st1(TOP+t),...te.encode(x)]);for(const q of w?[w]:W)if(q.ok)put(q,d)},sub=t=>{if(SUB.has(t))return;SUB.add(t);for(const w of W)if(w.ok)subs(w,[t])},unsub=t=>{if(!t||t==='r'||!SUB.delete(t))return;for(const w of W)if(w.ok)put(w,pk(162,[0,2,...st1(TOP+t)]))};
   // «я в игре», а с q ещё и «какие комнаты открыты?»: на это хозяева комнат отвечают сразу
-  function who(q,w){whoT=now();pub('r',JSON.stringify(q?{w:SID,q:1}:{w:SID}),w)}
+  function who(q,w){whoT=now();pub('r',JSON.stringify(q?{w:SID,q:1+Math.floor(now()/3e3)%1000}:{w:SID}),w)}
   function start(){on=1;for(const w of W)if(!w.ws&&!w.at)dial(w)}
   function stop(){on=0;warm=0;for(const w of W){const s=w.ws;w.ws=null;w.ok=0;w.n=0;w.at=0;if(s)try{s.close()}catch(e){}}RM.clear();ON.clear();cardOff()}
   // одно и то же приходит с нескольких серверов: слушаем первое
