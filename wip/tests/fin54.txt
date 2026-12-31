@@ -1,0 +1,43 @@
+co2|co2.js /tmp/qa/town/now54u.html
+mig|mig.js now.html now54u.html /tmp/qa/run54/mig
+vox0|voxhero.js now54u.html 0 /tmp/qa/run54/vox0.jpg
+tabs|tabs.js now54u.html
+cover|cover.js now54u.html mid
+boot|boot.js now54u.html
+uipc|ui44.js now54u.html /tmp/qa/run54/uipc 1280 720
+uiph|ui44.js now54u.html /tmp/qa/run54/uiph 915 412 touch
+touch42|touch42.js /tmp/qa/town/now54u.html
+first|first.js now54u.html /tmp/qa/run54/first
+ph_city|phone43.js now54u.html /tmp/qa/run54/ph1 город
+ph_home|phone43.js now54u.html /tmp/qa/run54/ph2 дом
+ph_dun|phone43.js now54u.html /tmp/qa/run54/ph3 подземелье
+same|same.js /tmp/qa/town/now54u.html
+full_home|full.js /tmp/qa/town/now54u.html home
+full_city|full.js /tmp/qa/town/now54u.html city
+full_death|full.js /tmp/qa/town/now54u.html death
+full_save|full.js /tmp/qa/town/now54u.html save
+plan915|plan43.js /tmp/qa/town/now54u.html /tmp/qa/run54/pl1 915
+plan1366|plan43.js /tmp/qa/town/now54u.html /tmp/qa/run54/pl2 1366
+c1|combo.js now54u.html /tmp/qa/run54/c1.jpg 1
+c4|combo.js now54u.html /tmp/qa/run54/c4.jpg 4
+farm2|farm2.js now54u.html /tmp/qa/run54/farm.jpg
+side|side44.js now54u.html /tmp/qa/run54/side.png
+badmsg|badmsg.js now54u.html /tmp/qa/run54/bad.png
+first44|first44.js fin54u.html 6
+co6a|co6.js /tmp/qa/town/now54u.html /tmp/qa/run54/co6a 1,2
+runp|runp.js /tmp/qa/town/now54u.html
+mapact|mapact.js /tmp/qa/town/now54u.html
+petw|petway.js /tmp/qa/town/now54u.html 4,25,46,67 wolf 1 25
+petb|petway.js /tmp/qa/town/now54u.html 7,18,39 bear 0 25
+foefl|foefight.js /tmp/qa/town/now54u.html mid
+bed|oldbed.js now54u.html
+xf123|xfer.js now54u.html /tmp/qa/run54/xh 1,2,3
+xf45|xfer.js now54u.html /tmp/qa/run54/xf 4,5
+xf67|xfer.js now54u.html /tmp/qa/run54/xg 6,7
+xfent|xfenter.js now54u.html
+lvco|lvco.js /tmp/qa/town/now54u.html /tmp/qa/run54x/lvco.png
+lvlt1|lvlt.js now54u.html 1
+sexui1|sexui.js now54u.html /tmp/qa/run54x/sexui 1
+sexui2|sexui.js now54u.html /tmp/qa/run54x/sexui 2
+savems|savems.js now54u.html
+relo|relo.js /tmp/qa/town/now54u.html 6

@@ -27,6 +27,8 @@ body.touch #bfs{bottom:74px;transform:translateX(-50%) scale(.84);transform-orig
 .ubar u[hidden]{display:none}
 /* у танков на кнопку больше: в небольшом окне панель умений не должна прятаться под меню справа и под кнопкой чата */
 @media(min-width:821px) and (max-width:1080px){body:not(.touch) .slot{width:51px;height:51px}body:not(.touch) .slot.big{width:56px;height:56px}body:not(.touch) #bar{gap:4px;left:calc(50% - 22px)}}
+/* свободные и вложенные очки: на узком телефоне блок сжимался, и слова выезжали за край окна */
+.talhd .pts{flex:none;white-space:nowrap}
 </style>""")
 # щит виден и у друга
 d.rep("if(q)o.dn=q}", "if(q)o.dn=q}if(P.shd>0&&!ANON)o.sh=P.shc|0;")
