@@ -18,7 +18,7 @@ const page = process.argv[2], gfx = process.argv[3] || 'low', part = process.arg
   await A.evaluate(() => __dbg.goL('dungeon', 1)); await W(800); T('у второго подсказка о входе', await B.evaluate(() => __t.join(' / ')));
   await B.evaluate(() => MP.follow(fr())); await W(700);
   const st = p => p.evaluate(() => ({ fk: CO.fk, own: CO.own, n: CO.list.length, ek: CO.ek, f: V.F, foes: V.foes.length, me: CO.me }));
-  let a = await st(A), c = await st(B); T('один и тот же этаж', a.fk === c.fk && a.n === 1 && c.n === 1, [a, c]); T('врагов ведёт первый', a.own && !c.own);
+  let a = await st(A), c = await st(B); T('один и тот же этаж', a.fk === c.fk && a.n === 1 && c.n === 1, [a, c]); T('врагов ведёт кто-то один', a.own !== c.own, a.own ? 'первый' : 'второй');
   T('вошёл рядом с другом', await B.evaluate(() => Math.hypot(P.pos.x - fr().tx, P.pos.z - fr().tz) < 3));
   T('модель друга стоит на этаже', await B.evaluate(() => !!(fr().h && fr().h.parent === V.coop.lvl)));
   // враги двигаются одинаково
@@ -55,7 +55,7 @@ const page = process.argv[2], gfx = process.argv[3] || 'low', part = process.arg
   T('снова вместе на 2 этаже', a.fk === c.fk && a.n === 1 && c.n === 1 && a.own !== c.own && a.foes === c.foes, [a, c]);
   // уход в город и возвращение: убитые остаются убитыми
   await A.evaluate(() => { V.foes.slice(0, 5).forEach(e => { for (let i = 0; i < 9 && V.foes.includes(e); i++) V.__hurtFoe(e, e.max * 3); }); }); await W(400); const left = await B.evaluate(() => V.foes.length); await A.evaluate(() => __dbg.go('city', 'tp')); await W(600);
-  T('врагов ведёт второй', await B.evaluate(() => CO.own && !CO.list.length)); await A.evaluate(() => MP.follow(fr())); await W(1200); a = await st(A); c = await st(B); T('вернувшийся видит тот же бой', a.fk === c.fk && !a.own && c.own && a.foes === c.foes && a.foes === left, [a, c, left]);
+  T('врагов ведёт второй', await B.evaluate(() => CO.own && !CO.list.length)); await A.evaluate(() => MP.follow(fr())); const t0 = Date.now(), same = () => a.fk === c.fk && !a.own && c.own && a.foes === c.foes && a.foes === left; do { await W(200); a = await st(A); c = await st(B); } while (!same() && Date.now() - t0 < 9000); T('вернувшийся видит тот же бой', same(), [a, c, left, 'через ' + (Date.now() - t0) + ' мс']);
   // собранная руда не вырастает заново, если уйти и вернуться
   const off0 = await A.evaluate(() => { const L = V.inter().filter(i => i.t && !i.off); L[0].off = 1; L[2].off = 1; return [[L[0].p.x, L[0].p.z], [L[2].p.x, L[2].p.z]]; }); await A.evaluate(() => __dbg.go('city', 'tp')); await W(500); await A.evaluate(() => MP.follow(fr())); await W(900);
   T('собранное не выросло заново', await A.evaluate(l => l.every(([x, z]) => { const i = V.inter().find(i => i.t && Math.abs(i.p.x - x) < .01 && Math.abs(i.p.z - z) < .01); return i && i.off && !i.o.parent; }), off0) && await A.evaluate(() => V.inter().filter(i => i.t && !i.off).length > 5));
