@@ -1,0 +1,400 @@
+01-01 10:26:43.517 W/ActivityTaskManager(  545): Force removing ActivityRecord{179d300 u0 com.phb.dungeons/.MainActivity t16 f}}: app died, no saved state
+01-01 10:26:43.520 V/WindowManagerShell(  908): Transition requested: android.os.BinderProxy@8035b15 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} numActivities=0 lastActiveTime=601282 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@66c5e2a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 10:26:43.533 I/PermissionManager(  545): Removing permission com.phb.dungeons.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by com.phb.dungeons
+01-01 10:26:43.583 I/ImeTracker(  545): com.phb.dungeons:c14e10d3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-01 10:26:43.583 I/ImeTracker(  545): com.phb.dungeons:c14e10d3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 10:26:43.583 I/WindowManager(  545): WIN DEATH: Window{ab6b314 u0 com.phb.dungeons/com.phb.dungeons.MainActivity}
+01-01 10:26:43.583 W/InputManager-JNI(  545): Input channel object 'ab6b314 com.phb.dungeons/com.phb.dungeons.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 10:26:43.585 W/WindowManager(  545): Failed to deliver inset control state change to w=Window{ab6b314 u0 com.phb.dungeons/com.phb.dungeons.MainActivity EXITING}
+01-01 10:26:43.638 I/ActivityManager(  545): Force stopping com.phb.dungeons appid=10193 user=0: pkg removed
+01-01 10:26:43.667 I/WindowManager(  545):   Force removing ActivityRecord{179d300 u0 com.phb.dungeons/.MainActivity t16 f} isExiting}
+01-01 10:26:43.667 W/WindowManager(  545): removeAppToken: Attempted to remove non-existing token: Token{dc1a17e ActivityRecord{179d300 u0 com.phb.dungeons/.MainActivity t16 f} isExiting}}
+01-01 10:26:43.684 V/ActivityManager(  545): Got obituary of 8609:com.phb.dungeons
+01-01 10:26:43.687 V/WindowManager(  545): Sent Transition #44 createdAt=01-01 10:26:43.517 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} numActivities=0 lastActiveTime=601282 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{64f2e65 Task{1290739 #16 type=standard A=10193:com.phb.dungeons}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 10:26:43.687 V/WindowManager(  545):     info={id=44 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{64f2e65 Task{1290739 #16 type=standard A=10193:com.phb.dungeons}}} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0x56e3573 sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 1200, 540) d=0},{WCT{RemoteToken{9ee3a76 Task{79e5767 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x72c528c sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 1200, 540) d=0 endFixedRotation=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{6116bba token=android.os.Binder@4a4e4e5})/@0x71d10f9 - rotation-leash)/@0x5821001 sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 540, 1200) d=0 r=1->0:-1}]}
+01-01 10:26:43.738 W/WindowManager(  545): Exception thrown during dispatchAppVisibility Window{ab6b314 u0 com.phb.dungeons/com.phb.dungeons.MainActivity EXITING}
+01-01 10:26:43.759 D/CarrierSvcBindHelper( 1122): onPackageRemoved: com.phb.dungeons
+01-01 10:26:43.768 W/WifiService(  545): Couldn't get PackageInfo for package:com.phb.dungeons
+01-01 10:26:43.768 D/WifiService(  545): Remove settings for package:com.phb.dungeons
+01-01 10:26:43.768 D/WifiConfigManager(  545): Remove all networks for app ApplicationInfo{978ae92 com.phb.dungeons}
+01-01 10:26:43.770 V/StorageManagerService(  545): Package com.phb.dungeons does not have legacy storage
+01-01 10:26:43.788 I/PasspointManager(  545): No app ops listener found for com.phb.dungeons
+01-01 10:26:43.788 W/WifiService(  545): Couldn't get PackageInfo for package:com.phb.dungeons
+01-01 10:26:43.788 D/WifiService(  545): Remove settings for package:com.phb.dungeons
+01-01 10:26:43.788 D/WifiConfigManager(  545): Remove all networks for app ApplicationInfo{2ca0651 com.phb.dungeons}
+01-01 10:26:43.790 I/PasspointManager(  545): No app ops listener found for com.phb.dungeons
+01-01 10:26:43.796 I/RollbackManager(  545): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.phb.dungeons
+01-01 10:26:43.836 W/WindowManager(  545): Failed to deliver inset control state change to w=Window{ab6b314 u0 com.phb.dungeons/com.phb.dungeons.MainActivity EXITING}
+01-01 10:26:44.026 I/Telecom (  545): CarModeTracker: Package com.phb.dungeons is not tracked.: SSH.oR@AXA🔒
+01-01 10:26:44.062 I/ConditionProviders(  545): Disallowing condition provider com.phb.dungeons (userSet: true)
+01-01 10:26:44.071 D/MediaProvider( 1713): Deleted 0 Android/media items belonging to com.phb.dungeons on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 10:26:44.072 D/MediaGrants( 1713): Removed 0 media_grants for 0 user for com.phb.dungeons. Reason: Package orphaned
+01-01 10:26:44.127 D/PersistedStoragePackageUninstalledReceiver(  909): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.phb.dungeons for u0
+01-01 10:26:44.173 I/BlockstoreStorage( 5736): Clearing all the Blockstore Data for package com.phb.dungeons [CONTEXT service_id=258 ]
+01-01 10:26:44.198 I/ProximityAuth( 5590): [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.phb.dungeons
+01-01 10:26:44.211 W/SQLiteLog( 5736): (28) double-quoted string literal: "com.phb.dungeons"
+01-01 10:26:44.280 I/Icing   ( 5736): doRemovePackageData com.phb.dungeons
+01-01 10:26:44.307 D/Launcher.Model( 1187): package removed received com.phb.dungeons
+01-01 10:26:44.308 I/AiAiEcho( 1742): AppFetcherImplV2 onPackageRemoved com.phb.dungeons.
+01-01 10:26:44.308 D/PackageUpdatedTask( 1187): Removing app iconcom.phb.dungeons
+01-01 10:26:44.354 D/ModelWriter( 1187): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.phb.dungeons] removedComponents=[]]
+01-01 10:26:44.496 V/BackupManagerService(  545): [UserID:0] restoreAtInstall pkg=com.phb.dungeons token=5 restoreSet=0
+01-01 10:26:44.562 D/CarrierSvcBindHelper( 1122): onPackageAdded: com.phb.dungeons
+01-01 10:26:44.562 I/SafetyLabelChangedBroadcastReceiver(  909): received broadcast packageName: com.phb.dungeons, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+01-01 10:26:44.569 D/ImsResolver( 1122): maybeAddedImsService, packageName: com.phb.dungeons
+01-01 10:26:44.608 V/GameManagerService_GamePackageConfiguration(  545): No android.game_mode_config meta-data found for package com.phb.dungeons
+01-01 10:26:44.608 I/SdkSandboxManager(  545): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10194, mPackageName='com.phb.dungeons, mAppProcessToken='null'}
+01-01 10:26:44.608 V/GameManagerService(  545): Package configuration not found for com.phb.dungeons
+01-01 10:26:44.641 W/ziparchive( 7964): Unable to open '/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.dm': No such file or directory
+01-01 10:26:44.641 W/ziparchive( 7964): Unable to open '/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.dm': No such file or directory
+01-01 10:26:44.665 D/CarrierSvcBindHelper( 1122): onPackageModified: com.phb.dungeons
+01-01 10:26:44.670 D/ImsResolver( 1122): maybeAddedImsService, packageName: com.phb.dungeons
+01-01 10:26:44.675 I/ActivityTaskManager(  545): Destroy timeout of remove-task, attempt to kill Task{1290739 #16 type=standard A=10193:com.phb.dungeons}
+01-01 10:26:44.711 I/ActivityManager(  545): Force stopping com.phb.dungeons appid=10194 user=0: clear data
+01-01 10:26:44.724 I/ActivityManager(  545): Force stopping com.phb.dungeons appid=10194 user=-1: clearApplicationUserData
+01-01 10:26:44.750 D/CarrierSvcBindHelper( 1122): onHandleForceStop: [com.phb.dungeons]
+01-01 10:26:44.813 D/MediaProvider( 1713): Deleted 0 Android/media items belonging to com.phb.dungeons on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 10:26:44.813 D/MediaGrants( 1713): Removed 0 media_grants for 0 user for com.phb.dungeons. Reason: Package orphaned
+01-01 10:26:44.818 I/AiAiEcho( 1742): AppFetcherImplV2 updateApps package:[com.phb.dungeons], userId:[0], reason:[package is added.].
+01-01 10:26:44.885 I/AiAiEcho( 1742): AppFetcherImpl onPackageChanged com.phb.dungeons.
+01-01 10:26:44.886 I/AiAiEcho( 1742): AppIndexer Package:[com.phb.dungeons] UserProfile:[0] Enabled:[true].
+01-01 10:26:44.886 I/AiAiEcho( 1742): AppFetcherImplV2 updateApps package:[com.phb.dungeons], userId:[0], reason:[package is updated.].
+01-01 10:26:44.989 D/PersistedStoragePackageUninstalledReceiver(  909): Received android.intent.action.PACKAGE_DATA_CLEARED for com.phb.dungeons for u0
+01-01 10:26:45.013 I/ProximityAuth( 5590): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.phb.dungeons
+01-01 10:26:45.028 I/BlockstoreStorage( 5736): Clearing Blockstore Data for package com.phb.dungeons [CONTEXT service_id=258 ]
+01-01 10:26:45.053 I/FontLog ( 5590): Package com.phb.dungeons has no metadata [CONTEXT service_id=132 ]
+01-01 10:26:45.220 I/Icing   ( 5736): doRemovePackageData com.phb.dungeons
+01-01 10:26:50.940 V/SplashScreenExceptionList(  545): SplashScreen checking exception for package com.phb.dungeons (target sdk:34) -> false
+01-01 10:26:50.941 V/WindowManagerShell(  908): Transition requested: android.os.BinderProxy@f8573e9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} topActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} origActivity=null realActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} numActivities=1 lastActiveTime=624935 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@459886e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4c4cb0f com.phb.dungeons.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 10:26:50.942 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 10:26:50.953 I/ActivityManager(  545): Start proc 8869:com.phb.dungeons/u0a194 for next-top-activity {com.phb.dungeons/com.phb.dungeons.MainActivity}
+01-01 10:26:50.975 D/CoreBackPreview(  545): Window{66b692e u0 Splash Screen com.phb.dungeons}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cebf863, mPriority=0, mIsAnimationCallback=false}
+01-01 10:26:51.000 I/om.phb.dungeons( 8869): Late-enabling -Xcheck:jni
+01-01 10:26:51.012 I/om.phb.dungeons( 8869): Using CollectorTypeCC GC.
+01-01 10:26:51.013 W/om.phb.dungeons( 8869): Unexpected CPU variant for x86: x86_64.
+01-01 10:26:51.013 W/om.phb.dungeons( 8869): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 10:26:51.092 V/WindowManager(  545): Sent Transition #46 createdAt=01-01 10:26:50.937 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} topActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} origActivity=null realActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} numActivities=1 lastActiveTime=624935 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e5055ea com.phb.dungeons.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 10:26:51.092 V/WindowManager(  545):     info={id=46 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} m=OPEN f=NONE leash=Surface(name=Task=17)/@0xe9bb7bf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 endFixedRotation=1},{WCT{RemoteToken{9ee3a76 Task{79e5767 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x72c528c sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0}]}
+01-01 10:26:51.151 W/ziparchive( 8869): Unable to open '/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.dm': No such file or directory
+01-01 10:26:51.151 W/ziparchive( 8869): Unable to open '/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.dm': No such file or directory
+01-01 10:26:51.178 V/WindowManager(  545):     info={id=47 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} m=CHANGE f=NONE p=WCT{RemoteToken{d830877 DefaultTaskDisplayArea@197273212}} leash=Surface(name=Task=17)/@0xe9bb7bf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:-1},{WCT{RemoteToken{d830877 DefaultTaskDisplayArea@197273212}} m=CHANGE f=NONE p=WCT{RemoteToken{690ce4 Display{#0 state=ON size=1200x540 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xfe6bbbf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:-1},{WCT{RemoteToken{690ce4 Display{#0 state=ON size=1200x540 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x7091b33 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:3}]}
+01-01 10:26:51.329 D/nativeloader( 8869): Configuring clns-6 for other apk /data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.phb.dungeons
+01-01 10:26:51.338 V/GraphicsEnvironment( 8869): ANGLE GameManagerService for com.phb.dungeons: false
+01-01 10:26:51.338 V/GraphicsEnvironment( 8869): com.phb.dungeons is not listed in per-application setting
+01-01 10:26:51.555 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+01-01 10:26:51.555 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+01-01 10:26:51.579 W/om.phb.dungeons( 8869): Entry not found
+01-01 10:26:51.596 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{59d6725 com.android.cts.priv.ctsshim/10190} BLOCKED
+01-01 10:26:51.596 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{51060fa com.google.android.youtube/10139} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{870ce83 com.android.internal.display.cutout.emulation.corner/10022} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{3460800 com.android.internal.display.cutout.emulation.double/10047} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{e1a6ab com.google.android.googlequicksearchbox/10132} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{41e4108 com.google.android.onetimeinitializer/10125} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ce250a1 com.google.android.ext.shared/10100} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{c03a42c com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{e7392c6 com.android.virtualmachine.res/10171} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{9120287 com.google.android.federatedcompute/10186} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ba38afb com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{21cd718 com.android.carrierconfig.auto_generated_rro_vendor__/10076} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4611571 com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1ca0f65 com.android.systemui.emulation.pixel_4_xl/10058} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4a9aa06 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4af68c7 com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+01-01 10:26:51.597 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4da65b4 com.android.htmlviewer/10113} BLOCKED
+01-01 10:26:51.598 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{93255dd com.google.android.health.connect.backuprestore/10181} BLOCKED
+01-01 10:26:51.598 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{345f3de com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{6861552 com.google.android.apps.messaging/10131} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1024023 com.google.android.soundpicker/10137} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{9f69bd5 com.google.android.marvin.talkbackoverlay/10081} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{b922920 com.google.android.configupdater/10129} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{3d1c178 com.android.internal.emulation.pixel_3a_xl/10048} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f1d7d24 com.android.internal.emulation.pixel_6_pro/10015} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{987708d com.android.internal.emulation.pixel_7_pro/10001} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{d041242 com.android.internal.emulation.pixel_8_pro/10060} BLOCKED
+01-01 10:26:51.600 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{9581253 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+01-01 10:26:51.601 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f474790 com.android.internal.emulation.pixel_4a/10008} BLOCKED
+01-01 10:26:51.601 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{2878889 com.android.internal.emulation.pixel_6a/10020} BLOCKED
+01-01 10:26:51.601 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{245108e com.android.internal.emulation.pixel_7a/10030} BLOCKED
+01-01 10:26:51.601 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{e4780af com.google.android.overlay.googlewebview/10046} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{48372d9 com.google.android.hotspot2.osulogin/10173} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{5cc349e com.android.simappdialog/10111} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{56c7754 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a8296fd com.android.internal.display.cutout.emulation.tall/10062} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{8498ff2 com.android.internal.systemui.navbar.threebutton/10065} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{2ebb7f com.android.camera2/10142} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4e2a8b5 com.android.systemui.auto_generated_rro_vendor__/10077} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{440b74c com.google.android.deskclock/10153} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f8b5bd8 com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{82f6395 com.google.android.as/10123} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{6c2fcaa com.google.android.gm/10143} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{cbfff69 com.android.internal.systemui.navbar.gestural_extra_wide_back/10042} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1c7edee com.android.systemui.emulation.pixel_3/10013} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{b3028f com.android.systemui.emulation.pixel_4/10040} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{99d91c com.android.systemui.emulation.pixel_5/10071} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1e738ab com.android.systemui.emulation.pixel_6/10074} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1f96b08 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{5ff32a1 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{89bccc6 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f7d909b com.android.printspooler/10106} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{3f7ef52 com.android.emergency.auto_generated_rro_product__/10038} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{41a94d9 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{d67fc38 com.android.dreams.basic/10103} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{39fad7f com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{716a595 com.android.providers.settings.auto_generated_rro_product__/10009} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f6fa411 com.google.android.as.oss/10120} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{656f376 com.android.traceur.auto_generated_rro_product__/10002} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{cac3976 com.google.android.devicelockcontroller/10177} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{61a9b77 com.google.android.dialer/10130} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{344fb4e com.android.internal.emulation.pixel_3/10043} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1d6688b com.android.internal.emulation.pixel_4/10067} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{2a70d68 com.android.internal.emulation.pixel_5/10011} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4412626 com.android.internal.emulation.pixel_6/10041} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{c10267 com.android.internal.emulation.pixel_7/10068} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{3939814 com.android.internal.emulation.pixel_8/10036} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{9bca3e4 com.google.android.captiveportallogin/10115} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{599704d com.android.musicfx/10088} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{b1a7702 com.google.android.apps.docs/10155} BLOCKED
+01-01 10:26:51.604 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ddb8d6d com.google.android.apps.maps/10152} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{8137813 com.google.android.modulemetadata/10147} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{921a50 com.google.android.markup/10135} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{28cd3fe com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{c19c449 com.google.android.rkpdapp/10170} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a3d014e com.google.android.contacts/10154} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{34a9275 com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ade320a com.google.android.overlay.googleconfig/10055} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{2b3826f com.android.chrome/10149} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{16ca098 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{9068b7c com.google.android.apps.customization.pixel/10145} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4315c05 com.google.android.tag/10083} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{8f95357 com.google.android.overlay.permissioncontroller/10012} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{3ebe45a com.google.android.partnersetup/10126} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{29fd68b com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{beee368 com.google.android.apps.nexuslauncher/10169} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{870b381 com.google.android.nearby.halfsheet/10176} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{73aeab0 com.android.theme.font.notoserifsource/10063} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{573ec26 com.google.android.safetycenter.resources/10183} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f9438ae com.android.internal.display.cutout.emulation.waterfall/10037} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ff5564f com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{fb35067 com.google.android.connectivity.resources/10175} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{16602e5 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{882ce14 com.google.android.feedback/10162} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{1f406bd com.google.android.printservice.recommendation/10110} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{222a4b2 com.google.android.apps.photos/10146} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a42f31 com.google.android.calendar/10140} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a9a8c03 com.google.android.documentsui/10098} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{cceaf86 com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{51fc047 com.android.systemui.emulation.pixel_6_pro/10066} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{904b074 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{27aa99d com.android.systemui.emulation.pixel_8_pro/10000} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{7c8b780 com.google.mainline.telemetry/10151} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{18e19e3 com.android.carrierconfig.auto_generated_rro_product__/10061} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{55f51b9 com.android.providers.partnerbookmarks/10101} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{29259fe com.android.wallpaper.livepicker/10090} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f56295e com.android.providers.telephony.auto_generated_rro_product__/10059} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{4fe713f com.android.phone.auto_generated_rro_vendor__/10078} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{82fe55f com.google.mainline.adservices/10136} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ac1cbac com.android.imsserviceentitlement/10117} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{39a5075 com.google.android.healthconnect.controller/10180} BLOCKED
+01-01 10:26:51.605 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ef2e25b com.android.internal.emulation.pixel_2_xl/10034} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{bc44af8 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{53babd1 com.android.internal.emulation.pixel_4_xl/10045} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{d680636 com.android.internal.emulation.pixel_fold/10003} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{cb6180a com.android.bookmarkprovider/10114} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{16f1ea4 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{e7e340d com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ea64fc2 com.android.systemui.emulation.pixel_3a/10010} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{b2941d3 com.android.systemui.emulation.pixel_4a/10033} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{315f915 com.android.systemui.emulation.pixel_6a/10039} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{d7da42a com.android.systemui.emulation.pixel_7a/10032} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{697787b com.google.android.settings.intelligence/10118} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{7918a38 com.google.android.projection.gearhead/10124} BLOCKED
+01-01 10:26:51.606 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{f55f698 com.google.android.uwb.resources/10179} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{651a11 com.android.cts.ctsshim/10191} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a4c7ef1 com.google.android.wifi.resources/10172} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a5aad6 com.google.android.wifi.dialog/10174} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{81b2157 com.google.android.apps.wallpaper/10161} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{7ffe444 com.google.android.odad/10121} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{90d35cd com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{a928e82 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{19192d com.google.android.apps.youtube.music/10156} BLOCKED
+01-01 10:26:51.609 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{6299e62 com.android.bluetoothmidiservice/10107} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{6c461c9 com.android.storagemanager.auto_generated_rro_product__/10023} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{fc67bf3 com.google.android.cellbroadcastreceiver/10178} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{6d1bef com.android.phone.auto_generated_rro_product__/10064} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{6d1e6fc android.auto_generated_rro_product__/10069} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{ea85185 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{23900b0 com.google.android.inputmethod.latin/10144} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{819880b android.auto_generated_rro_vendor__/10075} BLOCKED
+01-01 10:26:51.610 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{89b1b29 com.google.android.apps.restore/10119} BLOCKED
+01-01 10:26:51.624 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+01-01 10:26:51.624 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+01-01 10:26:51.624 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+01-01 10:26:51.624 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 10:26:51.624 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+01-01 10:26:51.650 I/cr_VariationsUtils( 8869): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed_new"
+01-01 10:26:51.650 I/cr_VariationsUtils( 8869): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed"
+01-01 10:26:51.700 I/ActivityManager(  545): Start proc 8904:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i9 for  {com.phb.dungeons/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 10:26:51.734 I/cr_WebViewApkApp( 8904): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 10:26:51.751 W/chromium( 8869): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 10:26:51.797 E/chromium( 8869): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-01 10:26:51.803 E/chromium( 8869): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.phb.dungeons/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-01 10:26:51.803 E/chromium( 8869): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 10:26:51.855 D/Capacitor( 8869): Starting BridgeActivity
+01-01 10:26:51.876 D/Capacitor( 8869): Registering plugin instance: CapacitorCookies
+01-01 10:26:51.879 D/Capacitor( 8869): Registering plugin instance: WebView
+01-01 10:26:51.881 D/Capacitor( 8869): Registering plugin instance: CapacitorHttp
+01-01 10:26:51.883 D/Capacitor( 8869): Registering plugin instance: Lan
+01-01 10:26:51.884 D/Capacitor( 8869): Registering plugin instance: Save
+01-01 10:26:51.913 W/Capacitor( 8869): Unable to read file at path public/plugins
+01-01 10:26:51.915 D/Capacitor( 8869): Loading app at https://localhost
+01-01 10:26:51.981 D/Capacitor( 8869): App started
+01-01 10:26:51.986 D/Capacitor( 8869): App resumed
+01-01 10:26:52.015 D/Capacitor( 8869): Handling local request: https://localhost/
+01-01 10:26:52.055 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@31ef60b, mPriority=0, mIsAnimationCallback=false}
+01-01 10:26:52.080 D/Capacitor( 8869): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:26:52.100 D/Capacitor( 8869): Handling local request: https://localhost/three.min.js
+01-01 10:26:52.330 W/ziparchive(  545): Unable to open '/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.dm': No such file or directory
+01-01 10:26:52.331 I/ActivityTaskManager(  545): Displayed com.phb.dungeons/.MainActivity for user 0: +1s394ms
+01-01 10:26:52.351 W/InputManager-JNI(  545): Input channel object '66b692e Splash Screen com.phb.dungeons (client)' was disposed without first being removed with the input manager!
+01-01 10:26:52.352 D/CoreBackPreview(  545): Window{66b692e u0 Splash Screen com.phb.dungeons EXITING}: Setting back callback null
+01-01 10:26:52.388 I/ImeTracker(  545): com.phb.dungeons:cf14b93: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 10:26:52.389 I/ImeTracker(  545): com.phb.dungeons:cf14b93: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 10:26:52.395 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=0 fieldName=null extras=null}, false)
+01-01 10:26:52.417 D/Capacitor( 8869): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:26:52.418 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:26:52.421 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:26:52.896 D/Capacitor( 8869): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:26:52.897 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:26:52.899 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:26:53.164 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 52410(3132KB) AllocSpace objects, 24(972KB) LOS objects, 49% free, 3450KB/6900KB, paused 55us,12us total 10.183ms
+01-01 10:26:54.472 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 1336(136KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3377KB/6755KB, paused 15us,11us total 6.070ms
+01-01 10:26:56.480 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 11(32KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3377KB/6755KB, paused 17us,10us total 6.416ms
+01-01 10:26:56.788 D/Capacitor( 8869): Handling local request: https://localhost/favicon.ico
+01-01 10:26:57.453 D/ProfileInstaller( 8869): Installing profile for com.phb.dungeons
+01-01 10:26:59.536 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 7977(414KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3444KB/6888KB, paused 18us,16us total 51.054ms
+01-01 10:27:04.582 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 477(101KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3439KB/6878KB, paused 15us,13us total 41.328ms
+01-01 10:27:08.772 D/Capacitor( 8869): Handling local request: https://localhost/
+01-01 10:27:08.956 D/Capacitor( 8869): Handling local request: https://localhost/three.min.js
+01-01 10:27:08.959 D/Capacitor( 8869): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:27:09.013 D/Capacitor( 8869): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:27:09.014 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:27:09.015 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:27:09.727 D/Capacitor( 8869): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:27:09.732 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:27:09.733 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:27:13.613 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 2352(236KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3411KB/6822KB, paused 17us,12us total 28.038ms
+01-01 10:27:20.587 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:27:20.588 D/Capacitor( 8869): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:27:28.643 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 1967(165KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3422KB/6844KB, paused 14us,12us total 23.685ms
+01-01 10:27:28.878 W/om.phb.dungeons( 8869): Long monitor contention with owner ThreadPoolForeg (8906) at org.chromium.net.AndroidCertVerifyResult OB0.h(byte[][], java.lang.String, java.lang.String)(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:242) waiters=1 in org.chromium.net.AndroidCertVerifyResult OB0.h(byte[][], java.lang.String, java.lang.String) for 111ms
+01-01 10:27:38.164 W/om.phb.dungeons( 8869): Accessing hidden method Landroid/view/MotionEvent;->getEventTimeNano()J (unsupported, reflection, allowed)
+01-01 10:27:38.249 I/chromium( 8904): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 10:27:38.370 D/om.phb.dungeons( 8869): PlayerBase::PlayerBase()
+01-01 10:27:40.112 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432839, pluginId: Lan, methodName: find
+01-01 10:27:40.112 V/Capacitor( 8869): callback: 61432839, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:27:40.157 W/chromium( 8904): [WARNING:codec.cc(466)] Explicitly added H264 constrained baseline to list of supported formats.
+01-01 10:27:40.161 W/chromium( 8904): [WARNING:media_session.cc(949)] RED codec red is missing an associated payload type.
+01-01 10:27:40.299 W/chromium( 8904): [WARNING:stun_port.cc(485)] Port[44a6d00:0:1:0:local:Net[any:0:0:0:x:x:x:x:x/0:Wildcard:id=0]]: StunPort: stun host lookup received error 0
+01-01 10:27:40.718 W/chromium( 8904): [WARNING:stun_port.cc(485)] Port[44a6d00:0:1:0:local:Net[any:0:0:0:x:x:x:x:x/0:Wildcard:id=0]]: StunPort: stun host lookup received error 0
+01-01 10:27:42.020 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432840, pluginId: Lan, methodName: find
+01-01 10:27:42.020 V/Capacitor( 8869): callback: 61432840, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:27:45.277 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432841, pluginId: Lan, methodName: find
+01-01 10:27:45.277 V/Capacitor( 8869): callback: 61432841, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:27:46.467 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432842, pluginId: Lan, methodName: open
+01-01 10:27:46.469 V/Capacitor( 8869): callback: 61432842, pluginId: Lan, methodName: open, methodData: {"name":"Лира"}
+01-01 10:27:49.286 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432843, pluginId: Lan, methodName: find
+01-01 10:27:49.286 V/Capacitor( 8869): callback: 61432843, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:27:52.780 I/om.phb.dungeons( 8869): Explicit concurrent copying GC freed 43096(1875KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3797KB/7595KB, paused 20us,17us total 99.179ms
+01-01 10:28:08.696 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{23900b0 com.google.android.inputmethod.latin/10144} BLOCKED
+01-01 10:28:08.708 I/ImeTracker( 8869): com.phb.dungeons:db9da8e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+01-01 10:28:08.708 D/InputMethodManager( 8869): showSoftInput() view=com.getcapacitor.CapacitorWebView{137f883 VFEDHVC.. .F...... 0,0-1200,540 #7f0800bf app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:28:08.965 D/ContentCapturePerUserService(  545): Notified activity assist data for activity: Token{f38e33d ActivityRecord{968b8e7 u0 com.phb.dungeons/.MainActivity t17}} without a session Id
+01-01 10:28:08.968 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x4002(Number) imeOptions=0x12000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, true)
+01-01 10:28:08.982 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x4002(Number) imeOptions=0x12000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, false)
+01-01 10:28:09.843 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d3c5799, mPriority=0, mIsAnimationCallback=false}
+01-01 10:28:11.336 I/ImeTracker( 8869): com.phb.dungeons:db9da8e: onShown
+01-01 10:28:15.274 I/ImeTracker( 8869): com.phb.dungeons:92699c99: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-01 10:28:15.469 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=0 fieldName=null extras=null}, true)
+01-01 10:28:15.762 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@42f8e72, mPriority=0, mIsAnimationCallback=false}
+01-01 10:28:16.171 I/ImeTracker( 8869): com.phb.dungeons:885b3540: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 10:28:16.177 I/ImeTracker(  545): com.phb.dungeons:885b3540: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 10:28:16.177 I/ImeTracker( 8869): com.phb.dungeons:92699c99: onHidden
+01-01 10:28:23.620 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.phb.dungeons>
+01-01 10:28:28.509 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.phb.dungeons>
+01-01 10:28:28.509 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.phb.dungeons>
+01-01 10:29:01.775 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{23900b0 com.google.android.inputmethod.latin/10144} BLOCKED
+01-01 10:29:01.796 I/ImeTracker( 8869): com.phb.dungeons:96561a58: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+01-01 10:29:01.796 D/InputMethodManager( 8869): showSoftInput() view=com.getcapacitor.CapacitorWebView{137f883 VFEDHVC.. .F...... 0,0-1200,540 #7f0800bf app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:29:01.801 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8c0a1(WebEditText) imeOptions=0x12000004 privateImeOptions=null actionName=SEND actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, true)
+01-01 10:29:01.829 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8c0a1(WebEditText) imeOptions=0x12000004 privateImeOptions=null actionName=SEND actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, false)
+01-01 10:29:01.850 D/ContentCapturePerUserService(  545): Notified activity assist data for activity: Token{f38e33d ActivityRecord{968b8e7 u0 com.phb.dungeons/.MainActivity t17}} without a session Id
+01-01 10:29:02.011 I/AndroidIME( 1614): AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8c0a1(WebEditText) imeOptions=0x12000004 privateImeOptions=null actionName=SEND actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+01-01 10:29:02.073 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ff6a52a, mPriority=0, mIsAnimationCallback=false}
+01-01 10:29:02.273 I/ImeTracker( 8869): com.phb.dungeons:96561a58: onShown
+01-01 10:29:05.524 I/ImeTracker( 8869): com.phb.dungeons:e61b97ef: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-01 10:29:05.540 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=0 fieldName=null extras=null}, true)
+01-01 10:29:05.723 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cc27601, mPriority=0, mIsAnimationCallback=false}
+01-01 10:29:05.929 I/ImeTracker( 8869): com.phb.dungeons:617ce2b: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 10:29:05.930 I/ImeTracker(  545): com.phb.dungeons:617ce2b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 10:29:05.931 I/ImeTracker( 8869): com.phb.dungeons:e61b97ef: onHidden
+01-01 10:29:12.408 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432844, pluginId: Lan, methodName: close
+01-01 10:29:12.408 V/Capacitor( 8869): callback: 61432844, pluginId: Lan, methodName: close, methodData: {}
+01-01 10:29:12.704 I/Capacitor/Console( 8869): File:  - Line 353 - Msg: undefined
+01-01 10:29:13.504 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.phb.dungeons>
+01-01 10:29:13.660 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432845, pluginId: Lan, methodName: find
+01-01 10:29:13.660 V/Capacitor( 8869): callback: 61432845, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:29:16.084 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432846, pluginId: Lan, methodName: find
+01-01 10:29:16.084 V/Capacitor( 8869): callback: 61432846, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:29:16.641 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.phb.dungeons>
+01-01 10:29:16.905 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.phb.dungeons>
+01-01 10:29:18.011 I/AppsFilter(  545): interaction: PackageSetting{fd4f1c com.phb.dungeons/10194} -> PackageSetting{23900b0 com.google.android.inputmethod.latin/10144} BLOCKED
+01-01 10:29:18.019 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x6002(Number) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, true)
+01-01 10:29:18.025 I/ImeTracker( 8869): com.phb.dungeons:6d31db48: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+01-01 10:29:18.025 D/InputMethodManager( 8869): showSoftInput() view=com.getcapacitor.CapacitorWebView{137f883 VFEDHVC.. .F...... 0,0-1200,540 #7f0800bf app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:29:18.034 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x6002(Number) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, false)
+01-01 10:29:18.042 D/ContentCapturePerUserService(  545): Notified activity assist data for activity: Token{f38e33d ActivityRecord{968b8e7 u0 com.phb.dungeons/.MainActivity t17}} without a session Id
+01-01 10:29:18.252 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f9f3663, mPriority=0, mIsAnimationCallback=false}
+01-01 10:29:18.566 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432847, pluginId: Lan, methodName: find
+01-01 10:29:18.566 V/Capacitor( 8869): callback: 61432847, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:29:18.647 I/ImeTracker( 8869): com.phb.dungeons:6d31db48: onShown
+01-01 10:29:21.061 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432848, pluginId: Lan, methodName: find
+01-01 10:29:21.063 V/Capacitor( 8869): callback: 61432848, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:29:23.128 W/Capacitor/Console( 8869): File: https://localhost/ - Line 11450 - Msg: Mixed Content: The page at 'https://localhost/' was loaded over HTTPS, but attempted to connect to the insecure WebSocket endpoint 'ws://10.0.2.2:47800/'. This endpoint should be available via WSS. Insecure access is deprecated.
+01-01 10:29:23.128 W/Capacitor/Console( 8869): File: https://localhost/ - Line 11450 - Msg: Connecting to a non-secure WebSocket server from a secure origin is deprecated.
+01-01 10:29:23.131 I/ImeTracker(  545): com.phb.dungeons:7f28fa9e: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+01-01 10:29:23.133 I/ImeTracker( 8869): com.phb.dungeons:150eac2c: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+01-01 10:29:23.136 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x6002(Number) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=8 initialSelEnd=8 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, true)
+01-01 10:29:23.137 D/InputMethodManager( 8869): showSoftInput() view=com.getcapacitor.CapacitorWebView{137f883 VFEDHVC.. .F...... 0,0-1200,540 #7f0800bf app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:29:23.164 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x6002(Number) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=8 initialSelEnd=8 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=2131230911 fieldName=null extras=null}, true)
+01-01 10:29:23.335 I/ImeTracker(  545): com.phb.dungeons:7f28fa9e: onFailed at PHASE_WM_SHOW_IME_RUNNER
+01-01 10:29:23.445 I/ImeTracker( 8869): com.phb.dungeons:150eac2c: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 10:29:23.653 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432849, pluginId: Lan, methodName: find
+01-01 10:29:23.653 V/Capacitor( 8869): callback: 61432849, pluginId: Lan, methodName: find, methodData: {}
+01-01 10:29:24.055 I/ImeTracker( 8869): com.phb.dungeons:43aced11: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+01-01 10:29:24.086 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=0 fieldName=null extras=null}, true)
+01-01 10:29:24.125 D/CoreBackPreview(  545): Window{ef28cc u0 com.phb.dungeons/com.phb.dungeons.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ad782a7, mPriority=0, mIsAnimationCallback=false}
+01-01 10:29:24.462 I/ImeTracker( 8869): com.phb.dungeons:a732b392: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+01-01 10:29:24.465 I/ImeTracker(  545): com.phb.dungeons:a732b392: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 10:29:24.466 I/ImeTracker( 8869): com.phb.dungeons:43aced11: onHidden
+01-01 10:29:26.156 V/WindowManager(  545):     info={id=48 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9ee3a76 Task{79e5767 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x72c528c sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 1200, 540) d=0 endFixedRotation=0},{WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} m=TO_BACK f=NONE leash=Surface(name=Task=17)/@0xe9bb7bf sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 1200, 540) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{6116bba token=android.os.Binder@4a4e4e5})/@0x71d10f9 - rotation-leash)/@0x3fae708 sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 540, 1200) d=0 r=1->0:-1}]}
+01-01 10:29:26.164 D/Capacitor( 8869): App paused
+01-01 10:29:27.414 D/Capacitor( 8869): App stopped
+01-01 10:29:27.417 D/Capacitor( 8869): Saving instance state!
+01-01 10:29:28.740 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-01 10:29:28.741 V/WindowManagerShell(  908): Transition requested: android.os.BinderProxy@1062c26 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} topActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} origActivity=null realActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} numActivities=1 lastActiveTime=779707 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c789067} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1ff0e14 com.phb.dungeons.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 10:29:28.748 D/Capacitor( 8869): App restarted
+01-01 10:29:28.748 D/Capacitor( 8869): App started
+01-01 10:29:28.748 D/WindowManagerShell(  908): onActivityRestartAttempt: ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity}
+01-01 10:29:28.749 D/Capacitor( 8869): App resumed
+01-01 10:29:28.753 V/WindowManager(  545): Sent Transition #50 createdAt=01-01 10:29:28.737 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=17 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} topActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} origActivity=null realActivity=ComponentInfo{com.phb.dungeons/com.phb.dungeons.MainActivity} numActivities=1 lastActiveTime=779707 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e5055ea com.phb.dungeons.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 10:29:28.753 V/WindowManager(  545):     info={id=50 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=17)/@0xe9bb7bf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0 endFixedRotation=1},{WCT{RemoteToken{9ee3a76 Task{79e5767 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x72c528c sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 540, 1200) d=0}]}
+01-01 10:29:28.898 W/ziparchive(  545): Unable to open '/data/app/~~40uvqr67gr61hG9kqnohhw==/com.phb.dungeons-SWR8BcoM0_rRR-21KoBE0g==/base.dm': No such file or directory
+01-01 10:29:29.024 V/WindowManager(  545):     info={id=51 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{32159d5 Task{3974c94 #17 type=standard A=10194:com.phb.dungeons}}} m=CHANGE f=NONE p=WCT{RemoteToken{d830877 DefaultTaskDisplayArea@197273212}} leash=Surface(name=Task=17)/@0xe9bb7bf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:0},{WCT{RemoteToken{d830877 DefaultTaskDisplayArea@197273212}} m=CHANGE f=NONE p=WCT{RemoteToken{690ce4 Display{#0 state=ON size=1200x540 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0xfe6bbbf sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:-1},{WCT{RemoteToken{690ce4 Display{#0 state=ON size=1200x540 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x7091b33 sb=Rect(0, 0 - 540, 1200) eb=Rect(0, 0 - 1200, 540) d=0 r=0->1:3}]}
+01-01 10:29:29.204 I/ImeTracker(  545): com.phb.dungeons:fea0b217: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 10:29:29.204 I/ImeTracker(  545): com.phb.dungeons:fea0b217: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 10:29:29.276 I/GoogleInputMethodService( 1614): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.phb.dungeons fieldId=0 fieldName=null extras=null}, false)
+01-01 10:29:29.960 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@0@com.phb.dungeons>
+01-01 10:29:35.036 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.phb.dungeons>
+01-01 10:29:35.302 E/FrameTracker( 8869): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.phb.dungeons>
+01-01 10:29:35.897 V/Capacitor/Plugin( 8869): To native (Capacitor plugin): callbackId: 61432850, pluginId: Lan, methodName: find
+01-01 10:29:35.897 V/Capacitor( 8869): callback: 61432850, pluginId: Lan, methodName: find, methodData: {}

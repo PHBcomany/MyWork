@@ -1,0 +1,6 @@
+9.5s телефон на связи
+101.1s СБОЙ Error: окно не появилось: компьютер
+    at attach (/home/runner/work/MyWork/MyWork/wip/play.js:18:9)
+    at async /home/runner/work/MyWork/MyWork/wip/emu/far.js:13:226 
+
+101.7s снимок far_fail

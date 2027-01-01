@@ -1,0 +1,15 @@
+== без исправления
+01-01 10:36:20.929 F/chromium(10815): [FATAL:crashpad_client_linux.cc(732)] Render process (10847)'s crash wasn't handled by all associated  webviews, triggering application crash.
+01-01 10:36:20.929 F/libc    (10815): Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 10815 (om.phb.dungeons), pid 10815 (om.phb.dungeons)
+01-01 10:36:20.959 I/crash_dump64(10930): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+01-01 10:36:20.963 I/crash_dump64(10930): performing dump of process 10815 (target tid = 10815)
+01-01 10:36:21.052 F/DEBUG   (10930): Abort message: '[FATAL:crashpad_client_linux.cc(732)] Render process (10847)'s crash wasn't handled by all associated  webviews, triggering application crash.'
+01-01 10:36:21.053 F/DEBUG   (10930):       #58 pc 00000000000ebb30  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+896) (BuildId: 58f47cb
+01-01 10:36:21.093 I/ActivityManager(  545): Process com.phb.dungeons (pid 10815) has died: fg  TOP 
+01-01 10:36:36.614 F/chromium(10961): [FATAL:crashpad_client_linux.cc(732)] Render process (10991)'s crash wasn't handled by all associated  webviews, triggering application crash.
+01-01 10:36:36.615 F/libc    (10961): Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 10961 (om.phb.dungeons), pid 10961 (om.phb.dungeons)
+01-01 10:36:36.653 I/crash_dump64(11123): obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+01-01 10:36:36.654 I/crash_dump64(11123): performing dump of process 10961 (target tid = 10961)
+01-01 10:36:36.775 F/DEBUG   (11123): Abort message: '[FATAL:crashpad_client_linux.cc(732)] Render process (10991)'s crash wasn't handled by all associated  webviews, triggering application crash.'
+01-01 10:36:36.775 F/DEBUG   (11123):       #58 pc 00000000000ebb30  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+896) (BuildId: 58f47cb
+01-01 10:36:36.821 I/ActivityManager(  545): Process com.phb.dungeons (pid 10961) has died: cch CRE 

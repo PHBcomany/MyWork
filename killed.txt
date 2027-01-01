@@ -1,0 +1,24 @@
+01-01 10:17:37.741 I/lowmemorykiller(  152): lmkd data connection established
+01-01 10:17:37.784 I/lowmemorykiller(  152): Using psi monitors for memory pressure detection
+01-01 10:17:37.784 I/lowmemorykiller(  152): Properties reinitilized
+01-01 10:17:37.784 I/lowmemorykiller( 5526): lmkd updated properties successfully
+01-01 10:17:37.785 I/lowmemorykiller(  152): lmkd data connection dropped
+01-01 10:17:37.785 I/lowmemorykiller(  152): closing lmkd data connection
+01-01 10:17:40.529 I/ActivityManager(  545): Process com.google.android.gms (pid 1553) has died: fg  BFGS
+01-01 10:17:40.564 D/PackageManager(  545): Binder to instant app resolver died
+01-01 10:17:40.565 I/ActivityManager(  545): Process com.google.android.gms.persistent (pid 1519) has died: fg  BFGS
+01-01 10:17:40.575 D/BtGatt.ScanManager( 1107): app died, unregister scanner - 2
+01-01 10:17:40.576 D/BtGatt.ScanManager( 1107): app died, unregister scanner - 1
+01-01 10:17:40.934 I/ActivityManager(  545): Process com.google.android.gms.ui (pid 4617) has died: fg  SVC 
+01-01 10:20:55.554 I/ActivityManager(  545): Killing 3416:com.phb.dungeons/u0a192 (adj 700): stop com.phb.dungeons due to from pid 6907
+01-01 10:20:55.555 W/ActivityTaskManager(  545): Force removing ActivityRecord{6b7cc3c u0 com.phb.dungeons/.MainActivity t8 f}}: app died, no saved state
+01-01 10:22:09.047 I/ActivityManager(  545): Killing 6930:com.phb.dungeons/u0a192 (adj 0): stop com.phb.dungeons due to from pid 7232
+01-01 10:22:09.049 W/ActivityTaskManager(  545): Force removing ActivityRecord{4c737e4 u0 com.phb.dungeons/.MainActivity t9 f}}: app died, no saved state
+01-01 10:22:34.984 I/ActivityManager(  545): Killing 7248:com.phb.dungeons/u0a192 (adj 0): stop com.phb.dungeons due to from pid 7370
+01-01 10:22:34.985 W/ActivityTaskManager(  545): Force removing ActivityRecord{4757799 u0 com.phb.dungeons/.MainActivity t10 f}}: app died, no saved state
+01-01 10:22:51.426 I/lowmemorykiller(  152): lmkd data connection established
+01-01 10:22:51.469 I/lowmemorykiller(  152): Using psi monitors for memory pressure detection
+01-01 10:22:51.469 I/lowmemorykiller(  152): Properties reinitilized
+01-01 10:22:51.469 I/lowmemorykiller( 7612): lmkd updated properties successfully
+01-01 10:22:51.469 I/lowmemorykiller(  152): lmkd data connection dropped
+01-01 10:22:51.469 I/lowmemorykiller(  152): closing lmkd data connection

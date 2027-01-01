@@ -1,0 +1,158 @@
+01-01 10:16:55.772 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ASSETS_PATHS}
+01-01 10:16:56.991 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 10:16:58.175 D/CarrierConfigLoader( 1122): Broadcast CARRIER_CONFIG_CHANGED for phone 0, subId=1
+01-01 10:16:58.296 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:16:58.487 D/WifiService(  545): ACTION_CARRIER_CONFIG_CHANGED, active subId: 1
+01-01 10:16:58.539 D/CellBroadcastReceiver( 1328): onReceive Intent { act=android.telephony.action.CARRIER_CONFIG_CHANGED flg=0x15000010 cmp=com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver (has extras) }
+01-01 10:16:59.056 D/SystemServerTimingAsync(  545): ssm.onUnlockedUser-0_com.android.server.GestureLauncherService
+01-01 10:16:59.056 V/SystemServerTimingAsync(  545): ssm.onUnlockedUser-0_com.android.server.GestureLauncherService took to complete: 0ms
+01-01 10:16:59.160 W/chromium( 3416): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 10:16:59.167 D/com.android.ons.ONSProfileResultReceiver( 1122): Service Started:Intent { act=android.telephony.action.CARRIER_CONFIG_CHANGED cmp=com.android.ons/.OpportunisticNetworkService (has extras) }
+01-01 10:16:59.471 D/Capacitor( 3416): Starting BridgeActivity
+01-01 10:16:59.505 D/Capacitor( 3416): Registering plugin instance: CapacitorCookies
+01-01 10:16:59.512 D/Capacitor( 3416): Registering plugin instance: WebView
+01-01 10:16:59.514 D/Capacitor( 3416): Registering plugin instance: CapacitorHttp
+01-01 10:16:59.515 D/Capacitor( 3416): Registering plugin instance: Lan
+01-01 10:16:59.517 D/Capacitor( 3416): Registering plugin instance: Save
+01-01 10:16:59.582 W/Capacitor( 3416): Unable to read file at path public/plugins
+01-01 10:16:59.595 D/Capacitor( 3416): Loading app at https://localhost
+01-01 10:16:59.716 D/Capacitor( 3416): App started
+01-01 10:16:59.738 D/Capacitor( 3416): App resumed
+01-01 10:16:59.804 D/Capacitor( 3416): Handling local request: https://localhost/
+01-01 10:17:00.091 I/ActivityTaskManager(  545): Displayed com.phb.dungeons/.MainActivity for user 0: +3s254ms
+01-01 10:17:00.472 D/Capacitor( 3416): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:17:00.485 D/Capacitor( 3416): Handling local request: https://localhost/three.min.js
+01-01 10:17:00.731 D/Capacitor( 3416): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:17:00.734 D/Capacitor( 3416): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:17:00.756 D/Capacitor( 3416): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:17:00.920 D/CarrierConfigLoader( 1122): Broadcast CARRIER_CONFIG_CHANGED for phone 0, subId=1
+01-01 10:17:00.938 D/WifiService(  545): ACTION_CARRIER_CONFIG_CHANGED, active subId: 1
+01-01 10:17:01.037 D/CellBroadcastReceiver( 1328): onReceive Intent { act=android.telephony.action.CARRIER_CONFIG_CHANGED flg=0x15000010 cmp=com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver (has extras) }
+01-01 10:17:01.259 D/com.android.ons.ONSProfileResultReceiver( 1122): Service Started:Intent { act=android.telephony.action.CARRIER_CONFIG_CHANGED cmp=com.android.ons/.OpportunisticNetworkService (has extras) }
+01-01 10:17:01.871 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_pe
+01-01 10:17:03.408 I/native  ( 1553): I0000 00:00:1798798623.408227    4035 permission-checker.cc:82] Creating PermissionChecker based on ACL with config_version 1 having 12 permissions defined.
+01-01 10:17:03.674 D/Capacitor( 3416): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:17:03.676 D/Capacitor( 3416): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:17:03.679 D/Capacitor( 3416): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:17:04.114 D/SystemServerTimingAsync(  545): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.GestureLauncherService
+01-01 10:17:04.114 V/SystemServerTimingAsync(  545): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.GestureLauncherService took to complete: 0ms
+01-01 10:17:11.730 I/AiAiEcho( 1742): Settings changed for uri: content://settings/secure/config_update_certificate
+01-01 10:17:11.985 I/AiAiEcho( 1742): Settings changed for uri: content://settings/secure/config_update_certificate
+01-01 10:17:12.223 D/Capacitor( 3416): Handling local request: https://localhost/favicon.ico
+01-01 10:17:16.362 D/InputMethodManager( 3416): showSoftInput() view=com.getcapacitor.CapacitorWebView{12d16ef VFEDHVC.. .F...... 0,0-1200,540 #7f0800bf app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:17:26.891 D/InputMethodManager( 3416): showSoftInput() view=com.getcapacitor.CapacitorWebView{12d16ef VFEDHVC.. .F...... 0,0-1200,540 #7f0800bf app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:17:35.678 I/ActivityThread( 1187): Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+01-01 10:17:35.871 D/Capacitor( 3416): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:17:35.872 D/Capacitor( 3416): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:17:43.581 I/native  ( 5736): I0000 00:00:1798798663.581667    5836 permission-checker.cc:82] Creating PermissionChecker based on ACL with config_version 1 having 12 permissions defined.
+01-01 10:18:03.120 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT 
+01-01 10:18:05.006 D/PhFileGroupPop( 1856): Added file groups fedass_policy_config_group
+01-01 10:18:05.099 D/PhFileGroupPop( 1856): Added file groups fedass_policy_config_group
+01-01 10:18:05.099 D/PhFileGroupPop( 1856): Added file groups fedass_policy_config_group
+01-01 10:18:08.216 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_pe
+01-01 10:18:46.764 D/t       ( 1856): Starting download: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb
+01-01 10:18:46.764 V/t       ( 1856): Is http uri, downloading (uri: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb)
+01-01 10:18:46.825 D/PhFileGroupPop( 1856): Added file groups fedass_policy_config_group
+01-01 10:18:46.874 D/PhFileGroupPop( 1856): Added file groups fedass_policy_config_group
+01-01 10:19:08.288 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT 
+01-01 10:19:13.387 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_pe
+01-01 10:20:13.429 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT 
+01-01 10:20:18.497 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_pe
+01-01 10:20:44.991 D/Capacitor( 3416): App paused
+01-01 10:20:47.181 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:20:47.466 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+01-01 10:20:47.800 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:20:48.005 D/Capacitor( 3416): App resumed
+01-01 10:20:53.170 I/ActivityTaskManager(  545): moveTaskToBack: Task{98366d4 #8 type=standard A=10192:com.phb.dungeons}
+01-01 10:20:53.358 D/Capacitor( 3416): App paused
+01-01 10:20:54.013 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:20:54.369 D/Capacitor( 3416): App stopped
+01-01 10:20:54.370 D/Capacitor( 3416): Saving instance state!
+01-01 10:20:55.555 W/ActivityTaskManager(  545): Force removing ActivityRecord{6b7cc3c u0 com.phb.dungeons/.MainActivity t8 f}}: app died, no saved state
+01-01 10:20:57.279 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 10:20:57.593 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:20:58.360 W/chromium( 6930): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 10:20:58.545 D/Capacitor( 6930): Starting BridgeActivity
+01-01 10:20:58.568 D/Capacitor( 6930): Registering plugin instance: CapacitorCookies
+01-01 10:20:58.575 D/Capacitor( 6930): Registering plugin instance: WebView
+01-01 10:20:58.578 D/Capacitor( 6930): Registering plugin instance: CapacitorHttp
+01-01 10:20:58.581 D/Capacitor( 6930): Registering plugin instance: Lan
+01-01 10:20:58.582 D/Capacitor( 6930): Registering plugin instance: Save
+01-01 10:20:58.604 W/Capacitor( 6930): Unable to read file at path public/plugins
+01-01 10:20:58.606 D/Capacitor( 6930): Loading app at https://localhost
+01-01 10:20:58.628 D/Capacitor( 6930): App started
+01-01 10:20:58.630 D/Capacitor( 6930): App resumed
+01-01 10:20:58.640 D/Capacitor( 6930): Handling local request: https://localhost/
+01-01 10:20:58.833 I/ActivityTaskManager(  545): Displayed com.phb.dungeons/.MainActivity for user 0: +1s571ms
+01-01 10:20:58.884 D/Capacitor( 6930): Handling local request: https://localhost/three.min.js
+01-01 10:20:58.892 D/Capacitor( 6930): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:20:59.022 D/Capacitor( 6930): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:20:59.023 D/Capacitor( 6930): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:20:59.025 D/Capacitor( 6930): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:21:00.065 D/Capacitor( 6930): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:21:00.079 D/Capacitor( 6930): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:21:00.079 D/Capacitor( 6930): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:21:02.721 D/Capacitor( 6930): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:21:02.722 D/Capacitor( 6930): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:21:05.212 D/Capacitor( 6930): Handling local request: https://localhost/favicon.ico
+01-01 10:21:18.546 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT 
+01-01 10:21:23.597 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_pe
+01-01 10:22:09.049 W/ActivityTaskManager(  545): Force removing ActivityRecord{4c737e4 u0 com.phb.dungeons/.MainActivity t9 f}}: app died, no saved state
+01-01 10:22:09.430 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:22:10.620 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 10:22:10.714 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:22:11.272 W/chromium( 7248): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 10:22:11.338 D/Capacitor( 7248): Starting BridgeActivity
+01-01 10:22:11.350 D/Capacitor( 7248): Registering plugin instance: CapacitorCookies
+01-01 10:22:11.353 D/Capacitor( 7248): Registering plugin instance: WebView
+01-01 10:22:11.354 D/Capacitor( 7248): Registering plugin instance: CapacitorHttp
+01-01 10:22:11.356 D/Capacitor( 7248): Registering plugin instance: Lan
+01-01 10:22:11.359 D/Capacitor( 7248): Registering plugin instance: Save
+01-01 10:22:11.386 W/Capacitor( 7248): Unable to read file at path public/plugins
+01-01 10:22:11.390 D/Capacitor( 7248): Loading app at https://localhost
+01-01 10:22:11.438 D/Capacitor( 7248): App started
+01-01 10:22:11.449 D/Capacitor( 7248): App resumed
+01-01 10:22:11.477 D/Capacitor( 7248): Handling local request: https://localhost/
+01-01 10:22:11.530 D/Capacitor( 7248): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:22:11.556 D/Capacitor( 7248): Handling local request: https://localhost/three.min.js
+01-01 10:22:11.741 I/ActivityTaskManager(  545): Displayed com.phb.dungeons/.MainActivity for user 0: +1s125ms
+01-01 10:22:11.786 D/Capacitor( 7248): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:22:11.788 D/Capacitor( 7248): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:22:11.792 D/Capacitor( 7248): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:22:12.823 D/Capacitor( 7248): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:22:12.824 D/Capacitor( 7248): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:22:12.825 D/Capacitor( 7248): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:22:15.363 D/Capacitor( 7248): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:22:15.364 D/Capacitor( 7248): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:22:17.895 D/Capacitor( 7248): Handling local request: https://localhost/favicon.ico
+01-01 10:22:23.638 I/DialerOmtpVvmCarrierConfigHelper( 3273): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT 
+01-01 10:22:34.985 W/ActivityTaskManager(  545): Force removing ActivityRecord{4757799 u0 com.phb.dungeons/.MainActivity t10 f}}: app died, no saved state
+01-01 10:22:35.319 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:22:36.577 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.phb.dungeons/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 10:22:36.835 D/b/254119092( 1187): ComponentCallbacks#onConfigurationChanged() configDiffForRecreate={CONFIG_ORIENTATION, CONFIG_SCREEN_SIZE, CONFIG_WINDOW_CONFIGURATION}
+01-01 10:22:37.577 W/chromium( 7401): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 10:22:37.741 D/Capacitor( 7401): Starting BridgeActivity
+01-01 10:22:37.763 D/Capacitor( 7401): Registering plugin instance: CapacitorCookies
+01-01 10:22:37.767 D/Capacitor( 7401): Registering plugin instance: WebView
+01-01 10:22:37.769 D/Capacitor( 7401): Registering plugin instance: CapacitorHttp
+01-01 10:22:37.771 D/Capacitor( 7401): Registering plugin instance: Lan
+01-01 10:22:37.772 D/Capacitor( 7401): Registering plugin instance: Save
+01-01 10:22:37.836 W/Capacitor( 7401): Unable to read file at path public/plugins
+01-01 10:22:37.840 D/Capacitor( 7401): Loading app at https://localhost
+01-01 10:22:37.911 D/Capacitor( 7401): App started
+01-01 10:22:37.915 D/Capacitor( 7401): App resumed
+01-01 10:22:37.926 D/Capacitor( 7401): Handling local request: https://localhost/
+01-01 10:22:38.115 I/ActivityTaskManager(  545): Displayed com.phb.dungeons/.MainActivity for user 0: +1s546ms
+01-01 10:22:38.171 D/Capacitor( 7401): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:22:38.184 D/Capacitor( 7401): Handling local request: https://localhost/three.min.js
+01-01 10:22:38.404 D/Capacitor( 7401): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:22:38.405 D/Capacitor( 7401): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:22:38.412 D/Capacitor( 7401): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:22:39.834 D/Capacitor( 7401): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:22:39.847 D/Capacitor( 7401): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:22:39.849 D/Capacitor( 7401): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:22:42.485 D/Capacitor( 7401): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:22:42.486 D/Capacitor( 7401): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:22:44.834 D/Capacitor( 7401): Handling local request: https://localhost/favicon.ico
+01-01 10:22:51.585 I/ActivityThread( 1187): Schedule relaunch activity: com.google.android.apps.nexuslauncher.NexusLauncherActivity
+01-01 10:23:33.662 W/Capacitor/Console( 7401): File:  - Line 1 - Msg: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
