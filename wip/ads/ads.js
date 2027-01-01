@@ -34,6 +34,7 @@ function tree() {
   }
   return out;
 }
+const anim = v => { for (const k of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh(`adb shell settings put global ${k} ${v}`); };
 const btns = () => tree().filter(v => v.tap && v.w > 8 && v.h > 8 && v.w < SCR.w * .6), name = v => `${v.id || v.c} ${v.w}×${v.h} в ${v.x},${v.y}`;
 const exit = v => /close|skip|dismiss|cross/i.test(v.id) || (v.x + v.w / 2 > SCR.w * .6 && v.y + v.h / 2 < SCR.h * .45 && v.w < SCR.w * .2 && v.h < SCR.h * .35), onTop = () => /AdActivity/.test(top());
 // смотрим рекламу, ничего не нажимая: снимки и кнопки, какие появляются и пропадают
@@ -50,7 +51,7 @@ async function shut(tag, max = 120) {
   cap(`${tag}stuck`); return 'НЕ ЗАКРЫЛАСЬ за ' + max + ' с, нажимали: ' + (how.join(', ') || 'ничего');
 }
 (async () => {
-  sh('adb shell wm size 540x1200'); sh('adb shell wm density 210'); sh('adb shell settings put secure immersive_mode_confirmations confirmed'); sh('adb shell settings put global hide_error_dialogs 1'); await wait(3000);
+  sh('adb shell wm size 540x1200'); sh('adb shell wm density 210'); anim(1); sh('adb shell settings put secure immersive_mode_confirmations confirmed'); sh('adb shell settings put global hide_error_dialogs 1'); await wait(3000);
   log('установка:', sh('adb install -r Dungeons-ads.apk').trim().split('\n').pop(), 'файл', fs.statSync('Dungeons-ads.apk').size, 'без рекламы', fs.existsSync('Dungeons-plain.apk') ? fs.statSync('Dungeons-plain.apk').size : '?'); sh('adb logcat -c'); sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(20000); await attach();
   log('мост:', await about()); await until(`document.querySelectorAll('#clist .cbtn').length&&${open}`);
   await ev(`document.querySelector('#cname').value='Tester';var f=document.querySelector('#cnew');f.requestSubmit?f.requestSubmit():f.querySelector('button[type=submit],button:not([type])').click();return 1`); log('столица:', await until(`document.querySelector('#ui-city').classList.contains('on')&&${open}`)); await wait(3000);
@@ -62,15 +63,20 @@ async function shut(tag, max = 120) {
   const home = async () => { log('у портала:', await toGate()); await tap('.hint.on'); await wait(1500); return say('Домой'); };
   log('нажали «Домой»:', await home()); await wait(600); cap('cover'); log('экран загрузки:', await cover() || 'ЕГО НЕТ', '· герой пока:', await view(), '· счёт:', await ad());
   let t = Date.now(); while (Date.now() - t < 15000 && !/AdActivity/.test(top())) await wait(300); log('РЕКЛАМА НА ЭКРАНЕ:', /AdActivity/.test(top()) ? 'да, через ' + ((Date.now() - t) / 1000).toFixed(1) + ' с' : 'НЕТ', top()); await wait(2500); cap('ad');
-  log('игра под рекламой: спрятана', await ev(`return document.hidden`), '·', await cover(), '·', await about()); await watch('w', 45); if (onTop()) { sh('adb shell input keyevent KEYCODE_BACK'); await wait(2500); log('кнопка «Назад»:', onTop() ? 'реклама осталась' : 'реклама закрылась'); } log('закрыли:', await shut('w')); cap('after');
+  log('игра под рекламой: спрятана', await ev(`return document.hidden`), '·', await cover(), '·', await about()); await watch('w', 14); if (onTop()) { sh('adb shell input keyevent KEYCODE_BACK'); await wait(2000); log('кнопка «Назад»:', onTop() ? 'реклама осталась' : 'реклама закрылась'); } log('закрыли:', await shut('w', 90)); cap('after');
   log('ГЕРОЙ ВО ДВОРЕ:', await until(`document.querySelector('#ui-home').classList.contains('on')&&${open}`)); await wait(3000); cap('home'); log('сейчас:', await view(), '· счёт:', await ad(), '· окон игры создано:', made());
   log('кадров в секунду:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`)); await wait(5000); log('следующая:', await about());
-  // ещё два показа напрямую: человек спешит и закрывает сразу; обычный размер экрана телефона
-  const again = async tag => { await ev(`window.dgAds.load()`); log(`показ ${tag}: скачана`, await until(`window.dgAds.ready()`, 90000)); await ev(`window.dgAds.show()`); const t = Date.now(); while (Date.now() - t < 15000 && !onTop()) await wait(300); log(`показ ${tag}:`, onTop() ? 'на экране' : 'НЕТ', top()); };
-  await again('q'); log('закрыли сразу:', await shut('q')); await wait(2500); log('игра снова на экране:', /MainActivity/.test(top()), await view());
+  // ещё показы напрямую: человек спешит и закрывает сразу; потом обычный размер экрана телефона
+  const again = async tag => { await ev(`window.dgAds.load()`); log(`показ ${tag}: скачана`, await until(`window.dgAds.ready()`, 60000)); await ev(`window.dgAds.show()`); const t = Date.now(); while (Date.now() - t < 15000 && !onTop()) await wait(300); log(`показ ${tag}:`, onTop() ? 'на экране' : 'НЕТ', top()); };
+  const back = async () => { await wait(2500); log('игра снова на экране:', /MainActivity/.test(top()), await view(), '· на экране по словам моста:', await ev(`return window.dgAds.showing()`)); };
+  await again('q'); log('закрыли сразу:', await shut('q', 90)); await back();
   sh('adb shell wm size reset'); sh('adb shell wm density reset'); await wait(6000); { const m = [...sh('adb shell wm size').matchAll(/(\d+)x(\d+)/g)].pop(); if (m) { SCR.w = Math.max(+m[1], +m[2]); SCR.h = Math.min(+m[1], +m[2]); } } log('экран телефона:', SCR.w + '×' + SCR.h);
-  await again('f'); await watch('f', 40); log('закрыли на обычном экране:', await shut('f')); await wait(2500); log('игра снова на экране:', /MainActivity/.test(top()), await view());
+  await again('f'); await watch('f', 9); log('закрыли на обычном экране:', await shut('f', 90)); await back();
   sh('adb shell wm size 540x1200'); sh('adb shell wm density 210'); await wait(5000); SCR.w = 1200; SCR.h = 540;
+  // анимации телефона выключили уже во время показа: кнопки закрытия нет, окно закрывается само
+  await ev(`window.dgAds.load()`); log('показ s: скачана', await until(`window.dgAds.ready()`, 60000)); anim(0); await wait(700); await ev(`window.dgAds.show()`); t = Date.now(); while (Date.now() - t < 15000 && !onTop()) await wait(300); log('показ s без анимаций:', onTop() ? 'на экране' : 'НЕТ'); await watch('s', 8);
+  while (Date.now() - t < 110000 && onTop()) await wait(1500); log('застрявшая реклама:', onTop() ? 'ОСТАЛАСЬ' : 'закрылась сама через ' + ((Date.now() - t) / 1000).toFixed(0) + ' с'); await back();
+  await wait(6000); log('анимации выключены, можно показывать:', await ev(`return window.dgAds.ready()`)); anim(1); await wait(600); await ev(`window.dgAds.load()`); log('анимации снова включены, можно показывать:', await until(`window.dgAds.ready()`, 60000));
   // сети нет: скачать нечего, переходы идут сразу
   sh('adb shell svc wifi disable'); sh('adb shell svc data disable'); await wait(4000); sh('adb shell am force-stop com.phb.dungeons'); await wait(1500); sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(15000); await attach(); await until(`(document.querySelector('#ui-city').classList.contains('on')||document.querySelector('#ui-home').classList.contains('on'))&&${open}`);
   await arm(); await wait(12000); log('без сети:', await about()); t = Date.now(); const from = await view();

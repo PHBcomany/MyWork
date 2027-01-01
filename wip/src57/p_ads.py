@@ -19,4 +19,6 @@ d.rep("if(v!=='dungeon'&&SEEN[v])go(v,arg);else loadS(t,()=>{SEEN[v]=1;go(v,arg)
 # следующий этаж
 d.rep("function descend(){loadS(`${biome(F+1).n}: этаж ${F+1}`,()=>{const b0=B;build(F+1,1);toast(B!==b0?`Этаж ${F}: ${B.n}`:`Этаж ${F}: враги стали сильнее`)})}",
       "function descend(){const ad=!LDN&&ADV.hop('f',CO.list.length>0);loadS(`${biome(F+1).n}: этаж ${F+1}`,()=>{const b0=B;build(F+1,1);toast(B!==b0?`Этаж ${F}: ${B.n}`:`Этаж ${F}: враги стали сильнее`)},ad)}")
+# в настройках видно, какая сборка стоит
+d.rep("Версия игры: ${GAMEV}<br>", "Версия игры: ${GAMEV}${window.dgAds?', с рекламой':''}<br>")
 d.save(sys.argv[2])

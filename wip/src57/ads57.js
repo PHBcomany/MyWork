@@ -20,7 +20,7 @@ const ADV=(()=>{
   s.textContent='Короткая реклама. Она помогает развивать игру.';SFX.hush(1);LDH=1;
   const fin=()=>{if(end)return;end=1;clearInterval(id);clearTimeout(tm);run=null;s.textContent=was;SFX.hush(0);LDH=0;fn()};
   run=w=>{if(w==='open'){op=1;clearTimeout(tm)}else fin()};
-  setTimeout(()=>{if(end)return;tm=setTimeout(()=>{if(!op){ask('cancel');fin()}},5000);try{b.show()}catch(e){fin()}},900);
+  setTimeout(()=>{if(end)return;tm=setTimeout(()=>{if(!op){ask('cancel');fin()}},5000);try{b.mute&&b.mute(!SFX.on);b.show()}catch(e){fin()}},900);
   // ответ мог потеряться: страница снова на экране, а рекламы на нём нет
   id=setInterval(()=>{if(!op||document.hidden)return;lost=ask('showing',false)?0:lost+1;if(lost>3)fin()},500)}
  window.dgAd=w=>{if(run)run(String(w))};

@@ -1,9 +1,12 @@
 package com.phb.dungeons;
 
 import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -31,14 +34,17 @@ import com.yandex.mobile.ads.interstitial.InterstitialAdLoader;
 public class AdsPlugin extends Plugin {
     private static final String TAG = "DungeonsAds";
     private static final long OLD = 50 * 60_000L;                                          // скачанная реклама устаревает
+    private static final long STUCK = 75_000;                                             // дольше реклама на экране не держится: закрываем сами
     private static final long[] AGAIN = { 30_000, 60_000, 120_000, 300_000, 600_000 };     // паузы после неудачи, всё длиннее
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final Runnable next = this::fetch;
+    private final Runnable stuck = this::rescue;
     private String unit;
     private InterstitialAdLoader loader;
     private InterstitialAd kept;   // скачана и ждёт
     private InterstitialAd shown;  // сейчас на экране
+    private Activity page;         // её окно
     private int fails;
     private boolean loading;
     private volatile boolean ready;
@@ -50,6 +56,56 @@ public class AdsPlugin extends Plugin {
     public void load() {
         unit = getContext().getString(R.string.ad_unit);
         getBridge().getWebView().addJavascriptInterface(new Box(), "dgAds");
+        getActivity().getApplication().registerActivityLifecycleCallbacks(pages);
+    }
+
+    /** Следим за окном рекламы: если оно закрылось молча, игра всё равно пойдёт дальше. */
+    private final Application.ActivityLifecycleCallbacks pages = new Application.ActivityLifecycleCallbacks() {
+        @Override
+        public void onActivityCreated(Activity a, Bundle b) {
+            if (a.getClass().getName().startsWith("com.yandex.mobile.ads.")) page = a;
+        }
+
+        @Override
+        public void onActivityDestroyed(Activity a) {
+            if (a != page) return;
+            page = null;
+            if (open) ui.postDelayed(AdsPlugin.this::lost, 1500);
+        }
+
+        @Override
+        public void onActivityStarted(Activity a) { }
+
+        @Override
+        public void onActivityResumed(Activity a) { }
+
+        @Override
+        public void onActivityPaused(Activity a) { }
+
+        @Override
+        public void onActivityStopped(Activity a) { }
+
+        @Override
+        public void onActivitySaveInstanceState(Activity a, Bundle b) { }
+    };
+
+    private void lost() {
+        if (open && page == null) done("close");
+    }
+
+    /** У рекламы так и не появилась кнопка закрытия: закрываем её окно сами, иначе человек застрял бы на ней. */
+    private void rescue() {
+        if (!open) return;
+        Log.w(TAG, "не закрывается, закрываю сама");
+        if (page != null) page.finish();
+        ui.postDelayed(() -> {
+            if (open) done("close");
+        }, 1500);
+    }
+
+    /** Если в настройках телефона выключены анимации, кнопка закрытия у рекламы не появляется: тогда реклама не показывается совсем. */
+    private boolean moves() {
+        return Settings.Global.getFloat(getContext().getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0;
     }
 
     /** То, что видит страница. Вызовы приходят из чужого потока, а библиотека рекламы работает только в главном. */
@@ -61,7 +117,7 @@ public class AdsPlugin extends Plugin {
 
         @JavascriptInterface
         public boolean ready() {
-            return ready && SystemClock.elapsedRealtime() - keptAt < OLD;
+            return ready && SystemClock.elapsedRealtime() - keptAt < OLD && moves();
         }
 
         @JavascriptInterface
@@ -72,6 +128,12 @@ public class AdsPlugin extends Plugin {
         @JavascriptInterface
         public void show() {
             ui.post(AdsPlugin.this::display);
+        }
+
+        /** Звук в игре выключен: реклама тоже молчит. */
+        @JavascriptInterface
+        public void mute(boolean off) {
+            ui.post(() -> YandexAds.getAdVolumeController().setMuted(off));
         }
 
         @JavascriptInterface
@@ -88,6 +150,7 @@ public class AdsPlugin extends Plugin {
 
     /** Первый раз библиотека просыпается здесь, а не при запуске приложения: вход в игру от неё не медленнее. */
     private void start() {
+        if (!moves()) return;
         if (loader == null) {
             YandexAds.setUserConsent(false);     // личные данные для подбора рекламы не передаём
             YandexAds.setLocationTracking(false);
@@ -147,6 +210,7 @@ public class AdsPlugin extends Plugin {
             @Override
             public void onAdShown() {
                 open = true;
+                ui.postDelayed(stuck, STUCK);
                 tell("open");
             }
 
@@ -181,6 +245,7 @@ public class AdsPlugin extends Plugin {
 
     private void done(String word) {
         open = false;
+        ui.removeCallbacks(stuck);
         if (shown != null) shown.setAdEventListener(null);
         shown = null;
         tell(word);
@@ -196,6 +261,8 @@ public class AdsPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         ui.removeCallbacksAndMessages(null);
+        getActivity().getApplication().unregisterActivityLifecycleCallbacks(pages);
+        page = null;
         if (loader != null) loader.cancelLoading();
         loader = null;
         forget();
