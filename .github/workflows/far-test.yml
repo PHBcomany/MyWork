@@ -10,6 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # три независимые пары машин: один удачный или неудачный случай ничего не доказывает
+        pair: ['', '-2', '-3']
+        role: [host, guest]
         include:
           - { role: host, os: windows-latest }
           - { role: guest, os: ubuntu-latest }
@@ -28,7 +31,7 @@ jobs:
       - run: npm run prep
       - name: Игра и коды
         shell: bash
-        env: { LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+        env: { PAIR: "${{ matrix.pair }}", LIVE: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
         run: |
           if [ "$RUNNER_OS" = Linux ]; then (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &); export DISPLAY=:77; sleep 2; fi
           # only.txt: что проверяем (net rooms), пусто значит всё
@@ -41,6 +44,6 @@ jobs:
         shell: bash
         run: |
           mkdir -p shots && cd shots
-          git init -q && git checkout -q -b dungeons-shots-far-${{ matrix.role }} && git add -A
+          git init -q && git checkout -q -b dungeons-shots-far-${{ matrix.role }}${{ matrix.pair }} && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Журнал проверки через Интернет"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-far-${{ matrix.role }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-far-${{ matrix.role }}${{ matrix.pair }}
