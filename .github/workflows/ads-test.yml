@@ -29,6 +29,7 @@ jobs:
           key: gradle-android-ads-1
           restore-keys: gradle-android-
       - run: cp wip/ads/game.html game/index.html
+      - run: echo "PARTS=$(cat wip/ads/parts.txt 2>/dev/null)" >> "$GITHUB_ENV"
       - run: npm pkg set version=$(cat wip/ads/version.txt)
       - run: npm install --no-audit --no-fund
       - run: npm run prep

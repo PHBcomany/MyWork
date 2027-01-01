@@ -79,7 +79,10 @@ public class AdsPlugin extends Plugin {
         public void onActivityResumed(Activity a) { }
 
         @Override
-        public void onActivityPaused(Activity a) { }
+        public void onActivityPaused(Activity a) {
+            // рекламу закрыли: игра идёт дальше сразу. Саму весть о закрытии старые телефоны приносят с опозданием до 10 секунд
+            if (a == page && a.isFinishing()) ui.postDelayed(AdsPlugin.this::left, 300);
+        }
 
         @Override
         public void onActivityStopped(Activity a) { }
@@ -92,14 +95,16 @@ public class AdsPlugin extends Plugin {
         if (open && page == null) done("close");
     }
 
+    private void left() {
+        if (open) done("close");
+    }
+
     /** Рекламу никто не закрыл (телефон положили) или она не закрывается: убираем её окно сами, игра за ней вечно стоять не должна. */
     private void rescue() {
         if (!open) return;
-        Log.w(TAG, "висит слишком долго, окно закрыто");
+        Log.w(TAG, "висит слишком долго, закрывается само" + (page == null ? ", окна уже нет" : ""));
         if (page != null) page.finish();
-        ui.postDelayed(() -> {
-            if (open) done("close");
-        }, 1500);
+        ui.postDelayed(this::left, 1500);
     }
 
     /** То, что видит страница. Вызовы приходят из чужого потока, а библиотека рекламы работает только в главном. */
