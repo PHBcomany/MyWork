@@ -26,9 +26,13 @@ async function show(n, steps, max = 86) {
   const W = 1200, H = 540, btn = v => v.tap && v.w > 8 && v.h > 8 && v.w < W * .6, exit = v => v.x + v.w / 2 > W * .6 && v.y + v.h / 2 < H * .45 && v.w < W * .2 && v.h < H * .35, nm = v => `${v.id || v.c}${v.on ? '' : ' (не работает)'} ${v.w}x${v.h}@${v.x},${v.y}`;
   const line = () => tree().filter(btn).map(nm).join(' | ');
   // закрываем, как человек: кнопки не видно, значит касаемся пустого места, и она возвращается
-  async function person(n, hurry) { await ev('window.dgAds.load()'); log(`== показ ${n}: скачана ${await until('window.dgAds.ready()', 60000)}`); await ev('window.dgAds.show()'); T0 = Date.now(); while (Date.now() - T0 < 15000 && !/AdActivity/.test(top())) await wait(150); T0 = Date.now(); let free = 0, was = '', k = 0; if (!hurry) { while (Date.now() - T0 < 9000) { cap(n); await wait(400); } }
+  async function person(n, hurry, now) { if (now) log(`== показ ${n}`); else { await ev('window.dgAds.load()'); log(`== показ ${n}: скачана ${await until('window.dgAds.ready()', 60000)}`); } await ev('window.dgAds.show()'); T0 = Date.now(); while (Date.now() - T0 < 15000 && !/AdActivity/.test(top())) await wait(150); T0 = Date.now(); let free = 0, was = '', k = 0; if (!hurry) { while (Date.now() - T0 < 9000) { cap(n); await wait(400); } }
     while (Date.now() - T0 < 70000 && onTop()) { const t = tree(), L = t.filter(btn).map(nm).join(' | '), b = t.filter(v => btn(v) && v.on && exit(v))[0]; if (L !== was) { log(`   ${at()} с: ${L}`); was = L; raw(`${n}_${String(k++).padStart(2, '0')}`); } cap(n);
       if (b) { sh(`adb shell input tap ${b.x + (b.w >> 1)} ${b.y + (b.h >> 1)}`); log(`   нажали ${nm(b)} на ${at()} с`); await wait(500); cap(n + 'b'); free = Date.now(); } else if (Date.now() - free > 3500) { sh(`adb shell input tap ${W * .05 | 0} ${H * .6 | 0}`); log(`   коснулись пустого места на ${at()} с`); free = Date.now(); await wait(400); } else await wait(300); }
     log(`   закрылась на ${at()} с, сверху ${top()}`); await wait(4000); log('   мост:', await ev('return window.dgAds.about()')); }
-  await person('1', 0); await person('2', 1); await person('3', 1);
+  await person('1', 0); await person('2', 1);
+  // в настройках телефона выключены анимации: закрывается ли реклама пальцем
+  const anim = v => { for (const k of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh(`adb shell settings put global ${k} ${v}`); };
+  await ev('window.dgAds.load()'); log('перед показом 4: скачана', await until('window.dgAds.ready()', 60000)); anim(0); await wait(600); log('анимации выключены, можно показывать:', await ev('return window.dgAds.ready()'));
+  await person('4', 0, 1); anim(1);
 })().catch(e => log('СБОЙ', String(e.stack || e).slice(0, 400))).finally(() => { fs.writeFileSync('shots/log.txt', sh('adb logcat -d -v time').split('\n').filter(s => /DungeonsAds|Yandex|AndroidRuntime|FATAL/i.test(s) && !/Integration/.test(s)).map(s => s.slice(0, 300)).slice(-300).join('\n')); process.exit(0); });

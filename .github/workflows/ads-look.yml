@@ -36,7 +36,7 @@ jobs:
           mkdir -p shots
           cd shots
           git init -q
-          git checkout -q -b dungeons-shots-adlook
+          git checkout -q -b dungeons-shots-adlook2
           git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Снимки рекламы"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-adlook
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-adlook2
