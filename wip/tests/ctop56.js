@@ -1,0 +1,5 @@
+// ctop56.js <страница> <файл.png> [x z полуразмер] : столица сверху, с сеткой координат
+const { start } = require('./arl53.js'); const [page, out, cx = 0, cz = 0, half = 110] = process.argv.slice(2);
+(async () => { const T = await start(page, { size: '1400x1400', gfx: 'low', cls: 0, lv: 20 }); await T.ev(() => { __dbg.go('city', 'tp'); }); await T.adv(2);
+  const info = await T.ev(([cx, cz, half]) => { const D = __dbg, V = D.views.city, TH = D.THREE, sc = V.sc; const c = new TH.OrthographicCamera(-half, half, half, -half, 1, 400); c.position.set(cx, 200, cz); c.up.set(0, 0, -1); c.lookAt(cx, 0, cz); c.updateMatrixWorld(true); const fog = sc.fog; sc.fog = null; sc.traverse(o => { if (o.isMesh || o.isInstancedMesh) { o.frustumCulled = false; if (!o.userData.vis0) o.visible = true; } }); document.querySelectorAll('body>*:not(canvas)').forEach(e => { if (!e.querySelector('canvas#gl')) e.style.visibility = 'hidden'; }); const R = D.R; window.__rr(sc, c); return Object.keys(V).join(); }, [+cx, +cz, +half]);
+  console.log(info); await T.p.screenshot({ path: out, clip: { x: 0, y: 0, width: 1400, height: 1400 } }); await T.end(); })();

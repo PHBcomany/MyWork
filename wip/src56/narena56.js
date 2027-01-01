@@ -5,7 +5,8 @@
   if(big&&anTell(f))anTxt(f,'Армия мёртвых!','crit',.8)}
  // шаг скелета: столб обходит стороной
  function anBoneGo(m,q,l){const a=Math.atan2(q.x-m.p.x,q.z-m.p.z);for(const w of[0,.7,1.3,1.8,-.7,-1.3,-1.8]){const b=a+w*(m.sd||1),x=Math.sin(b),z=Math.cos(b);if(anBlk(m.p.x+x*(l+.3),m.p.z+z*(l+.3)))continue;m.p.x+=x*l;m.p.z+=z*l;return b}m.sd=-(m.sd||1);return a}
- function anBones(dt){const go=AN.st==='go';for(let i=ANBN.length-1;i>=0;i--){const m=ANBN[i],f=m.f;if(go||AN.st==='end')m.life-=dt;if(m.life<=0||f.dead||m.lv!==lvl){ANBN.splice(i,1);if(m.lv===lvl)nkFall(m);continue}
+ let anBt=0;
+ function anBones(dt){const go=AN.st==='go',now=performance.now(),rd=Math.max(dt,Math.min(1,(now-anBt)/1e3));anBt=now;for(let i=ANBN.length-1;i>=0;i--){const m=ANBN[i],f=m.f;if(go||AN.st==='end')m.life-=f.far?rd:dt;if(m.life<=0||f.dead||m.lv!==lvl){ANBN.splice(i,1);if(m.lv===lvl)nkFall(m);continue}
    if(m.up>0){nkShow(m,dt,false,m.dv,m.rage);continue}
    m.cd-=dt;let tg=m.tg,mv=false,fc=null;if(!tg||tg.dead||(m.tt-=dt)<=0){m.tt=.5;let b=null,bd=1e9;for(const e of anEn(f)){const d=e.pos.distanceTo(m.p)-(e===f.tg?2.2:0)-(e.q.vuln>0?1:0);if(d<bd){bd=d;b=e}}tg=m.tg=b}
    if(tg&&go){const d=tg.pos.distanceTo(m.p);if(m.wind>0)fc=Math.atan2(tg.pos.x-m.p.x,tg.pos.z-m.p.z);else if(d>1.3){fc=anBoneGo(m,tg.pos,Math.min(d-1.2,(m.rage?6:5.2)*dt));mv=true}else{fc=Math.atan2(tg.pos.x-m.p.x,tg.pos.z-m.p.z);if(m.cd<=0){m.cd=m.rage?.95:1.15;m.wd=m.wind=.36;m.ht=tg}}}
