@@ -1,5 +1,6 @@
 // общее для проверок вдвоём на настоящих устройствах: окно игры через отладочный порт, шаги обычными кнопками
-let pw; try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+// на старых Android Playwright не ставится и не нужен: страница телефона открывается напрямую (attachPhone)
+let pw = {}; for (const n of ['playwright', 'playwright-core']) try { pw = require(n); } catch (e) { }
 const { chromium } = pw;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function attach(port, errs, nm, tries = 90) {
@@ -83,14 +84,14 @@ async function toHome(p, log) { if (!await at(p, '#ui-home')) await portal(p, lo
 // большая карта: что на ней написано
 const mapSay = p => p.evaluate(() => { const m = document.querySelector('#bigmap'); return m && m.classList.contains('on') ? 'открыта · ' + m.querySelector('.bms').innerText.replace(/\s*\n+\s*/g, ' / ').slice(0, 200) : 'ЗАКРЫТА'; });
 // что лежит в сохранении: печати, украшения во дворе и на складе
-const decSay = p => p.evaluate(() => { const a = JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}; return 'печатей ' + a.seals + ', стоит: ' + ((a.dec || []).map(d => d[0] + ' ' + d[1] + ':' + d[2]).join(', ') || 'ничего'); });
+const decSay = p => p.evaluate(() => { const a = JSON.parse((localStorage.getItem('dungeons.v3') || localStorage.getItem('dungeons.v2')) || '{}').acc || {}; return 'печатей ' + a.seals + ', стоит: ' + ((a.dec || []).map(d => d[0] + ' ' + d[1] + ':' + d[2]).join(', ') || 'ничего'); });
 // ставим вещь, которую уже ведём: если место занято, отходим и пробуем снова. Дешёвую вещь игра предлагает поставить ещё раз, поэтому смотрим на число вещей в сохранении и заканчиваем кнопкой «Готово»
-const decNum = p => p.evaluate(() => ((JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).dec || []).length);
+const decNum = p => p.evaluate(() => ((JSON.parse((localStorage.getItem('dungeons.v3') || localStorage.getItem('dungeons.v2')) || '{}').acc || {}).dec || []).length);
 async function decPut(p, log) {
   // герой появляется в комнате, а скамья ставится во дворе: выходим на дорожку. Рисование на время выключаем, иначе он идёт минутами
   const n = await decNum(p), go = async (k, ms) => { await key(p, k, 'keydown'); await wait(ms); await key(p, k, 'keyup'); await wait(500); }; await draw(p, false); await go('KeyS', 2500);
   for (let i = 0; i < 8; i++) {
-    await press(p, '#dbb [data-d="put"]'); if (await till(p, n => ((JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).dec || []).length > n, n, 2500)) { await wait(500); log('готово:', await press(p, '#dbb [data-d="no"]')); return !!await till(p, () => !document.body.classList.contains('dmode'), null, 5000); }
+    await press(p, '#dbb [data-d="put"]'); if (await till(p, n => ((JSON.parse((localStorage.getItem('dungeons.v3') || localStorage.getItem('dungeons.v2')) || '{}').acc || {}).dec || []).length > n, n, 2500)) { await wait(500); log('готово:', await press(p, '#dbb [data-d="no"]')); return !!await till(p, () => !document.body.classList.contains('dmode'), null, 5000); }
     log('место не подошло:', await text(p, '#dbw')); await go(['KeyS', 'KeyD', 'KeyS', 'KeyA'][i % 4], 1000);
   }
   return false;
@@ -103,7 +104,7 @@ async function toDungeon(p, log) {
 }
 // праздник идёт с 20 декабря по 14 января по часам устройства: дорога от ворот ведёт прямо к Деду Морозу, подарок и снежок
 const isNY = p => p.evaluate(() => { const d = new Date(), m = d.getMonth(), k = d.getDate(); return m === 11 && k >= 20 || m === 0 && k <= 14; });
-const nySay = p => p.evaluate(() => { const n = (JSON.parse(localStorage.getItem('dungeons.v2') || '{}').acc || {}).ny; return n ? `подарок ${n.g || 'не взят'}, поиск ${n.s ? 'начат' : 'не начат'}, шаров ${n.b.length}` : 'записи нет'; });
+const nySay = p => p.evaluate(() => { const n = (JSON.parse((localStorage.getItem('dungeons.v3') || localStorage.getItem('dungeons.v2')) || '{}').acc || {}).ny; return n ? `подарок ${n.g || 'не взят'}, поиск ${n.s ? 'начат' : 'не начат'}, шаров ${n.b.length}` : 'записи нет'; });
 async function frost(p, log, snap) {
   if (!await isNY(p)) { log('праздник: сейчас не идёт'); return false; }
   log('праздник, до разговора:', await nySay(p)); log('у ёлки:', await walk(p, 'KeyW', /Дед Мороз/, 90000)); await press(p, '.hint.on');

@@ -11851,7 +11851,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   function lost(R,code){if(code===4000||code===4006){toast(code===4006?'Хозяин комнаты убрал вас из игры':'Комната закрыта');return}toast('Связь с комнатой пропала. Возвращаюсь');const k=++back;(async()=>{for(let i=0;i<3;i++){await wait(1500+i*2500);if(back!==k||MP.lan||my||jn)return;const r=RM.get(R.i);if(r&&r.x===1)break;if(await join(Object.assign({},R.r,r&&!r.x?r:{},{sc:R.r.sc}),1)){toast('Связь вернулась');return}}if(back===k&&!MP.lan){toast('Вернуться в комнату не получилось');draw()}})()}
   // ---- карточка: кто-то открыл комнату ----
   const cel=document.createElement('div');cel.id='rmc';cel.className='pn';document.querySelector('#stage').appendChild(cel);
-  const quiet=()=>S&&(cur===views.city||cur===views.home)&&!P.dead&&!MP.lan&&!MP.grp&&!jn&&!my&&!find&&!busy&&!paused&&!LDN&&!MP.card&&!document.body.classList.contains('dmode')&&!document.querySelector('#modal.on,#inv.on,#crw.on,#vend.on,#mg,#tcall.on,#acall.on,#call.on,#bigmap.on');
+  const quiet=()=>S&&(cur===views.city||cur===views.home)&&!P.dead&&!MP.lan&&!MP.grp&&!jn&&!my&&!find&&!busy&&!paused&&!LDN&&!MP.card&&!/\b(dmode|mopen)\b/.test(document.body.className)&&!document.querySelector('#modal.on,#inv.on,#crw.on,#vend.on,#mg,#tcall.on,#acall.on,#call.on,#bigmap.on');
   function fresh(r){if(seenR&&now()-seenR>6e3&&mayIn(r)&&!card)card={r,t:now()}}
   function cardOff(){if(card&&card.on)cel.classList.remove('on');card=null}
   function cardGo(y){const c=card;cardOff();sfx('click');if(!y||!c)return;MP.together(1);const r=c.r&&RM.get(c.r.i);if(r&&!r.x)join(r)}
