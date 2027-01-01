@@ -1,0 +1,79 @@
+name: Основа для Google Play
+on:
+  push:
+    branches: [dungeons-wip]
+    paths: ['wip/gp/**', '.github/workflows/gp-test.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      apis: ${{ steps.list.outputs.apis }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-gp-1
+      # какие версии Android проверять: wip/gp/apis.txt
+      - id: list
+        run: echo "apis=$(cat wip/gp/apis.txt)" >> "$GITHUB_OUTPUT"
+      - run: if [ -f wip/gp/game.html ]; then cp wip/gp/game.html game/index.html; fi
+      - run: node wip/gp/base.js
+      - run: for i in 1 2 3 4; do npm install --no-audit --no-fund && break; [ $i = 4 ] && exit 1; sleep $((i*15)); done
+      - run: npm run prep
+      - run: npx cap add android
+      - run: npx cap sync android
+      - run: node scripts/android.js
+      - name: Сборка для проверки
+        working-directory: android
+        run: |
+          for i in 1 2 3 4; do ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon && break; [ $i = 4 ] && exit 1; sleep $((i*40)); done
+          cp app/build/outputs/apk/debug/app-debug.apk ../Dungeons-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: Dungeons-android.apk }
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ${{ fromJSON(needs.build.outputs.apis) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 4
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: bash wip/gp/run.sh ${{ matrix.api }}
+      - name: Снимки в отдельную ветку
+        if: always()
+        run: |
+          mkdir -p shots && cd shots
+          git init -q && git checkout -q -b dungeons-shots-gp-${{ matrix.api }} && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Снимки проверки основы для Google Play"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-gp-${{ matrix.api }}
