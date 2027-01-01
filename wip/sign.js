@@ -1,0 +1,3 @@
+// подпись сохранения для проверок: тот же расчёт, что в игре. SIGN это текст функции для страницы, она понятна и старым просмотрщикам
+const SIGN = `function __sign(d){function g(t){var K=0x5d3a91c2,a=0xdeadbeef^K,b=0x41c6ce57^K;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);if(c>126||c===63)continue;a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}delete d.sat;delete d.sig;if(!(d.at>0))d.at=Date.now();var t=JSON.stringify(d);t=t.slice(0,-1)+',"sat":'+d.at+',"sig":"';return t+g(t)+'"}'}`;
+module.exports = { SIGN, sign: new Function(SIGN + ';return __sign')() };

@@ -1,5 +1,6 @@
 // node wip/old/old.js <версия Android> : старые версии Android по-своему читают настройку окна из манифеста.
 // Поворот при запуске, размер шрифта, плотность, размер экрана, тема: окно игры должно создаваться один раз
+const { SIGN } = require('../sign.js');
 const { execSync } = require('child_process'), fs = require('fs'), tag = process.argv[2] || 'x'; fs.mkdirSync('shots', { recursive: true });
 const sh = c => { try { return execSync(c, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 40000, stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { return String((e && ((e.stdout || '') + (e.stderr || ''))) || ''); } };
 const wait = ms => new Promise(r => setTimeout(r, ms)), log = (...a) => { const s = `Android API ${tag}: ` + a.join(' '); console.log(s); fs.appendFileSync(`shots/old_${tag}.txt`, s + '\n'); };
@@ -72,7 +73,7 @@ async function play() {
     log('окно двора:', await ev(`var w=document.querySelector('#dwin');return w&&w.classList.contains('on')?'открыто, карточек '+w.querySelectorAll('.dlk').length:'ЗАКРЫТО'`), '·', await lay());
     log('картинки построек, яркость:', await ev(`var c=document.createElement('canvas');c.width=c.height=8;var x=c.getContext('2d');return [].slice.call(document.querySelectorAll('#dwl img')).slice(0,14).map(function(i){if(!i.src||!i.naturalWidth)return 'НЕТ';x.clearRect(0,0,8,8);x.drawImage(i,0,0,8,8);var d=x.getImageData(0,0,8,8).data,s=0,k;for(k=0;k<256;k+=4)s+=d[k]+d[k+1]+d[k+2];s=Math.round(s/64);return s<9?'ЧЁРНАЯ':s}).join(' ')`));
     await tap('.dlk[data-k="@g1"]'); await wait(2500); cap('y4_garden'); await tap('#dwa [data-a="buy"]'); await wait(2500); cap('y5_place');
-    const land = () => ev(`var a=JSON.parse(localStorage.getItem('dungeons.v2')||'{}').acc||{};return (a.own||{}).g1?'огород стоит '+JSON.stringify((a.lots||{}).g1||'на обычном месте')+', печатей '+a.seals:''`);
+    const land = () => ev(`var a=JSON.parse(localStorage.getItem('dungeons.v3')||'{}').acc||{};return (a.own||{}).g1?'огород стоит '+JSON.stringify((a.lots||{}).g1||'на обычном месте')+', печатей '+a.seals:''`);
     log('место огорода:', await ev(`return document.querySelector('#dbar').innerText.replace(/\\s+/g,' ')`)); let g = '';
     for (let i = 0; i < 6 && !g; i++) { await tap('#dbb [data-d="put"]'); await wait(6500); g = await land(); if (!g) await stick([0, 110, 0, -110][i % 4], [110, 0, -110, 0][i % 4], 900); }
     log('после покупки:', g || 'ОГОРОД НЕ ВСТАЛ'); cap('y6_done'); log('кадров в секунду во дворе:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`));
@@ -85,7 +86,7 @@ async function play() {
   log('кадров в секунду:', await ev(`return new Promise(function(r){var n=0,t=performance.now();(function f(){n++;var d=performance.now()-t;d<4000?requestAnimationFrame(f):r((n/d*1000).toFixed(1))})()})`));
   // праздник (20 декабря – 14 января): все шары уже найдены, остаётся зажечь звезду. Салют, лучи и снегопад рисует видеокарта, и старому просмотрщику это самое трудное
   if (await ev(`var d=new Date(),m=d.getMonth(),k=d.getDate();return m===11&&k>=20||m===0&&k<=14`)) {
-    await ev(`var a=JSON.parse(localStorage.getItem('dungeons.v2')),d=new Date();a.at=a.pt=Date.now()+60000;a.acc.ny={y:d.getFullYear()+(d.getMonth()===11?1:0),g:'',b:[0,1,2,3,4,5,6],s:1,d:0,h:0,q:null};localStorage.setItem('dungeons.v2',JSON.stringify(a));Storage.prototype.setItem=function(){};window.dgSave=null;setTimeout(function(){location.reload()},50);return 1`); await wait(9000);
+    await ev(`${SIGN};var a=JSON.parse(localStorage.getItem('dungeons.v3')),d=new Date();a.at=a.pt=Date.now()+60000;a.acc.ny={y:d.getFullYear()+(d.getMonth()===11?1:0),g:'',b:[0,1,2,3,4,5,6],s:1,d:0,h:0,q:null};localStorage.setItem('dungeons.v3',__sign(a));Storage.prototype.setItem=function(){};window.dgSave=null;setTimeout(function(){location.reload()},50);return 1`); await wait(9000);
     log('праздник, игра открылась снова:', await until(`(document.querySelector('.chrow')||document.querySelector('#ui-city').classList.contains('on'))&&${open}`)); if (await tap('.chrow')) { await wait(1200); await tap('#chgo'); } log('праздник, столица:', await until(`document.querySelector('#ui-city').classList.contains('on')&&${open}`)); await wait(3000);
     let q = ''; for (let i = 0; i < 90 && !/Дед Мороз/.test(q); i++) { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0])} ${Math.round(b[1] - (i < 60 ? 110 : -110))} 560`); await wait(250); q = await hint(); } await wait(1500); log('у ёлки:', q || 'никого'); cap('8_elka');
     await tap('.hint.on'); await wait(2000); log('звезда:', await say('Зажечь звезду') ? 'зажигаем' : 'НЕТ КНОПКИ'); for (let i = 1; i < 4; i++) { await wait(3500); cap('9_salut' + i); }

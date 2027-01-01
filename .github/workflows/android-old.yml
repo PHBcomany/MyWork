@@ -57,7 +57,7 @@ jobs:
           ram-size: 3072M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: node wip/old/old.js ${{ matrix.api }}
+          script: bash wip/old/run.sh ${{ matrix.api }}
       - name: Снимки в отдельную ветку
         if: always()
         run: |

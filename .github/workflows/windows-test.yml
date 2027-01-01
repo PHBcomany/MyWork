@@ -19,7 +19,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", CSC_IDENTITY_AUTO_DISCOVERY: "false" }
         run: |
           mkdir shots | Out-Null
-          # only.txt: какие шаги нужны (coop far xfer save crash one portable), пусто значит все
+          # only.txt: какие шаги нужны (coop far xfer save up crash one portable), пусто значит все
           $only = if (Test-Path wip/win/only.txt) { (Get-Content wip/win/only.txt -Raw) } else { '' }
           "ONLY=$("$only".Trim())" | Add-Content $env:GITHUB_ENV
           $tag = (Get-Content wip/win/tag.txt).Trim()
@@ -64,6 +64,19 @@ jobs:
         run: |
           Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
           node wip/win/save.js (Get-Content exe.txt).Trim()
+      # прежняя версия настоящая, из её установщика: она пишет героя, новая открывает ту же папку данных
+      - name: Обновление с 56.1
+        if: always() && (env.ONLY == '' || contains(env.ONLY, 'up'))
+        timeout-minutes: 9
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          Get-Process Dungeons* -ErrorAction SilentlyContinue | Stop-Process -Force
+          gh release download build-49 -p "Dungeons-setup.exe" -D old561 --clobber --repo $env:GITHUB_REPOSITORY
+          7z x -y -oold561/a old561/Dungeons-setup.exe | Out-Null
+          $z = (Get-ChildItem old561/a -Recurse -Filter app-64.7z | Select-Object -First 1).FullName
+          7z x -y -oold561/app $z | Out-Null
+          node wip/win/up.js (Resolve-Path old561/app/Dungeons.exe).Path (Get-Content exe.txt).Trim()
       - name: Упавшая страница
         if: always() && (env.ONLY == '' || contains(env.ONLY, 'crash'))
         timeout-minutes: 6

@@ -1386,29 +1386,37 @@ const POT=[{n:'Зелье из слизи',need:{gel:2,bone:1}},{n:'Зелье �
 const foodT1=(e,v)=>e==='regen'?`+${String(v/2).replace('.',',')}% здоровья в секунду`:e==='def'?`−${Math.round((1-v)*100)}% входящего урона`:`+${Math.round((v-1)*100)}% ${e==='atk'?'к урону':'к скорости'}`,foodTxt=f=>foodT1(f.eff,f.val)+(f.e2?' и '+foodT1(f.e2,f.v2):'');
 let CVOX=null,createVox=null;
 
-const KEY='dungeons.v2';
+// С версии 57 у всех игроков игра начинается заново. Номер сброса лежит в самом сохранении, поэтому сброс бывает один раз,
+// даже если память страницы пропала, а копия в файле цела. Имя тоже новое: прежние версии игры это сохранение не портят
+const KEY='dungeons.v3',OLDK='dungeons.v2',ARCK='dungeons.before57',ERA=1,ERAV=57,newEra=d=>(d.ep|0)>=ERA;
 const newState=c=>({c,prof:{},store:{gold:120,copper:4,mint:2,hide:2,meat:3,seed_radish:3,seed_carrot:3,seed_wheat:3,seed_potato:2,scroll:1,potion:1},v:5,eq:starter(CL[c].id),inv:[],stash:[],lv:1,tv:1,hxp:0,tal:{},feeder:0,items:[],mail:[],best:0,tamed:[],pets:[],gear:{w:0,a:0},order:[],xp:{},beds:[-1,-1,-1],bag:{},quests:[]});
 let DB={chars:[],cur:-1},PLAYT=0;
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 // ===== Подпись сохранения: ловит правку вне игры (в блокноте или в консоли браузера) =====
 // Подписан сам текст. Буквы кроме латинских и знак вопроса не считаем: хранилище телефона могло записать их по-своему, а чисел это не касается.
 // Ключ лежит в самой игре, поэтому это защита от простых правок. Полную защиту даёт только проверка на сервере.
-const SIGK=0x5d3a91c2,SGK='dungeons.sg',BADK='dungeons.tampered';
+const SIGK=0x5d3a91c2,BADK='dungeons.tampered';
 function sigT(t){let a=0xdeadbeef^SIGK,b=0x41c6ce57^SIGK;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);if(c>126||c===63)continue;a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
 const sealT=(t,at)=>{t=t.slice(0,-1)+',"sat":'+at+',"sig":"';return t+sigT(t)+'"}'};
-function seal(d){delete d.sat;delete d.sig;if(!(d.at>0))d.at=Date.now();return sealT(JSON.stringify(d),d.at)}
-// подписанный текст в память страницы. Рядом лежит время последней подписи: по нему видно, что подпись стёрли
-function putS(t,at){localStorage.setItem(KEY,t);try{localStorage.setItem(SGK,String(at))}catch(e){}}
+function seal(d){delete d.sat;delete d.sig;d.ep=ERA;if(!(d.at>0))d.at=Date.now();return sealT(JSON.stringify(d),d.at)}
+// подписанный текст в память страницы. Если места нет, оно нужнее новому прогрессу, чем копиям времён до сброса
+function putS(t){for(const k of['dungeons.back',ARCK,OLDK,''])try{localStorage.setItem(KEY,t);return}catch(e){if(!k)throw e;localStorage.removeItem(k)}}
 // 0: подписи нет, 1: после подписи сохраняла прежняя версия игры, она подписывать не умеет, 2: подпись верна, 3: текст правили вне игры
 const sigSt=(t,d,at)=>{if(d.sig===undefined&&d.sat===undefined)return 0;if(d.sig!==undefined&&d.sat!==at)return 1;const i=t.lastIndexOf(',"sig":"');return i>0&&sigT(t.slice(0,i+8))+'"}'===t.slice(i+8).trim()?2:3};
-let TAMPER=false;
+let TAMPER=false,ANEW=false;
 // В программе для ПК и на телефоне есть вторая копия сохранения в файле: берём более свежую из двух
-{const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sg=+ls(SGK)||0,was=ls(BADK),rd=f=>{try{const t=f(),d=JSON.parse(t||'null');if(!d||!Array.isArray(d.chars))return null;
-  let s=sigSt(t,d,d.at);if(!s&&sg&&d.at===sg)s=3;return s===3&&t===was?null:{t,d,s}}catch(e){return null}};
- const a=rd(()=>localStorage.getItem(KEY)),b=window.dgSave?rd(()=>window.dgSave.get()):null,q=a&&b?(+b.d.at||0)>(+a.d.at||0)?b:a:a||b,z=a&&a.s===3?a:b&&b.s===3?b:null;
- // правили хотя бы одну из двух копий: прогресс на этом устройстве начинается заново. Правленый текст остаётся рядом, второй раз за него не наказывают
- if(z){TAMPER=true;try{localStorage.setItem(BADK,z.t)}catch(e){}DB={chars:[],cur:-1,at:Date.now()};const t=seal(DB);try{putS(t,DB.at)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}}
- else if(q)DB=q.d;delete DB.sat;delete DB.sig}
+{const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},was=ls(BADK),rd=f=>{try{const t=f(),d=JSON.parse(t||'null');if(!d||!Array.isArray(d.chars))return null;
+  const s=newEra(d)?sigSt(t,d,d.at):-1;return s>=0&&s!==2&&t===was?null:{t,d,s}}catch(e){return null}};
+ const L=[rd(()=>ls(KEY)),window.dgSave?rd(()=>window.dgSave.get()):null].filter(x=>x),q=L.filter(x=>x.s===2).sort((a,b)=>(+b.d.at||0)-(+a.d.at||0))[0];
+ // правили хотя бы одну из двух копий: прогресс на этом устройстве начинается заново. Правленый текст остаётся рядом, второй раз за него не наказывают.
+ // Копию, которую после подписи сохранила совсем старая версия, не берём, пока есть вторая, целая
+ const z=L.find(x=>x.s===0||x.s===3||x.s===1&&!q);
+ if(z){TAMPER=true;try{localStorage.setItem(BADK,z.t)}catch(e){}DB={chars:[],cur:-1,at:Date.now()};const t=seal(DB);try{putS(t)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}}
+ else if(q)DB=q.d;
+ else{const o=[rd(()=>ls(OLDK)),...L].find(x=>x&&x.s<0&&x.d.chars.length);
+  // общий сброс: прежнее сохранение уходит в архив, настройки остаются
+  if(o){ANEW=true;try{localStorage.setItem(ARCK,o.t);localStorage.removeItem(OLDK);localStorage.removeItem('dungeons.ad')}catch(e){}try{putS(seal(DB))}catch(e){}}}
+ DB.ep=ERA;delete DB.sat;delete DB.sig}
 let S=null,C=CL[0],createC=0;
 // ===== Общий счёт игрока: печати очага, постройки дома и копилка. Одни на всех героев =====
 // k: [название, цена, что это даёт, как называется на табличке, профессия]
@@ -1532,7 +1540,7 @@ let PGLD=null,PSEA=null,UIT0=1;function purse(){const el=$('#pur');if(!el||!S)re
 // Кто новее, решает время запуска: сообщения вкладок могут прийти в любом порядке
 let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2),TAB_AT=performance.timeOrigin||Date.now(),APP=!!(window.dgSave&&!window.dgWeb||window.Capacitor);
 // Пустой список героев ничего не перезаписывает, если игрок сам не удалил последнего героя
-function save(){if(READONLY||!DB.chars.length&&!DB.del)return;const h=DB.chars[DB.cur];if(h&&S===h.S&&PLAYT>(h.at||0))h.at=DB.pt=PLAYT;DB.at=Date.now();const t=seal(DB);try{putS(t,DB.at)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}if(typeof MP!=='undefined')MP.mark()}
+function save(){if(READONLY||!DB.chars.length&&!DB.del)return;const h=DB.chars[DB.cur];if(h&&S===h.S&&PLAYT>(h.at||0))h.at=DB.pt=PLAYT;DB.at=Date.now();const t=seal(DB);try{putS(t)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}if(typeof MP!=='undefined')MP.mark()}
 try{const bc=new BroadcastChannel('dungeons-save'),say=()=>bc.postMessage({t:'takeover',id:TAB_ID,at:TAB_AT});
  bc.onmessage=e=>{const m=e.data||{},a=+m.at||0;if(m.t!=='takeover'||m.id===TAB_ID||READONLY)return;if(a<TAB_AT||a===TAB_AT&&m.id<TAB_ID){say();return}READONLY=true;
   if(!APP)setTimeout(()=>{try{modal('Игра открыта в другой вкладке','<p>Прогресс сохраняет только одна вкладка, чтобы герои не затирали друг друга. Играйте в той вкладке, а эту закройте.</p>',[['Играть здесь',()=>location.reload()],['Понятно',null,'ghost']])}catch(er){}},300)};say()}catch(e){}
@@ -7264,7 +7272,7 @@ function statG(p){const key=`${statKey()}|${p}|${GFXT==='high'?1:0}`;let G=STM.g
 // что на герое сейчас: по этой строке видно, что памятник пора вытесать заново
 const statKey=()=>C.id+C.col+(CVOX?CVOX.id+(CVOX.flip?'f':''):'')+appKey()+(S&&S.eq?Object.keys(S.eq).map(s=>{const i=S.eq[s];return i?`${s}${i.k|0}.${i.r}.${i.l}.${i.a||''}.${i.c||''}`:''}).join():'')+JSON.stringify(S&&S.look||0);
 // ===== Игра вместе: общее для сети и подземелья =====
-const GAMEV=56,GAMEU=1;
+const GAMEV=57,GAMEU=0;
 // Врагов этажа ведёт один игрок (own), остальные показывают их по его данным. Урон по своему герою каждый считает сам.
 const CO={list:[],hs:null,own:true,ow:null,me:'',ek:1,fk:'',sd:0,md:0,want:null,ev:[],n:0,hits:[],hn:0,now:0,wait:0,wt:0,
  // событие для друзей на этом этаже: хранится полторы секунды и уходит с каждым сообщением, поэтому не теряется
@@ -7957,10 +7965,12 @@ CO.hs=[P];
  function leafSwirl(A){orbit(lvl,A,leaves,18,{k:0,fl:1,r0:.35,r1:1.15,w:9,y0:.1,y1:2.1,life:.75,s:.17})}
  let TRG=null;function addTree(p,T0,hl,own){T0=T0||10;const o=new THREE.Group(),tm=new THREE.Mesh(TRG||(TRG=treeGeo(1)),VMS);tm.userData.keep=1;tm.castShadow=true;tm.scale.setScalar(.5);o.add(tm);const ring=flat(runeTex('druid')[0],0x9aff6a);ring.scale.setScalar(4);ring.position.y=.07;o.add(ring);
   o.position.copy(p).setY(GH(p.x,p.z));o.scale.setScalar(.01);lvl.add(o);trees.push({o,p,t:T0,T:T0,hl:hl||1,own,tm,ring});floater(p.clone().add(new V3(0,2,0)),'Древо жизни','heal');const T={pos:p};pillar(T,1,4,0x9aff6a,.9);wave(p,4.2,0x9aff6a,.6);orbit(lvl,T,leaves,30,{k:0,fl:1,r0:.3,r1:2.4,w:8,y0:.1,y1:3,life:1.1,s:.19});burst(lvl,p.clone().setY(GH(p.x,p.z)+.2),0x6a4a2a,14,2.6,5,.17,.8,13)}
- function addThorns(c0,dmg,vis,z,T0){z=z||1;T0=T0||6;const N=22,Q=[];for(let i=0;i<N;i++){const a=i*2.4+rnd(-.2,.2),r=Math.sqrt((i+.5)/N)*3.2*z;Q.push({x:c0.x+Math.cos(a)*r,z:c0.z+Math.sin(a)*r,a:rnd(0,6),rx:rnd(-.18,.18),rz:rnd(-.18,.18),s:rnd(.85,1.3)*(z>1?1.15:1),t:r*.05})}
+ function addThorns(c0,dmg,vis,z,T0){z=z||1;T0=T0||6;
+  // на арене стебли ниже и реже, а там, где заросли уже стоят, новых почти не прибавляется: бойцов под ними должно быть видно
+  const nr=thz.reduce((n,q)=>n+(Math.hypot(q.p.x-c0.x,q.p.z-c0.z)<4.5*z?1:0),0),N=Math.max(7,Math.round((ANON?14:22)/(1+nr))),k0=(ANON?.78:1)*(nr?.88:1),Q=[];for(let i=0;i<N;i++){const a=i*2.4+rnd(-.2,.2),r=Math.sqrt((i+.5)/N)*3.2*z;Q.push({x:c0.x+Math.cos(a)*r,z:c0.z+Math.sin(a)*r,a:rnd(0,6),rx:rnd(-.18,.18),rz:rnd(-.18,.18),s:rnd(.85,1.3)*(z>1?1.15:1)*k0,t:r*.05})}
   props('thorn',N,T0,(o,i,k,t)=>{const q=Q[i],g=up1(t-q.t,.14),e=t>T0-.4?1-(t-T0+.4)/.4:1,b=1+.1*Math.max(0,Math.sin(t*4*PI+i))*(t%.5<.16?1:0);o.position.set(q.x,GH(q.x,q.z)-.1,q.z);o.rotation.set(q.rx+Math.sin(t*3+i)*.04,q.a,q.rz);o.scale.set(q.s,q.s*g*e*b+.001,q.s)});
   stain(c0,3.6*z,0x4a7a2a,T0);wave(c0,3.6*z,0x8ad84a,.5);const rg=flat(runeTex('druid')[0],0xc0563a);addFx(rg,T0,(o,k)=>{o.position.set(c0.x,GH(c0.x,c0.z)+.07,c0.z);o.scale.setScalar(3.5*z*Math.min(1,k*20));o.rotation.y=k*3;o.material.opacity=.5*(k>.93?(1-k)/.07:1)});
-  for(let i=0;i<7;i++)later(i*.02,()=>{const q=Q[i*3];burst(lvl,new V3(q.x,GH(q.x,q.z)+.15,q.z),pick([0x6a5a3a,...leaves]),3,1.8,3.4,.13,.6,10)});floater(c0.clone().add(new V3(0,1,0)),'Колючие заросли','');thz.push({p:c0,t:T0,tick:0,dmg,vis,r:3.5*z})}
+  for(let i=0;i<7;i++)later(i*.02,()=>{const q=Q[i*3%N];burst(lvl,new V3(q.x,GH(q.x,q.z)+.15,q.z),pick([0x6a5a3a,...leaves]),3,1.8,3.4,.13,.6,10)});floater(c0.clone().add(new V3(0,1,0)),'Колючие заросли','');thz.push({p:c0,t:T0,tick:0,dmg,vis,r:3.5*z})}
  // маг исчезает в столбе света и выходит из такого же
  function blinkFx(A,p){const T={pos:p.clone()},y=GH(p.x,p.z);pillar(T,.55,3.4,0x8a7aff,.35,.9);wave(p,1.5,0xb06aff,.3);puff(lvl,p.clone().setY(y+1),0x6ab0ff,1,2.6,.25);orbit(lvl,T,[0x8a5aff,0x6ab0ff,0xe0d0ff],16,{k:1,r0:1.3,r1:.1,w:7,y0:.2,y1:1.8,life:.32});burst(lvl,p.clone().setY(y+1),0xb08aff,10,2.6,2.6,.12,.5,2)}
  // огненный камень падает по косой и оставляет хвост
@@ -11065,7 +11075,7 @@ function openSettings(){const seg=(k,L)=>`<div class="seg2">${L.map(([v,t])=>`<b
  <div class="sec">Громкость: <b id="svv">${SET.vol}%</b></div><input type="range" id="svol" min="0" max="100" step="5" value="${SET.vol}" style="--v:${SET.vol}%" aria-label="Громкость">
  <div class="sec">Игра</div>${sw('labels',!!SET.labels,'Вывески над домами','Названия лавок и мастерских в столице')}${WEBN?'':sw('chat',!!SET.chat,'Чат','Сообщения друзей, когда вы играете вместе')}${sw('daynight',!!SET.daynight,'Смена дня и ночи','Выключено: на улице всегда день')}${sw('autofood',!!SET.autofood,'Блюдо само встаёт в слот','Выключено: приготовленное остаётся в сумке')}${isTouch()?'':sw('help',helpOn(),'Подсказки по клавишам','Окошко слева внизу')}
  ${WEBN?'':`<div class="sec">Игра через Интернет</div>${sw('rooms',!!SET.rooms,'Комнаты','Вы видите комнаты других игроков, а они видят, что вы в игре')}`}
- <div class="sec">Сохранение</div><div class="vrow"><button class="btn ghost" id="sxf">Перенос и запасная копия</button></div><p class="sm dim" style="margin-top:14px">Версия игры: ${GAMEV}.${GAMEU}${window.dgAds&&!window.dgWeb?', с рекламой':''}<br>${arInfo()}</p></div>`,[['Готово']]);$('#sxf').onclick=()=>XF.open();{const b=$('#modal .mbody');if(b&&keep)b.scrollTop=keep}
+ <div class="sec">Сохранение</div><div class="vrow"><button class="btn ghost" id="sxf">Перенос и запасная копия</button></div><p class="sm dim" style="margin-top:14px">Версия игры: ${GAMEV}${GAMEU?'.'+GAMEU:''}${window.dgAds&&!window.dgWeb?', с рекламой':''}<br>${arInfo()}</p></div>`,[['Готово']]);$('#sxf').onclick=()=>XF.open();{const b=$('#modal .mbody');if(b&&keep)b.scrollTop=keep}
  $$('#modal [data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk,v=b.dataset.sv;SET[k]=v==='true'?true:v==='false'?false:v;if(k==='gfx')for(const n in views){const sc=views[n].sc;if(sc)sc.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)})}sfx('click');saveSet();applySet();openSettings()});
  const r=$('#svol');r.oninput=()=>{SET.vol=+r.value;$('#svv').textContent=SET.vol+'%';r.style.setProperty('--v',SET.vol+'%');applySet();saveSet()}}
 // ===== достижения и ежедневные задания =====
@@ -12056,7 +12066,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
 // Отправляется всё сохранение, а что из него взять, решает тот, кто принимает.
 // Прежнее сохранение остаётся в запасе, его можно вернуть в этом же окне
 const XF=(()=>{
- const BKEY='dungeons.back',PART=12000,MK='⇄',W1=ms=>new Promise(r=>setTimeout(r,ms));
+ const BKEY='dungeons.back3',PART=12000,MK='⇄',W1=ms=>new Promise(r=>setTimeout(r,ms));
  const phone=()=>!!window.Capacitor||(!window.dgSave||window.dgWeb)&&isTouch(),dev=()=>phone()?'Телефон':'Компьютер';
  const DV={'Телефон':['телефон','телефона','телефоне'],'Компьютер':['компьютер','компьютера','компьютере']},dw=(d,i)=>(DV[d]||['другое устройство','другого устройства','другом устройстве'])[i],up=t=>t.charAt(0).toUpperCase()+t.slice(1);
  const plN=(n,q)=>{const a=n%100,b=a%10;return n+' '+(a>10&&a<20?q[2]:b===1?q[0]:b>1&&b<5?q[1]:q[2])};
@@ -12079,8 +12089,12 @@ const XF=(()=>{
   for(const k in s.store)s.store[k]=Math.min(1e9,Math.max(0,+s.store[k]||0));if(s.inv)s.inv=s.inv.filter(itemOk);if(s.stash)s.stash=s.stash.filter(itemOk);if(isO(s.eq))for(const k in s.eq)if(s.eq[k]&&!itemOk(s.eq[k]))delete s.eq[k];
   const q={id:String(c.id||'').replace(/[^\w-]/g,'').slice(0,24)||rid(),at:c.at>0?c.at+off:0,name:nm1(c.name)||CL[s.c].n,S:s},x=voxOk(c.vox);if(x)q.vox=x;return q}
  // near: пришло по Wi‑Fi только что, поэтому разницу в часах двух устройств можно убрать
- function read(t,near){let p=null;try{p=JSON.parse(t)}catch(e){}if(p&&!near){const raw=Array.isArray(p.chars),q=sigSt(t.trim(),p,raw?p.at:p.now);if(q===3||!raw&&p.g==='dungeons'&&q!==2&&(q||(p.v|0)>50))throw new Error('Этот файл правили вне игры, поэтому герои из него не переносятся')}if(p&&Array.isArray(p.chars))p={g:'dungeons',k:'heroes',v:0,db:p};
-  if(!p||p.g!=='dungeons'||p.k!=='heroes'||!isO(p.db)||!Array.isArray(p.db.chars))throw new Error('Это не файл с героями Данженса');
+ const OLDH=`Эти герои из прежней версии. С версии ${ERAV} все начинают заново, поэтому перенести их нельзя`;
+ function read(t,near){let p=null;try{p=JSON.parse(t)}catch(e){}const raw=!!p&&Array.isArray(p.chars),db=raw?p:p&&p.g==='dungeons'&&p.k==='heroes'&&isO(p.db)&&Array.isArray(p.db.chars)?p.db:null;
+  if(!db)throw new Error('Это не файл с героями Данженса');
+  if(!newEra(db))throw new Error(OLDH);
+  if(!near&&sigSt(t.trim(),p,raw?p.at:p.now)!==2)throw new Error('Этот файл правили вне игры, поэтому герои из него не переносятся');
+  if(raw)p={g:'dungeons',k:'heroes',v:0,db};
   if((p.v|0)>GAMEV)throw new Error(`Эти герои из новой версии игры (${p.v|0}), а здесь ${GAMEV}. Сначала обновите игру`);
   const off=near&&p.now>0?Date.now()-p.now:0,seen={},L=p.db.chars.slice(0,4).map(c=>heroOk(c,off)).filter(c=>c&&!seen[c.id]&&(seen[c.id]=1));if(!L.length)throw new Error('В этом сохранении нет героев');
   const t0=p.db.pt>0?p.db.pt:p.db.at>0?p.db.at:0;return{from:String(p.from||'').slice(0,12),now:near?0:p.now>0?p.now:t0,chars:L,acc:isO(p.db.acc)?clean(p.db.acc,0):null,pt:t0?t0+off:0}}
@@ -12091,10 +12105,10 @@ const XF=(()=>{
  const lvl=c=>(c.S.lv||1)+' ур.',names=L=>L.map(c=>`${esc(c.name)} (${lvl(c)})`).join(', ');
 
  // ---- запасная копия прежнего сохранения ----
- let bk=null;const loadBack=()=>{bk=null;try{const b=JSON.parse(localStorage.getItem(BKEY)||'null'),d=b&&JSON.parse(b.t);if(d&&Array.isArray(d.chars)&&d.chars.length&&sigSt(b.t,d,d.at)!==3)bk={at:+b.at||0,d}}catch(e){}};
+ let bk=null;const loadBack=()=>{bk=null;try{const b=JSON.parse(localStorage.getItem(BKEY)||'null'),d=b&&JSON.parse(b.t);if(d&&Array.isArray(d.chars)&&d.chars.length&&newEra(d)&&sigSt(b.t,d,d.at)===2)bk={at:+b.at||0,d}}catch(e){}};
  function store(was,n){const old=(()=>{try{return localStorage.getItem(BKEY)}catch(e){return null}})(),t=seal(n);let ok=false;
   if(was&&JSON.parse(was).chars.length)try{localStorage.setItem(BKEY,JSON.stringify({at:Date.now(),t:was}))}catch(e){try{old==null?localStorage.removeItem(BKEY):localStorage.setItem(BKEY,old)}catch(_){}return false}
-  try{putS(t,n.at);ok=true}catch(e){}if(window.dgSave)try{window.dgSave.put(t);ok=true}catch(e){}if(!ok)try{old==null?localStorage.removeItem(BKEY):localStorage.setItem(BKEY,old)}catch(e){}return ok}
+  try{putS(t);ok=true}catch(e){}if(window.dgSave)try{window.dgSave.put(t);ok=true}catch(e){}if(!ok)try{old==null?localStorage.removeItem(BKEY):localStorage.setItem(BKEY,old)}catch(e){}return ok}
  // новое сохранение игра читает с чистого листа, как при запуске
  async function again(say,i){READONLY=true;try{sessionStorage.setItem('dgSay',say);sessionStorage.setItem('dgSel',String(i))}catch(e){}view='wait';K='';draw();clearInterval(T);await W1(500);
   await Promise.race([Promise.resolve(stop()),W1(1500)]);if(MP.lan)await Promise.race([MP.closeLan(),W1(1500)]).catch(()=>{});location.reload()}
@@ -12136,7 +12150,7 @@ const XF=(()=>{
   if(m==='s'){const p=pack(),t=asc(JSON.stringify(p)),L=[];for(let i=0;i<t.length;i+=PART)L.push(t.slice(i,i+PART));snd={id:rid(),parts:L,len:t.length,sum:sum(t),hs:p.db.chars.map(c=>[nm1(c.name),c.S.c,c.S.lv||1]),q:[],st:'',i:0,w:null,sq:0,fin:null}}
   const g=++gen;Promise.resolve(was).then(()=>{if(g===gen)host()});findT=performance.now()+300;T=setInterval(tick,250);draw()}
  const offers=()=>{const o=new Map();for(const l of links)for(const[p,r]of l.P)if(r.r==='s'&&typeof r.id==='string'&&!o.has(r.id))o.set(r.id,{l,p,r});return[...o.values()].slice(0,5)};
- function want(id){const o=offers().find(o=>o.r.id===id);if(!o||got)return;const r=o.r,n=r.n|0;if((r.v|0)>GAMEV){toast(`На том устройстве версия ${r.v|0}, а здесь ${GAMEV}. Сначала обновите игру`);return}if(n<1||n>900)return;err='';got={l:o.l,p:o.p,id:r.id,n,len:r.len|0,sum:r.sum>>>0,d:String(r.d||'').slice(0,12),parts:[],t:0,t0:performance.now(),ok:0};ask();draw()}
+ function want(id){const o=offers().find(o=>o.r.id===id);if(!o||got)return;const r=o.r,n=r.n|0;if((r.v|0)>GAMEV){toast(`На том устройстве версия ${r.v|0}, а здесь ${GAMEV}. Сначала обновите игру`);return}if((r.v|0)<ERAV){toast(OLDH);return}if(n<1||n>900)return;err='';got={l:o.l,p:o.p,id:r.id,n,len:r.len|0,sum:r.sum>>>0,d:String(r.d||'').slice(0,12),parts:[],t:0,t0:performance.now(),ok:0};ask();draw()}
 
  // ---- что из пришедшего взять ----
  // здешний герой новее. Отданного отсюда и сыгранного там не сравниваем: продолжение у того, кто пришёл
@@ -12230,6 +12244,7 @@ go(S?DB.chars[DB.cur].away?'chars':bootView():DB.chars.length?'chars':'create');
 LDN=3;LDT++;loadOn('Данженс');loadEnd(LDT,12000);
 window.dgOn=1;
 try{const q=sessionStorage.getItem('dgSay');sessionStorage.removeItem('dgSay');if(q){const f=()=>LDN?setTimeout(f,300):toast(q,6000);setTimeout(f,300)}}catch(e){}
+if(ANEW){const f=()=>LDN?setTimeout(f,300):modal('Все начинают заново',`<p>Некоторые сохранения правили вне игры. Чтобы все снова были на равных, с версии ${ERAV} каждый игрок начинает сначала: герои, двор, печати и рейтинг арены теперь новые.</p><p class="sm dim">Настройки остались прежними.</p>`,[['Начать',null]]);setTimeout(f,900)}
 if(TAMPER){const f=()=>LDN?setTimeout(f,300):modal('Прогресс сброшен','<p>Сохранение на этом устройстве изменили вне игры, поэтому игра начинается заново.</p><p class="sm dim">Прежняя копия осталась в памяти игры.</p>',[['Понятно',null]]);setTimeout(f,900)}
 }
 </script>

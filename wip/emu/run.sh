@@ -66,8 +66,10 @@ far() {
   (Xvfb :77 -screen 0 1000x640x24 >/dev/null 2>&1 &)
   DISPLAY=:77 timeout 940 node wip/emu/far.js
 }
-# only.txt со словами xfer, drive, gms, twice, crash, black и config: только эти проверки, без всего сценария
-if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in far) far;; xfer) xfer;; drive) adb shell am start -W -n com.phb.dungeons/.MainActivity; timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt;; gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
+# обновление с версии 56.1: один общий сброс героев с окном, новый герой остаётся
+up() { timeout 600 node wip/emu/up.js 34; }
+# only.txt со словами up, xfer, drive, gms, twice, crash, black и config: только эти проверки, без всего сценария
+if [ -s wip/emu/only.txt ]; then for k in $(cat wip/emu/only.txt); do case $k in up) up;; far) far;; xfer) xfer;; drive) adb shell am start -W -n com.phb.dungeons/.MainActivity; timeout 900 node wip/emu/drive.js 2>&1 | tee shots/drive.txt;; gms) fonts;; twice) twice;; crash) crash;; black) black;; config) config;; esac; done; exit 0; fi
 # на медленном эмуляторе система иногда сама закрывает программы: тогда причина видна в killed.txt и сценарий идёт ещё раз с начала
 for n in 1 2; do
   adb shell am start -W -n com.phb.dungeons/.MainActivity
@@ -79,6 +81,7 @@ for n in 1 2; do
   mkdir -p shots/try1 && mv shots/*.png shots/*.txt shots/try1/
   adb shell pm clear com.phb.dungeons; adb logcat -c; sleep 5
 done
+up
 # игра вместе: рядом с эмулятором запускаем настоящую программу для ПК.
 # После pm clear система ещё секунду закрывает прежнее окно и заодно убивает игру, запущенную слишком рано: ждём
 adb shell pm clear com.phb.dungeons; sleep 6
