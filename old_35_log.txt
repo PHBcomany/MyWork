@@ -1,0 +1,126 @@
+01-01 10:40:50.866 I/cr_WVCFactoryProvider( 2967): Loaded version=124.0.6367.219 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+01-01 10:40:51.048 D/nativeloader( 2967): Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~8Trym7mTLk0NKhzDRaKFhw==/com.google.android.webview-P2acOCZCmnXfTycSg-PnnQ==/WebViewGoogle.apk): ok
+01-01 10:40:51.059 I/chromium( 2967): [0101/104051.059215:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 10:40:51.059 I/cr_VariationsUtils( 2967): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed_new"
+01-01 10:40:51.059 I/chromium( 2967): [0101/104051.059488:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 10:40:51.059 I/cr_VariationsUtils( 2967): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed"
+01-01 10:40:51.063 I/cr_VariationsUtils( 2967): Requesting new seed from IVariationsSeedServer
+01-01 10:40:51.070 I/cr_LibraryLoader( 2967): Successfully loaded native library
+01-01 10:40:51.070 I/cr_CachingUmaRecorder( 2967): Flushed 6 samples from 6 histograms, 0 samples were dropped.
+01-01 10:40:51.127 I/cr_CombinedPProvider( 2967): #registerProvider() provider:WV.V7@baadc6 isPolicyCacheEnabled:false policyProvidersSize:0
+01-01 10:40:51.175 I/cr_PolicyProvider( 2967): #setManagerAndSource() 0
+01-01 10:40:51.354 I/cr_CombinedPProvider( 2967): #linkNativeInternal() 1
+01-01 10:40:51.358 I/cr_AppResProvider( 2967): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+01-01 10:40:51.359 I/cr_PolicyProvider( 2967): #notifySettingsAvailable() 0
+01-01 10:40:51.359 I/cr_CombinedPProvider( 2967): #onSettingsAvailable() 0
+01-01 10:40:51.359 I/cr_CombinedPProvider( 2967): #flushPolicies()
+01-01 10:40:51.453 I/ActivityManager(  582): Start proc 3119:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.phb.dungeons/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 10:40:51.604 I/cr_WebViewApkApp( 3119): Launched version=124.0.6367.219 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 10:40:51.648 I/cr_ChildProcessService( 3119): Creating new ChildProcessService pid=3119
+01-01 10:40:51.744 W/chromium( 2967): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 10:40:51.772 E/chromium( 2967): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.phb.dungeons/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-01 10:40:51.773 E/chromium( 2967): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 10:40:51.773 E/chromium( 2967): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.phb.dungeons/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-01 10:40:51.774 E/chromium( 2967): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 10:40:51.992 D/Capacitor( 2967): Starting BridgeActivity
+01-01 10:40:52.056 D/Capacitor( 2967): Registering plugin instance: CapacitorCookies
+01-01 10:40:52.063 D/Capacitor( 2967): Registering plugin instance: WebView
+01-01 10:40:52.064 D/Capacitor( 2967): Registering plugin instance: CapacitorHttp
+01-01 10:40:52.067 D/Capacitor( 2967): Registering plugin instance: SystemBars
+01-01 10:40:52.069 D/Capacitor( 2967): Registering plugin instance: Lan
+01-01 10:40:52.077 D/Capacitor( 2967): Registering plugin instance: Save
+01-01 10:40:52.149 W/Capacitor( 2967): Unable to read file at path public/plugins
+01-01 10:40:52.153 D/Capacitor( 2967): Loading app at https://localhost
+01-01 10:40:52.175 W/cr_media( 2967): BLUETOOTH_CONNECT permission is missing.
+01-01 10:40:52.189 W/cr_media( 2967): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-01 10:40:52.209 D/Capacitor( 2967): App started
+01-01 10:40:52.230 I/cr_LibraryLoader( 3119): Successfully loaded native library
+01-01 10:40:52.230 I/cr_CachingUmaRecorder( 3119): Flushed 2 samples from 2 histograms, 0 samples were dropped.
+01-01 10:40:52.280 D/Capacitor( 2967): App resumed
+01-01 10:40:52.310 D/Capacitor( 2967): Handling local request: https://localhost/
+01-01 10:40:52.380 W/chromium( 3119): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 10:40:52.380 W/chromium( 3119): [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-01 10:40:52.561 D/Capacitor( 2967): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:40:52.564 I/cr_VariationsUtils( 2565): Throttling seed download job
+01-01 10:40:52.564 I/cr_VariationsUtils( 2565): Writing new seed to app's data directory
+01-01 10:40:52.669 I/chromium( 3119): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 10:40:52.802 D/Capacitor( 2967): Handling local request: https://localhost/three.min.js
+01-01 10:40:53.288 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:40:53.333 D/Capacitor( 2967): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:40:53.350 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:40:54.975 I/cr_SplitCompatApp( 3389): Launched version=124.0.6367.219 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+01-01 10:40:55.122 I/cr_LibraryLoader( 3389): Loading monochrome_64 from within /data/app/~~dlwriwVHMmRQTMxqbnqoOQ==/com.android.chrome-7_Zc1S1ULeKtmEZRf1vLeA==/Chrome.apk
+01-01 10:40:55.127 D/nativeloader( 3389): Load /data/app/~~dlwriwVHMmRQTMxqbnqoOQ==/com.android.chrome-7_Zc1S1ULeKtmEZRf1vLeA==/Chrome.apk!/lib/x86_64/libchromium_android_linker.so using ns clns-8 from class loader (caller=/data/app/~~dlwriwVHMmRQTMxqbnqoOQ==/
+01-01 10:40:55.128 I/cr_Linker( 3389): loadLibraryImplLocked: monochrome_64, relroMode=1
+01-01 10:40:55.157 I/cr_LibraryLoader( 3389): Successfully loaded native library
+01-01 10:40:55.158 I/cr_CachingUmaRecorder( 3389): Flushed 18 samples from 17 histograms, 0 samples were dropped.
+01-01 10:40:56.600 D/Capacitor( 2967): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:40:56.614 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:40:56.615 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:41:03.195 I/cr_CronetLibraryLoader( 1581): Cronet version: 126.0.6452.4, arch: x86_64
+01-01 10:41:04.458 D/Capacitor( 2967): Handling local request: https://localhost/favicon.ico
+01-01 10:41:14.147 I/cr_CronetUrlRequestContext( 1581): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@de9dd3a
+01-01 10:41:14.164 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+01-01 10:41:14.164 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+01-01 10:41:14.164 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.164 D/StrictMode( 3475): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.172 D/StrictMode( 3475): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:25)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:16)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.198 D/StrictMode( 3475): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+01-01 10:41:14.310 I/cr_CronetLibraryLoader( 3475): Cronet version: 126.0.6452.4, arch: x86_64
+01-01 10:41:14.476 W/.apps.messaging( 3475): Verification of void org.chromium.net.impl.CronetBidirectionalStream.onResponseTrailersReceived(java.lang.String[]) took 114.421ms (157.31 bytecodes/s) (2656B approximate peak alloc)
+01-01 10:41:14.894 I/cr_CronetUrlRequestContext( 3475): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@818aacb
+01-01 10:41:18.126 I/cr_CronetUrlRequestContext( 3475): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@3654e05
+01-01 10:42:05.068 D/dasx    ( 3475): Starting download: https://c.tenor.com/L-cr_zEMUKIAAAAk/tenor.gif
+01-01 10:42:05.068 V/dasx    ( 3475): Is http uri, downloading (uri: https://c.tenor.com/L-cr_zEMUKIAAAAk/tenor.gif)
+01-01 10:42:16.605 I/chromium( 3119): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 10:42:16.654 D/InputMethodManager( 2967): showSoftInput() view=com.getcapacitor.CapacitorWebView{c963397 VFEDHVC.. .F...... 0,0-1200,540 #7f0800c2 app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+01-01 10:42:29.979 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:42:29.981 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:43:32.047 D/ActivityManager(  582): freezing 2589 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 10:44:22.086 W/Capacitor/Console( 2967): File:  - Line 1 - Msg: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas
+01-01 10:44:40.261 D/Capacitor( 2967): Handling local request: https://localhost/
+01-01 10:44:40.681 D/Capacitor( 2967): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:44:40.682 D/Capacitor( 2967): Handling local request: https://localhost/three.min.js
+01-01 10:44:40.688 I/chromium( 3119): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 10:44:40.716 D/Capacitor( 2967): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:44:40.716 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:44:40.717 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:44:41.155 D/Capacitor( 2967): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:44:41.156 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:44:41.157 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:44:43.532 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:44:43.534 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:44:52.533 I/chromium( 3119): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 10:45:25.986 D/Capacitor( 2967): Handling local request: https://localhost/
+01-01 10:45:26.154 D/Capacitor( 2967): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:45:26.154 D/Capacitor( 2967): Handling local request: https://localhost/three.min.js
+01-01 10:45:26.162 I/chromium( 3119): [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 10:45:26.190 D/Capacitor( 2967): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:45:26.191 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:45:26.191 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:45:26.545 D/Capacitor( 2967): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:45:26.546 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:45:26.546 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:45:28.994 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:45:28.994 D/Capacitor( 2967): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:45:38.556 I/chromium( 3119): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 10:46:05.166 D/ActivityManager(  582): sync unfroze 2589 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+01-01 10:46:15.361 D/ActivityManager(  582): freezing 2589 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
