@@ -1,0 +1,99 @@
+View Hierarchy:
+      DecorView@293e7e[AdActivity]
+        android.widget.LinearLayout{60e2fdf V.E...... .......D 0,0-1200,540}
+          android.view.ViewStub{c1a842c G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{197def5 V.E...... .......D 0,0-1200,540 #1020002 android:id/content}
+            android.widget.RelativeLayout{a16c48a V.E...... .......D 0,0-1200,540}
+              com.monetization.ads.nativeads.ExtendedNativeAdView{c4191af V.E...... .......D 64,0-1200,508}
+                com.monetization.ads.nativeads.ExtendedNativeAdView{bdbe77 V.E...... .......D 0,0-1136,508}
+                  yads.dv0{acfac9a V.E...... .......D 0,0-1136,508}
+                    yads.t91{17f0b3b V.E...... .......D 0,0-1136,508}
+                      yads.fh1{23661c0 V.E...... ........ 0,0-1136,508}
+                        yads.wg1{b677743 V.ED..C.. ........ 0,0-1136,508 #38}
+                      yads.wg1{d704ef9 G.ED..C.. ......ID 0,0-0,0 #39}
+                      yads.t91{b2a0876 V.E...... .......D 0,0-1136,508}
+                        yads.t91{195d9ab V.E...... .......D 0,0-1136,508}
+                          yads.t91{82e8bbb V.E...... .......D 200,47-935,460}
+                            yads.t91{53c704a V.E...... .......D 0,0-735,413}
+                              yads.f71{ffd9ec V.E...... .......D 0,0-735,413}
+                                com.monetization.ads.nativeads.CustomizableMediaView{325f258 V.E...C.. .......D 0,0-735,413 #3a}
+                                  yads.y34{f0f2fb1 VFE...C.. .......D 0,0-735,413}
+                                    yads.iz5{de56c96 V.E...... ........ 0,0-735,413}
+                                      android.widget.ProgressBar{3c92017 G.ED..... ......ID 338,177-397,236}
+                                      android.widget.ImageView{d33dc04 GFED..C.. ......I. 0,0-735,413}
+                                    android.view.TextureView{b3615ed V.ED..... ........ 0,0-735,413}
+                                    yads.s06{303bc22 G.ED..... ......ID 0,0-0,0}
+                                    yads.p24{35a6b3 V.E...... .......D 0,0-735,413}
+                                      yads.up4{114b470 G.E...... ......I. 0,0-0,0}
+                                        android.widget.Button{36b23e9 GFED..C.. ......I. 0,0-0,0}
+                                      com.monetization.ads.nativeads.video.view.CorePlaybackControlsContainer{8c5786e V.E...... ......ID 0,0-735,413}
+                                        android.widget.CheckBox{9d9fb0f VFED..C.. ........ 13,345-55,387 #7f080138 app:id/video_mute_control aid=1073741824}
+                                        android.widget.ProgressBar{8e8a79c V.ED..... ......ID 0,410-735,413 #7f080139 app:id/video_progress_control}
+                              yads.wg1{9dde1b5 G.ED..C.. ......ID 0,0-0,0 #3b}
+                          yads.wg1{806a8d8 V.ED..C.. ........ 0,0-1136,508 #3c}
+                          yads.fh1{59abea2 V.E...... ........ 0,334-1136,508}
+                            yads.fh1{e95926d V.E...... ........ 788,47-1104,153}
+                              yads.dc1{8d94716 V.ED..C.. ........ 11,11-95,95 #3d}
+                              yads.wg1{9302897 V.ED..C.. ........ 111,15-305,91 #3e}
+                          yads.t91{1f97ffa V.E...... ........ 192,47-943,460}
+                            yads.t91{40ba225 I.E...... ......ID 704,0-751,139}
+                              yads.dc1{685e869 V.ED..... ........ 5,63-39,131}
+                              yads.t91{5a3961c V.E...... ........ 0,74-47,121}
+                                yads.t91{309938f V.E...C.. ........ 0,0-47,47 #3f}
+                                  yads.dc1{e0a22ee V.ED..... ........ 11,11-35,35}
+                        yads.fh1{b174f11 V.E...... .......D 0,0-1136,17}
+                          yads.fh1{3acbdd9 V.E...... .......D 7,7-1129,10}
+                            yads.f71{5941452 V.E...... ......ID 0,0-557,3}
+                              android.widget.ProgressBar{cc915a5 V.ED..... ......ID 0,0-557,3 #40}
+                            yads.dn1{7a9d323 V.ED..... ........ 557,0-564,3}
+                            yads.dn1{1b5c020 V.ED..... ........ 564,0-1122,3}
+                          yads.t91{3877338 G.E...... ......ID 0,17-1136,70}
+                            yads.fh1{b24839b V.E...... .......D 0,0-1136,53}
+                              yads.t91{8225e95 V.E...... .......D 21,5-190,47}
+                                yads.fh1{53c7e7f V.E...... ........ 0,9-169,33}
+                                  yads.wg1{13b239e V.ED..C.. ........ 8,6-135,19 #41}
+                                yads.dc1{e86be4c V.ED..C.. ........ 127,0-169,42 #42}
+                              yads.dn1{bb1dbaa V.ED..... ........ 195,26-1122,26}
+        android.view.View{84feafb V.ED..... ........ 0,508-1200,540 #1020030 android:id/navigationBarBackground}
+    Looper (main, tid 2) {97e0eb1}
+      Message 0: { when=-120ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 1: { when=-114ms what=0 target=android.graphics.SurfaceTexture$1 }
+      Message 2: { when=-108ms callback=androidx.activity.ComponentActivity$ReportFullyDrawnExecutorApi16Impl target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 3: { when=-107ms barrier=1020 }
+      Message 4: { when=-98ms callback=android.view.Choreographer$FrameDisplayEventReceiver target=android.view.Choreographer$FrameHandler }
+      Message 5: { when=-42ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 6: { when=-17ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 7: { when=+194ms callback=kotlinx.coroutines.android.HandlerContext$scheduleResumeAfterDelay$$inlined$Runnable$1 target=android.os.Handler }
+      Message 8: { when=+194ms callback=kotlinx.coroutines.android.HandlerContext$scheduleResumeAfterDelay$$inlined$Runnable$1 target=android.os.Handler }
+      Message 9: { when=+1m5s20ms callback=com.phb.dungeons.AdsPlugin$$ExternalSyntheticLambda2 target=android.os.Handler }
+      (Total messages: 10, polling=false, quitting=false)
+    ResourcesManager:
+      total apks: 7
+      resources: 9
+      resource impls: 7
+    1 dumpables:
+    #0: AutofillManager
+        AutofillManager:
+          sessionId: 2147483647
+          state: UNKNOWN
+          context: com.yandex.mobile.ads.common.AdActivity@364f189
+          service client: null
+          client: android.view.autofill.AutofillClientController@cc1b718 (android.os.BinderProxy@f6aa58c)
+          enabled: false
+          enabledAugmentedOnly: false
+          hasService: true
+          hasCallback: false
+          onInvisibleCalled false
+          last autofilled data: null
+          id of last fill UI shown: null
+          tracked views: null
+          fillable ids: null
+          entered ids: null
+          save trigger id: null
+          save on finish(): false
+          options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+          compat mode enabled:   fill dialog enabled: false
+          fill dialog enabled hints: [password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+        false
+          debug: true verbose: false
+        Autofill Compat Mode: false
