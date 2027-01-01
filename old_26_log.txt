@@ -1,0 +1,200 @@
+01-01 10:34:26.487 W/ErrorProcessor( 2538): onFatalError, processing error from engine(4)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:34:31.132 I/zygote64( 4400):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:34:31.134 I/zygote64( 4400):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:34:31.134 I/zygote64( 4400):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:34:31.134 I/zygote64( 4400):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:34:31.134 I/zygote64( 4400):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:34:31.151 I/cr_LibraryLoader( 4400): Time to load native libraries: 1 ms (timestamps 9968-9969)
+01-01 10:34:31.165 E/cr_VariationsUtils( 4400): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed_new": /data/user/0/com.phb.dungeons/app_webview/variations_seed_new (No such file or directory)
+01-01 10:34:31.165 E/cr_VariationsUtils( 4400): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed": /data/user/0/com.phb.dungeons/app_webview/variations_seed (No such file or directory)
+01-01 10:34:31.168 I/chromium( 4400): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-01 10:34:31.168 I/cr_LibraryLoader( 4400): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+01-01 10:34:31.190 I/ActivityManager( 1688): Start proc 4426:com.android.chrome:webview_service/u0a43 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+01-01 10:34:31.200 W/cr_ChildProcLH( 4400): Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+01-01 10:34:31.202 I/cr_BrowserStartup( 4400): Initializing chromium process, singleProcess=false
+01-01 10:34:31.261 I/ActivityManager( 1688): Start proc 4452:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.phb.dungeons/org.chromium.content.app.SandboxedProcessService0
+01-01 10:34:31.298 I/cr_ChildProcessService( 4452): Creating new ChildProcessService pid=4452
+01-01 10:34:31.346 D/Capacitor( 4400): Starting BridgeActivity
+01-01 10:34:31.360 D/Capacitor( 4400): Registering plugin instance: CapacitorCookies
+01-01 10:34:31.362 D/Capacitor( 4400): Registering plugin instance: WebView
+01-01 10:34:31.363 D/Capacitor( 4400): Registering plugin instance: CapacitorHttp
+01-01 10:34:31.364 D/Capacitor( 4400): Registering plugin instance: Lan
+01-01 10:34:31.364 D/Capacitor( 4400): Registering plugin instance: Save
+01-01 10:34:31.383 W/Capacitor( 4400): Unable to read file at path public/plugins
+01-01 10:34:31.384 D/Capacitor( 4400): Loading app at https://localhost
+01-01 10:34:31.391 W/cr_media( 4400): Requires BLUETOOTH permission
+01-01 10:34:31.396 D/Capacitor( 4400): Handling local request: https://localhost/
+01-01 10:34:31.399 D/Capacitor( 4400): App started
+01-01 10:34:31.401 D/Capacitor( 4400): App resumed
+01-01 10:34:31.450 I/cr_LibraryLoader( 4452): Time to load native libraries: 1 ms (timestamps 268-269)
+01-01 10:34:31.451 I/chromium( 4452): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+01-01 10:34:31.451 I/cr_LibraryLoader( 4452): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+01-01 10:34:31.555 W/cr_MediaCodecUtil( 4400): HW encoder for video/avc is not available on this device.
+01-01 10:34:32.143 W/cr_CrashFileManager( 4400): /data/user/0/com.phb.dungeons/cache/WebView/Crash Reports does not exist or is not a directory
+01-01 10:34:32.159 D/Capacitor( 4400): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:34:32.242 D/Capacitor( 4400): Handling local request: https://localhost/three.min.js
+01-01 10:34:32.288 D/Capacitor( 4400): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:34:32.289 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:34:32.296 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:34:33.495 D/Capacitor( 4400): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:34:33.496 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:34:33.498 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:34:40.728 D/Capacitor( 4400): Handling local request: https://localhost/favicon.ico
+01-01 10:35:05.833 D/AndroidRuntime( 5041): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:05.863 D/AndroidRuntime( 5041): Calling main entry com.android.commands.wm.Wm
+01-01 10:35:05.907 D/AndroidRuntime( 5041): Shutting down VM
+01-01 10:35:10.797 D/AndroidRuntime( 5066): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:10.825 D/AndroidRuntime( 5066): Calling main entry com.android.commands.wm.Wm
+01-01 10:35:10.858 D/AndroidRuntime( 5066): Shutting down VM
+01-01 10:35:15.813 D/AndroidRuntime( 5097): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:15.865 D/AndroidRuntime( 5097): Calling main entry com.android.commands.wm.Wm
+01-01 10:35:15.882 D/AndroidRuntime( 5097): Shutting down VM
+01-01 10:35:20.830 D/AndroidRuntime( 5118): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:20.866 D/AndroidRuntime( 5118): Calling main entry com.android.commands.wm.Wm
+01-01 10:35:20.922 D/AndroidRuntime( 5118): Shutting down VM
+01-01 10:35:51.574 D/AndroidRuntime( 5256): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:51.608 D/AndroidRuntime( 5256): Calling main entry com.android.commands.input.Input
+01-01 10:35:51.690 I/chromium( 4452): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+01-01 10:35:51.772 W/Capacitor/Console( 4400): File: https://localhost/ - Line 2959 - Msg: The Web Audio autoplay policy will be re-enabled in Chrome 70 (October 2018). Please check that your website is compatible with it. https://goo.gl/7K7WLu
+01-01 10:35:51.773 D/AndroidRuntime( 5256): Shutting down VM
+01-01 10:35:57.299 D/AndroidRuntime( 5295): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:57.347 D/AndroidRuntime( 5295): Calling main entry com.android.commands.input.Input
+01-01 10:35:59.129 D/AndroidRuntime( 5295): Shutting down VM
+01-01 10:36:02.344 D/AndroidRuntime( 5313): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:02.377 D/AndroidRuntime( 5313): Calling main entry com.android.commands.input.Input
+01-01 10:36:02.524 D/AndroidRuntime( 5313): Shutting down VM
+01-01 10:36:05.940 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:36:05.942 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:36:25.171 D/AndroidRuntime( 5367): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:25.236 D/AndroidRuntime( 5367): Calling main entry com.android.commands.input.Input
+01-01 10:36:25.464 D/AndroidRuntime( 5367): Shutting down VM
+01-01 10:36:31.558 D/AndroidRuntime( 5389): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:31.603 D/AndroidRuntime( 5389): Calling main entry com.android.commands.input.Input
+01-01 10:36:31.944 D/AndroidRuntime( 5389): Shutting down VM
+01-01 10:36:38.158 D/AndroidRuntime( 5411): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:38.200 D/AndroidRuntime( 5411): Calling main entry com.android.commands.input.Input
+01-01 10:36:39.210 D/AndroidRuntime( 5411): Shutting down VM
+01-01 10:36:41.349 D/AndroidRuntime( 5422): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:41.387 D/AndroidRuntime( 5422): Calling main entry com.android.commands.input.Input
+01-01 10:36:42.454 D/AndroidRuntime( 5422): Shutting down VM
+01-01 10:36:44.051 D/AndroidRuntime( 5432): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:44.092 D/AndroidRuntime( 5432): Calling main entry com.android.commands.input.Input
+01-01 10:36:44.404 D/AndroidRuntime( 5432): Shutting down VM
+01-01 10:36:49.215 D/AndroidRuntime( 5452): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:49.256 D/AndroidRuntime( 5452): Calling main entry com.android.commands.input.Input
+01-01 10:36:49.578 D/AndroidRuntime( 5452): Shutting down VM
+01-01 10:36:51.125 D/AndroidRuntime( 5462): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:51.163 D/AndroidRuntime( 5462): Calling main entry com.android.commands.input.Input
+01-01 10:36:51.736 D/AndroidRuntime( 5462): Shutting down VM
+01-01 10:36:52.482 D/AndroidRuntime( 5472): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:52.518 D/AndroidRuntime( 5472): Calling main entry com.android.commands.input.Input
+01-01 10:36:53.072 D/AndroidRuntime( 5472): Shutting down VM
+01-01 10:36:53.783 D/AndroidRuntime( 5482): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:53.815 D/AndroidRuntime( 5482): Calling main entry com.android.commands.input.Input
+01-01 10:36:54.355 D/AndroidRuntime( 5482): Shutting down VM
+01-01 10:36:55.055 D/AndroidRuntime( 5492): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:55.084 D/AndroidRuntime( 5492): Calling main entry com.android.commands.input.Input
+01-01 10:36:55.617 D/AndroidRuntime( 5492): Shutting down VM
+01-01 10:36:56.321 D/AndroidRuntime( 5503): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:56.366 D/AndroidRuntime( 5503): Calling main entry com.android.commands.input.Input
+01-01 10:36:56.950 D/AndroidRuntime( 5503): Shutting down VM
+01-01 10:36:57.627 D/AndroidRuntime( 5513): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:57.662 D/AndroidRuntime( 5513): Calling main entry com.android.commands.input.Input
+01-01 10:36:58.270 D/AndroidRuntime( 5513): Shutting down VM
+01-01 10:36:58.970 D/AndroidRuntime( 5523): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:59.016 D/AndroidRuntime( 5523): Calling main entry com.android.commands.input.Input
+01-01 10:36:59.586 D/AndroidRuntime( 5523): Shutting down VM
+01-01 10:37:00.365 D/AndroidRuntime( 5533): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:00.407 D/AndroidRuntime( 5533): Calling main entry com.android.commands.input.Input
+01-01 10:37:00.927 D/AndroidRuntime( 5533): Shutting down VM
+01-01 10:37:01.608 D/AndroidRuntime( 5543): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:01.651 D/AndroidRuntime( 5543): Calling main entry com.android.commands.input.Input
+01-01 10:37:02.187 D/AndroidRuntime( 5543): Shutting down VM
+01-01 10:37:02.882 D/AndroidRuntime( 5553): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:02.914 D/AndroidRuntime( 5553): Calling main entry com.android.commands.input.Input
+01-01 10:37:03.498 D/AndroidRuntime( 5553): Shutting down VM
+01-01 10:37:04.161 D/AndroidRuntime( 5564): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:04.195 D/AndroidRuntime( 5564): Calling main entry com.android.commands.input.Input
+01-01 10:37:04.729 D/AndroidRuntime( 5564): Shutting down VM
+01-01 10:37:05.422 D/AndroidRuntime( 5576): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:05.478 D/AndroidRuntime( 5576): Calling main entry com.android.commands.input.Input
+01-01 10:37:06.094 D/AndroidRuntime( 5576): Shutting down VM
+01-01 10:37:27.680 D/AndroidRuntime( 5601): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:27.708 D/AndroidRuntime( 5601): Calling main entry com.android.commands.input.Input
+01-01 10:37:29.023 D/AndroidRuntime( 5601): Shutting down VM
+01-01 10:37:29.584 D/AndroidRuntime( 5611): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:29.644 D/AndroidRuntime( 5611): Calling main entry com.android.commands.input.Input
+01-01 10:37:29.826 D/AndroidRuntime( 5611): Shutting down VM
+01-01 10:37:30.806 D/AndroidRuntime( 5621): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:30.851 D/AndroidRuntime( 5621): Calling main entry com.android.commands.input.Input
+01-01 10:37:31.002 D/AndroidRuntime( 5621): Shutting down VM
+01-01 10:37:32.757 D/AndroidRuntime( 5631): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:32.799 D/AndroidRuntime( 5631): Calling main entry com.android.commands.input.Input
+01-01 10:37:32.940 D/AndroidRuntime( 5631): Shutting down VM
+01-01 10:37:34.771 D/AndroidRuntime( 5642): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:37:34.809 D/AndroidRuntime( 5642): Calling main entry com.android.commands.input.Input
+01-01 10:37:34.932 D/AndroidRuntime( 5642): Shutting down VM
+01-01 10:38:03.176 D/AndroidRuntime( 5675): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:03.214 D/AndroidRuntime( 5675): Calling main entry com.android.commands.input.Input
+01-01 10:38:03.333 D/AndroidRuntime( 5675): Shutting down VM
+01-01 10:38:34.585 D/Capacitor( 4400): Handling local request: https://localhost/
+01-01 10:38:34.973 D/Capacitor( 4400): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:38:34.993 D/Capacitor( 4400): Handling local request: https://localhost/three.min.js
+01-01 10:38:35.022 D/Capacitor( 4400): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:38:35.022 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:38:35.027 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:38:36.010 D/Capacitor( 4400): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:38:36.010 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:38:36.012 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:38:39.850 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:38:39.852 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:38:47.930 D/AndroidRuntime( 5734): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:47.980 D/AndroidRuntime( 5734): Calling main entry com.android.commands.input.Input
+01-01 10:38:48.045 I/chromium( 4452): [INFO:audio_latency.cc(136)] audioHardwareBufferSize = 2308
+01-01 10:38:48.150 W/Capacitor/Console( 4400): File: https://localhost/ - Line 2959 - Msg: The Web Audio autoplay policy will be re-enabled in Chrome 70 (October 2018). Please check that your website is compatible with it. https://goo.gl/7K7WLu
+01-01 10:38:48.619 D/AndroidRuntime( 5734): Shutting down VM
+01-01 10:38:49.223 D/AndroidRuntime( 5746): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:49.279 D/AndroidRuntime( 5746): Calling main entry com.android.commands.input.Input
+01-01 10:38:49.838 D/AndroidRuntime( 5746): Shutting down VM
+01-01 10:38:50.466 D/AndroidRuntime( 5756): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:50.507 D/AndroidRuntime( 5756): Calling main entry com.android.commands.input.Input
+01-01 10:38:51.098 D/AndroidRuntime( 5756): Shutting down VM
+01-01 10:38:51.754 D/AndroidRuntime( 5766): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:51.801 D/AndroidRuntime( 5766): Calling main entry com.android.commands.input.Input
+01-01 10:38:52.355 D/AndroidRuntime( 5766): Shutting down VM
+01-01 10:38:52.972 D/AndroidRuntime( 5777): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:53.040 D/AndroidRuntime( 5777): Calling main entry com.android.commands.input.Input
+01-01 10:38:53.570 D/AndroidRuntime( 5777): Shutting down VM
+01-01 10:38:54.105 D/AndroidRuntime( 5787): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:54.144 D/AndroidRuntime( 5787): Calling main entry com.android.commands.input.Input
+01-01 10:38:54.729 D/AndroidRuntime( 5787): Shutting down VM
+01-01 10:38:55.335 D/AndroidRuntime( 5797): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:55.395 D/AndroidRuntime( 5797): Calling main entry com.android.commands.input.Input
+01-01 10:38:56.001 D/AndroidRuntime( 5797): Shutting down VM
+01-01 10:38:56.599 D/AndroidRuntime( 5808): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:56.637 D/AndroidRuntime( 5808): Calling main entry com.android.commands.input.Input
+01-01 10:38:57.197 D/AndroidRuntime( 5808): Shutting down VM
+01-01 10:38:57.767 D/AndroidRuntime( 5818): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:38:57.806 D/AndroidRuntime( 5818): Calling main entry com.android.commands.input.Input
+01-01 10:38:58.335 D/AndroidRuntime( 5818): Shutting down VM
+01-01 10:39:20.755 D/AndroidRuntime( 5859): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:39:20.798 D/AndroidRuntime( 5859): Calling main entry com.android.commands.input.Input
+01-01 10:39:21.044 D/AndroidRuntime( 5859): Shutting down VM
+01-01 10:39:26.783 D/Capacitor( 4400): Handling local request: https://localhost/
+01-01 10:39:26.981 D/Capacitor( 4400): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:39:27.001 D/Capacitor( 4400): Handling local request: https://localhost/three.min.js
+01-01 10:39:27.024 D/Capacitor( 4400): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:39:27.024 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:39:27.025 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:39:27.816 D/Capacitor( 4400): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:39:27.818 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:39:27.820 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:39:31.643 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:39:31.645 D/Capacitor( 4400): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
