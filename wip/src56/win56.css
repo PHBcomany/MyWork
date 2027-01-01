@@ -15,10 +15,10 @@
 /* ===== создание героя: девять классов видны сразу, подпись в одну строку ===== */
 @media(min-width:821px) and (min-height:521px){
 #clist{width:276px;gap:0;padding:4px 8px 6px;justify-content:space-between}#clist h3{padding:0 6px 4px;font-size:21px}#clist .cbtn{flex:1 1 auto;min-height:44px;max-height:66px;padding:2px 6px;font-size:16.5px;line-height:1.2;gap:0}.cbtn .ci{width:40px;height:40px;margin-right:11px}.cbtn span{margin-top:2px;font-size:12.5px;line-height:1.2;white-space:nowrap}
-#cinfo{width:372px;padding:8px 14px 10px}#cinfo h1{font-size:40px;line-height:1.05}
+#cinfo{width:372px;padding:8px 14px 10px}#cinfo h1{font-size:40px;line-height:1.05;filter:brightness(1.28)}.cbtn>div{min-width:0}.cbtn span{overflow:hidden;text-overflow:ellipsis}
 #ctitle,#cgen,#cxf{left:calc(50% - 48px)}#cnew{left:calc(50% - 48px);width:min(452px,calc(100% - 716px))}#cxf{bottom:126px}#cback{left:310px}}
 @media(min-width:821px) and (max-width:1180px) and (min-height:521px){#cback{left:calc(50% - 48px);bottom:126px}#ctitle .sm{display:none}}
-@media(min-width:821px) and (max-width:1100px) and (min-height:521px){#clist{width:236px}#cinfo{width:316px}#cinfo h1{font-size:34px}#ctitle,#cgen,#cxf,#cback{left:calc(50% - 40px)}#cnew{left:calc(50% - 40px);width:calc(100% - 612px)}#cnew input{min-width:0}#cnew .wd,#cxf .wd{display:none}#ctitle h2{font-size:28px}}
+@media(min-width:821px) and (max-width:1100px) and (min-height:521px){#clist{width:236px}.cbtn span{font-size:11.5px}.cbtn .ci{margin-right:9px}#clist .cbtn{padding:2px 3px}#cinfo{width:316px}#cinfo h1{font-size:34px}#ctitle,#cgen,#cxf,#cback{left:calc(50% - 40px)}#cnew{left:calc(50% - 40px);width:calc(100% - 612px)}#cnew input{min-width:0}#cnew .wd,#cxf .wd{display:none}#ctitle h2{font-size:28px}}
 #cgen .apb,#cgen .apb.on{background:none}#cnew{padding:4px;gap:8px}#cinfo .ic,#cinfo .ic.sk2{border-radius:0}
 @media(min-width:821px) and (max-height:660px) and (min-height:521px){#clist h3{display:none}.cbtn .ci{width:34px;height:34px}}
 

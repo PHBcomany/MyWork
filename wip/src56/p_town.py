@@ -21,6 +21,8 @@ d.rep("if(Math.random()<dt*(s2[3]==='fire'?6:2.5))burst(sc,new V3(s2[0]+rnd(-.2,
 d.rep("for(const b of bob){b[0].rotation.y+=dt;", "for(const b of bob){if(!b[2])b[0].rotation.y+=dt;")
 # огни у входа (паладины, некроманты) переезжают вместе с домом: раньше они горели у площади, в координатах дома
 d.rep("for(const m of e.children.slice())(m.position.y>YC+.2?hx:g).add(m)}", "for(const s of smokes)if(s[4]===e)s[4]=g;for(const m of e.children.slice())(m.position.y>YC+.2?hx:g).add(m)}")
+# пока задание оплота не выполнено, разговор с наставником открывает оплот с тренировкой, а не одно только «Как успехи?»
+d.rep("if(n.q&&n.shop!=='hearth'&&S.quests.find(q=>q.src===n.qid)){npcQuest(n);return}", "if(n.q&&n.shop!=='hearth'&&S.quests.find(q=>q.src===n.qid&&(!n.cls||qReady(q)))){npcQuest(n);return}")
 # ---- зал ----
 d.rep("  map({b}){b(0,0,0,.42,.015,.3,0xecd9a8);", part('ware') + "\n  map({b}){b(0,0,0,.42,.015,.3,0xecd9a8);")
 d.rep("cls_bard:['lute','drum','scroll','orb','lute']},", "cls_bard:['lute','drum','scroll','orb','lute'],cls_necro:['skull','urn','books','skull','candle','bones']},")
