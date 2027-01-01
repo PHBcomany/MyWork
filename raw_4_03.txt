@@ -1,0 +1,90 @@
+View Hierarchy:
+      DecorView@af228c6[AdActivity]
+        android.widget.LinearLayout{abe087 V.E...... .......D 0,0-1200,540}
+          android.view.ViewStub{701ebb4 G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{2da63dd V.E...... .......D 0,0-1200,540 #1020002 android:id/content}
+            android.widget.RelativeLayout{b580b52 V.E...... .......D 0,0-1200,540}
+              com.monetization.ads.nativeads.ExtendedNativeAdView{294c4fe V.E...... .......D 0,0-1200,508}
+                com.monetization.ads.nativeads.ExtendedNativeAdView{fb5daa4 V.E...... .......D 0,0-1200,508}
+                  yads.dv0{b55ed02 V.E...... .......D 0,0-1200,508}
+                    yads.t91{3265e28 V.E...... .......D 0,0-1200,508}
+                      yads.fh1{5601a5a V.E...... ........ 0,0-1200,508}
+                      yads.fh1{9150968 V.E...... ........ 0,0-1200,508}
+                        yads.wg1{d8ed48b V.ED..C.. ........ 0,0-1200,508 #45}
+                      yads.fh1{9d8055e V.E...... .......D 0,0-1200,508}
+                        yads.t91{98e835f V.E...... .......D 0,0-508,508}
+                          yads.t91{5f0affe V.E...... .......D 0,0-508,508}
+                            yads.f71{8e55414 V.E...... ........ 0,0-508,508}
+                              com.monetization.ads.nativeads.CustomizableMediaView{2f67741 V.E...C.. ........ 0,0-508,508 #46}
+                                android.widget.ImageView{88cc4e6 VFED..C.. ........ 0,0-508,508}
+                            yads.fh1{8893fb9 V.E...... .......D 7,7-501,10}
+                              yads.dn1{4bb14bd V.ED..... ........ 0,0-243,3}
+                              yads.dn1{b279ab2 V.ED..... ........ 243,0-250,3}
+                              yads.f71{2cd9d80 V.E...... ......ID 250,0-494,3}
+                                android.widget.ProgressBar{7d21a27 V.ED..... ........ 0,0-244,3 #47}
+                        yads.fh1{8d0e99 V.E...... ........ 508,0-1200,508}
+                          yads.fh1{6ef7f57 V.E...... ........ 0,0-692,53}
+                            yads.t91{f062cf1 V.E...... ........ 21,5-190,47}
+                              yads.fh1{6a3ce0a V.E...... ........ 0,9-169,33}
+                                yads.wg1{a751e75 V.ED..C.. ........ 8,6-135,19 #48}
+                              yads.dc1{d519c98 V.ED..C.. ........ 127,0-169,42 #49}
+                            yads.dn1{ab8c0d6 V.ED..... ........ 195,26-678,26}
+                          yads.fh1{1ce05e3 V.E...... ........ 21,74-671,179}
+                            yads.dc1{1bfa72d V.ED..C.. ........ 0,0-105,105 #4a}
+                            yads.fh1{d325a12 V.E...... ........ 121,0-650,105}
+                              yads.wg1{34366b0 V.ED..C.. ........ 0,23-529,53 #4b}
+                              yads.fh1{d05b59d V.E...C.. ........ 0,58-121,82}
+                                yads.fh1{2f8ec47 V.E...... ........ 0,2-105,22}
+                                  yads.dc1{e4b8ee5 V.ED..... ........ 0,0-20,20}
+                                  yads.dc1{bb9746b V.ED..... ........ 21,0-41,20}
+                                  yads.dc1{5315bc8 V.ED..... ........ 42,0-62,20}
+                                  yads.dc1{4ab3461 V.ED..... ........ 63,0-83,20}
+                                  yads.dc1{ae10b86 V.ED..... ........ 84,0-104,20}
+                                yads.wg1{1e46c74 V.ED..C.. ........ 109,0-121,24 #4c}
+                          yads.wg1{b15dbe0 V.ED..C.. ........ 21,200-671,276 #4d}
+                      yads.t91{76f7537 V.E...... ........ 0,0-516,508}
+                        yads.t91{2c96236 V.E...... ........ 449,0-516,125}
+                          yads.dc1{c9b196a V.ED..... ........ 25,29-59,97}
+                          yads.t91{18f7d1 V.E...... ........ 20,39-67,86}
+                            yads.t91{5d746f8 V.E...C.. ........ 0,0-47,47 #4e}
+                              yads.dc1{1c44e5b V.ED..... ........ 11,11-35,35}
+        android.view.View{b5bfe23 V.ED..... ........ 0,508-1200,540 #1020030 android:id/navigationBarBackground}
+    Looper (main, tid 2) {2560ef2}
+      Message 0: { when=-149ms barrier=1036 }
+      Message 1: { when=-145ms callback=android.view.Choreographer$FrameDisplayEventReceiver target=android.view.Choreographer$FrameHandler }
+      Message 2: { when=-137ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 3: { when=-63ms callback=kotlinx.coroutines.android.HandlerContext$scheduleResumeAfterDelay$$inlined$Runnable$1 target=android.os.Handler }
+      Message 4: { when=-46ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 5: { when=+28ms what=0 obj=com.google.android.gms.appset.service.START target=com.google.android.gms.internal.common.zzi }
+      Message 6: { when=+56s484ms callback=com.phb.dungeons.AdsPlugin$$ExternalSyntheticLambda2 target=android.os.Handler }
+      (Total messages: 7, polling=false, quitting=false)
+    ResourcesManager:
+      total apks: 7
+      resources: 10
+      resource impls: 5
+    1 dumpables:
+    #0: AutofillManager
+        AutofillManager:
+          sessionId: 2147483647
+          state: UNKNOWN
+          context: com.yandex.mobile.ads.common.AdActivity@61c6a80
+          service client: null
+          client: android.view.autofill.AutofillClientController@fac0f20 (android.os.BinderProxy@9d3f5a)
+          enabled: false
+          enabledAugmentedOnly: false
+          hasService: true
+          hasCallback: false
+          onInvisibleCalled false
+          last autofilled data: null
+          id of last fill UI shown: null
+          tracked views: null
+          fillable ids: null
+          entered ids: null
+          save trigger id: null
+          save on finish(): false
+          options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+          compat mode enabled:   fill dialog enabled: false
+          fill dialog enabled hints: []
+        false
+          debug: true verbose: false
+        Autofill Compat Mode: false

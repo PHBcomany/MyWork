@@ -1,0 +1,102 @@
+View Hierarchy:
+      DecorView@9fa4185[AdActivity]
+        android.widget.LinearLayout{1629bda V.E...... ........ 0,0-1200,540}
+          android.view.ViewStub{714f80b G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{b0326e8 V.E...... ........ 0,0-1200,540 #1020002 android:id/content}
+            android.widget.RelativeLayout{5a27101 V.E...... ........ 0,0-1200,540}
+              com.monetization.ads.nativeads.ExtendedNativeAdView{be7291e V.E...... ........ 0,0-1200,508}
+                com.monetization.ads.nativeads.ExtendedNativeAdView{cee6a70 V.E...... ........ 0,0-1200,508}
+                  yads.dv0{3cd4b14 V.E...... ........ 0,0-1200,508}
+                    yads.fh1{cb9ab07 V.E...... ........ 0,0-1200,508}
+                      yads.t91{d2c74b3 V.E...... ........ 0,0-1200,508}
+                        yads.fh1{d78fd0a V.E...... ........ 5,5-1195,8}
+                          yads.dn1{82b565f V.ED..... ........ 0,0-393,3}
+                          yads.dn1{b3ee8ac V.ED..... ........ 398,0-791,3}
+                          yads.dn1{5b5a975 V.ED..... ........ 796,0-1190,3}
+                        yads.t91{d7d0222 V.E...... ........ 289,9-910,499}
+                          yads.fh1{31bedb1 V.E...... ........ 0,0-621,490}
+                            yads.fh1{277c3ca V.E...... ........ 0,0-579,491}
+                              yads.fh1{23111a4 V.E...... ........ 11,11-284,480}
+                                yads.t91{c892837 V.E...... ........ 0,0-273,469}
+                                  yads.fh1{d26922d V.E...... ........ 0,0-273,469}
+                                    yads.wg1{d63a144 V.ED..C.. ........ 0,0-273,469 #1a}
+                                  yads.fh1{bf42d0c V.E...... ........ 0,0-273,469}
+                                    yads.t91{69b8db0 V.E...... ........ 0,0-273,268}
+                                      yads.dc1{7171cf3 V.ED..C.. ........ 68,68-205,205 #1b}
+                                    yads.fh1{ed3703f V.E...... ........ 0,268-273,469}
+                                      yads.wg1{c44d9e5 V.ED..C.. ........ 11,5-262,69 #1c}
+                                      yads.fh1{445c2e0 V.E...C.. ........ 11,69-134,93}
+                                        yads.fh1{c402912 V.E...... ........ 0,3-95,21}
+                                          yads.dc1{6e2f61 V.ED..... ........ 0,0-18,18}
+                                          yads.dc1{75fea86 V.ED..... ........ 19,0-37,18}
+                                          yads.dc1{6efdf47 V.ED..... ........ 38,0-56,18}
+                                          yads.dc1{213e374 V.ED..... ........ 57,0-75,18}
+                                          yads.dc1{17d609d V.ED..... ........ 76,0-94,18}
+                                        yads.wg1{9c128e3 V.ED..C.. ........ 99,1-123,22 #1e}
+                                      yads.wg1{d73c45e V.ED..C.. ........ 11,93-262,117 #20}
+                                  yads.wg1{7b3c86a V.ED..C.. ........ 97,16-257,35 #21}
+                                  yads.dc1{83e0136 V.ED..C.. ........ 16,16-48,29 #22}
+                              yads.fh1{9e3216c V.E...... ........ 295,11-568,480}
+                                yads.t91{1cdfa1f V.E...... ........ 0,0-273,469}
+                                  yads.fh1{9be10d3 V.E...... ........ 0,0-273,469}
+                                    yads.wg1{60fac2 V.ED..C.. ........ 0,0-273,469 #23}
+                                  yads.fh1{f7cd4c3 V.E...... ........ 0,0-273,469}
+                                    yads.t91{475eb09 V.E...... ........ 0,0-273,268}
+                                      yads.dc1{53fa410 V.ED..C.. ........ 68,68-205,205 #24}
+                                    yads.fh1{af19872 V.E...... ........ 0,268-273,469}
+                                      yads.wg1{54ee72f V.ED..C.. ........ 11,5-262,69 #25}
+                                      yads.fh1{c3e8d27 V.E...C.. ........ 11,69-120,93}
+                                        yads.fh1{5d2f241 V.E...... ........ 0,3-95,21}
+                                          yads.dc1{a62f13c V.ED..... ........ 0,0-18,18}
+                                          yads.dc1{2092ec5 V.ED..... ........ 19,0-37,18}
+                                          yads.dc1{b87201a V.ED..... ........ 38,0-56,18}
+                                          yads.dc1{26cc74b V.ED..... ........ 57,0-75,18}
+                                          yads.dc1{c0be528 V.ED..... ........ 76,0-94,18}
+                                        yads.wg1{fe723e6 V.ED..C.. ........ 99,1-109,22 #26}
+                                      yads.wg1{b1b717d V.ED..C.. ........ 11,93-262,117 #27}
+                                  yads.wg1{f72a879 V.ED..C.. ........ 97,16-257,35 #28}
+                                  yads.dc1{9bcc9be V.ED..C.. ........ 16,16-48,29 #29}
+                            yads.t91{c96e858 V.E...... ........ 579,0-621,125}
+                              yads.dc1{2e2193b V.ED..... ........ 0,29-34,97}
+                          yads.t91{650b3ed V.E...... ........ 554,0-621,125}
+                            yads.t91{bbe3204 V.E...... ........ 17,39-64,86}
+                              yads.t91{34f0e17 G.E...C.. ......I. 0,0-0,0 #2a}
+                                yads.dc1{d365296 V.ED..... ......I. 0,0-0,0}
+        android.view.View{c5e9ba6 V.ED..... ........ 0,508-1200,540 #1020030 android:id/navigationBarBackground}
+    Looper (main, tid 2) {2560ef2}
+      Message 0: { when=-97ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 1: { when=-74ms callback=android.view.Choreographer$FrameDisplayEventReceiver target=android.view.Choreographer$FrameHandler }
+      Message 2: { when=-13ms callback=android.graphics.HardwareRendererObserver$$ExternalSyntheticLambda0 target=android.view.ViewRootImpl$ViewRootHandler }
+      Message 3: { when=+105ms callback=kotlinx.coroutines.android.HandlerContext$scheduleResumeAfterDelay$$inlined$Runnable$1 target=android.os.Handler }
+      Message 4: { when=+53s598ms callback=com.phb.dungeons.AdsPlugin$$ExternalSyntheticLambda2 target=android.os.Handler }
+      (Total messages: 5, polling=false, quitting=false)
+    ResourcesManager:
+      total apks: 7
+      resources: 6
+      resource impls: 5
+    1 dumpables:
+    #0: AutofillManager
+        AutofillManager:
+          sessionId: 2147483647
+          state: UNKNOWN
+          context: com.yandex.mobile.ads.common.AdActivity@eb9e9a0
+          service client: null
+          client: android.view.autofill.AutofillClientController@1909e7 (android.os.BinderProxy@a848470)
+          enabled: false
+          enabledAugmentedOnly: false
+          hasService: true
+          hasCallback: false
+          onInvisibleCalled false
+          last autofilled data: null
+          id of last fill UI shown: null
+          tracked views: null
+          fillable ids: null
+          entered ids: null
+          save trigger id: null
+          save on finish(): false
+          options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+          compat mode enabled:   fill dialog enabled: false
+          fill dialog enabled hints: []
+        false
+          debug: true verbose: false
+        Autofill Compat Mode: false
