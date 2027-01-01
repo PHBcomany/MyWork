@@ -1,6 +1,6 @@
 //@model
-// ---- скелет, которого поднимает некромант: зелёный огонь в груди и глазницах, рваный капюшон, костяной тесак и щит из рёбер. Великан (G0) с рогами и дубиной ----
-function necMin(G0){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a),LT=TN(0x4a3630),S1=0x5cf5b8,S2=0xc8ffe8,IR=TN(0x6f7a80),
+// ---- скелет, которого поднимает некромант: зелёный огонь в груди и глазницах, рваный шарф, костяной тесак и щит из рёбер. HV: вид головы (0 трещина с огнём, 1 старая каска, 2 гребень из огня души). Великан (G0) с рогами и дубиной ----
+function necMin(G0,HV){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a),LT=TN(0x4a3630),S1=0x5cf5b8,S2=0xc8ffe8,IR=TN(0x6f7a80),
  bn=(x,y,z)=>{const n=HN(x*2+1,y,z*3);return n<.1?B.s:n>.92?B.h:B.b},ct=(x,y,z)=>{const n=HN(x>>1,y>>1,z>>1);return n<.2?CL.d:n>.84?CL.l:(x+y)&1?CL.b:CL.s},
  bone=(v,y0,y1,r)=>LAY(v,y0,y1,PF([[y0,r+.5,r+.5],[y0+1.6,r+.7,r+.7],[y0+3,r-.2,r-.2],[y1-2.6,r-.2,r-.2],[y1-1,r+.7,r+.7],[y1,r+.4,r+.4]],2),bn);
  return FBI({s:G0?HZ*1.42:HZ*.94,P:{hip:16,lx:3,th:8,sh:28.5,ax:G0?7.6:6.6,ua:7,hy:30.4,hz:.7,cy:30,cz:-3},
@@ -19,7 +19,8 @@ function necMin(G0){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a)
    LAY(v,18,19,PF([[18,5.5,3.2],[19,5.2,3]],2.6),(x,y)=>y===19?LT.l:LT.b,1.4);hPlq(v,-2,17,4,3,(x,y)=>(x===-2||x===1)&&(y===17||y===19)?B.d:B.l,1);
    for(let x=-4;x<=3;x++){const e=x<-2||x>1?2:0,h=6-e+Math.floor(HN(x,4,2)*4);for(let y=0;y<h;y++){const Z=3+(y>3?1:0);v.s(x,17-y,Z,y>h-2?CL.d:(x&1)?CL.s:CL.b)}}
    for(let x=-4;x<=3;x++){const h=6+Math.floor(HN(x,9,2)*4);for(let y=0;y<h;y++)v.s(x,17-y,-4,y>h-2?CL.d:(x&1)?CL.d:CL.s)}
-   LAY(v,28,31,PF([[28,6.1,4.6,.3],[29,6.4,4.9,.4],[31,4.7,4.1,.3]],2.5),ct,1.9)},
+   // толстый рваный шарф: сверху он виден вокруг черепа, конец лежит на груди
+   LAY(v,28,32,PF([[28,7,5.4,.2],[29.4,8.5,6.9,.2],[31,8.3,6.7,0],[32,6.6,5.4,-.3]],2.5),(x,y,z)=>y>29&&z>3||HN(x>>1,y,z>>1)<.06?null:ct(x,y,z),2.1);if(!G0)for(let y=0;y<9;y++)for(let x=0;x<3;x++)if(y<8||x!==1)v.s(-5+x+(y>4?-1:0),28-y,y<3?6:5,y>6?CL.d:x?CL.b:CL.l)},
   cape:v=>{for(let x=-6;x<=5;x++){const e=Math.abs(x+.5),h=14+Math.floor(HN(x,2,7)*6)-(e>4?3:0);for(let y=0;y<h;y++){if(y>9&&HN(x>>1,y>>1,3)<.14)continue;const z=-1-Math.round(y*.12)-(((x+8)%4)<2?0:1);v.s(x,-y,z,y>h-3?CL.d:((x+8)%4)<2?CL.s:y<3?CL.l:CL.b)}}},
   head:(v,g)=>{const cr=(x,y,z,o)=>(Math.abs(x+.5)/(7+o))**2.7+(Math.abs(y+.5-8.4)/(5.9+o))**2.7+(Math.abs(z+.8)/(6.7+o))**2.7<=1;
    for(let x=-8;x<=7;x++)for(let y=2;y<=15;y++)for(let z=-8;z<=6;z++)if(cr(x,y,z,0))v.s(x,y,z,y<4?B.s:bn(x,y,z));
@@ -31,9 +32,13 @@ function necMin(G0){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a)
    if(G0){ // рога и железный обруч
     for(let x=-10;x<=9;x++)for(let y=10;y<=13;y++)for(let z=-10;z<=8;z++)if(!cr(x,y,z,.02)&&cr(x,y,z,1.3))v.s(x,y,z,y===10||y===13?IR.d:(x*3+z)%5===0?IR.h:IR.b);
     const HR=(t,x,y,z)=>t>.8?B.h:t>.5?B.b:HN(x,y,z)<.3?0x7a6a50:0x94805e;LCK(v,[[-8,12,-1],[-12,13.4,-1],[-15,17.5,-.4],[-14,22.5,.8]],2.3,.6,HR);LCK(v,[[7,12,-1],[11,13.4,-1],[14,17.5,-.4],[13,22.5,.8]],2.3,.6,HR)}
-   else{ // рваный капюшон: спереди открыт, сзади свисает хвостом
-    for(let x=-11;x<=10;x++)for(let y=1;y<=18;y++)for(let z=-11;z<=8;z++){if(cr(x,y,z,.02)||!cr(x,y,z,y>12?2:1.5))continue;const f=z>2-(y>13?0:0),o=Math.abs(x+.5);if(z>1&&y<13&&o<7.6)continue;if(z>3&&y<14)continue;if(y<4&&HN(x>>1,2,z>>1)<.35)continue;v.s(x,y,z,z>=1&&y>=12&&z>4?CL.l:ct(x,y,z))}
-    LCK(v,[[-.5,14,-6],[-.5,14.6,-10],[-.5,11.6,-13],[-.5,8.4,-13.6]],3,.7,(t,x,y,z)=>t>.82?CL.d:ct(x,y,z))}},
+   else{const top=(x,z)=>{let y=19;while(y>0&&!v.has(x,y,z))y--;return y},fire=(x,z,c)=>{const y=top(x,z);v.s(x,y,z,null).s(x,y-1,z,0x12241f);g.s(x,y,z,c||S1)};
+    if(HV===1){ // каска с пробоиной: сквозь неё виден череп
+     const hole=(x,z)=>x>=0&&x<=5-(z&1)&&z>=-3&&z<=3-(x>>1);for(let x=-11;x<=10;x++)for(let y=8;y<=17;y++)for(let z=-11;z<=10;z++){if(cr(x,y,z,.02))continue;if(y<=9){if(cr(x,9,z,y===9?2.9:2.2)&&!(HN(x>>1,5,z>>1)<.1&&y===8))v.s(x,y,z,y===8?IR.d:(x*3+z*5)%7===0?IR.h:IR.s);continue}if(!cr(x,y,z,1.15)||y>11&&hole(x,z))continue;v.s(x,y,z,HN(x>>1,y>>1,z>>1)<.14?0x7a5a48:y>14?IR.l:((x+12)%5===0&&y<12)?IR.h:IR.b)}
+     for(const[x,z]of[[1,2],[2,1],[2,0],[3,-1]])fire(x,z)}
+    else if(HV===2){ // гребень: огонь души вырывается из темени
+     for(let z=-6;z<=4;z++){const h=Math.round(3.4+2.2*Math.sin((z+6)/10*PI)+(z&1?1:-.6));for(const x of[-1,0]){const y=top(x,z);v.s(x,y,z,0x12241f);for(let q=1;q<=h-(x?0:1);q++)g.s(x,y+q,z-Math.round(q*.3),q<2?S2:q>h-2?0x2fae86:S1)}}}
+    else for(const[x,z,c]of[[-2,5],[-2,4],[-1,3],[-1,2,S2],[0,1,S2],[0,0],[1,-1],[1,-2,S2],[2,-3],[2,-4],[1,1],[2,1],[3,2],[-1,-2],[-2,-3],[-3,-3]])fire(x,z,c)}},
   extra:(R,s,J,dr)=>{const h=J(R.u.eR,0,-8,.6),a=J(h,0,0,0);h.rotation.x=PI/2;
    if(G0){dr(a,(v,g)=>{ // дубина: бедро исполина, окованное железом
      for(let y=-7;y<=20;y++)LAY(v,y,y,()=>[0,0,y>12?2.6+(y-12)*.28:1.7,y>12?2.6+(y-12)*.28:1.7,2.4],(x,q,z)=>HN(x,q,z)<.14?B.s:B.b);LAY(v,20,25,PF([[20,4.6,4.4],[22,5.4,5],[25,3.4,3.2]],2.4),(x,y,z)=>HN(x>>1,y>>1,z>>1)<.18?B.s:B.l);
@@ -50,7 +55,9 @@ function necMin(G0){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a)
  const NK=[],NKM=new Set(),NKD={agile:1,h:2.15,col:0xe0d6be,loot:[]},NKG={charger:1,h:3.2,col:0xe0d6be,loot:[]},NKW=.34,NKZ=new V3();let nkR=0,NKP=null,nkMs=1,nkMt=0;
  const nkCap=()=>3+(tal('skn')?1:0),nkMax=()=>P.max*.4*(1+tal('skhp')/100),nkLife=()=>20+tal('skt');
  // запись скелета: своего или друга. Двигается теми же движениями, что и враги на двух ногах
- function nkRec(big,p,k,rise){const o=mob(big?'nkB':'nk',()=>necMin(big?1:0)),D=big?NKG:NKD,q=NKP||(NKP=new THREE.PlaneGeometry(1,.1)),bar=new THREE.Group(),bb=new THREE.Mesh(q,new THREE.MeshBasicMaterial({color:0x08201a})),bf=new THREE.Mesh(q,new THREE.MeshBasicMaterial({color:0x4ae0a0})),rg=flat(fxT('ring'),NSG);bb.userData.keep=bf.userData.keep=1;bf.position.z=.001;bar.add(bb,bf);bar.visible=false;bar.scale.setScalar(big?1.2:.8);
+ const nkMob=(big,k)=>mob(big?'nkB':'nk'+k%3,()=>necMin(big?1:0,k%3));
+ function nkWarm(){for(let i=0;i<3;i++)nkMob(0,i);if(tal('skg'))nkMob(1,0)}
+ function nkRec(big,p,k,rise){const o=nkMob(big,k),D=big?NKG:NKD,q=NKP||(NKP=new THREE.PlaneGeometry(1,.1)),bar=new THREE.Group(),bb=new THREE.Mesh(q,new THREE.MeshBasicMaterial({color:0x08201a})),bf=new THREE.Mesh(q,new THREE.MeshBasicMaterial({color:0x4ae0a0})),rg=flat(fxT('ring'),NSG);bb.userData.keep=bf.userData.keep=1;bf.position.z=.001;bar.add(bb,bf);bar.visible=false;bar.scale.setScalar(big?1.2:.8);
   const m={nk:1,t:'nk',o,D,big:big?1:0,k,id:900+k*7,sc:1,p:p.clone().setY(0),hp:1,max:1,ph:rnd(0,6),mats:mats(o),kb:new V3(),bar,bf,rg,wind:0,wd:.34,hit:0,sq:0,mv:0,up:rise?.85:0,cd:.3,tt:0,wt:0,lv:lvl};m.pos=m.p;m.dv=new V3(0,0,1);o.position.copy(m.p);lvl.add(o,bar,rg);if(rise)nkOut(m.p,big);return m}
  // земля лопается, скелет лезет наружу
  function nkOut(p,big){const y=GH(p.x,p.z);stain(p,big?1.7:1,0x1a3a32,1.7);for(let i=0;i<3;i++)later(i*.14,()=>{burst(lvl,new V3(p.x+rnd(-.3,.3),y+.1,p.z+rnd(-.3,.3)),i&1?NBC:gCol(),6,1.8,4,.15,.6,13);puff(lvl,new V3(p.x,y+.3,p.z),NSD,.5,big?2.4:1.7,.4,.6)});orbit(lvl,{pos:p.clone(),y:0,gh:y},[NSG,NSW],8,{k:2,r0:big?1.2:.8,r1:.3,w:6,y0:.1,y1:2,life:.7,s:.18});sfx('bones',{v:.7})}
@@ -83,7 +90,7 @@ function necMin(G0){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a)
  // место в строю: полукругом за спиной хозяина
  function nkPost(m,i,n){const a=P.face+PI+(n>1?(i-(n-1)/2)*.75:.5),r=1.75+(m.big?.5:0),x=P.pos.x+Math.sin(a)*r,z=P.pos.z+Math.cos(a)*r;return!blocked(x,z)&&!inProp(x,z,.2)&&los(P.pos,NKZ.set(x,0,z),1)?(m.pv||(m.pv=new V3())).set(x,0,z):P.pos}
  function nkTick(dt){const rage=nkR>TT;if(NK.length&&(nkMt-=dt)<=0){nkMt=.6;nkMs=Math.max(1,mods().spd*.92)}
-  for(let i=NK.length-1;i>=0;i--){const m=NK[i];if(!m)continue;if(m.lv!==lvl){NK.splice(i,1);continue}m.life-=dt;if(m.life<=0||P.dead){nkDie(m);continue}
+  for(let i=NK.length-1;i>=0;i--){const m=NK[i];if(!m)continue;if(m.lv!==lvl){const q=nkRec(m.big,nkSpot(P.pos,P.face+PI+(i-(NK.length-1)/2)*.9,1.8),m.k,1);q.max=m.max;q.hp=m.hp;q.life=Math.max(m.life,6);q.tt=i*.07;q.o.rotation.y=P.face;NK[i]=q;continue}m.life-=dt;if(m.life<=0||P.dead){nkDie(m);continue}
    if(m.up>0){nkShow(m,dt,false,m.dv,rage);continue}
    m.cd-=dt*(rage?2:1);const dp=Math.hypot(P.pos.x-m.p.x,P.pos.z-m.p.z);if(dp>14)m.back=1;else if(dp<5)m.back=0;let tg=m.tg;if(tg&&!(tg.hp>0&&(tg===boss?!boss.dead:foes.includes(tg))&&tg.pos.distanceTo(P.pos)<14))tg=null;
    if((m.tt-=dt)<=0){m.tt=.35;const b=nkFoe(m);if(b&&b!==tg&&(!tg||b===P.lh||b.pos.distanceTo(m.p)+1.2<tg.pos.distanceTo(m.p)))tg=b}if(m.back)tg=null;if(tg!==m.tg){m.tg=tg;m.wt=0}
@@ -100,8 +107,8 @@ function necMin(G0){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f5a)
   for(const m of NKM)if(m.lv!==lvl)NKM.delete(m);else if(!CO.list.some(H=>H.nks&&H.nks.includes(m))){NKM.delete(m);nkFall(m)}}
  // что видят друзья: номер, место, поворот, что делает, здоровье
  const nkSnap=()=>NK.map(m=>[m.k,r2(m.p.x),r2(m.p.z),r2(Math.atan2(Math.sin(m.o.rotation.y),Math.cos(m.o.rotation.y))),(m.wind>0?1:0)|(m.up>0?2:0)|(m.big?4:0)|(nkR>TT?8:0),Math.max(1,Math.round(m.hp/m.max*100))]);
- // ближайший скелет, на которого отвлёкся враг e, пока гонится за H. a: питомец, которого он уже выбрал
- function nkFor(e,H,a){const o=H===P,L=o?NK:H.nks||[],old=e.nk;e.nk=null;if(!L.length||e.st!=='chase'||e.tnT>TT||e.taunt>0)return a;let b=null,bd=a?a.distanceTo(e.pos):e.pos.distanceTo(H.pos)-1.2;for(const m of L){if(m.hp<=0||m.up>0)continue;const d=m.p.distanceTo(e.pos)*(m===old?.8:1)*(m.big?.75:1);if(d<bd){bd=d;b=m}}if(!b)return a;e.onPet=o?1:2;e.ptH=H;e.nk=b;return b.p}
+ // ближайший скелет, на которого отвлёкся враг e, пока гонится за H: охотнее всего на того, кто его бьёт. a: питомец, которого он уже выбрал
+ function nkFor(e,H,a){const o=H===P,L=o?NK:H.nks||[],old=e.nk;e.nk=null;if(!L.length||e.st!=='chase'||e.tnT>TT||e.taunt>0)return a;let b=null,bd=a?a.distanceTo(e.pos):e.pos.distanceTo(H.pos)-.5;for(const m of L){if(m.hp<=0||m.up>0)continue;const l=m.p.distanceTo(e.pos),d=l*(m===old?.8:1)*(m.big?.75:1)*((o?m.tg===e:l<2.2)?.5:1);if(d<bd){bd=d;b=m}}if(!b)return a;e.onPet=o?1:2;e.ptH=H;e.nk=b;return b.p}
  // ---- метка смерти: сильнее урон по врагу, слабее он сам. Погибшие под меткой встают скелетами ----
  function markIn(c,R0,t){const L=markAt(c,R0);for(const e of L)markOn(e,t);markSee(L,t);if(!L.length)floater(c.clone().add(new V3(0,.6,0)),'Никого','');return L}
  function markOn(e,t){const q=tal('mkt');e.mkT=TT+t;putSt('sund',e,t,20+tal('mkdm'));putSt('weak',e,t,15+tal('mkw'));aggro(e,P);if(q)dot(e,'soul',baseD()*q/100*t/8,t)}

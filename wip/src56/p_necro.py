@@ -139,7 +139,7 @@ d.rep("if(CP&&CP.p)BL.put(CP.p.x,GH(CP.p.x,CP.p.z),CP.p.z,1.2);", "if(CP&&CP.p)B
 d.rep("CP=null;trees=[];thz=[];P.bf={};talReset();", "CP=null;trees=[];thz=[];NK.length=0;NKM.clear();nkR=0;MKP=null;P.lh=null;P.bf={};talReset();")
 d.rep("function onHit(e,d,crit){if(ANON||e.D&&e.D.tot)return;", "function onHit(e,d,crit){if(ANON||e.D&&e.D.tot)return;P.lh=e;")
 d.rep("function onKill(e){if(ANON||P.dead)return;", "function onKill(e){if(ANON||P.dead)return;markDie(e);")
-d.rep("if(HK==='s'&&SKI===0&&e.hp/e.max<.334)m+=tal('fin0')/100;", "if(HK==='s'&&SKI===0&&e.hp/e.max<.334)m+=tal('fin0')/100;const mx=(e.mkT||0)>TT?tal('mkx'):0;if(mx)if(e===boss)m*=1.1;else if(e.hp/e.max<mx/100){m*=60;floater(e.pos.clone().add(new V3(0,1,0)),'Приговор!','crit')}")
+d.rep("if(HK==='s'&&SKI===0&&e.hp/e.max<.334)m+=tal('fin0')/100;", "if(HK==='s'&&SKI===0&&e.hp/e.max<.334)m+=tal('fin0')/100;const mx=(e.mkT||0)>TT?tal('mkx'):0;if(mx)if(e===boss)m*=1.1;else if(e.hp/e.max<mx/100){m*=Math.max(60,e.hp*5/Math.max(1,baseD()));floater(e.pos.clone().add(new V3(0,1,0)),'Приговор!','crit')}")
 d.rep("function defT(e){if(ANON)return 1;let m=1,q=tal('pack');", "function defT(e){if(ANON)return 1;let m=1,q=tal('skdr');if(q&&NK.length){let n=0;for(const k of NK)if(k.p.distanceTo(P.pos)<8)n++;m*=1-Math.min(6,n)*q/100}q=tal('pack');")
 d.rep("  q=tal('angel');if(q){life(q);", "  q=tal('lbr');if(q&&NK.length){const m=NK.slice().sort((a,b)=>a.p.distanceTo(P.pos)-b.p.distanceTo(P.pos))[0];life(q);floater(P.pos,'Последний вздох!','crit');soulsFx([{pos:m.p.clone()}],P);nkDie(m);return true}\n  q=tal('angel');if(q){life(q);")
 d.rep("DTC={fire:[0xff8a3a,'Горит'],", "DTC={soul:[0x5cf5b8,'Чёрная порча'],fire:[0xff8a3a,'Горит'],")
@@ -154,6 +154,7 @@ d.rep(".fl.crit span{color:#ffd23a;font-size:26px}", ".fl.crit span{color:#ffd23
 d.rep("c.sp?2:c.lp?3:c.at>0?1:c.tg?4:0,S.cpet.c];", "c.sp?2:c.lp?3:c.at>0?1:c.tg?4:0,S.cpet.c];const nk=views.dungeon.nk();if(nk.length)o.mn=nk;")
 d.rep("N1(r.cp[4],0,4)|0,N1(r.cp[5],0,4)|0]:null;", "N1(r.cp[4],0,4)|0,N1(r.cp[5],0,4)|0]:null;p.mn=Array.isArray(r.mn)?r.mn.slice(0,7).filter(Array.isArray).map(q=>[N1(q[0],0,7)|0,N1(q[1],-200,200),N1(q[2],-200,200),N1(q[3],-10,10),N1(q[4],0,15)|0,N1(q[5],1,100)|0]):null;")
 d.rep(" views.dungeon={coop,", " views.dungeon={coop,nk:nkSnap,get NK(){return NK},")
+d.rep("build(f||1);fxFirst()},update:upd};", "build(f||1);fxFirst();if(C.id==='necro')nkWarm()},update:upd};")
 
 # ---------- таланты ----------
 add("['Буйство','«Удар лозы» бьёт всех вокруг, а не только впереди',{wild:1},1]]]]¦};", rd('ntal56.js').rstrip('\n'))
