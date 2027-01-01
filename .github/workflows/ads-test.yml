@@ -9,6 +9,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 34, profile: pixel_6, ram: 4096M, out: dungeons-shots-ads }
+          - { api: 26, profile: pixel_2, ram: 3072M, out: dungeons-shots-ads-26 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +29,7 @@ jobs:
           key: gradle-android-ads-1
           restore-keys: gradle-android-
       - run: cp wip/ads/game.html game/index.html
+      - run: npm pkg set version=$(cat wip/ads/version.txt)
       - run: npm install --no-audit --no-fund
       - run: npm run prep
       - run: npx cap add android
@@ -40,7 +47,7 @@ jobs:
           for i in 1 2 3 4; do ./gradlew -I ../scripts/mirror.gradle assembleDebug --no-daemon && break; [ $i = 4 ] && exit 1; sleep $((i*40)); done
           cp app/build/outputs/apk/debug/app-debug.apk ../Dungeons-ads.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Dungeons-ads, path: Dungeons-ads.apk }
+        with: { name: 'Dungeons-ads-${{ matrix.api }}', path: Dungeons-ads.apk }
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -48,12 +55,12 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ matrix.profile }}
           cores: 4
-          ram-size: 4096M
+          ram-size: ${{ matrix.ram }}
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           script: node wip/ads/ads.js
@@ -64,7 +71,7 @@ jobs:
           cp Dungeons-ads.apk shots/ 2>/dev/null || true
           cd shots
           git init -q
-          git checkout -q -b dungeons-shots-ads
+          git checkout -q -b ${{ matrix.out }}
           git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q --allow-empty -m "Снимки проверки рекламы"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dungeons-shots-ads
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ${{ matrix.out }}
