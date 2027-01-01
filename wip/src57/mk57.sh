@@ -4,7 +4,8 @@ set -e
 cd /tmp/qa/town
 A=/home/user/work56/base.html; n=0
 for p in p_necro p_minion p_town p_ui p_misc; do [ -f src56/$p.py ] || continue; n=$((n+1)); python3 src56/$p.py $A /tmp/qa/f57_$n.html; A=/tmp/qa/f57_$n.html; done
-python3 src57/p_ads.py $A /tmp/qa/f57.html
+python3 src57/p_ads.py $A /tmp/qa/f57a.html
+python3 src57/p_fix.py /tmp/qa/f57a.html /tmp/qa/f57.html
 python3 /tmp/kit/chk.py /tmp/qa/f57.html /tmp/qa/town/chk57.js && node --check /tmp/qa/town/chk57.js && echo SYNTAX_OK
 python3 /tmp/kit/mkpage.py /tmp/qa/f57.html now57.html
 python3 - <<'P'

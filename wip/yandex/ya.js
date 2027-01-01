@@ -7,6 +7,16 @@
   window.dgWeb = 1;
   function tell(w) { if (window.dgAd) window.dgAd(w); }
 
+  // ---- правила площадки для страницы ----
+  // долгое касание и правая кнопка мыши не открывают меню браузера
+  document.addEventListener('contextmenu', function (e) { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName || '')) e.preventDefault(); });
+  // окно потеряло фокус: звук молчит. Фокус вернулся или человек что-то нажал: звук снова есть
+  var still = 0; function quiet(v) { if (still === v) return; still = v; if (window.dgQuiet) window.dgQuiet(v); }
+  addEventListener('blur', function () { quiet(1); });
+  ['focus', 'pointerdown', 'keydown'].forEach(function (k) { addEventListener(k, function () { quiet(0); }, true); });
+  // язык спрашиваем у площадки. Переводов пока нет, поэтому для всех остаётся русский
+  var TEXTS = ['ru']; function speak(l) { window.dgLang = TEXTS.indexOf(l) < 0 ? TEXTS[0] : l; document.documentElement.lang = window.dgLang; }
+
   // ---- реклама: те же вызовы, что у приложения на телефоне ----
   window.dgAds = {
     load: function () { }, mute: function () { }, cancel: function () { },
@@ -39,7 +49,7 @@
   // ---- запуск ----
   function start() {
     if (run) return; run = true;
-    var s = document.createElement('script'); s.src = 'game.js'; s.onload = function () { if (hold && window.dgHold) window.dgHold(hold); watch(); };
+    var s = document.createElement('script'); s.src = 'game.js'; s.onload = function () { if (hold && window.dgHold) window.dgHold(hold); if (still && window.dgQuiet) window.dgQuiet(1); watch(); };
     document.body.appendChild(s);
   }
   function watch() {
@@ -58,7 +68,7 @@
   function off(e) { console.warn('Яндекс Игры: ' + (e && e.message || e)); go(); }
   if (!window.YaGames) { off('нет SDK'); return; }
   window.YaGames.init().then(function (q) {
-    y = q;
+    y = q; var at = y.environment && y.environment.i18n; speak(at && at.lang);
     if (y.on) { y.on('game_api_pause', function () { pause(1); }); y.on('game_api_resume', function () { pause(0); }); }
     if (run) return;
     // хранилище площадки: на iPhone обычное хранилище страницы внутри площадки может пропасть

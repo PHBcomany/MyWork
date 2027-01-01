@@ -201,12 +201,14 @@ public class AdsPlugin extends Plugin {
             fetch();
             return;
         }
-        shown = kept;
+        final InterstitialAd me = kept; // вести от прошлой рекламы могут опоздать: слушаем только ту, что на экране
+        shown = me;
         kept = null;
         ready = false;
-        shown.setAdEventListener(new InterstitialAdEventListener() {
+        me.setAdEventListener(new InterstitialAdEventListener() {
             @Override
             public void onAdShown() {
+                if (me != shown) return;
                 open = true;
                 ui.postDelayed(stuck, STUCK);
                 tell("open");
@@ -214,6 +216,7 @@ public class AdsPlugin extends Plugin {
 
             @Override
             public void onAdFailedToShow(AdError e) {
+                if (me != shown) return;
                 last = e.getDescription();
                 Log.w(TAG, "не показана: " + last);
                 done("fail");
@@ -221,7 +224,7 @@ public class AdsPlugin extends Plugin {
 
             @Override
             public void onAdDismissed() {
-                done("close");
+                if (me == shown) done("close");
             }
 
             @Override
@@ -230,7 +233,7 @@ public class AdsPlugin extends Plugin {
             @Override
             public void onAdImpression(ImpressionData data) { }
         });
-        shown.show(at);
+        me.show(at);
     }
 
     /** Игра не дождалась и пошла дальше: эту рекламу больше не слушаем, следующую скачиваем. */

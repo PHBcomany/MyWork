@@ -2,7 +2,7 @@
 // На компьютере и в сборке без номера рекламного блока моста нет, и всё ниже ничего не делает.
 // Показ только под экраном загрузки: на каждом третьем переходе, не чаще раза в две минуты. Новичок играет без неё, пока не пройдёт три этажа =====
 const ADV=(()=>{
- const EVERY=3,FIRST=3,GAP=120000,KEY='dungeons.ad',st={n:0,f:0,t:0};let run=null;const hs=()=>SFX.hush(run||HLD);
+ const EVERY=3,FIRST=3,GAP=120000,KEY='dungeons.ad',st={n:0,f:0,t:0};let run=null,qt=0;const hs=()=>SFX.hush(run||HLD||qt);
  try{const q=JSON.parse(localStorage.getItem(KEY));if(q&&typeof q==='object')for(const k in st)st[k]=Math.max(0,+q[k]||0)}catch(e){}
  const B=()=>{const b=window.dgAds;return b&&typeof b.show==='function'?b:null},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},
   ask=(k,z)=>{try{const b=B();return b&&b[k]?b[k]():z}catch(e){return z}},
@@ -25,6 +25,6 @@ const ADV=(()=>{
   id=setInterval(()=>{if(!op||document.hidden)return;lost=ask('showing',false)?0:lost+1;if(lost>3)fin()},500)}
  window.dgAd=w=>{if(run)run(String(w))};
  // площадка сама останавливает игру (своя реклама при запуске, окно оплаты) и спрашивает, играет ли сейчас человек
- window.dgHold=v=>{HLD=v?1:0;hs()};window.dgPlay=()=>!!(cur&&cur.walk&&!paused&&!LDN&&!P.dead);
+ window.dgHold=v=>{HLD=v?1:0;hs()};window.dgQuiet=v=>{qt=v?1:0;hs()};window.dgPlay=()=>!!(cur&&cur.walk&&!paused&&!LDN&&!P.dead);
  setTimeout(()=>ask('load'),9000);
  return{hop,show,st}})();

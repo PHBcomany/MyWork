@@ -1,0 +1,8 @@
+// boss57.js <страница> <папка> <этажи через запятую> : посмотреть боссов с низкой камеры, без панелей
+const L = require('./arl53.js'), fs = require('fs'); const [, , page, dir, fl = '10,20,30,40', gfx = 'high'] = process.argv; fs.mkdirSync(dir, { recursive: true });
+(async () => { const T = await L.start(page, { size: '960x564', gfx, cls: 0, lv: 60 }); await T.p.addStyleTag({ content: '#ui,#modal,.hud,#ms,#load,#jz,#jb,#toast,.pn{visibility:hidden!important}' });
+  for (const f of fl.split(',')) { await T.ev(f => { __dbg.go('dungeon', +f); __adv(10); const V = __dbg.views.dungeon, P = __dbg.P, b = V.boss; P.inv = 1e9; window.__nb = b ? b.n || (b.o && b.o.userData && b.o.userData.k) : 'нет'; if (b) { P.pos.x = b.pos.x + 4; P.pos.z = b.pos.z + 5; } __adv(24); }, f);
+    const r = await T.ev(() => { const V = __dbg.views.dungeon, b = V.boss, cam = V.cam; if (!b) return 'нет босса'; const o = b.o || b.g || b.h, bx = new THREE.Box3().setFromObject(o), c = b.pos, H = bx.max.y - bx.min.y; window.__cam = () => { cam.fov = 38; cam.near = .1; cam.updateProjectionMatrix(); cam.position.set(c.x + 1.5, 1.5, c.z + H * 2.1 + 3); cam.lookAt(c.x, H * .5, c.z); cam.updateMatrixWorld(true); }; return Object.keys(b).slice(0, 30).join(' ') + ' | высота ' + H.toFixed(1); }); console.log(f, r);
+    // рисуем один кадр своей камерой
+    await T.ev(() => { const D = __dbg, V = D.views.dungeon, R = D.R; if (window.__cam) { const r0 = window.__rr; R.render = (s, c) => { if (c === V.cam) window.__cam(); r0(s, c); }; __adv(1, 1 / 60); R.render = () => { }; } }); await T.p.screenshot({ path: `${dir}/b${f}.png` }); }
+  await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

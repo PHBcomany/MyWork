@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:Ph;font-weight:700;src:url(FONT)}body{margin:0;background:transparent}</style><canvas id="c"></canvas><script>
+window.draw=async(txt,size,w,h)=>{await document.fonts.load('700 '+size+'px Ph',txt);const c=document.getElementById('c');c.width=w;c.height=h;const x=c.getContext('2d');x.font='700 '+size+'px Ph';x.textAlign='center';x.textBaseline='alphabetic';try{x.letterSpacing=Math.round(size*.045)+'px'}catch(e){}const X=w/2+size*.02,Y=h*.68;
+ // свечение
+ x.save();x.shadowColor='rgba(255,170,60,.85)';x.shadowBlur=size*.34;x.fillStyle='#ffb648';x.fillText(txt,X,Y);x.restore();
+ // толщина букв
+ x.lineJoin='round';for(let i=Math.round(size*.085);i>0;i--){x.strokeStyle=i>size*.06?'#1c0c06':'#5a2c0c';x.lineWidth=size*.075;x.strokeText(txt,X,Y+i);x.fillStyle='#5a2c0c';x.fillText(txt,X,Y+i)}
+ x.strokeStyle='#2a1206';x.lineWidth=size*.075;x.strokeText(txt,X,Y);
+ const g=x.createLinearGradient(0,Y-size*.72,0,Y+size*.04);g.addColorStop(0,'#fff6cf');g.addColorStop(.38,'#ffd35e');g.addColorStop(.52,'#f0a52c');g.addColorStop(.56,'#ffcf62');g.addColorStop(1,'#d9831c');x.fillStyle=g;x.fillText(txt,X,Y);
+ x.save();x.globalCompositeOperation='source-atop';x.strokeStyle='rgba(255,250,220,.55)';x.lineWidth=size*.018;x.strokeText(txt,X,Y-size*.008);x.restore();return 1}
+</script>

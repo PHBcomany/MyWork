@@ -6,7 +6,10 @@ fs.rmSync(out, { recursive: true, force: true }); fs.cpSync(www, out, { recursiv
 let html = fs.readFileSync(path.join(www, 'index.html'), 'utf8');
 const a = html.lastIndexOf('<script>'), b = html.lastIndexOf('</script>'); if (a < 0 || b < a || b - a < 2e6) throw new Error('Не нашла игру внутри страницы');
 fs.writeFileSync(path.join(out, 'game.js'), html.slice(a + 8, b).replace(/^\n/, ''));
-html = html.slice(0, a) + '<script src="/sdk.js"></script>\n<script src="ya.js"></script>' + html.slice(b + 9);
+html = html.replace(/<meta name="claude:search"[^>]*>\n?/, '').replace('</head>', '<style>*{-webkit-touch-callout:none}</style>\n</head>');
+if (html.includes('claude:') || !html.includes('touch-callout')) throw new Error('Не вышло поправить шапку страницы');
+const a1 = html.lastIndexOf('<script>'), b1 = html.lastIndexOf('</script>');
+html = html.slice(0, a1) + '<script src="/sdk.js"></script>\n<script src="ya.js"></script>' + html.slice(b1 + 9);
 fs.writeFileSync(path.join(out, 'index.html'), html); fs.copyFileSync(path.join(__dirname, 'ya.js'), path.join(out, 'ya.js'));
 const all = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : all.push(path.relative(out, p)); } })(out);
 const bad = all.filter(f => /[^\x21-\x7e]/.test(f)); if (bad.length) throw new Error('В именах файлов пробелы или русские буквы: ' + bad.join(', '));
