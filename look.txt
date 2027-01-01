@@ -1,0 +1,17 @@
+установка: Success
+готова: 26.6 с
+== показ 1: скачана 0.1 с
+   10.8 с: video_mute_control 42x42@245,392 | dc1 84x84@863,392 | wg1 194x76@963,396
+   коснулись пустого места на 12.8 с
+   15.0 с: video_mute_control 42x42@245,392 | dc1 84x84@863,392 | wg1 194x76@963,396 | t91 47x47@928,121 | wg1 127x13@29,37 | dc1 42x42@148,22
+   нажали t91 47x47@928,121 на 16.5 с
+   18.2 с: CustomizableMediaView 508x508@0,0 | ImageView 508x508@0,0 | wg1 127x13@537,20 | dc1 42x42@656,5 | dc1 105x105@529,74 | wg1 529x30@650,97 | fh1 121x24@650,132 | wg1 12x24@759,132 | wg1 650x76@529,200
+   нажали wg1 12x24@759,132 на 20.1 с
+   закрылась на 21.9 с, сверху com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+   мост: библиотека 8.6.0, готова: false, на экране: true, ошибок подряд: 0
+== показ 2: скачана 56.0 с
+   закрылась на 0.0 с, сверху com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+   мост: библиотека 8.6.0, готова: false, на экране: false, ошибок подряд: 0
+== показ 3: скачана 0.9 с
+   закрылась на 0.0 с, сверху com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+   мост: библиотека 8.6.0, готова: false, на экране: false, ошибок подряд: 0
