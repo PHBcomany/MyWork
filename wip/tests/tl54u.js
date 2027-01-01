@@ -1,7 +1,7 @@
 // tl54u.js : общая часть проверок талантов. Герой стоит на пустом месте этажа, вокруг манекены, время идёт по шагам
 const { start } = require('./arl53.js');
 exports.go = async (page, cls, Y = {}) => { const T = await start(page, Object.assign({ gfx: 'low', size: '960x540', cls }, Y));
-  await T.ev(([floor, lv]) => { const D = __dbg, V = D.views.dungeon, L = window.__TL, V3 = D.THREE.Vector3; D.SFX.setVol(0); D.S.lv = lv; D.S.tv = 2; D.S.tal = {}; D.S.store.kit = 0; D.go('dungeon', floor); __adv(10); const P = D.P; delete D.S.tnew;
+  await T.ev(([floor, lv, gear]) => { const D = __dbg, V = D.views.dungeon, L = window.__TL, V3 = D.THREE.Vector3; D.SFX.setVol(0); D.S.lv = lv; D.S.tv = 2; D.S.tal = {}; D.S.store.kit = 0; if (gear) for (const s of ['head', 'chest', 'hands', 'legs', 'feet', 'back', 'weapon', 'off']) D.S.eq[s] = D.makeItem(s, gear[0], gear[1], gear[2]); D.go('dungeon', floor); __adv(10); const P = D.P; delete D.S.tnew;
     const R0 = Math.random.bind(Math); let md = 'mid'; Math.random = () => md === 'mid' ? .8 + .19 * R0() : md === 'lo' ? .101 + .002 * R0() : R0();
     // самое просторное место этажа
     let best = null, br = -1; md = 'real'; const N = 64; for (let j = 4; j < N - 4; j++) for (let i = 4; i < N - 4; i++) { const x = (i - N / 2 + .5) * 2, z = (j - N / 2 + .5) * 2; if (!L.cell(x, z) || L.blocked(x, z)) continue; let r = 0; for (r = .5; r < 9; r += .5) { let ok = 1; for (let a = 0; a < 24; a++) { const X = x + Math.cos(a / 24 * 6.283) * r, Z = z + Math.sin(a / 24 * 6.283) * r; if (L.blocked(X, Z)) { ok = 0; break; } } if (!ok) break; } if (r > br) { br = r; best = [x, z]; } }
@@ -16,4 +16,4 @@ exports.go = async (page, cls, Y = {}) => { const T = await start(page, Object.a
     // обычный удар: один взмах или выстрел
     H.hit = (e, n = 1) => { for (let k = 0; k < n; k++) { H.at(e); P.lock = 0; P.acd = 0; P.mv = 0; V.attack(); H.step(1); } return H.d(e); };
     H.no = () => { P.pos.set(best[0], 0, best[1]); P.vel.set(0, 0, 0); P.ln = 0; };
-  }, [Y.floor || 3, Y.lv || 40]); T.near = (n, v, e, tol = .04) => T.is(`${n}: ${typeof v === 'number' ? v.toFixed(3) : v}, ждали ${e.toFixed(3)}`, Math.abs(v - e) <= tol * Math.max(1, Math.abs(e))); return T; };
+  }, [Y.floor || 3, Y.lv || 40, Y.gear]); T.near = (n, v, e, tol = .04) => T.is(`${n}: ${typeof v === 'number' ? v.toFixed(3) : v}, ждали ${e.toFixed(3)}`, Math.abs(v - e) <= tol * Math.max(1, Math.abs(e))); return T; };

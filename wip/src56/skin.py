@@ -392,6 +392,8 @@ if __name__ == '__main__':
             im.save('%s/%s_%s.png' % (out, k, n))
             s = uri(im); tot += len(s)
             V.append('--i-%s:%s' % (n, s))
+            if n in ('bt', 'btp', 'bg', 'bgp', 'bb', 'bbp', 'rw', 'ro', 'in'):  # цвет середины: подкладка под картинку, чтобы на мелких точках экрана не было видно швов
+                V.append('--q-%s:#%02x%02x%02x' % ((n,) + mix(im.getpixel((im.width // 2, im.height // 2 - 4))[:3], im.getpixel((im.width // 2, im.height // 2 + 4))[:3], .5)))
         for n, v in T['css'].items():
             V.append('--k-%s:%s' % (n, v))
         open('%s/theme_%s.css' % (out, k), 'w').write(':root{' + ';'.join(V) + '}\n')

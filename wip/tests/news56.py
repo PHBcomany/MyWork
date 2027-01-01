@@ -14,12 +14,12 @@ def tag(x,yy,t,col=(52,40,66)):
     w=d.textlength(t,font=fb(17)); d.rectangle((x+8,yy+8,x+8+w+22,yy+42),fill=col); d.text((x+19,yy+14),t,font=fb(17),fill='white')
 def fit(i,w,h):
     r=max(w/i.width,h/i.height); j=i.resize((max(w,round(i.width*r)),max(h,round(i.height*r))),Image.LANCZOS if r<1 else Image.BICUBIC); a=(j.width-w)//2; b=(j.height-h)//2; return j.crop((a,b,a+w,b+h))
-def row(L,h,ws=None):
+def row(L,h,ws=None,low=0):
     global y
     n=len(L); T=W-2*M-G*(n-1); ws=ws or [1]*n; s=sum(ws); x=M
     for k,(i,t) in enumerate(L):
         w=int(T*ws[k]/s); c.paste(fit(i,w,h),(x,y))
-        if t: tag(x,y,t)
+        if t: tag(x,y+(h-50 if low else 0),t)
         x+=w+G
     y+=h+G
 exec(open('/tmp/qa/news56_rows.py',encoding='utf-8').read())

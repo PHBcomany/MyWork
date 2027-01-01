@@ -17,6 +17,17 @@ for k in 'abc':
     assert t.startswith(':root{'), k
     th += (':root,.sk-a{' if k == 'a' else '.sk-%s{' % k) + t[len(':root{'):] + '\n'
 css = open(os.path.join(SK, 'common.css'), encoding='utf-8').read() + th + R('skin56.css') + '\n' + R('ui56.css') + '\n' + R('win56.css') + '\n' + R('phone56.css')
+# подкладка цвета середины под каждой рамкой с заливкой: стыки кусков картинки не видны ни при каком увеличении экрана
+FL = r'var\(--i-(btp?|bgp?|bbp?|rw|ro|in)\)'
+def pad(m):
+    b = m.group(2)
+    f = re.search(r'border-image:' + FL + r'[^;]*fill', b); g = re.search(r'border-image-source:' + FL, b)
+    if not f and not g: return m.group(0)
+    if 'background:none' in b: b = b.replace('background:none', 'background:var(--f) padding-box')
+    elif f and 'background' not in b: b = b.rstrip(';') + ';background:var(--f) padding-box'
+    b = '--f:var(--q-%s);' % (f or g).group(1) + b
+    return m.group(1) + '{' + b + '}'
+css = re.sub(r'([^{}]+)\{([^{}]*)\}', pad, css)
 i = d.s.index('</style>')
 d.s = d.s[:i] + css.rstrip() + '\n' + d.s[i:]
 

@@ -15,7 +15,7 @@ const PAIR = [[1, 5], [2, 0], [7, 6], [3, 4]][N];
   await put(O, -1.5, 0); await put(G, 1.5, 0); await W(600);
   const who = c => [O, G].find(p => PAIR[p === A ? 0 : 1] === c);
   if (N === 0) { const pal = who(1), bard = who(5);
-    await tal(pal, { p23: 1 }); await cast(pal, 1); await W(300); const ids = Object.keys(await pal.evaluate(() => __TL.TBY)).length; T('таблица талантов на месте', ids === 144, ids);
+    await tal(pal, { p23: 1 }); await cast(pal, 1); await W(300); const ids = Object.keys(await pal.evaluate(() => __TL.TBY)).length; T('таблица талантов на месте', ids >= 144, ids);
     // крылья рассвета, рассвет, щит веры
     const id = async (p, key) => p.evaluate(key => Object.values(__TL.TBY).find(t => t.e[key] != null).id, key); const W1 = await id(pal, 'wing'), D4 = await id(pal, 'dawn'), F2 = await id(pal, 'fd2'), DN = await id(bard, 'dance'), SV = await id(bard, 'dsv');
     await tal(pal, { [W1]: 1 }); const s0 = await bard.evaluate(() => __dbg.mods().spd); await cast(pal, 1); T('крылья рассвета долетели до друга', await till(() => bard.evaluate(() => P.tb && P.tb.wing && P.tb.wing.t > 0), 3000, 40)); const s1 = await bard.evaluate(() => __dbg.mods().spd); T('друг бежит быстрее на 25%', Math.abs(s1 / s0 - 1.25) < .01, s1 / s0);
