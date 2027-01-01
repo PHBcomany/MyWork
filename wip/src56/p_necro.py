@@ -92,7 +92,7 @@ d.rep("   else if(cl==='druid'){const w=Math.sin(k*PI*2);", "   else if(cl==='dr
 FX = sec('nfx56.js'); MI = sec('nmin56.js')
 add("chord(h,[196,294,392],.03,.9,.08,'triangle')}]¦};", FX['snd'].rstrip('\n'))
 add("paladin:[.95,1,1,1.4,1]¦};", ",necro:[1.1,1.1,1.2,1.1,.85]")
-add("  ¦petdie:()=>{", "bones:()=>{for(let i=0;i<9;i++)noise('bandpass',rnd(1300,2600),6,.001,.045,rnd(.16,.3),null,i*.034*rnd(.6,1.4));tone(180,'triangle',.002,.12,.09,90)},\n  ")
+add("  ¦petdie:()=>{", "bones:()=>{for(let i=0;i<9;i++)noise('bandpass',rnd(1300,2600),5,.001,.05,rnd(.75,1.25),null,i*.034*rnd(.6,1.4));tone(180,'triangle',.002,.12,.26,90)},\n  ")
 
 # ---------- эффекты и снаряды ----------
 add("rogue:[0x9a4aff,0xff4a8a,0xd0a0ff]¦};", ",necro:[0x5cf5b8,0x2f8f7a,0xd8ffee]")

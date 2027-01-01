@@ -1,4 +1,6 @@
 /* ===== 56: раскладка окон. Окно героя, сумка, таланты и приёмы одного размера: при смене вкладки ничего не прыгает, шапка всегда на месте ===== */
+/* строка сетки ровно по экрану: в старом просмотрщике Android окно иначе росло по содержимому */
+#inv,#crw,#vend,#dwin{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.dwb{max-height:100%}
 .ibox,#inv.wtal .ibox{width:min(1120px,100%);height:min(690px,100%);max-height:100%;overflow:hidden;display:flex;flex-direction:column}
 .ihd{position:relative;flex:none;justify-content:flex-start;margin:0 0 10px;padding-right:50px;min-height:44px}
 #invb{flex:1 1 auto;min-height:0;overflow:auto;margin:0 -4px;padding:0 4px}
