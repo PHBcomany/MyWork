@@ -14,4 +14,6 @@ if 'const ROOMS=' in s:
 # счётчик урона скелетов и всего урона по боссу
 if s.count("boss.fl=Math.max(boss.fl||0,.08);rawHit(e,x)};") == 1:
     s = s.replace("boss.fl=Math.max(boss.fl||0,.08);rawHit(e,x)};", "boss.fl=Math.max(boss.fl||0,.08);window.__nkd=(window.__nkd||0)+x;window.__nkn=(window.__nkn||0)+1;rawHit(e,x)};")
+if s.count('const ANBN=[];') == 1:
+    s = s.replace('const ANBN=[];', 'const ANBN=window.__ANBN=[];')
 open(p, 'w', encoding='utf-8').write(s)

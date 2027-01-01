@@ -113,7 +113,7 @@ d.rep("if(t==='root'&&!big||t==='thorns'||met){c1=aimPt(9.5,4.5);", "if(t==='roo
 d.rep("  else if(!['heal','buff','debuff','tree','root'].includes(t)){ai=aim(", "  else if(t==='raise'){if(!big)c1=nkSpot(P.pos,P.face,1.7)}\n  else if(!['heal','buff','debuff','tree','root'].includes(t)){ai=aim(")
 d.rep("else if(t==='thorns'&&Z>1)a.push(9,Z);CO.push(...a)}", "else if(t==='thorns'&&Z>1)a.push(9,Z);else if(id==='necro'&&Z>1)a.push(r2(Z));CO.push(...a)}")
 d.rep("const go=k=>{if(met)hitRound(c1,4*Z,dmg*k);else hitRound(P.pos,(big?4.5:3.4)*Z,dmg*k);sk(big?.6:.3)};", "const go=k=>{const n=met?hitRound(c1,4*Z,dmg*k):hitRound(P.pos,(big?4.5:3.4)*Z,dmg*k);sk(big?.6:.3);return n};")
-d.rep("   at(()=>{go(1);\n    if((q=tal('hl2'))&&i===2)", "   at(()=>{const hn=go(1);if(id==='necro'&&!AN)reapHeal(hn);\n    if((q=tal('hl2'))&&i===2)")
+d.rep("   at(()=>{go(1);\n    if((q=tal('hl2'))&&i===2)", "   at(()=>{const hn=go(1);if(id==='necro')AN?anReap(AN.ME,hn):reapHeal(hn);\n    if((q=tal('hl2'))&&i===2)")
 d.rep("const K=boltK(id,i),V=K==='ice'?20:", "const K=boltK(id,i),V=K==='bone'?22:K==='ice'?20:")
 d.rep("o={pc:tal('pc'+i)||rt?1:0,", "o={pc:tal('pc'+i)||rt||K==='bone'?1:0,")
 d.rep("  if(t==='thorns')at(()=>addThorns(c1,dmg,0,Z,Z>1?9:6));\n", "  if(t==='thorns')at(()=>addThorns(c1,dmg,0,Z,Z>1?9:6));\n  if(t==='raise'&&!AN)at(()=>big?nkArmy():nkRaise(c1,0));\n  if(t==='curse'&&!AN)at(()=>markIn(c1,3.2*Z,8));\n")

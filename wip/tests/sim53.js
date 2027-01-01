@@ -1,5 +1,5 @@
 // sim53.js <страница> <классы первого, например 0,1,2> <раундов> [ум] [n] : бои классов друг с другом без игрока. Печатает долю побед первого и длину боя
-const { start } = require('./arl53.js'); const [, , page, A = '0,1,2,3,4,5,6,7', rounds = '6', sk = '.7', n = '1', Bs = '0,1,2,3,4,5,6,7'] = process.argv;
+const { start } = require('./arl53.js'); const [, , page, A = '0,1,2,3,4,5,6,7,8', rounds = '6', sk = '.7', n = '1', Bs = '0,1,2,3,4,5,6,7,8'] = process.argv;
 (async () => { const T = await start(page, { gfx: 'low', size: '640x360' }); await T.ev(() => { document.body.classList.remove('touch'); __dbg.SFX.setVol(0); }); if (process.env.CT) await T.ev(c => { const t = __dbg.views.arena.ct; for (const n in t) for (const k in c) t[n][k] = c[k]; }, JSON.parse(process.env.CT));
   for (const a of A.split(',').map(Number)) { const out = [];
     for (const b of Bs.split(',').map(Number)) { if (a === b) { out.push([b, null]); continue; }
@@ -7,6 +7,6 @@ const { start } = require('./arl53.js'); const [, , page, A = '0,1,2,3,4,5,6,7',
         while (X.sc[0] + X.sc[1] < R && g++ < 40000) { if (X.rd !== rd) { rd = X.rd; } if (X.st === 'in') { X.t = Math.min(X.t, .05); } D.P.dead = true; const s0 = X.sc[0] + X.sc[1]; if (X.st === 'go') t = X.tt; if (X.st === 'end') { X.t = Math.min(X.t, .02); } __adv(1, 1 / 30); if (X.sc[0] + X.sc[1] > s0) { dur.push(t); const w = X.F.filter(f => !f.dead && !f.me); hp[X.sc[0] + X.sc[1] > 0 ? (w[0] ? w[0].tm : 0) : 0] += w[0] ? w[0].hp / w[0].max : 0; } }
         const F = X.F.filter(f => !f.me), q = f => [Math.round(f.s.dmg / X.rd), Math.round(f.s.heal / X.rd)]; return { sc: X.sc.slice(), d: dur.reduce((x, y) => x + y, 0) / dur.length, q: [q(F[0]), q(F[F.length - 1])] }; }, [a, b, +rounds, +sk, +n]);
       out.push([b, r]); }
-    const N = ['воин', 'паладин', 'маг', 'жрец', 'охотник', 'бафер', 'ассасин', 'друид']; let w = 0, k = 0, d = 0; for (const [b, r] of out) if (r) { w += r.sc[0]; k += r.sc[0] + r.sc[1]; d += r.d; }
-    console.log('#' + JSON.stringify(out.filter(o => o[1]).map(([b, r]) => [a, b, r.sc[0], r.sc[1], +r.d.toFixed(1)]))); console.log(N[a].padEnd(8), out.map(([b, r]) => r ? `${N[b].slice(0, 3)} ${r.sc.join(':')} ${r.d.toFixed(0)}с` : '').filter(Boolean).join(' | '), ' ИТОГ', Math.round(w / k * 100) + '%', (d / 7).toFixed(0) + 'с'); }
+    const N = ['воин', 'паладин', 'маг', 'жрец', 'охотник', 'бафер', 'ассасин', 'друид', 'некромант']; let w = 0, k = 0, d = 0; for (const [b, r] of out) if (r) { w += r.sc[0]; k += r.sc[0] + r.sc[1]; d += r.d; }
+    console.log('#' + JSON.stringify(out.filter(o => o[1]).map(([b, r]) => [a, b, r.sc[0], r.sc[1], +r.d.toFixed(1)]))); console.log(N[a].padEnd(8), out.map(([b, r]) => r ? `${N[b].slice(0, 3)} ${r.sc.join(':')} ${r.d.toFixed(0)}с` : '').filter(Boolean).join(' | '), ' ИТОГ', Math.round(w / k * 100) + '%', (d / Math.max(1, out.filter(o => o[1]).length)).toFixed(0) + 'с'); }
   await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });

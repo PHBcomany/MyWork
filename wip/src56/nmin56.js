@@ -67,7 +67,7 @@ function necMin(G0,HV){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f
   m.o.position.y+=m.gy+d;m.bar.position.y+=y;m.rg.position.set(m.p.x,y+.05,m.p.z);m.rg.scale.setScalar((m.big?1:.66)*(rage?1.15+.08*Math.sin(T*9):1));m.rg.material.opacity=(rage?.85:.4)*(m.life!=null&&m.life<3?.35+.65*Math.abs(Math.sin(T*6)):1);
   if(m.o.visible&&Math.random()<dt*(rage?9:1.6)){const p=new V3(m.p.x+rnd(-.25,.25),y+(m.big?2.4:1.6),m.p.z+rnd(-.2,.2));rage?puff(lvl,p,pick([NSG,NSD]),.3,.08,.6,1.4):burst(lvl,p,NSG,1,.2,.7,.07,.7,-.6)}}
  // рассыпался: кости разлетаются, полоса и круг уходят
- function nkFall(m){if(m.lv!==lvl)return;lvl.remove(m.bar);lvl.remove(m.rg);m.dy=.7;m.hit=0;dying.push(m);const p=m.p,y=GH(p.x,p.z),n=m.big?12:7,Q=[];for(let i=0;i<n;i++)Q.push({a:rnd(0,6.28),v:rnd(1.2,3.2),u:rnd(3.4,6),s:rnd(.6,1)*(m.big?1.4:1),r:rnd(-9,9),h:rnd(.5,1.5)});
+ function nkFall(m){if(m.lv!==lvl)return;lvl.remove(m.bar);lvl.remove(m.rg);if(AN)lvl.remove(m.o);else{m.dy=.7;m.hit=0;dying.push(m)}const p=m.p,y=GH(p.x,p.z),n=m.big?12:7,Q=[];for(let i=0;i<n;i++)Q.push({a:rnd(0,6.28),v:rnd(1.2,3.2),u:rnd(3.4,6),s:rnd(.6,1)*(m.big?1.4:1),r:rnd(-9,9),h:rnd(.5,1.5)});
   props('nbone',n,1.25,(o,i,k,t)=>{const q=Q[i],T0=Math.min(t,(q.u+Math.sqrt(q.u*q.u+30*q.h))/15);let h=q.h+q.u*T0-7.5*T0*T0;h=Math.max(.06,h);o.position.set(p.x+Math.cos(q.a)*q.v*T0,y+h,p.z+Math.sin(q.a)*q.v*T0);o.rotation.set(q.r*T0,q.a,PI/2*Math.min(1,T0*2)+q.r*.6*T0);o.scale.setScalar(q.s*(k>.75?(1-k)/.25:1)+.001)});
   puff(lvl,new V3(p.x,y+.9,p.z),NSG,.5,m.big?2.6:1.7,.3);burst(lvl,new V3(p.x,y+1,p.z),NSG,8,1.4,2.2,.1,.8,-.8);if(p.distanceTo(P.pos)<18)sfx('bones',{v:.6})}
  // свободное место рядом с точкой c
