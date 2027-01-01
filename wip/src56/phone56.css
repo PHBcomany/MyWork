@@ -65,3 +65,5 @@ body.touch #micro{padding:3px}body.touch #micro button{border:2px solid transpar
 @media(max-width:700px){body.touch .hint{max-width:calc(100% - 410px);font-size:13.5px;line-height:1.2}#dwt button{padding:4px 7px;font-size:13px}#clist .cbtn{font-size:13.5px;padding:0 1px}#clist .cbtn .ci{margin-right:6px}}
 .bk{display:none;align-items:center;height:32px;margin:0 0 6px;padding:0 11px 3px 8px;font:600 13px/1 Rubik,sans-serif;color:var(--k-ink);border:2px solid transparent;border-image:var(--i-bg) 12 fill/8px stretch;border-radius:0;background:none}
 @media(max-width:700px){body.touch #bossbar{min-width:0;width:calc(100% - 478px)}}
+/* обмен на самых низких экранах: кнопки «Готов» и «Отмена» не заходят на рамку окна */
+@media(max-height:385px){.tdb{gap:4px}.tdr{gap:3px}.tdo{padding:0 7px 2px}.tdn{min-height:24px}}

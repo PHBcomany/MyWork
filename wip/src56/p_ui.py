@@ -28,10 +28,13 @@ def pad(m):
     b = '--f:var(--q-%s);' % (f or g).group(1) + b
     return m.group(1) + '{' + b + '}'
 css = re.sub(r'([^{}]+)\{([^{}]*)\}', pad, css)
+css = re.sub(r'/\*.*?\*/\n?', '', css, flags=re.S)
 i = d.s.index('</style>')
 d.s = d.s[:i] + css.rstrip() + '\n' + d.s[i:]
 
 # ---------- разметка ----------
+# старый просмотрщик: пояснения в оформлении убираются до разбора, запятая в них ломала правило
+d.rep('let c=st.textContent;const H=[];','let c=st.textContent.replace(/\\/\\*[^]*?\\*\\//g,"");const H=[];')
 d.rep('<button class="btn ghost" id="invx">Закрыть</button>', '<span class="mon" id="invm"></span><button class="mx" id="invx" aria-label="Закрыть">✕</button>')
 d.rep('<button class="btn ghost" id="crx">Закрыть</button>', '<button class="mx" id="crx" aria-label="Закрыть">✕</button>')
 d.rep("closeModal();if(cur&&cur.leave)try{cur.leave()}", "closeModal();document.body.classList.remove('rcme');if(cur&&cur.leave)try{cur.leave()}")
