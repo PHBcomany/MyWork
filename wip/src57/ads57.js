@@ -17,7 +17,7 @@ const ADV=(()=>{
   st.n=0;st.t=now;keep();return true}
  // показать и идти дальше. Что бы ни случилось с рекламой, переход состоится
  function show(fn){const b=B();if(!b||run){fn();return}let op=0,end=0,lost=0,tm=0,id=0;const L=$('#load'),s=L.querySelector('span'),was=s.textContent;
-  s.textContent='Сейчас будет короткая реклама. Она помогает развивать игру.';SFX.hush(1);LDH=1;
+  s.textContent='Короткая реклама. Она помогает развивать игру.';SFX.hush(1);LDH=1;
   const fin=()=>{if(end)return;end=1;clearInterval(id);clearTimeout(tm);run=null;s.textContent=was;SFX.hush(0);LDH=0;fn()};
   run=w=>{if(w==='open'){op=1;clearTimeout(tm)}else fin()};
   setTimeout(()=>{if(end)return;tm=setTimeout(()=>{if(!op){ask('cancel');fin()}},5000);try{b.show()}catch(e){fin()}},900);

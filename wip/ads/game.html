@@ -7255,7 +7255,7 @@ function statG(p){const key=`${statKey()}|${p}|${GFXT==='high'?1:0}`;let G=STM.g
 // что на герое сейчас: по этой строке видно, что памятник пора вытесать заново
 const statKey=()=>C.id+C.col+(CVOX?CVOX.id+(CVOX.flip?'f':''):'')+appKey()+(S&&S.eq?Object.keys(S.eq).map(s=>{const i=S.eq[s];return i?`${s}${i.k|0}.${i.r}.${i.l}.${i.a||''}.${i.c||''}`:''}).join():'')+JSON.stringify(S&&S.look||0);
 // ===== Игра вместе: общее для сети и подземелья =====
-const GAMEV=57,NETV=56;
+const GAMEV=56;
 // Врагов этажа ведёт один игрок (own), остальные показывают их по его данным. Урон по своему герою каждый считает сам.
 const CO={list:[],hs:null,own:true,ow:null,me:'',ek:1,fk:'',sd:0,md:0,want:null,ev:[],n:0,hits:[],hn:0,now:0,wait:0,wt:0,
  // событие для друзей на этом этаже: хранится полторы секунды и уходит с каждым сообщением, поэтому не теряется
@@ -11130,7 +11130,7 @@ const ADV=(()=>{
   st.n=0;st.t=now;keep();return true}
  // показать и идти дальше. Что бы ни случилось с рекламой, переход состоится
  function show(fn){const b=B();if(!b||run){fn();return}let op=0,end=0,lost=0,tm=0,id=0;const L=$('#load'),s=L.querySelector('span'),was=s.textContent;
-  s.textContent='Сейчас будет короткая реклама. Она помогает развивать игру.';SFX.hush(1);LDH=1;
+  s.textContent='Короткая реклама. Она помогает развивать игру.';SFX.hush(1);LDH=1;
   const fin=()=>{if(end)return;end=1;clearInterval(id);clearTimeout(tm);run=null;s.textContent=was;SFX.hush(0);LDH=0;fn()};
   run=w=>{if(w==='open'){op=1;clearTimeout(tm)}else fin()};
   setTimeout(()=>{if(end)return;tm=setTimeout(()=>{if(!op){ask('cancel');fin()}},5000);try{b.show()}catch(e){fin()}},900);
@@ -11210,7 +11210,7 @@ function arnWin(n){if(!S)return;const a=arS();ARW={n:n||(ARW&&ARW.n)||1,tr:ARW?A
 const ARB=(()=>{const pf=()=>performance.now(),SK=[.2,.55,.95],BN=['слабые','средние','сильные'],SW='<svg viewBox="0 0 24 24"><path d="M8 4l-5 4.500L8 13V10h8V7H8zM16 11l5 4.500L16 20v-3H8v-3h8z"/></svg>';
  // B: мой сбор. host 1: собираю я. L: [[номер игрока, сторона]], g: зерно начатого боя, play: герой уже на арене
  let B=null,card=null,no='',nid=0,dk='',dT=0;const box=document.createElement('div');box.id='acall';box.className='pn';document.querySelector('#stage').appendChild(box);
- const gp=()=>MP._gp,live=p=>!!p&&gp().get(p.peer)===p&&p.hi&&!p.aw,stay=p=>!!p&&gp().get(p.peer)===p&&p.hi&&pf()-p.at<25000,win=()=>$('#modal').classList.contains('on')&&!!$('#arlb'),alien=p=>!!p.gv&&p.gv!==NETV,side=id=>{const q=B&&B.L.find(q=>q[0]===id);return q?q[1]:-1},cnt=t=>B.L.filter(q=>q[1]===t).length,sz=n=>`${n} на ${n}`,free=()=>!!S&&!!cur&&!!cur.walk&&!ANON&&cur!==views.dungeon&&!P.dead&&!LDN;
+ const gp=()=>MP._gp,live=p=>!!p&&gp().get(p.peer)===p&&p.hi&&!p.aw,stay=p=>!!p&&gp().get(p.peer)===p&&p.hi&&pf()-p.at<25000,win=()=>$('#modal').classList.contains('on')&&!!$('#arlb'),alien=p=>!!p.gv&&p.gv!==GAMEV,side=id=>{const q=B&&B.L.find(q=>q[0]===id);return q?q[1]:-1},cnt=t=>B.L.filter(q=>q[1]===t).length,sz=n=>`${n} на ${n}`,free=()=>!!S&&!!cur&&!!cur.walk&&!ANON&&cur!==views.dungeon&&!P.dead&&!LDN;
  function host(n){if(!S||ANON||!CO.me)return;B={host:1,to:CO.me,id:CO.me+'.'+(++nid),n:n||1,b:1,g:0,done:0,play:0,L:[[CO.me,0]],t:pf(),lv:S.lv||1};open();MP.push()}
  function join(p){if(!live(p)||!p.arh||p.arh.g||!free())return;if(alien(p)){toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, чтобы биться вместе`);return}cardOff();no=p.arh.id;B={host:0,to:p.peer,nm:p.nm,id:p.arh.id,n:p.arh.n,b:p.arh.b,g:0,done:0,play:0,L:p.arh.L,tm:-1,t:pf(),miss:0,lv:1};
   if($('#inv').classList.contains('on'))closeInv();if($('#vend').classList.contains('on'))closeVend();if($('#crw').classList.contains('on'))closeCraft();if(dwOn())dwOff();if(BM.on)bmClose();open();MP.push()}
@@ -11449,7 +11449,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   const six=a=>{const[h,t]=a.split('::'),H=h?h.split(':'):[],E=t?t.split(':'):[],L=t===undefined?H:[...H,...Array(Math.max(0,8-H.length-E.length)).fill('0'),...E],o=[];if(L.length!==8)return null;for(const x of L){const v=parseInt(x,16);if(!(v>=0&&v<65536))return null;o.push(v>>8,v&255)}return o};
   // kind 0: приглашение, 1: ответ. tag: ответ подходит только к своему приглашению
   function code(kind,tag,sdp,L){const g=k=>((new RegExp('^a='+k+':([^\\r\\n]*)','m').exec(sdp)||[])[1]||'').trim(),u=g('ice-ufrag'),p=g('ice-pwd'),f=(/^a=fingerprint:sha-256 ([0-9a-f:]{95})/im.exec(sdp)||[])[1];if(!u||!p||!f)throw new Error('устройство не дало ключ соединения');
-   const b=[16+kind,NETV&255,tag>>8,tag&255,u.length,p.length];let v=0,n=0;for(const c of u+p){v=v<<6|IB.indexOf(c);n+=6;if(n>=8){n-=8;b.push(v>>n&255);v&=(1<<n)-1}}if(n)b.push(v<<8-n&255);b.push(...f.split(':').map(x=>parseInt(x,16)),L.length);
+   const b=[16+kind,GAMEV&255,tag>>8,tag&255,u.length,p.length];let v=0,n=0;for(const c of u+p){v=v<<6|IB.indexOf(c);n+=6;if(n>=8){n-=8;b.push(v>>n&255);v&=(1<<n)-1}}if(n)b.push(v<<8-n&255);b.push(...f.split(':').map(x=>parseInt(x,16)),L.length);
    for(const c of L){const w=c.ip.includes(':');b.push(c.s|(w?2:0),...(w?six(c.ip):c.ip.split('.').map(Number)),c.p>>8,c.p&255)}const q=crc(b);b.push(q>>8,q&255);return pack(b)}
   // код можно вставить вместе со всем сообщением друга: находим его сами. Повреждённый код не проходит проверку суммы
   function read(t){t=String(t||'').slice(0,4000);for(const s of[t,t.replace(/[\s\u200b-\u200f\u2060\ufeff]+/g,'')])for(const w of s.match(/[0-9A-Za-z]{70,330}/g)||[]){const b=unpack(w);if(!b||b.length<60)continue;const e=b.splice(-2);if(crc(b)!==(e[0]<<8|e[1]))continue;
@@ -11477,7 +11477,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    ch.onmessage=e=>{const d=e.data;if(typeof d!=='string')return;if(d.charAt(0)==='!'){fin(+d.slice(1)||1000);return}s.onmessage&&s.onmessage(e)};ch.onclose=()=>fin(1006);
    // короткий обрыв связь переживает сама, после двенадцати секунд тишины считаем её потерянной
    pc.oniceconnectionstatechange=()=>{const v=pc.iceConnectionState;clearTimeout(T);if(v==='failed'||v==='closed')fin(1006);else if(v==='disconnected')T=setTimeout(()=>fin(1006),12000)};setTimeout(()=>s.onopen&&s.onopen(),0);return s}
-  const need=(t,kind)=>{const o=read(t);if(!o)throw new Error(String(t||'').trim()?'Код не подходит: скопируйте его целиком':'Сначала вставьте код друга');if(o.fmt!==1||o.gv!==(NETV&255))throw new Error('У друга другая версия игры. Поставьте одинаковые');if(o.kind!==kind)throw new Error(kind?'Это приглашение. Здесь нужен ответный код друга':'Это ответный код. Его вставляет тот, кто позвал');return o};
+  const need=(t,kind)=>{const o=read(t);if(!o)throw new Error(String(t||'').trim()?'Код не подходит: скопируйте его целиком':'Сначала вставьте код друга');if(o.fmt!==1||o.gv!==(GAMEV&255))throw new Error('У друга другая версия игры. Поставьте одинаковые');if(o.kind!==kind)throw new Error(kind?'Это приглашение. Здесь нужен ответный код друга':'Это ответный код. Его вставляет тот, кто позвал');return o};
   return{ok:!!RTC,ICE,MID,read,
    async probe(){const l=link(await mid());try{const G=look(l.pc);await l.pc.setLocalDescription(await l.pc.createOffer());return kind(await G)}finally{l.off()}},
    async invite(){const l=link(await mid()),tag=crypto.getRandomValues(new Uint16Array(1))[0],G=look(l.pc),of=await l.pc.createOffer();await l.pc.setLocalDescription(of);const L=await G;if(!L.length)throw new Error('нет подключения к Интернету');l.net=L.some(x=>x.s||x.ip.includes(':'))?1:0;l.code=code(0,tag,of.sdp,L);
@@ -11541,7 +11541,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   // plan: подземелье, которое герой открывает прямо сейчас. Друзья узнают о нём раньше, чем построится этаж. st 1: выбор уже окончательный
   // run: где поход друга. on: этаж у друга уже построен
   const run=p=>!p?null:p.v==='dungeon'?{sd:p.sd,md:p.md,f:p.f,on:1,st:1}:p.go?{sd:p.go[0],md:p.go[1],f:p.go[2],on:0,st:p.go[3]}:null;
-  const alien=p=>!!p.gv&&p.gv!==NETV,ord=(a,b)=>CO.first(a,0,b,0)?-1:1;
+  const alien=p=>!!p.gv&&p.gv!==GAMEV,ord=(a,b)=>CO.first(a,0,b,0)?-1:1;
   // кто из друзей уже в этом подземелье или как раз входит в него
   const mates=(d,md)=>[...gp.values()].filter(p=>{const r=p.hi&&!alien(p)&&run(p);return r&&r.md===md&&runD(r.f)===d}).sort((a,b)=>ord(a.peer,b.peer));
   function begin(md,f,w){plan={sd:w?w.sd:1+(Math.random()*2e9|0),md,f,st:w?1:0,from:vname(),t:performance.now()};cardOff();if(grp){lastG='';send()}}
@@ -11587,7 +11587,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
     if(!r.n)continue;readG(r,p);
     {const q=Array.isArray(r.rc)?r.rc:null,n=q?q[0]|0:0;if(p.rcn==null)p.rcn=n;else if(n&&n!==p.rcn){p.rcn=n;try{views.dungeon.coop.rcPull(p,q[1],q[2]|0)}catch(e){console.warn(e)}}}
     say1(p,r,'g'+q.peer,'grp');try{TRD.got(p,r.tr)}catch(e){console.warn(e)}
-    if(!p.hi){p.hi=1;addMsg('grp','',`${p.nm} в игре`,0,1);toast(performance.now()-joinedAt>2500?`${p.nm} присоединяется к игре`:`С вами ${p.nm}, ${where(p)}`);if(r.gv&&r.gv!==NETV)toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, иначе подземелья не совпадут`)}
+    if(!p.hi){p.hi=1;addMsg('grp','',`${p.nm} в игре`,0,1);toast(performance.now()-joinedAt>2500?`${p.nm} присоединяется к игре`:`С вами ${p.nm}, ${where(p)}`);if(r.gv&&r.gv!==GAMEV)toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, иначе подземелья не совпадут`)}
     else if(p.fk&&p.fk!==CO.fk&&cur===views.dungeon&&p.sd===CO.sd&&p.md===CO.md&&p.f===views.dungeon.F&&!p.bad){p.bad=1;toast('Этаж у вас и у друга построен по-разному. Поставьте одну и ту же версию игры')}
     notice(p);ptT=0;tgT=Math.min(tgT,.15)}
    if(tab==='grp'&&chatOpen&&!lan)renderGrp()}
@@ -11632,7 +11632,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    if($('#tg')&&(tgT-=rd)<=0){tgT=1.2;look();tgDraw()}
    if(plan&&cur!==views.dungeon&&now-plan.t>20000){plan=null;lastG=''}if((gtT-=rd)<=0){gtT=.35;gateSync();cardTick(now)}try{TRD.tick()}catch(e){console.warn(e)}try{ARB.tick()}catch(e){console.warn(e)}}
   function send(away){if(!grp)return;CO.now=0;const v=plan&&cur===views.dungeon?plan.from:vname(),lk=myLook();if(lk!==lastLook){lastLook=lk;lookT=3}
-   const o={v,c:S?S.c:0,n:S?myName():'',lv:S?S.lv||1:1,x:r2(P.pos.x),z:r2(P.pos.z),fa:r2(P.face),m:r2(P.mv||0),hp:P.max?r2(Math.max(0,P.hp/P.max)):1,gv:NETV};
+   const o={v,c:S?S.c:0,n:S?myName():'',lv:S?S.lv||1:1,x:r2(P.pos.x),z:r2(P.pos.z),fa:r2(P.face),m:r2(P.mv||0),hp:P.max?r2(Math.max(0,P.hp/P.max)):1,gv:GAMEV};
    if(P.y>.03||P.y<-.03)o.y=r2(P.y);if(v==='city'&&nyNet())o.ny=nyNet();if(myGSay)o.say=myGSay;if(lookT>0)o.ap=lk;if(away||document.hidden)o.aw=1;if(P.dead)o.dd=1;{const t=TRD.net();if(t)o.tr=t}if(MPR)o.rc=MPR;if(plan)o.go=[plan.sd,plan.md,plan.f,plan.st];
    if(v==='dungeon'){o.fk=CO.fk;o.fl=views.dungeon.F;o.sd=CO.sd;o.md=CO.md;o.ek=CO.ek;o.q=++seq;if(P.h&&P.h.userData.danger)o.dg=1;if(P.gather)o.ga=1;{const q=tal('dance');if(q)o.dn=q}if(P.shd>0&&!ANON)o.sh=P.shc|0;if(P.rune&&P.rune.t>0)o.rn=RNS.indexOf(P.rune.k||'rune')+1;if(rch&&!rch.go)o.rd=1+Math.round(rch.c.t*10);const c=views.dungeon.CP;if(c&&S.cpet)o.cp=[PETK.indexOf(S.cpet.k),r2(c.p.x),r2(c.p.z),r2(c.o.rotation.y),c.sp?2:c.lp?3:c.at>0?1:c.tg?4:0,S.cpet.c];const nk=views.dungeon.nk();if(nk.length)o.mn=nk;
     if(CO.list.length){if(CO.ev.length)o.ev=CO.ev;if(CO.own){o.w=views.dungeon.coop.snap();const ak={};for(const p of CO.list)if(p.hn)ak[p.peer]=p.hn;o.ak=ak}else{if(CO.hits.length)o.hits=CO.hits;o.to=CO.ow.peer}}}
@@ -11788,9 +11788,9 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    try{if(await hash(m.p)!==o.i||!await SB.verify(SH,await SB.importKey('raw',un(m.p),EC('ECDSA'),false,['verify']),un(m.s),te.encode(m.b)))return}catch(e){return}
    q=RM.get(o.i);if(q&&!(o.a>q.a))return;const t=now(),r={i:o.i,a:+o.a||0,x:lim(o.x,0,2),at:t,t0:q&&!q.x?q.t0:t,tp,k:cut(o.k,100),n:cut(o.n,18)||'Игрок',c:lim(o.c,0,CL.length-1),s:o.s?1:0,l:lim(o.l,1,MAXLV),q:lim(o.q,1,MAXP),w:lim(o.w,0,3),f:lim(o.f,0,80),m:lim(o.m,0,2),t:lim(o.t,0,15),g:lim(o.g,0,1e4)};
    RM.set(o.i,r);if(!r.x&&(!q||q.x)&&tp==='r')fresh(r)}
-  const rooms=()=>[...RM.values()].filter(r=>!r.x&&r.tp==='r').sort((a,b)=>(b.g===NETV)-(a.g===NETV)||(b.q<MAXP)-(a.q<MAXP)||b.t0-a.t0),mayIn=r=>r.g===NETV&&r.q<MAXP;
+  const rooms=()=>[...RM.values()].filter(r=>!r.x&&r.tp==='r').sort((a,b)=>(b.g===GAMEV)-(a.g===GAMEV)||(b.q<MAXP)-(a.q<MAXP)||b.t0-a.t0),mayIn=r=>r.g===GAMEV&&r.q<MAXP;
   // ---- своя комната ----
-  const desc=()=>{const v=MP.place();return{g:NETV,n:MP.name(),c:S?S.c:0,s:S&&S.app&&S.app.g==='f'?1:0,l:S?S.lv||1:1,q:Math.min(MAXP,1+MP.friends().length),w:Math.max(0,PLC.indexOf(v)),f:v==='dungeon'?views.dungeon.F:0,m:v==='dungeon'?runMd():0,t:net?net.nat|(net.v6?4:0)|(net.mid?8:0):0}},
+  const desc=()=>{const v=MP.place();return{g:GAMEV,n:MP.name(),c:S?S.c:0,s:S&&S.app&&S.app.g==='f'?1:0,l:S?S.lv||1:1,q:Math.min(MAXP,1+MP.friends().length),w:Math.max(0,PLC.indexOf(v)),f:v==='dungeon'?views.dungeon.F:0,m:v==='dungeon'?runMd():0,t:net?net.nat|(net.v6?4:0)|(net.mid?8:0):0}},
    sign=async(R,o)=>{const b=JSON.stringify(o);return JSON.stringify({b,p:R.sg.p,s:b64(await SB.sign(SH,R.sg.k,te.encode(b)))})};
   // x 1: комната закрыта, 2: спрятана из списка, но те, кто в ней был, могут вернуться
   async function say(f,x){const R=my;if(!R||R.hid&&!x)return;const t=now();if(!f&&t-R.t<3000){R.more=1;return}R.t=t;R.more=0;const d=desc();R.key=JSON.stringify(d);
@@ -11806,7 +11806,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   async function ask(tp,m){const R=my;if(!R||tp!=='j/'+R.i||typeof m.k!=='string'||m.k.length>100||typeof m.z!=='string'||m.z.length>1600)return;const G=R.ask.get(m.k);if(G){if(G.z)pub('a/'+G.g,JSON.stringify({z:G.z,c:m.c|0}));return}
    if(R.ask.size>240||R.n>15)return;R.n++;const q={g:'',z:''};R.ask.set(m.k,q);let key,o;try{key=await both(R.dh.k,m.k,R.i+R.sc);o=await unlock(key,m.z);q.g=await hash(m.k)}catch(e){return}
    const tell=async a=>{q.z=await lock(key,a);pub('a/'+q.g,JSON.stringify({z:q.z}))},F=FAR.read(o.o),ips=F?F.L.filter(c=>c.s===1||c.ip.includes(':')).map(c=>c.ip):[];ips.push('w'+cut(o.w,16));
-   if((o.g|0)!==NETV||!F)return tell({no:'ver'});if(ips.some(i=>R.ban.has(i)))return tell({no:'ban'});if(MP.friends().length>=MAXP-1)return tell({no:'full'});if(R.wait>5)return tell({no:'busy'});
+   if((o.g|0)!==GAMEV||!F)return tell({no:'ver'});if(ips.some(i=>R.ban.has(i)))return tell({no:'ban'});if(MP.friends().length>=MAXP-1)return tell({no:'full'});if(R.wait>5)return tell({no:'busy'});
    R.wait++;let l=null;try{l=await FAR.reply(o.o);if(my===R){await tell({a:l.code});const s=await l.up(3e4);if(my!==R||!MP.lan||!MP.lan.host)s.close(4000);else{FAR.pipe(s,MP.lan.url,id=>R.ln.set(id,{s,ips}));tip1('rmkick','Игрок входит в вашу комнату. Убрать его можно в окне «Играть вместе»')}}else l.off()}catch(e){if(!q.z)try{await tell({no:'err'})}catch(_){}}R.wait--}
   const can=id=>!!(my&&my.ln.has(id));
   function kick(id){const l=my&&my.ln.get(id);if(!l)return;l.ips.forEach(i=>my.ban.add(i));my.ln.delete(id);l.s.close(4006);sfx('click')}
@@ -11814,7 +11814,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   const NO={ver:'У хозяина комнаты другая версия игры. Поставьте одинаковые',ban:'Хозяин комнаты вас больше не пускает',full:'В комнате уже десять героев',busy:'В комнату сейчас входят другие игроки. Попробуйте через минуту'};
   async function join(r,q){if(jn||my||MP.lan||!OK||!r)return 0;const J=jn={r,st:0};bad=null;cardOff();draw();let l=null,tp='',iv=0,ok=0;const die=t=>new Error(t);
    try{l=J.l=await FAR.invite();if(jn!==J)throw die('');J.st=1;draw();for(let k=0;k<20&&!live();k++)await wait(250);if(!live())throw die('Список комнат не отвечает. Проверьте Интернет');
-    const dh=await pair('ECDH',['deriveBits']),key=await both(dh.k,r.k,r.i+(r.sc||'')),z=await lock(key,{g:NETV,n:MP.name(),c:S.c,l:S.lv||1,w:SID,o:l.code});tp='a/'+await hash(dh.p);sub(tp);
+    const dh=await pair('ECDH',['deriveBits']),key=await both(dh.k,r.k,r.i+(r.sc||'')),z=await lock(key,{g:GAMEV,n:MP.name(),c:S.c,l:S.lv||1,w:SID,o:l.code});tp='a/'+await hash(dh.p);sub(tp);
     // заявку повторяем, пока хозяин не ответит: одно сообщение может потеряться
     const an=await new Promise((yes,no)=>{let n=0;J.no=()=>no(die(''));const f=()=>{if(n>6)no(die('Хозяин комнаты не отвечает. Возможно, комната уже закрыта'));else pub('j/'+r.i,JSON.stringify({k:dh.p,z,c:n++}))};WAIT.set(tp,async m=>{try{yes(await unlock(key,m.z))}catch(e){}});iv=setInterval(f,2500);setTimeout(f,200)});clearInterval(iv);
     if(jn!==J)throw die('');if(!an.a)throw die(NO[an.no]||'Хозяин комнаты сейчас не может вас принять');J.st=2;draw();await l.take(an.a);const s=await l.up(25e3);if(jn!==J){s.close();throw die('')}
@@ -11860,7 +11860,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
    HARD='Так бывает, если мобильный оператор или роутер не пропускает прямое соединение. Помогает другая сеть: домашний Wi‑Fi вместо мобильного Интернета или наоборот.',
    // у обоих «жёсткая» сеть и нет посредника: скорее всего, не соединимся. Честно говорим об этом заранее, но войти не запрещаем
    tight=r=>net&&(r.t&3)===2&&net.nat===2&&!(r.t&4&&net.v6)&&!(r.t&8)&&!net.mid;
-  const row=r=>{const c=CL[r.c],no=r.g!==NETV?r.g>NETV?'нужна новая версия':'старая версия':r.q>=MAXP?'мест нет':'';return`<div class="tgr rmr" style="--c:${hx(c.col)}"><i class="rmi">${svg(c.ic)}</i><div><b>${esc(r.n)}</b><span>${clsN(c,{g:r.s?'f':'m'})}, ${r.l} ур. · ${pl(r)}${tight(r)?' · сеть может не пустить':''}</span></div><em>${PPL}${r.q}/${MAXP}</em>${no?`<span class="rmx">${no}</span>`:`<button class="btn" data-rm="${esc(r.i)}">Войти</button>`}</div>`};
+  const row=r=>{const c=CL[r.c],no=r.g!==GAMEV?r.g>GAMEV?'нужна новая версия':'старая версия':r.q>=MAXP?'мест нет':'';return`<div class="tgr rmr" style="--c:${hx(c.col)}"><i class="rmi">${svg(c.ic)}</i><div><b>${esc(r.n)}</b><span>${clsN(c,{g:r.s?'f':'m'})}, ${r.l} ур. · ${pl(r)}${tight(r)?' · сеть может не пустить':''}</span></div><em>${PPL}${r.q}/${MAXP}</em>${no?`<span class="rmx">${no}</span>`:`<button class="btn" data-rm="${esc(r.i)}">Войти</button>`}</div>`};
   // игры в той же сети Wi‑Fi видны и без Интернета. Если комната этого героя уже есть в списке, второй раз её не показываем
   const WF='<svg viewBox="0 0 24 24"><circle cx="12" cy="18" r="2.2"/><path d="M6.6 13.4a8 8 0 0 1 10.8 0l1.7-1.9a10.5 10.5 0 0 0-14.2 0zM2.9 9.2a13.6 13.6 0 0 1 18.2 0l1.7-1.9a16.1 16.1 0 0 0-21.6 0z"/></svg>',
    nrow=g=>`<div class="tgr rmr" style="--c:#6fb4e8"><i class="rmi">${WF}</i><div><b>${esc(g.n)}</b><span>Рядом, в вашей сети Wi‑Fi</span></div><em>${PPL}${g.q}/${MAXP}</em><button class="btn" data-n="${g.i}">Войти</button></div>`;
@@ -11964,7 +11964,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   const mk=(p,id,a,s)=>({p,to:p.peer,id,nm:p.nm,a,s,v:1,ok:0,hv:0,hr:0,hs:0,me:RZ(),he:RZ(),pk:pk(RZ()),t:pf(),ht:-1e5,dq:0,seen:0});
   function begin(p,id){D=mk(p,id,0,2);open();MP.push()}
   function call(p){if(!p||!town()||D&&D.s>1)return;if(ask&&ask.p===p){accept();return}
-   if(!can(p)){toast(p.aw?`У героя ${p.nm} свёрнута игра`:`${p.nm} не в столице. Меняться можно только там`);return}if(p.gv&&p.gv!==NETV){toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, чтобы меняться вещами`);return}
+   if(!can(p)){toast(p.aw?`У героя ${p.nm} свёрнута игра`:`${p.nm} не в столице. Меняться можно только там`);return}if(p.gv&&p.gv!==GAMEV){toast(`У героя ${p.nm} другая версия игры. Поставьте одинаковые, чтобы меняться вещами`);return}
    if(dist(p)>NEAR+.5){toast(`${p.nm} тоже в столице. Подойдите ближе, чтобы обменяться`);return}if(p.tb){toast(`${p.nm} сейчас меняется с другим`);return}if(D&&D.p===p)return;
    D=mk(p,Math.random().toString(36).slice(2,10),1,1);card();sfx('click');MP.push()}
   // закончить без обмена. got 1: друг уже знает
@@ -12054,7 +12054,7 @@ const XF=(()=>{
   return k<=0?`сегодня в ${hm(d)}`:k===1?`вчера в ${hm(d)}`:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+(d.getFullYear()!==n.getFullYear()?` ${d.getFullYear()} года`:'')}
 
  // ---- что отправляем и что принимаем ----
- function pack(){save();const d=JSON.parse(JSON.stringify(DB));delete d.del;for(const c of d.chars)delete c.away;return{g:'dungeons',k:'heroes',v:NETV,now:Date.now(),from:dev(),db:d}}
+ function pack(){save();const d=JSON.parse(JSON.stringify(DB));delete d.del;for(const c of d.chars)delete c.away;return{g:'dungeons',k:'heroes',v:GAMEV,now:Date.now(),from:dev(),db:d}}
  // текст мог испортиться по дороге, а файл могли поправить руками: берём только числа, списки и строки без разметки
  function clean(o,d){if(o===null||typeof o==='boolean')return o;if(typeof o==='number')return isFinite(o)?o:0;if(typeof o==='string')return o.slice(0,2000).replace(/[<>"&]/g,'');
   if(typeof o!=='object'||d>9)return null;if(Array.isArray(o))return o.slice(0,2e4).map(x=>clean(x,d+1));
@@ -12070,7 +12070,7 @@ const XF=(()=>{
  // near: пришло по Wi‑Fi только что, поэтому разницу в часах двух устройств можно убрать
  function read(t,near){let p=null;try{p=JSON.parse(t)}catch(e){}if(p&&!near){const raw=Array.isArray(p.chars),q=sigSt(t.trim(),p,raw?p.at:p.now);if(q===3||!raw&&p.g==='dungeons'&&q!==2&&(q||(p.v|0)>50))throw new Error('Этот файл правили вне игры, поэтому герои из него не переносятся')}if(p&&Array.isArray(p.chars))p={g:'dungeons',k:'heroes',v:0,db:p};
   if(!p||p.g!=='dungeons'||p.k!=='heroes'||!isO(p.db)||!Array.isArray(p.db.chars))throw new Error('Это не файл с героями Данженса');
-  if((p.v|0)>NETV)throw new Error(`Эти герои из новой версии игры (${p.v|0}), а здесь ${NETV}. Сначала обновите игру`);
+  if((p.v|0)>GAMEV)throw new Error(`Эти герои из новой версии игры (${p.v|0}), а здесь ${GAMEV}. Сначала обновите игру`);
   const off=near&&p.now>0?Date.now()-p.now:0,seen={},L=p.db.chars.slice(0,4).map(c=>heroOk(c,off)).filter(c=>c&&!seen[c.id]&&(seen[c.id]=1));if(!L.length)throw new Error('В этом сохранении нет героев');
   const t0=p.db.pt>0?p.db.pt:p.db.at>0?p.db.at:0;return{from:String(p.from||'').slice(0,12),now:near?0:p.now>0?p.now:t0,chars:L,acc:isO(p.db.acc)?clean(p.db.acc,0):null,pt:t0?t0+off:0}}
  const decN2=a=>(Array.isArray(a.dec)?a.dec.length:0)+(isO(a.decS)?Object.keys(a.decS).reduce((n,k)=>n+(a.decS[k]|0),0):0);
@@ -12099,7 +12099,7 @@ const XF=(()=>{
    if(snd)tell(l);else g.presence({mv:1,r:'r',d:dev()});
    if(hand)setTimeout(()=>{if(links.includes(l)&&mode==='r'&&!got&&![...l.P.values()].some(r=>r.r==='s'))toast('На том устройстве ещё не нажали «Отправить отсюда»')},2500)
   }).catch(e=>{cut1(l);if(hand)toast(String(e&&e.message||e).slice(0,120));draw()})}
- function tell(l,x){l.g.presence(Object.assign({mv:1,r:'s',id:snd.id,v:NETV,d:dev(),hs:snd.hs,n:snd.parts.length,len:snd.len,sum:snd.sum},x))}
+ function tell(l,x){l.g.presence(Object.assign({mv:1,r:'s',id:snd.id,v:GAMEV,d:dev(),hs:snd.hs,n:snd.parts.length,len:snd.len,sum:snd.sum},x))}
  // пересылка пропускает не больше 90 сообщений в секунду
  function pump(){if(sendT||!snd||!snd.q.length)return;const w=sentT+18-performance.now();if(w>0){sendT=setTimeout(()=>{sendT=0;pump()},w);return}const a=snd.q.shift();sentT=performance.now();if(links.includes(a.l))tell(a.l,{to:a.p,i:a.i,x:snd.parts[a.i]});pump()}
  function hear(l,p,r){
@@ -12125,7 +12125,7 @@ const XF=(()=>{
   if(m==='s'){const p=pack(),t=asc(JSON.stringify(p)),L=[];for(let i=0;i<t.length;i+=PART)L.push(t.slice(i,i+PART));snd={id:rid(),parts:L,len:t.length,sum:sum(t),hs:p.db.chars.map(c=>[nm1(c.name),c.S.c,c.S.lv||1]),q:[],st:'',i:0,w:null,sq:0,fin:null}}
   const g=++gen;Promise.resolve(was).then(()=>{if(g===gen)host()});findT=performance.now()+300;T=setInterval(tick,250);draw()}
  const offers=()=>{const o=new Map();for(const l of links)for(const[p,r]of l.P)if(r.r==='s'&&typeof r.id==='string'&&!o.has(r.id))o.set(r.id,{l,p,r});return[...o.values()].slice(0,5)};
- function want(id){const o=offers().find(o=>o.r.id===id);if(!o||got)return;const r=o.r,n=r.n|0;if((r.v|0)>NETV){toast(`На том устройстве версия ${r.v|0}, а здесь ${NETV}. Сначала обновите игру`);return}if(n<1||n>900)return;err='';got={l:o.l,p:o.p,id:r.id,n,len:r.len|0,sum:r.sum>>>0,d:String(r.d||'').slice(0,12),parts:[],t:0,t0:performance.now(),ok:0};ask();draw()}
+ function want(id){const o=offers().find(o=>o.r.id===id);if(!o||got)return;const r=o.r,n=r.n|0;if((r.v|0)>GAMEV){toast(`На том устройстве версия ${r.v|0}, а здесь ${GAMEV}. Сначала обновите игру`);return}if(n<1||n>900)return;err='';got={l:o.l,p:o.p,id:r.id,n,len:r.len|0,sum:r.sum>>>0,d:String(r.d||'').slice(0,12),parts:[],t:0,t0:performance.now(),ok:0};ask();draw()}
 
  // ---- что из пришедшего взять ----
  // здешний герой новее. Отданного отсюда и сыгранного там не сравниваем: продолжение у того, кто пришёл

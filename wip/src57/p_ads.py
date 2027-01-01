@@ -1,6 +1,6 @@
-# p_ads.py <вход> <выход> : реклама на каждом третьем переходе (только в приложении, где её умеет показать сама программа)
-# и номер версии 57. Для игры вместе версии 56 и 57 подходят друг другу: правила и мир не менялись
-import sys, os, re
+# p_ads.py <вход> <выход> : реклама на каждом третьем переходе (только в приложении, где её умеет показать сама программа).
+# Номер версии не меняется: правила, мир и сохранение те же, сборки с рекламой и без неё играют вместе
+import sys, os
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from lib import Doc
 d = Doc(sys.argv[1], 'ads')
@@ -19,13 +19,4 @@ d.rep("if(v!=='dungeon'&&SEEN[v])go(v,arg);else loadS(t,()=>{SEEN[v]=1;go(v,arg)
 # следующий этаж
 d.rep("function descend(){loadS(`${biome(F+1).n}: этаж ${F+1}`,()=>{const b0=B;build(F+1,1);toast(B!==b0?`Этаж ${F}: ${B.n}`:`Этаж ${F}: враги стали сильнее`)})}",
       "function descend(){const ad=!LDN&&ADV.hop('f',CO.list.length>0);loadS(`${biome(F+1).n}: этаж ${F+1}`,()=>{const b0=B;build(F+1,1);toast(B!==b0?`Этаж ${F}: ${B.n}`:`Этаж ${F}: враги стали сильнее`)},ad)}")
-# номер версии: в окне настроек 57, а для игры вместе общий номер 56
-d.rep("const GAMEV=56;", "const GAMEV=57,NETV=56;")
-n = 0
-for a in ["alien=p=>!!p.gv&&p.gv!==GAMEV", "const b=[16+kind,GAMEV&255", "o.gv!==(GAMEV&255)", "if(r.gv&&r.gv!==GAMEV)", ",gv:GAMEV}", ",gv:GAMEV,", "(b.g===GAMEV)-(a.g===GAMEV)", "mayIn=r=>r.g===GAMEV", "const desc=()=>{const v=MP.place();return{g:GAMEV", "if((o.g|0)!==GAMEV", "lock(key,{g:GAMEV", "no=r.g!==GAMEV?r.g>GAMEV?", "if(p.gv&&p.gv!==GAMEV)",
-          # перенос героев между устройствами: сохранение тоже не менялось
-          "k:'heroes',v:GAMEV", "if((p.v|0)>GAMEV)", "а здесь ${GAMEV}. Сначала", "id:snd.id,v:GAMEV", "if((r.v|0)>GAMEV)"]:
-    c = d.s.count(a)
-    if c: d.s = d.s.replace(a, a.replace('GAMEV', 'NETV')); n += c
-print('сетевых мест', n, 'осталось GAMEV', len(re.findall(r'\bGAMEV\b', d.s)))
 d.save(sys.argv[2])
