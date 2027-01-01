@@ -52,7 +52,7 @@ function necMin(G0,HV){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f
      hSkl(3,(x,y,z,c,e)=>{v.s(x,y-3,z+2,c);if(e)g.s(x,y-3,z+2,S1)},B)},1,.1)}})}
 //@core
  // ===== Скелеты некроманта: встают из земли, дерутся рядом с героем, враги отвлекаются на них =====
- const NK=[],NKM=new Set(),NKD={agile:1,h:2.15,col:0xe0d6be,loot:[]},NKG={charger:1,h:3.2,col:0xe0d6be,loot:[]},NKW=.34,NKZ=new V3();let nkR=0,NKP=null,nkMs=1,nkMt=0;
+ const NK=[],NKM=new Set(),NKD={agile:1,h:2.15,col:0xe0d6be,loot:[]},NKG={charger:1,h:3.2,col:0xe0d6be,loot:[]},NKW=.42,NKZ=new V3();let nkR=0,NKP=null,nkMs=1,nkMt=0;
  const nkCap=()=>3+(tal('skn')?1:0),nkMax=()=>P.max*.4*(1+tal('skhp')/100),nkLife=()=>20+tal('skt');
  // запись скелета: своего или друга. Двигается теми же движениями, что и враги на двух ногах
  const nkMob=(big,k)=>mob(big?'nkB':'nk'+k%3,()=>necMin(big?1:0,k%3));
@@ -72,9 +72,9 @@ function necMin(G0,HV){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f
   puff(lvl,new V3(p.x,y+.9,p.z),NSG,.5,m.big?2.6:1.7,.3);burst(lvl,new V3(p.x,y+1,p.z),NSG,8,1.4,2.2,.1,.8,-.8);if(p.distanceTo(P.pos)<18)sfx('bones',{v:.6})}
  // свободное место рядом с точкой c
  function nkSpot(c,a,r){for(const w of[0,.7,-.7,1.5,-1.5,2.4,-2.4,PI]){const x=c.x+Math.sin(a+w)*r,z=c.z+Math.cos(a+w)*r;if(cell(x,z)&&!blocked(x,z)&&!inProp(x,z,.25))return new V3(x,0,z)}return new V3(c.x,0,c.z)}
- // поднять скелета. Мест нет: у самого старого срок и здоровье начинаются заново
+ // поднять скелета. Мест нет: у самого старого срок и здоровье начинаются заново, и 6 с он бьёт вдвое чаще
  function nkRaise(p,big,cap,life){const L=NK.filter(m=>!!m.big===!!big);cap=big?1:cap||nkCap();life=life||nkLife();
-  if(L.length>=cap){const m=L.sort((a,b)=>a.life-b.life)[0];m.life=Math.max(m.life,life);m.hp=m.max;puff(lvl,m.p.clone().setY(GH(m.p.x,m.p.z)+1),NSG,.5,1.9,.35);orbit(lvl,{pos:m.p,y:0,gh:GH(m.p.x,m.p.z)},[NSG,NSW],10,{k:2,r0:.8,r1:.3,w:6,y0:.1,y1:2,life:.6,s:.2});return m}
+  if(L.length>=cap){const m=L.sort((a,b)=>a.life-b.life)[0];m.life=Math.max(m.life,life);m.hp=m.max;m.rt=TT+6;puff(lvl,m.p.clone().setY(GH(m.p.x,m.p.z)+1),NSG,.5,1.9,.35);orbit(lvl,{pos:m.p,y:0,gh:GH(m.p.x,m.p.z)},[NSG,NSW],10,{k:2,r0:.8,r1:.3,w:6,y0:.1,y1:2,life:.6,s:.2});return m}
   let k=0;while(NK.some(m=>m.k===k))k++;if(k>7)return null;const m=nkRec(big,p,k,1);m.max=m.hp=nkMax()*(big?3:1);m.life=life;m.tt=k*.07;m.o.rotation.y=P.face;NK.push(m);return m}
  function nkArmy(){const n=nkCap()+1,c=P.pos.clone();nkR=TT+10;for(const m of NK){m.life=Math.max(m.life,nkLife());m.hp=m.max}for(let i=NK.filter(m=>!m.big).length;i<n;i++)later(i*.05,()=>{if(!P.dead)nkRaise(nkSpot(c,P.face+PI/4+i/n*PI*2,1.9),0,n)});if(tal('skg'))nkRaise(nkSpot(c,P.face,2.3),1);floater(c.clone().add(new V3(0,.8,0)),'Армия мёртвых!','crit')}
  function nkDie(m){const i=NK.indexOf(m);if(i<0)return;NK.splice(i,1);nkFall(m);const q=ANON?0:tal('skx');if(q&&!P.dead){const c=m.p.clone();nkBoom(c);CO.push('fd',8,r2(c.x),r2(c.z),2.6,0);hk('',-1,()=>hitRound(c,m.big?3.6:2.6,baseD()*q/100))}}
@@ -89,9 +89,9 @@ function necMin(G0,HV){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f
   if(m.big){const c=e.pos.clone();shockwave(c,2.2,NSG,.35);shake=Math.max(shake,.14);for(const o of foes.slice())if(o!==e&&o.hp>0&&o.pos.distanceTo(c)<2.1)one(o,1.6);one(e,3)}else one(e,1);if(m.p.distanceTo(P.pos)<15)sfx('hit',{v:.4})}
  // место в строю: полукругом за спиной хозяина
  function nkPost(m,i,n){const a=P.face+PI+(n>1?(i-(n-1)/2)*.75:.5),r=1.75+(m.big?.5:0),x=P.pos.x+Math.sin(a)*r,z=P.pos.z+Math.cos(a)*r;return!blocked(x,z)&&!inProp(x,z,.2)&&los(P.pos,NKZ.set(x,0,z),1)?(m.pv||(m.pv=new V3())).set(x,0,z):P.pos}
- function nkTick(dt){const rage=nkR>TT;if(NK.length&&(nkMt-=dt)<=0){nkMt=.6;nkMs=Math.max(1,mods().spd*.92)}
+ function nkTick(dt){if(NK.length&&(nkMt-=dt)<=0){nkMt=.6;nkMs=Math.max(1,mods().spd*.92)}
   for(let i=NK.length-1;i>=0;i--){const m=NK[i];if(!m)continue;if(m.lv!==lvl){const q=nkRec(m.big,nkSpot(P.pos,P.face+PI+(i-(NK.length-1)/2)*.9,1.8),m.k,1);q.max=m.max;q.hp=m.hp;q.life=Math.max(m.life,6);q.tt=i*.07;q.o.rotation.y=P.face;NK[i]=q;continue}m.life-=dt;if(m.life<=0||P.dead){nkDie(m);continue}
-   if(m.up>0){nkShow(m,dt,false,m.dv,rage);continue}
+   const rage=nkR>TT||m.rt>TT;if(m.up>0){nkShow(m,dt,false,m.dv,rage);continue}
    m.cd-=dt*(rage?2:1);const dp=Math.hypot(P.pos.x-m.p.x,P.pos.z-m.p.z);if(dp>14)m.back=1;else if(dp<5)m.back=0;let tg=m.tg;if(tg&&!(tg.hp>0&&(tg===boss?!boss.dead:foes.includes(tg))&&tg.pos.distanceTo(P.pos)<14))tg=null;
    if((m.tt-=dt)<=0){m.tt=.35;const b=nkFoe(m);if(b&&b!==tg&&(!tg||b===P.lh||b.pos.distanceTo(m.p)+1.2<tg.pos.distanceTo(m.p)))tg=b}if(m.back)tg=null;if(tg!==m.tg){m.tg=tg;m.wt=0}
    let ds=0,fc=null;const sp=(m.big?4.4:5.3)*(rage?1.25:1)*nkMs;
@@ -106,12 +106,12 @@ function necMin(G0,HV){const B=TN(G0?0xd9ceb0:0xe4dabf),CL=TN(G0?0x3a3350:0x2c5f
    for(const a of L){let m=M.find(q=>q.k===a[0]);if(!m){m=nkRec(a[4]&4?1:0,NKZ.set(a[1],0,a[2]),a[0],a[4]&2);m.o.rotation.y=a[3];M.push(m);NKM.add(m)}const x=a[1]-m.p.x,z=a[2]-m.p.z,l=Math.hypot(x,z),k=l>6?1:Math.min(1,dt*11);m.p.x+=x*k;m.p.z+=z*k;m.o.rotation.y=lerpA(m.o.rotation.y,a[3],Math.min(1,dt*11));m.max=100;m.hp=Math.max(1,a[5]);if(a[4]&1&&!m.at)m.wind=m.wd=m.big?.5:.34;m.at=a[4]&1;nkShow(m,dt,l>.05&&!(m.wind>0),m.dv.set(Math.sin(m.o.rotation.y),0,Math.cos(m.o.rotation.y)),a[4]&8)}}
   for(const m of NKM)if(m.lv!==lvl)NKM.delete(m);else if(!CO.list.some(H=>H.nks&&H.nks.includes(m))){NKM.delete(m);nkFall(m)}}
  // что видят друзья: номер, место, поворот, что делает, здоровье
- const nkSnap=()=>NK.map(m=>[m.k,r2(m.p.x),r2(m.p.z),r2(Math.atan2(Math.sin(m.o.rotation.y),Math.cos(m.o.rotation.y))),(m.wind>0?1:0)|(m.up>0?2:0)|(m.big?4:0)|(nkR>TT?8:0),Math.max(1,Math.round(m.hp/m.max*100))]);
+ const nkSnap=()=>NK.map(m=>[m.k,r2(m.p.x),r2(m.p.z),r2(Math.atan2(Math.sin(m.o.rotation.y),Math.cos(m.o.rotation.y))),(m.wind>0?1:0)|(m.up>0?2:0)|(m.big?4:0)|(nkR>TT||m.rt>TT?8:0),Math.max(1,Math.round(m.hp/m.max*100))]);
  // ближайший скелет, на которого отвлёкся враг e, пока гонится за H: охотнее всего на того, кто его бьёт. a: питомец, которого он уже выбрал
  function nkFor(e,H,a){const o=H===P,L=o?NK:H.nks||[],old=e.nk;e.nk=null;if(!L.length||e.st!=='chase'||e.tnT>TT||e.taunt>0)return a;let b=null,bd=a?a.distanceTo(e.pos):e.pos.distanceTo(H.pos)-.5;for(const m of L){if(m.hp<=0||m.up>0)continue;const l=m.p.distanceTo(e.pos),d=l*(m===old?.8:1)*(m.big?.75:1)*((o?m.tg===e:l<2.2)?.5:1);if(d<bd){bd=d;b=m}}if(!b)return a;e.onPet=o?1:2;e.ptH=H;e.nk=b;return b.p}
  // ---- метка смерти: сильнее урон по врагу, слабее он сам. Погибшие под меткой встают скелетами ----
  function markIn(c,R0,t){const L=markAt(c,R0);for(const e of L)markOn(e,t);markSee(L,t);if(!L.length)floater(c.clone().add(new V3(0,.6,0)),'Никого','');return L}
- function markOn(e,t){const q=tal('mkt');e.mkT=TT+t;putSt('sund',e,t,20+tal('mkdm'));putSt('weak',e,t,15+tal('mkw'));aggro(e,P);if(q)dot(e,'soul',baseD()*q/100*t/8,t)}
+ function markOn(e,t){const q=tal('mkt');e.mkT=TT+t;putSt('sund',e,t,20+tal('mkdm'));putSt('weak',e,t,15+tal('mkw'));if(e!==boss)aggro(e,P);if(q)dot(e,'soul',baseD()*q/100*t/8,t)}
  // помеченный погиб
  function markDie(e){if((e.mkT||0)<=TT||P.dead||e.D&&e.D.tot)return;const c=e.pos.clone().setY(0),q=tal('mks');soulsFx([e],P);later(.35,()=>{if(!P.dead)nkRaise(nkSpot(c,0,0),0,nkCap()+1,14)});if(q){const L=foes.filter(o=>o!==e&&o.hp>0&&!((o.mkT||0)>TT)&&!(o.D&&o.D.tot)&&o.pos.distanceTo(c)<4.5).slice(0,5);if(L.length){for(const o of L){markOn(o,q);puff(lvl,c.clone().lerp(o.pos,.5).setY(GH(c.x,c.z)+.9),NSG,.5,1.4,.5,.4)}markSee(L,q);CO.push('fd',9,r2(c.x),r2(c.z),4.5,r2(q))}}}
  // жатва: души лечат, с талантом складываются в щит
