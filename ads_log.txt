@@ -1,0 +1,201 @@
+01-01 10:17:28.096 W/ErrorProcessor( 2492): onFatalError, processing error from engine(4)
+01-01 10:17:31.184 I/YandexAds( 4585): [Integration] Yandex Mobile Ads 8.6.0 integrated successfully
+01-01 10:17:31.246 I/YandexAds( 4585): [Integration] ------------------ AppLovin ------------------
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] AppLovin: NOT INTEGRATED
+01-01 10:17:31.246 I/YandexAds( 4585): [Integration] ---------------- AppLovinMax -----------------
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] AppLovinMax: NOT INTEGRATED
+01-01 10:17:31.246 I/YandexAds( 4585): [Integration] ------------------ Appnext -------------------
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] Appnext: NOT INTEGRATED
+01-01 10:17:31.246 I/YandexAds( 4585): [Integration] ------------------ BigoAds -------------------
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: AppOpen, Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.246 E/YandexAds( 4585): [Integration] BigoAds: NOT INTEGRATED
+01-01 10:17:31.246 I/YandexAds( 4585): [Integration] ----------------- Chartboost -----------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] Chartboost: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] --------------- DigitalTurbine ---------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded, Native
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] DigitalTurbine: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------- AdMob --------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: AppOpen, Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] AdMob: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ----------------- AdManager ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] AdManager: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------- InMobi -------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] InMobi: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ----------------- IronSource -----------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded, Native
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] IronSource: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ----------------- Mintegral ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: AppOpen, Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] Mintegral: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------- Moloco -------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded, Native
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] Moloco: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------ MyTarget ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MyTarget: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------- Pangle -------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: AppOpen, Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] Pangle: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------ PetalAds ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: AppOpen, Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] PetalAds: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------ StartApp ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] StartApp: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------- TapJoy -------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Interstitial, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] TapJoy: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------ UnityAds ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] UnityAds: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------- Vungle -------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: AppOpen, Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] Vungle: NOT INTEGRATED
+01-01 10:17:31.247 I/YandexAds( 4585): [Integration] ------------------ zMaticoo ------------------
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] MISSING ADAPTERS: Banner, Interstitial, Native, Rewarded
+01-01 10:17:31.247 E/YandexAds( 4585): [Integration] zMaticoo: NOT INTEGRATED
+01-01 10:17:38.012 I/zygote64( 4585):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:17:38.012 I/zygote64( 4585):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:17:38.012 I/zygote64( 4585):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:17:38.012 I/zygote64( 4585):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:17:38.012 I/zygote64( 4585):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.CapacitorWebView.<init>(android.content.Context, android.util.AttributeSet) (CapacitorWebView.java:17)
+01-01 10:17:38.013 I/zygote64( 4585):   at void com.getcapacitor.BridgeActivity.onCreate(android.os.Bundle) (BridgeActivity.java:28)
+01-01 10:17:38.308 D/Capacitor( 4585): Starting BridgeActivity
+01-01 10:17:38.357 D/Capacitor( 4585): Registering plugin instance: CapacitorCookies
+01-01 10:17:38.369 D/Capacitor( 4585): Registering plugin instance: WebView
+01-01 10:17:38.375 D/Capacitor( 4585): Registering plugin instance: CapacitorHttp
+01-01 10:17:38.378 D/Capacitor( 4585): Registering plugin instance: Lan
+01-01 10:17:38.384 D/Capacitor( 4585): Registering plugin instance: Save
+01-01 10:17:38.387 D/Capacitor( 4585): Registering plugin instance: Ads
+01-01 10:17:38.417 W/Capacitor( 4585): Unable to read file at path public/plugins
+01-01 10:17:38.438 D/Capacitor( 4585): Loading app at https://localhost
+01-01 10:17:38.507 D/Capacitor( 4585): App started
+01-01 10:17:38.523 D/Capacitor( 4585): App resumed
+01-01 10:17:38.526 D/Capacitor( 4585): Handling local request: https://localhost/
+01-01 10:17:39.906 D/Capacitor( 4585): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:17:39.999 D/Capacitor( 4585): Handling local request: https://localhost/three.min.js
+01-01 10:17:40.103 D/Capacitor( 4585): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:17:40.104 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:17:40.125 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:17:41.845 D/Capacitor( 4585): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:17:41.846 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:17:41.850 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:17:47.317 D/Capacitor( 4585): Handling local request: https://localhost/favicon.ico
+01-01 10:17:52.281 I/CapacitorCookies( 4585): Getting cookies at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=411&scalefactor=1.3125&dnt=0&gaid_reset=0&device_type=phone&os_name=android&os_version=8.0.0&manufacturer=unknown&model=Android%
+01-01 10:17:53.178 I/CapacitorCookies( 4585): Setting cookie 'pi=Tc9BvKDjTlz2NIOUz+1j2bvq8PmkaiFewJbE+FRyiaxreiPmgOd/PA6oYXC/+TwlJ1TvLvil0WRUZL73Dmh2pHnS13Q=; Expires=Sun, 31-Dec-2028 10:17:53 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly; Partitioned' at:
+01-01 10:17:53.267 I/CapacitorCookies( 4585): Setting cookie 'pi=Tc9BvKDjTlz2NIOUz+1j2bvq8PmkaiFewJbE+FRyiaxreiPmgOd/PA6oYXC/+TwlJ1TvLvil0WRUZL73Dmh2pHnS13Q=; Expires=Sun, 31-Dec-2028 10:17:53 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly; Partitioned' at:
+01-01 10:17:53.283 I/CapacitorCookies( 4585): Setting cookie 'i=B2hDjLymTGk7ttKUXKqWhdKZw7GSAme258bgIYOKAWrxkE5UG222fC2j9+QzP7aV9x1hS7xp88RMOPQTaTpvy/Y/ndA=; Expires=Sun, 31-Dec-2028 10:17:53 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly' at: 'https://yand
+01-01 10:17:53.381 I/CapacitorCookies( 4585): Setting cookie 'i=B2hDjLymTGk7ttKUXKqWhdKZw7GSAme258bgIYOKAWrxkE5UG222fC2j9+QzP7aV9x1hS7xp88RMOPQTaTpvy/Y/ndA=; Expires=Sun, 31-Dec-2028 10:17:53 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly' at: 'https://.yan
+01-01 10:17:53.429 I/CapacitorCookies( 4585): Setting cookie 'yandexuid=2704048681798798673; Expires=Sun, 31-Dec-2028 10:17:53 GMT; Domain=.yandex.com; Path=/; Secure' at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=411&scalefactor=1.3125
+01-01 10:17:53.447 I/CapacitorCookies( 4585): Setting cookie 'yandexuid=2704048681798798673; Expires=Sun, 31-Dec-2028 10:17:53 GMT; Domain=.yandex.com; Path=/; Secure' at: 'https://.yandex.com'
+01-01 10:17:53.496 I/CapacitorCookies( 4585): Setting cookie 'yashr=113113161798798673; Path=/; Domain=.yandex.com; Expires=Sat, 01 Jan 2028 10:17:53 GMT; Secure; HttpOnly; Partitioned' at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=411&
+01-01 10:17:53.535 I/CapacitorCookies( 4585): Setting cookie 'yashr=113113161798798673; Path=/; Domain=.yandex.com; Expires=Sat, 01 Jan 2028 10:17:53 GMT; Secure; HttpOnly; Partitioned' at: 'https://.yandex.com'
+01-01 10:17:53.564 I/CapacitorCookies( 4585): Setting cookie 'bh=YNH63dkGahmh3absBvGLv369x79+4qnhoAeywZ2VD4Ax; Path=/; Domain=.yandex.com; Expires=Sat, 05 Feb 2028 10:17:53 GMT' at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=411&scalefac
+01-01 10:17:53.626 I/CapacitorCookies( 4585): Setting cookie 'bh=YNH63dkGahmh3absBvGLv369x79+4qnhoAeywZ2VD4Ax; Path=/; Domain=.yandex.com; Expires=Sat, 05 Feb 2028 10:17:53 GMT' at: 'https://.yandex.com'
+01-01 10:17:53.941 I/YandexAds( 4585): [Integration] Yandex Mobile Ads 8.6.0 initialized successfully
+01-01 10:17:54.127 I/CapacitorCookies( 4585): Getting cookies at: 'https://yandex.com/ads/v4/ad'
+01-01 10:17:54.427 I/DungeonsAds( 4585): готово
+01-01 10:17:55.413 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/o/wx1080.png'
+01-01 10:17:55.416 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 10:17:55.432 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/icons/icon-ldd-retina.png'
+01-01 10:17:55.437 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/2a000001974644fa11cff312dca8cbdc8773.jpeg'
+01-01 10:17:55.644 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/H264_640_360_900.mp4'
+01-01 10:17:56.517 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/orig2/x1200'
+01-01 10:17:56.656 I/CapacitorCookies( 4585): Getting cookies at: 'https://avatars.mds.yandex.net/get-yabs-mobile-app-store-icon/12822296/2a0000019f7025f43c35d9785c054db43f97/orig'
+01-01 10:17:57.422 I/YandexAds( 4585): [Integration] Ad type interstitial was integrated successfully
+01-01 10:17:57.552 I/DungeonsAds( 4585): скачана
+01-01 10:18:07.987 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:18:07.993 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:18:20.620 D/Capacitor( 4585): Handling local request: https://localhost/
+01-01 10:18:21.111 D/Capacitor( 4585): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:18:21.143 D/Capacitor( 4585): Handling local request: https://localhost/three.min.js
+01-01 10:18:21.186 D/Capacitor( 4585): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:18:21.189 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:18:21.191 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:18:22.404 D/Capacitor( 4585): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:18:22.407 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:18:22.409 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:18:28.724 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:18:28.726 D/Capacitor( 4585): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:18:37.668 W/Capacitor/Console( 4585): File: https://localhost/ - Line 2977 - Msg: The Web Audio autoplay policy will be re-enabled in Chrome 70 (October 2018). Please check that your website is compatible with it. https://goo.gl/7K7WLu
+01-01 10:19:00.156 I/ActivityManager( 1685): START u0 {cmp=com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (has extras)} from uid 10077
+01-01 10:19:00.183 D/Capacitor( 4585): App paused
+01-01 10:19:00.249 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 10:19:00.257 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 10:19:00.258 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 10:19:00.382 I/DungeonsAds( 4585): open
+01-01 10:19:01.506 I/ActivityManager( 1685): Displayed com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity: +1s321ms
+01-01 10:19:01.534 I/CapacitorCookies( 4585): Getting cookies at: 'https://mobile.yandexadexchange.net/render1'
+01-01 10:19:01.879 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 10:19:01.904 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 10:19:01.913 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?order-banners-options=eyIxODc4MjIxNTYyMTk2NDQyNDIwIjoyMDQ4fQ==&nanpu-active-testids=1739521%2C0%2C62%3B17797
+01-01 10:19:02.453 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=11'
+01-01 10:19:02.454 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=13'
+01-01 10:19:02.457 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=0'
+01-01 10:19:04.839 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=14'
+01-01 10:19:05.428 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=1'
+01-01 10:19:07.914 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=2'
+01-01 10:19:11.134 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=3'
+01-01 10:19:14.146 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=4'
+01-01 10:19:14.158 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=19'
+01-01 10:19:35.760 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/icons/icon-ldd-retina.png'
+01-01 10:19:35.761 I/CapacitorCookies( 4585): Getting cookies at: 'https://yastatic.net/pcode-static/resources/62/inapp/interstitilaDefault/div_kit_filled_star.png'
+01-01 10:19:36.037 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?nanpu-active-testids=1739521%2C0%2C62%3B1779780%2C0%2C10%3B1796629%2C0%2C26&rendered-direct-assets=eyIxODg5N
+01-01 10:19:44.863 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/abuse?reason-id=7&action-id=0'
+01-01 10:19:45.399 D/Capacitor( 4585): App resumed
+01-01 10:19:45.608 I/DungeonsAds( 4585): close
+01-01 10:19:50.672 I/CapacitorCookies( 4585): Getting cookies at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 10:19:51.291 I/CapacitorCookies( 4585): Setting cookie 'is_gdpr=0; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 10:19:51 GMT' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 10:19:51.298 I/CapacitorCookies( 4585): Setting cookie 'is_gdpr=0; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 10:19:51 GMT' at: 'https://.yandex.com.tr'
+01-01 10:19:51.306 I/CapacitorCookies( 4585): Setting cookie 'is_gdpr_b=CPKCNxClsAM=; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 10:19:51 GMT' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 10:19:51.312 I/CapacitorCookies( 4585): Setting cookie 'is_gdpr_b=CPKCNxClsAM=; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 10:19:51 GMT' at: 'https://.yandex.com.tr'
+01-01 10:19:51.324 I/CapacitorCookies( 4585): Setting cookie 'bh=YMf73dkGahmh3absBvGLv369x79+4qnhoAeywZ2VD4Ax; Path=/; Domain=.yandex.com.tr; Expires=Sat, 05 Feb 2028 10:19:51 GMT' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 10:19:51.335 I/CapacitorCookies( 4585): Setting cookie 'bh=YMf73dkGahmh3absBvGLv369x79+4qnhoAeywZ2VD4Ax; Path=/; Domain=.yandex.com.tr; Expires=Sat, 05 Feb 2028 10:19:51 GMT' at: 'https://.yandex.com.tr'
+01-01 10:19:51.344 I/CapacitorCookies( 4585): Setting cookie '_yasc=2R+XDktwhJUFOc1YcehnzbV9iZ2DSvbDMdGog36HoWdQp3rNB7vKgu/JQjQCPrXi+E3o; domain=.yandex.com.tr; path=/; expires=Mon, 29 Dec 2036 10:19:51 GMT; SameSite=None; Secure' at: 'https://yandex.com.tr/ad
+01-01 10:19:51.362 I/CapacitorCookies( 4585): Setting cookie '_yasc=2R+XDktwhJUFOc1YcehnzbV9iZ2DSvbDMdGog36HoWdQp3rNB7vKgu/JQjQCPrXi+E3o; domain=.yandex.com.tr; path=/; expires=Mon, 29 Dec 2036 10:19:51 GMT; SameSite=None; Secure' at: 'https://.yandex.com.tr'
+01-01 10:19:51.370 I/CapacitorCookies( 4585): Setting cookie 'pi=hsPFWMg6pbNh8o9s6BqB0A8COXaCuZJrZlFIp6OxbxtJLrs9zer3gQtPcjwpAmC3wrVj8NgDPoz5t76d6cTO4w0NsYU=; Expires=Sun, 31-Dec-2028 10:19:51 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly; Partitioned' 
+01-01 10:19:51.375 I/CapacitorCookies( 4585): Setting cookie 'pi=hsPFWMg6pbNh8o9s6BqB0A8COXaCuZJrZlFIp6OxbxtJLrs9zer3gQtPcjwpAmC3wrVj8NgDPoz5t76d6cTO4w0NsYU=; Expires=Sun, 31-Dec-2028 10:19:51 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly; Partitioned' 
+01-01 10:19:51.379 I/CapacitorCookies( 4585): Setting cookie 'i=xuNZ4DJBvGCgMBi9jDcUo/M7eGP3uhlGnor2FU4DQxEXY4qrbyZEuZ9bxYDwLdVJsM+F6Die7fzDDCJ0tJndZXNubnI=; Expires=Sun, 31-Dec-2028 10:19:51 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly' at: 'https://y
+01-01 10:19:51.384 I/CapacitorCookies( 4585): Setting cookie 'i=xuNZ4DJBvGCgMBi9jDcUo/M7eGP3uhlGnor2FU4DQxEXY4qrbyZEuZ9bxYDwLdVJsM+F6Die7fzDDCJ0tJndZXNubnI=; Expires=Sun, 31-Dec-2028 10:19:51 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly' at: 'https://.
+01-01 10:19:51.388 I/CapacitorCookies( 4585): Setting cookie 'yandexuid=8535446691798798791; Expires=Sun, 31-Dec-2028 10:19:51 GMT; Domain=.yandex.com.tr; Path=/; Secure' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 10:19:51.392 I/CapacitorCookies( 4585): Setting cookie 'yandexuid=8535446691798798791; Expires=Sun, 31-Dec-2028 10:19:51 GMT; Domain=.yandex.com.tr; Path=/; Secure' at: 'https://.yandex.com.tr'
+01-01 10:19:51.400 I/CapacitorCookies( 4585): Setting cookie 'yashr=3748486361798798791; Path=/; Domain=.yandex.com.tr; Expires=Sat, 01 Jan 2028 10:19:51 GMT; Secure; HttpOnly; Partitioned' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 10:19:51.404 I/CapacitorCookies( 4585): Setting cookie 'yashr=3748486361798798791; Path=/; Domain=.yandex.com.tr; Expires=Sat, 01 Jan 2028 10:19:51 GMT; Secure; HttpOnly; Partitioned' at: 'https://.yandex.com.tr'
+01-01 10:19:52.594 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/2a000001974644fa11cff312dca8cbdc8773.jpeg'
+01-01 10:19:52.604 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/o/wx1080.png'
+01-01 10:19:52.615 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/orig2/x1200'
+01-01 10:19:57.467 I/YandexAds( 4585): [Integration] Ad type interstitial was integrated successfully
+01-01 10:19:57.471 I/DungeonsAds( 4585): скачана
+01-01 10:20:13.765 I/ActivityManager( 1685): START u0 {cmp=com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (has extras)} from uid 10077
+01-01 10:20:13.960 D/Capacitor( 4585): App paused
+01-01 10:20:14.246 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 10:20:14.342 I/DungeonsAds( 4585): open
+01-01 10:20:14.898 I/ActivityManager( 1685): Displayed com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity: +935ms
+01-01 10:20:14.985 I/CapacitorCookies( 4585): Getting cookies at: 'https://mobile.yandexadexchange.net/render1'
+01-01 10:20:14.988 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 10:20:14.989 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?order-banners-options=eyIxODc4MjIxNTYyMTk2NDQyNDIwIjoyMDQ4fQ==&nanpu-active-testids=1739521%2C0%2C62%3B17797
+01-01 10:20:15.017 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 10:20:16.333 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=13'
+01-01 10:20:16.333 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=0'
+01-01 10:20:16.334 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=11'
+01-01 10:20:17.811 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=14'
+01-01 10:20:18.356 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=1'
+01-01 10:20:19.790 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=7'
+01-01 10:20:19.893 I/CapacitorCookies( 4585): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/icons/icon-ldd-retina.png'
+01-01 10:20:20.289 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?nanpu-active-testids=1739521%2C0%2C62%3B1779780%2C0%2C10%3B1796629%2C0%2C26&rendered-direct-assets=eyIxODg5N
+01-01 10:20:29.093 I/CapacitorCookies( 4585): Getting cookies at: 'https://adlib-mock.yandex.net/abuse?reason-id=7&action-id=0'
+01-01 10:20:29.873 D/Capacitor( 4585): App resumed
+01-01 10:20:30.057 I/DungeonsAds( 4585): close
+01-01 10:20:32.448 I/CapacitorCookies( 4585): Getting cookies at: 'https://yandex.com.tr/ads/v4/ad'

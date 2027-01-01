@@ -1,0 +1,7 @@
+01-01 10:17:54.427 I/DungeonsAds( 4585): готово
+01-01 10:17:57.552 I/DungeonsAds( 4585): скачана
+01-01 10:19:00.382 I/DungeonsAds( 4585): open
+01-01 10:19:45.608 I/DungeonsAds( 4585): close
+01-01 10:19:57.471 I/DungeonsAds( 4585): скачана
+01-01 10:20:14.342 I/DungeonsAds( 4585): open
+01-01 10:20:30.057 I/DungeonsAds( 4585): close
