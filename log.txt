@@ -1,0 +1,194 @@
+01-01 08:05:29.285 I/AndroidRuntime( 1039): VM exiting with result code 0, cleanup skipped.
+01-01 08:06:07.646 I/CapacitorCookies( 3982): Getting cookies at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=387&scalefactor=1.3125&dnt=0&gaid_reset=0&device_type=phone&os_name=android&os_version=14&manufacturer=Google&model=sdk_gphone64_x86_64&is_rooted=0&locale=en_US&content
+01-01 08:06:08.847 I/CapacitorCookies( 3982): Setting cookie 'pi=Hk68TVRmL9NSwLzFVsPY+DQGXK0tUZvfT2+SbEACVB0Ap9O5+LbSfnzZTglcadok1dgBV20jsfxLiUiOPsVJVicrDe0=; Expires=Sun, 31-Dec-2028 08:06:08 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly; Partitioned' at: 'https://yandex.com/ads/v1/startup?scre
+01-01 08:06:08.906 I/CapacitorCookies( 3982): Setting cookie 'pi=Hk68TVRmL9NSwLzFVsPY+DQGXK0tUZvfT2+SbEACVB0Ap9O5+LbSfnzZTglcadok1dgBV20jsfxLiUiOPsVJVicrDe0=; Expires=Sun, 31-Dec-2028 08:06:08 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly; Partitioned' at: 'https://.yandex.com'
+01-01 08:06:08.949 I/CapacitorCookies( 3982): Setting cookie 'i=n41pkeQY2anEU4Jo2sVUciN0nX7PyNODLpwz8/U65zECU8XgOO4kCQFQ1U9PU7YGSGXiugFCsE36JS6wZIKPQJfxRK8=; Expires=Sun, 31-Dec-2028 08:06:08 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly' at: 'https://yandex.com/ads/v1/startup?screen_width=866&s
+01-01 08:06:08.987 I/CapacitorCookies( 3982): Setting cookie 'i=n41pkeQY2anEU4Jo2sVUciN0nX7PyNODLpwz8/U65zECU8XgOO4kCQFQ1U9PU7YGSGXiugFCsE36JS6wZIKPQJfxRK8=; Expires=Sun, 31-Dec-2028 08:06:08 GMT; Domain=.yandex.com; Path=/; Secure; HttpOnly' at: 'https://.yandex.com'
+01-01 08:06:09.024 I/CapacitorCookies( 3982): Setting cookie 'yandexuid=9191641311798790768; Expires=Sun, 31-Dec-2028 08:06:08 GMT; Domain=.yandex.com; Path=/; Secure' at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=387&scalefactor=1.3125&dnt=0&gaid_reset=0&device_type=phone&os
+01-01 08:06:09.076 I/CapacitorCookies( 3982): Setting cookie 'yandexuid=9191641311798790768; Expires=Sun, 31-Dec-2028 08:06:08 GMT; Domain=.yandex.com; Path=/; Secure' at: 'https://.yandex.com'
+01-01 08:06:09.144 I/CapacitorCookies( 3982): Setting cookie 'yashr=5903131701798790768; Path=/; Domain=.yandex.com; Expires=Sat, 01 Jan 2028 08:06:08 GMT; Secure; HttpOnly; Partitioned' at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=387&scalefactor=1.3125&dnt=0&gaid_reset=0&d
+01-01 08:06:09.168 I/CapacitorCookies( 3982): Setting cookie 'yashr=5903131701798790768; Path=/; Domain=.yandex.com; Expires=Sat, 01 Jan 2028 08:06:08 GMT; Secure; HttpOnly; Partitioned' at: 'https://.yandex.com'
+01-01 08:06:09.190 I/CapacitorCookies( 3982): Setting cookie 'bh=YPC83dkGahGh3absBvGLv37t5qvVDZeCAw==; Path=/; Domain=.yandex.com; Expires=Sat, 05 Feb 2028 08:06:08 GMT' at: 'https://yandex.com/ads/v1/startup?screen_width=866&screen_height=387&scalefactor=1.3125&dnt=0&gaid_reset=0&device_type=phone&
+01-01 08:06:09.251 I/CapacitorCookies( 3982): Setting cookie 'bh=YPC83dkGahGh3absBvGLv37t5qvVDZeCAw==; Path=/; Domain=.yandex.com; Expires=Sat, 05 Feb 2028 08:06:08 GMT' at: 'https://.yandex.com'
+01-01 08:06:09.738 I/DungeonsAds( 3982): готово
+01-01 08:06:09.769 I/CapacitorCookies( 3982): Getting cookies at: 'https://yandex.com/ads/v4/ad'
+01-01 08:06:11.180 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/2a000001974644fa11cff312dca8cbdc8773.jpeg'
+01-01 08:06:11.245 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/orig2/x1200'
+01-01 08:06:11.246 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/o/wx1080.png'
+01-01 08:06:11.267 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 08:06:11.643 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/H264_640_360_900.mp4'
+01-01 08:06:12.651 I/CapacitorCookies( 3982): Getting cookies at: 'https://avatars.mds.yandex.net/get-yabs-mobile-app-store-icon/12822296/2a0000019f7025f43c35d9785c054db43f97/orig'
+01-01 08:06:12.840 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/icons/icon-ldd-retina.png'
+01-01 08:06:13.166 I/DungeonsAds( 3982): скачана
+01-01 08:06:13.712 V/WindowManagerShell(  907): Transition requested: android.os.BinderProxy@6117850 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=Component
+01-01 08:06:13.717 I/ActivityTaskManager(  544): START u0 {cmp=com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 08:06:13.971 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 08:06:14.250 I/DungeonsAds( 3982): open
+01-01 08:06:14.369 D/CoreBackPreview(  544): Window{ed93c55 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6679845, mPriority=0, mIsAnimationCallback=false}
+01-01 08:06:15.675 V/WindowManagerShell(  907): onTransitionReady android.os.BinderProxy@6117850: {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0xd7ecc61 sb=
+01-01 08:06:15.676 V/WindowManagerShell(  907): Transition doesn't have explicit remote, search filters for match for {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActi
+01-01 08:06:15.676 V/WindowManagerShell(  907): start default transition animation, info = {id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0xd7ecc61 sb=Rect(0,
+01-01 08:06:15.684 I/ActivityTaskManager(  544): Displayed com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity for user 0: +1s968ms
+01-01 08:06:15.685 V/WindowManager(  544): Sent Transition #12 createdAt=01-01 08:06:13.655 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=Compon
+01-01 08:06:15.685 V/WindowManager(  544):     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x2982246 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1200, 540) d=
+01-01 08:06:16.465 I/CapacitorCookies( 3982): Getting cookies at: 'https://mobile.yandexadexchange.net/render1'
+01-01 08:06:16.526 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 08:06:16.860 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 08:06:16.930 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?order-banners-options=eyIxODc4MjIxNTYyMTk2NDQyNDIwIjoyMDQ4fQ==&nanpu-active-testids=1739521%2C0%2C9%3B1779780%2C0%2C68&rendered-direct-assets=eyIxOD
+01-01 08:06:17.330 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=0'
+01-01 08:06:17.349 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=11'
+01-01 08:06:17.550 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=13'
+01-01 08:06:19.811 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=14'
+01-01 08:06:20.371 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=1'
+01-01 08:06:23.317 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=2'
+01-01 08:06:26.376 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=3'
+01-01 08:06:29.400 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=19'
+01-01 08:06:29.411 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=4'
+01-01 08:07:29.472 W/DungeonsAds( 3982): не закрывается, закрываю сама
+01-01 08:07:29.812 V/WindowManagerShell(  907): onTransitionReady android.os.BinderProxy@efa53a9: {id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x3c94d2e s
+01-01 08:07:29.813 V/WindowManager(  544):     info={id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x2982246 sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 1200, 
+01-01 08:07:29.813 V/WindowManagerShell(  907): Transition doesn't have explicit remote, search filters for match for {id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdAc
+01-01 08:07:29.813 V/WindowManagerShell(  907): start default transition animation, info = {id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{2faacba u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x3c94d2e sb=Rect(
+01-01 08:07:30.147 I/DungeonsAds( 3982): close
+01-01 08:07:30.154 D/CoreBackPreview(  544): Window{ed93c55 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:07:30.157 W/InputManager-JNI(  544): Input channel object 'ed93c55 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:07:34.843 I/CapacitorCookies( 3982): Getting cookies at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.617 I/CapacitorCookies( 3982): Setting cookie 'is_gdpr=0; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 08:07:35 GMT' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.628 I/CapacitorCookies( 3982): Setting cookie 'is_gdpr=0; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 08:07:35 GMT' at: 'https://.yandex.com.tr'
+01-01 08:07:35.631 I/CapacitorCookies( 3982): Setting cookie 'is_gdpr_b=CPKCNxCjsAM=; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 08:07:35 GMT' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.635 I/CapacitorCookies( 3982): Setting cookie 'is_gdpr_b=CPKCNxCjsAM=; Path=/; Domain=.yandex.com.tr; Expires=Sun, 31 Dec 2028 08:07:35 GMT' at: 'https://.yandex.com.tr'
+01-01 08:07:35.637 I/CapacitorCookies( 3982): Setting cookie 'bh=YMe93dkGahGh3absBvGLv37t5qvVDZeCAw==; Path=/; Domain=.yandex.com.tr; Expires=Sat, 05 Feb 2028 08:07:35 GMT' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.642 I/CapacitorCookies( 3982): Setting cookie 'bh=YMe93dkGahGh3absBvGLv37t5qvVDZeCAw==; Path=/; Domain=.yandex.com.tr; Expires=Sat, 05 Feb 2028 08:07:35 GMT' at: 'https://.yandex.com.tr'
+01-01 08:07:35.644 I/CapacitorCookies( 3982): Setting cookie '_yasc=Aw7fzzaDJIydigtknNug2a+s5yWOjd+dCuCkDqfgFwP2TKfDaXhr2YzokwsMbQ5f/mI=; domain=.yandex.com.tr; path=/; expires=Mon, 29 Dec 2036 08:07:35 GMT; SameSite=None; Secure' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.651 I/CapacitorCookies( 3982): Setting cookie '_yasc=Aw7fzzaDJIydigtknNug2a+s5yWOjd+dCuCkDqfgFwP2TKfDaXhr2YzokwsMbQ5f/mI=; domain=.yandex.com.tr; path=/; expires=Mon, 29 Dec 2036 08:07:35 GMT; SameSite=None; Secure' at: 'https://.yandex.com.tr'
+01-01 08:07:35.656 I/CapacitorCookies( 3982): Setting cookie 'pi=nq1dN1gFX8OSVM0aSWPdeWuaHkhaL+Ib+TXBaDUo+PVgJVhGKnDjAdOWNwgFdnanrvXzFAnG4z8s926GWGG/5nNIBac=; Expires=Sun, 31-Dec-2028 08:07:35 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly; Partitioned' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.658 I/CapacitorCookies( 3982): Setting cookie 'pi=nq1dN1gFX8OSVM0aSWPdeWuaHkhaL+Ib+TXBaDUo+PVgJVhGKnDjAdOWNwgFdnanrvXzFAnG4z8s926GWGG/5nNIBac=; Expires=Sun, 31-Dec-2028 08:07:35 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly; Partitioned' at: 'https://.yandex.com.tr'
+01-01 08:07:35.660 I/CapacitorCookies( 3982): Setting cookie 'i=7Hjf5F5pO8ekz4jdfR7Ra6E30GWoWyhXAKfwUUYDhehS8okYeq1GTjko8iYzyQq5zllEX2GizmKlB1Z3hktzV6YqYno=; Expires=Sun, 31-Dec-2028 08:07:35 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.662 I/CapacitorCookies( 3982): Setting cookie 'i=7Hjf5F5pO8ekz4jdfR7Ra6E30GWoWyhXAKfwUUYDhehS8okYeq1GTjko8iYzyQq5zllEX2GizmKlB1Z3hktzV6YqYno=; Expires=Sun, 31-Dec-2028 08:07:35 GMT; Domain=.yandex.com.tr; Path=/; Secure; HttpOnly' at: 'https://.yandex.com.tr'
+01-01 08:07:35.664 I/CapacitorCookies( 3982): Setting cookie 'yandexuid=5751019381798790855; Expires=Sun, 31-Dec-2028 08:07:35 GMT; Domain=.yandex.com.tr; Path=/; Secure' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.665 I/CapacitorCookies( 3982): Setting cookie 'yandexuid=5751019381798790855; Expires=Sun, 31-Dec-2028 08:07:35 GMT; Domain=.yandex.com.tr; Path=/; Secure' at: 'https://.yandex.com.tr'
+01-01 08:07:35.667 I/CapacitorCookies( 3982): Setting cookie 'yashr=898198871798790855; Path=/; Domain=.yandex.com.tr; Expires=Sat, 01 Jan 2028 08:07:35 GMT; Secure; HttpOnly; Partitioned' at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:07:35.670 I/CapacitorCookies( 3982): Setting cookie 'yashr=898198871798790855; Path=/; Domain=.yandex.com.tr; Expires=Sat, 01 Jan 2028 08:07:35 GMT; Secure; HttpOnly; Partitioned' at: 'https://.yandex.com.tr'
+01-01 08:07:36.447 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/o/wx1080.png'
+01-01 08:07:36.506 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/orig2/x1200'
+01-01 08:07:36.507 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/icons/icon-ldd-retina.png'
+01-01 08:07:36.512 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/2a000001974644fa11cff312dca8cbdc8773.jpeg'
+01-01 08:07:37.582 I/DungeonsAds( 3982): скачана
+01-01 08:07:38.000 I/ActivityTaskManager(  544): START u0 {cmp=com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 08:07:38.056 V/WindowManagerShell(  907): Transition requested: android.os.BinderProxy@a27cee1 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=Component
+01-01 08:07:38.209 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 08:07:38.352 I/DungeonsAds( 3982): open
+01-01 08:07:38.492 D/CoreBackPreview(  544): Window{d4e64ab u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@843948b, mPriority=0, mIsAnimationCallback=false}
+01-01 08:07:38.632 V/WindowManagerShell(  907): onTransitionReady android.os.BinderProxy@a27cee1: {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x1d72a92 sb=
+01-01 08:07:38.632 V/WindowManagerShell(  907): Transition doesn't have explicit remote, search filters for match for {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActi
+01-01 08:07:38.632 V/WindowManagerShell(  907): start default transition animation, info = {id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x1d72a92 sb=Rect(0,
+01-01 08:07:38.632 I/ActivityTaskManager(  544): Displayed com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity for user 0: +636ms
+01-01 08:07:38.640 V/WindowManager(  544): Sent Transition #14 createdAt=01-01 08:07:37.994 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=Compon
+01-01 08:07:38.640 V/WindowManager(  544):     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0xbc9d4bd sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1200, 540) d=
+01-01 08:07:39.124 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 08:07:39.167 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?order-banners-options=eyIxODc4MjIxNTYyMTk2NDQyNDIwIjoyMDQ4fQ==&nanpu-active-testids=1739521%2C0%2C9%3B1779780%2C0%2C68&rendered-direct-assets=eyIxOD
+01-01 08:07:39.167 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 08:07:39.538 I/CapacitorCookies( 3982): Getting cookies at: 'https://mobile.yandexadexchange.net/render1'
+01-01 08:07:40.030 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=11'
+01-01 08:07:40.032 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=13'
+01-01 08:07:40.036 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=0'
+01-01 08:07:41.676 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=14'
+01-01 08:07:43.340 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=1'
+01-01 08:07:45.755 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=7'
+01-01 08:07:45.894 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/icons/icon-ldd-retina.png'
+01-01 08:07:46.167 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?nanpu-active-testids=1739521%2C0%2C9%3B1779780%2C0%2C68&rendered-direct-assets=eyIxODg5Njk1ODgzMDA1NDQyNzEyIjo2NjY2NX0%3D'
+01-01 08:07:48.303 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:07:48.492 D/CoreBackPreview(  544): Window{4966822 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c41fa73, mPriority=0, mIsAnimationCallback=false}
+01-01 08:07:52.146 D/CoreBackPreview(  544): Window{4966822 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:07:52.249 W/InputManager-JNI(  544): Input channel object '4966822 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:07:54.459 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:07:54.588 D/CoreBackPreview(  544): Window{902b9db u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ee918b7, mPriority=0, mIsAnimationCallback=false}
+01-01 08:07:57.263 D/CoreBackPreview(  544): Window{902b9db u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:07:57.396 W/InputManager-JNI(  544): Input channel object '902b9db com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:07:59.661 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:07:59.830 D/CoreBackPreview(  544): Window{c3ec89d u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5c45199, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:02.499 D/CoreBackPreview(  544): Window{c3ec89d u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:02.536 W/InputManager-JNI(  544): Input channel object 'c3ec89d com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:04.834 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:05.000 D/CoreBackPreview(  544): Window{b4fd7a0 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@28f372a, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:07.057 D/CoreBackPreview(  544): Window{b4fd7a0 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:07.225 W/InputManager-JNI(  544): Input channel object 'b4fd7a0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:09.441 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:09.579 D/CoreBackPreview(  544): Window{7872131 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4fb9f6d, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:11.749 D/CoreBackPreview(  544): Window{7872131 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:11.807 W/InputManager-JNI(  544): Input channel object '7872131 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:14.086 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:14.192 D/CoreBackPreview(  544): Window{f40916e u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5938207, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:16.261 D/CoreBackPreview(  544): Window{f40916e u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:16.322 W/InputManager-JNI(  544): Input channel object 'f40916e com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:18.327 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:18.392 D/CoreBackPreview(  544): Window{973078f u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7228dab, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:20.572 D/CoreBackPreview(  544): Window{973078f u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:20.704 W/InputManager-JNI(  544): Input channel object '973078f com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:22.799 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:22.901 D/CoreBackPreview(  544): Window{11522cd u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bde1ec9, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:24.549 D/CoreBackPreview(  544): Window{11522cd u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:24.582 W/InputManager-JNI(  544): Input channel object '11522cd com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:26.552 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:26.711 D/CoreBackPreview(  544): Window{467ca33 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5cad68f, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:29.268 D/CoreBackPreview(  544): Window{467ca33 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:29.399 W/InputManager-JNI(  544): Input channel object '467ca33 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:31.479 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:31.608 D/CoreBackPreview(  544): Window{12a160a u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b5b88d6, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:33.668 D/CoreBackPreview(  544): Window{12a160a u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:33.733 W/InputManager-JNI(  544): Input channel object '12a160a com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:35.652 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:35.758 D/CoreBackPreview(  544): Window{5613cd4 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3ff5240, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:37.511 D/CoreBackPreview(  544): Window{5613cd4 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:37.581 W/InputManager-JNI(  544): Input channel object '5613cd4 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:39.560 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:39.718 D/CoreBackPreview(  544): Window{7324fda u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1758fa6, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:41.752 D/CoreBackPreview(  544): Window{7324fda u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:41.824 W/InputManager-JNI(  544): Input channel object '7324fda com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:43.954 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:44.068 D/CoreBackPreview(  544): Window{fa9f142 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2e9df8e, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:46.231 D/CoreBackPreview(  544): Window{fa9f142 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:46.316 W/InputManager-JNI(  544): Input channel object 'fa9f142 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:48.296 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/abuse/1'
+01-01 08:08:48.440 D/CoreBackPreview(  544): Window{699e84c u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aa33d38, mPriority=0, mIsAnimationCallback=false}
+01-01 08:08:53.377 W/DungeonsAds( 3982): не закрывается, закрываю сама
+01-01 08:08:53.582 V/WindowManager(  544):     info={id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0xbc9d4bd sb=Rect(0, 0 - 1200, 540) eb=Rect(0, 0 - 1200, 
+01-01 08:08:53.584 V/WindowManagerShell(  907): onTransitionReady android.os.BinderProxy@b9ad986: {id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x2d9a247 s
+01-01 08:08:53.584 V/WindowManagerShell(  907): Transition doesn't have explicit remote, search filters for match for {id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdAc
+01-01 08:08:53.584 V/WindowManagerShell(  907): start default transition animation, info = {id=15 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3c8c2a7 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x2d9a247 sb=Rect(
+01-01 08:08:53.956 I/DungeonsAds( 3982): close
+01-01 08:08:53.965 D/CoreBackPreview(  544): Window{d4e64ab u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback null
+01-01 08:08:53.966 W/InputManager-JNI(  544): Input channel object 'd4e64ab com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:53.974 E/WindowManager( 3982): android.view.WindowLeaked: Activity com.yandex.mobile.ads.common.AdActivity has leaked window DecorView@dcb3e04[AdActivity] that was originally added here
+01-01 08:08:53.992 D/CoreBackPreview(  544): Window{699e84c u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity EXITING}: Setting back callback null
+01-01 08:08:54.005 W/InputManager-JNI(  544): Input channel object '699e84c com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (client)' was disposed without first being removed with the input manager!
+01-01 08:08:56.084 I/CapacitorCookies( 3982): Getting cookies at: 'https://yandex.com.tr/ads/v4/ad'
+01-01 08:08:57.831 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/orig2/x1200'
+01-01 08:08:57.832 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/2a000001974644fa11cff312dca8cbdc8773.jpeg'
+01-01 08:08:57.837 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/o/wx1080.png'
+01-01 08:08:57.848 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/interstitial/orig2/x1200'
+01-01 08:08:58.775 I/DungeonsAds( 3982): скачана
+01-01 08:08:59.897 V/WindowManagerShell(  907): Transition requested: android.os.BinderProxy@cd139e0 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=Component
+01-01 08:08:59.899 I/ActivityTaskManager(  544): START u0 {cmp=com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 08:09:00.054 I/CapacitorCookies( 3982): Getting cookies at: 'https://janpu.s3.yandex.net/demo/v1/interstitial/0/i/icon-ldd-retina.png'
+01-01 08:09:00.157 I/DungeonsAds( 3982): open
+01-01 08:09:00.189 D/CoreBackPreview(  544): Window{3320c37 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@78a2f0d, mPriority=0, mIsAnimationCallback=false}
+01-01 08:09:00.299 I/ActivityTaskManager(  544): Displayed com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity for user 0: +403ms
+01-01 08:09:00.299 V/WindowManager(  544): Sent Transition #16 createdAt=01-01 08:08:59.893 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.phb.dungeons/.MainActivity } baseActivity=Compon
+01-01 08:09:00.299 V/WindowManager(  544):     info={id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{5434ce3 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x437af09 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1200, 540) d=
+01-01 08:09:00.300 V/WindowManagerShell(  907): onTransitionReady android.os.BinderProxy@cd139e0: {id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{5434ce3 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x2f7904 sb=R
+01-01 08:09:00.300 V/WindowManagerShell(  907): Transition doesn't have explicit remote, search filters for match for {id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{5434ce3 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActi
+01-01 08:09:00.300 V/WindowManagerShell(  907): start default transition animation, info = {id=16 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{5434ce3 u0 com.phb.dungeons/com.yandex.mobile.ads.common.AdActivity)/@0x2f7904 sb=Rect(0, 
+01-01 08:09:00.518 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 08:09:00.555 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/report/shownotice'
+01-01 08:09:00.556 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/count/1https://adlib-mock.yandex.net/report/shownotice?order-banners-options=eyIxODc4MjIxNTYyMTk2NDQyNDIwIjoyMDQ4fQ==&nanpu-active-testids=1739521%2C0%2C9%3B1779780%2C0%2C68&rendered-direct-assets=eyIxOD
+01-01 08:09:00.667 I/CapacitorCookies( 3982): Getting cookies at: 'https://mobile.yandexadexchange.net/render1'
+01-01 08:09:02.168 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=0'
+01-01 08:09:02.175 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=13'
+01-01 08:09:02.181 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=11'
+01-01 08:09:03.836 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=14'
+01-01 08:09:05.214 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=1'
+01-01 08:09:08.289 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=2'
+01-01 08:09:11.151 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=3'
+01-01 08:09:14.276 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=19'
+01-01 08:09:14.279 I/CapacitorCookies( 3982): Getting cookies at: 'https://adlib-mock.yandex.net/tracking?action-id=4'
