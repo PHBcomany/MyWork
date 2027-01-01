@@ -34,7 +34,7 @@ jobs:
           key: gradle-android-1
       - if: env.OWN == 'build'
         run: |
-          npm install --no-audit --no-fund
+          for i in 1 2 3 4; do npm install --no-audit --no-fund && break; [ $i = 4 ] && exit 1; sleep $((i*15)); done
           npm run prep
           npx cap add android
           npx cap sync android

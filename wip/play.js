@@ -58,7 +58,7 @@ async function hero(p, name, cls) {
   await p.evaluate(() => { localStorage.setItem('dungeons.set', JSON.stringify({ gfx: 'low' })); location.reload(); }).catch(() => { }); await wait(6000);
   await till(p, () => !!document.querySelector('#clist .cbtn'));
   await draw(p, false);
-  await p.evaluate(([n, c]) => { document.querySelector(`#clist .cbtn[data-i="${c}"]`).click(); document.querySelector('#cname').value = n; document.querySelector('#cnew').requestSubmit(); }, [name, cls]);
+  await p.evaluate(([n, c]) => { document.querySelector(`#clist .cbtn[data-i="${c}"]`).click(); document.querySelector('#cname').value = n; const f = document.querySelector('#cnew'); f.requestSubmit ? f.requestSubmit() : f.querySelector('button[type=submit],button:not([type])').click(); }, [name, cls]);
   // с версии 43 новый герой начинает в столице, раньше начинал во дворе
   return till(p, () => ['#ui-home', '#ui-city'].some(q => document.querySelector(q).classList.contains('on')));
 }
