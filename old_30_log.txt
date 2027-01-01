@@ -1,0 +1,200 @@
+01-01 10:34:21.459 I/cr_CronetLibraryLoader( 2026): Cronet version: 84.0.4147.12, arch: i686
+01-01 10:34:21.878 I/cr_VariationsUtils( 2026): Requesting new seed from IVariationsSeedServer
+01-01 10:34:21.911 I/ActivityManager(  518): Start proc 3075:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 10:34:21.962 I/cr_LibraryLoader( 2026): Loaded native library version number "83.0.4103.106"
+01-01 10:34:21.968 I/cr_CachingUmaRecorder( 2026): Flushed 3 samples from 3 histograms.
+01-01 10:34:23.186 I/cr_VariationsUtils( 3194): Requesting new seed from IVariationsSeedServer
+01-01 10:34:23.229 I/cr_LibraryLoader( 3194): Loaded native library version number "83.0.4103.106"
+01-01 10:34:23.239 I/cr_CachingUmaRecorder( 3194): Flushed 3 samples from 3 histograms.
+01-01 10:34:23.262 I/ActivityManager(  518): Start proc 3274:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.phb.dungeons/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 10:34:23.285 E/chromium( 3194): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.phb.dungeons/cache/WebView/Crashpad: No such file or directory (2)
+01-01 10:34:23.313 I/cr_ChildProcessService( 3274): Creating new ChildProcessService pid=3274
+01-01 10:34:23.384 W/chromium( 3194): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+01-01 10:34:23.405 I/anhw    ( 1202): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+01-01 10:34:23.482 D/Capacitor( 3194): Starting BridgeActivity
+01-01 10:34:23.515 D/Capacitor( 3194): Registering plugin instance: CapacitorCookies
+01-01 10:34:23.528 D/Capacitor( 3194): Registering plugin instance: WebView
+01-01 10:34:23.537 D/Capacitor( 3194): Registering plugin instance: CapacitorHttp
+01-01 10:34:23.541 D/Capacitor( 3194): Registering plugin instance: Lan
+01-01 10:34:23.542 D/Capacitor( 3194): Registering plugin instance: Save
+01-01 10:34:23.584 W/Capacitor( 3194): Unable to read file at path public/plugins
+01-01 10:34:23.586 D/Capacitor( 3194): Loading app at https://localhost
+01-01 10:34:23.700 W/cr_media( 3194): Requires BLUETOOTH permission
+01-01 10:34:23.744 D/Capacitor( 3194): App started
+01-01 10:34:23.745 D/Capacitor( 3194): App resumed
+01-01 10:34:23.756 I/cr_LibraryLoader( 3274): Loaded native library version number "83.0.4103.106"
+01-01 10:34:23.756 I/cr_CachingUmaRecorder( 3274): Flushed 1 samples from 1 histograms.
+01-01 10:34:23.758 D/Capacitor( 3194): Handling local request: https://localhost/
+01-01 10:34:23.968 I/cr_VariationsUtils( 3075): Scheduling seed download job
+01-01 10:34:24.002 W/cr_MediaCodecUtil( 3194): HW encoder for video/avc is not available on this device.
+01-01 10:34:24.152 I/cr_VariationsUtils( 3075): Downloading new seed
+01-01 10:34:24.552 I/cr_VariationsUtils( 3075): Seed download job already scheduled
+01-01 10:34:24.689 D/Capacitor( 3194): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:34:24.821 D/Capacitor( 3194): Handling local request: https://localhost/three.min.js
+01-01 10:34:24.908 D/Capacitor( 3194): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:34:24.910 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:34:24.931 I/cr_VariationsSeedFetch( 3075): Fetched first run seed in 774 ms
+01-01 10:34:24.962 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:34:28.506 D/Capacitor( 3194): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:34:28.508 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:34:28.508 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:34:30.316 I/cr_CronetLibraryLoader( 3331): Cronet version: 81.0.4044.96, arch: i686
+01-01 10:34:33.140 D/Capacitor( 3194): Handling local request: https://localhost/favicon.ico
+01-01 10:34:37.355 I/ActivityManager(  518): Start proc 4609:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-01 10:34:45.651 E/HotwordSilentEnrollment( 2026): Non-fatal error creating GoogleHotwordData
+01-01 10:35:07.455 D/abkp    ( 3331): Starting download: https://c.tenor.com/L-cr_zEMUKIAAAAk/tenor.gif
+01-01 10:35:07.455 V/abkp    ( 3331): Is http uri, downloading (uri: https://c.tenor.com/L-cr_zEMUKIAAAAk/tenor.gif)
+01-01 10:35:29.981 D/Capacitor( 3194): App paused
+01-01 10:35:29.981 D/Capacitor( 3194): App stopped
+01-01 10:35:29.982 D/Capacitor( 3194): Saving instance state!
+01-01 10:35:29.985 D/Capacitor( 3194): App destroyed
+01-01 10:35:30.094 D/Capacitor( 3194): Starting BridgeActivity
+01-01 10:35:30.098 D/Capacitor( 3194): Registering plugin instance: CapacitorCookies
+01-01 10:35:30.099 D/Capacitor( 3194): Registering plugin instance: WebView
+01-01 10:35:30.119 D/Capacitor( 3194): Registering plugin instance: CapacitorHttp
+01-01 10:35:30.120 D/Capacitor( 3194): Registering plugin instance: Lan
+01-01 10:35:30.121 D/Capacitor( 3194): Registering plugin instance: Save
+01-01 10:35:30.130 W/Capacitor( 3194): Unable to read file at path public/plugins
+01-01 10:35:30.131 D/Capacitor( 3194): Loading app at https://localhost
+01-01 10:35:30.142 D/Capacitor( 3194): App started
+01-01 10:35:30.144 D/Capacitor( 3194): App resumed
+01-01 10:35:30.146 D/Capacitor( 3194): Handling local request: https://localhost/
+01-01 10:35:30.220 W/cr_AwContents( 3194): Application attempted to call on a destroyed WebView
+01-01 10:35:30.220 W/cr_AwContents( 3194): java.lang.Throwable
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.t(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.k(chromium-TrichromeWebViewGoogle.apk-stable-410410686:1)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle.apk-stable-410410686:8)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at android.webkit.WebView.evaluateJavascript(WebView.java:883)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at com.getcapacitor.cordova.MockCordovaWebViewImpl.lambda$eval$0(MockCordovaWebViewImpl.java:193)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at com.getcapacitor.cordova.MockCordovaWebViewImpl.$r8$lambda$5P7Mo4npmQcOjtTm9tp1elW11Gw(Unknown Source:0)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at com.getcapacitor.cordova.MockCordovaWebViewImpl$$ExternalSyntheticLambda0.run(Unknown Source:6)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at android.os.Handler.handleCallback(Handler.java:938)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at android.os.Looper.loop(Looper.java:223)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+01-01 10:35:30.220 W/cr_AwContents( 3194): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+01-01 10:35:30.759 D/Capacitor( 3194): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:35:30.778 D/Capacitor( 3194): Handling local request: https://localhost/three.min.js
+01-01 10:35:30.806 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:35:30.807 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:35:30.807 D/Capacitor( 3194): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:35:31.500 D/Capacitor( 3194): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:35:31.501 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:35:31.502 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:35:33.104 D/Capacitor( 3194): Handling local request: https://localhost/favicon.ico
+01-01 10:35:34.801 D/Capacitor( 3194): App paused
+01-01 10:35:34.802 D/Capacitor( 3194): App stopped
+01-01 10:35:34.802 D/Capacitor( 3194): Saving instance state!
+01-01 10:35:34.803 D/Capacitor( 3194): App destroyed
+01-01 10:35:34.934 D/Capacitor( 3194): Starting BridgeActivity
+01-01 10:35:34.938 D/Capacitor( 3194): Registering plugin instance: CapacitorCookies
+01-01 10:35:34.939 D/Capacitor( 3194): Registering plugin instance: WebView
+01-01 10:35:34.940 D/Capacitor( 3194): Registering plugin instance: CapacitorHttp
+01-01 10:35:34.941 D/Capacitor( 3194): Registering plugin instance: Lan
+01-01 10:35:34.942 D/Capacitor( 3194): Registering plugin instance: Save
+01-01 10:35:34.951 W/Capacitor( 3194): Unable to read file at path public/plugins
+01-01 10:35:34.952 D/Capacitor( 3194): Loading app at https://localhost
+01-01 10:35:34.957 D/Capacitor( 3194): Handling local request: https://localhost/
+01-01 10:35:34.960 D/Capacitor( 3194): App started
+01-01 10:35:34.961 D/Capacitor( 3194): App resumed
+01-01 10:35:35.032 W/cr_AwContents( 3194): Application attempted to call on a destroyed WebView
+01-01 10:35:35.032 W/cr_AwContents( 3194): java.lang.Throwable
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.t(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.k(chromium-TrichromeWebViewGoogle.apk-stable-410410686:1)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle.apk-stable-410410686:8)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at android.webkit.WebView.evaluateJavascript(WebView.java:883)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at com.getcapacitor.cordova.MockCordovaWebViewImpl.lambda$eval$0(MockCordovaWebViewImpl.java:193)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at com.getcapacitor.cordova.MockCordovaWebViewImpl.$r8$lambda$5P7Mo4npmQcOjtTm9tp1elW11Gw(Unknown Source:0)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at com.getcapacitor.cordova.MockCordovaWebViewImpl$$ExternalSyntheticLambda0.run(Unknown Source:6)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at android.os.Handler.handleCallback(Handler.java:938)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at android.os.Looper.loop(Looper.java:223)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+01-01 10:35:35.032 W/cr_AwContents( 3194): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+01-01 10:35:35.345 D/Capacitor( 3194): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:35:35.422 D/Capacitor( 3194): Handling local request: https://localhost/three.min.js
+01-01 10:35:35.460 D/Capacitor( 3194): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:35:35.461 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:35:35.475 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:35:36.079 D/Capacitor( 3194): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:35:36.080 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:35:36.080 D/Capacitor( 3194): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:35:37.698 D/Capacitor( 3194): Handling local request: https://localhost/favicon.ico
+01-01 10:35:47.813 D/AndroidRuntime( 6490): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:47.862 I/AndroidRuntime( 6490): Using default boot image
+01-01 10:35:47.862 I/AndroidRuntime( 6490): Leaving lock profiling enabled
+01-01 10:35:48.257 D/AndroidRuntime( 6490): Calling main entry com.android.commands.input.Input
+01-01 10:35:48.294 D/AndroidRuntime( 6490): Shutting down VM
+01-01 10:35:48.395 I/chromium( 3274): [INFO:audio_latency.cc(143)] audioHardwareBufferSize = 2048
+01-01 10:35:50.117 W/cr_AwContents( 3194): Application attempted to call on a destroyed WebView
+01-01 10:35:50.117 W/cr_AwContents( 3194): java.lang.Throwable
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.t(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.k(chromium-TrichromeWebViewGoogle.apk-stable-410410686:1)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle.apk-stable-410410686:8)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.webkit.WebView.evaluateJavascript(WebView.java:883)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity.tellKeyboard(MainActivity.java:120)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity.$r8$lambda$QMQc-uEcwMkrBA0DsQL5CpOAUTw(Unknown Source:0)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity$$ExternalSyntheticLambda3.onGlobalLayout(Unknown Source:2)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewTreeObserver.dispatchOnGlobalLayout(ViewTreeObserver.java:1061)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:2980)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1952)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:8171)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:972)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer.doCallbacks(Choreographer.java:796)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer.doFrame(Choreographer.java:731)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:957)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.os.Handler.handleCallback(Handler.java:938)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.os.Looper.loop(Looper.java:223)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+01-01 10:35:50.117 W/cr_AwContents( 3194): Application attempted to call on a destroyed WebView
+01-01 10:35:50.117 W/cr_AwContents( 3194): java.lang.Throwable
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.t(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.k(chromium-TrichromeWebViewGoogle.apk-stable-410410686:1)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle.apk-stable-410410686:8)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.webkit.WebView.evaluateJavascript(WebView.java:883)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity.tellKeyboard(MainActivity.java:120)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity.$r8$lambda$QMQc-uEcwMkrBA0DsQL5CpOAUTw(Unknown Source:0)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity$$ExternalSyntheticLambda3.onGlobalLayout(Unknown Source:2)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewTreeObserver.dispatchOnGlobalLayout(ViewTreeObserver.java:1061)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:2980)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:1952)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:8171)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:972)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer.doCallbacks(Choreographer.java:796)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer.doFrame(Choreographer.java:731)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:957)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.os.Handler.handleCallback(Handler.java:938)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.os.Looper.loop(Looper.java:223)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at java.lang.reflect.Method.invoke(Native Method)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+01-01 10:35:50.117 W/cr_AwContents( 3194): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+01-01 10:35:54.290 D/AndroidRuntime( 6563): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:35:54.294 I/AndroidRuntime( 6563): Using default boot image
+01-01 10:35:54.294 I/AndroidRuntime( 6563): Leaving lock profiling enabled
+01-01 10:35:54.391 D/AndroidRuntime( 6563): Calling main entry com.android.commands.input.Input
+01-01 10:35:59.741 D/AndroidRuntime( 6563): Shutting down VM
+01-01 10:36:03.268 D/AndroidRuntime( 6588): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:36:03.291 I/AndroidRuntime( 6588): Using default boot image
+01-01 10:36:03.291 I/AndroidRuntime( 6588): Leaving lock profiling enabled
+01-01 10:36:03.393 D/AndroidRuntime( 6588): Calling main entry com.android.commands.input.Input
+01-01 10:36:03.474 D/AndroidRuntime( 6588): Shutting down VM
+01-01 10:36:03.751 W/cr_AwContents( 3194): Application attempted to call on a destroyed WebView
+01-01 10:36:03.751 W/cr_AwContents( 3194): java.lang.Throwable
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.t(chromium-TrichromeWebViewGoogle.apk-stable-410410686:2)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at org.chromium.android_webview.AwContents.k(chromium-TrichromeWebViewGoogle.apk-stable-410410686:1)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at com.android.webview.chromium.WebViewChromium.evaluateJavaScript(chromium-TrichromeWebViewGoogle.apk-stable-410410686:8)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at android.webkit.WebView.evaluateJavascript(WebView.java:883)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity.tellKeyboard(MainActivity.java:120)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity.$r8$lambda$QMQc-uEcwMkrBA0DsQL5CpOAUTw(Unknown Source:0)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at com.phb.dungeons.MainActivity$$ExternalSyntheticLambda3.onGlobalLayout(Unknown Source:2)
+01-01 10:36:03.751 W/cr_AwContents( 3194): 	at android.view.ViewTreeObserver.dispatchOnGlobalLayout(ViewTreeObserver.java:1061)
