@@ -25,6 +25,13 @@ d.rep("function descend(){loadS(`${biome(F+1).n}: этаж ${F+1}`,()=>{const b0
 # площадка в браузере даёт облако вместо файла: это всё ещё страница, а не программа
 d.rep("phone=()=>!!window.Capacitor||!window.dgSave&&isTouch()", "phone=()=>!!window.Capacitor||(!window.dgSave||window.dgWeb)&&isTouch()")
 d.rep("APP=!!(window.dgSave||window.Capacitor)", "APP=!!(window.dgSave&&!window.dgWeb||window.Capacitor)")
+# чужие адреса площадка не пропускает, а своего сервера для игры вместе там пока нет: кнопку, поиск комнат и их настройки не показываем
+d.rep("const NYR=(()=>{const d=new Date()", "const WEBN=!!window.dgWeb&&!window.dgMp;if(WEBN)document.body.classList.add('solo');\nconst NYR=(()=>{const d=new Date()")
+d.rep("OK=!!(SB&&FAR.ok&&", "OK=!WEBN&&!!(SB&&FAR.ok&&")
+d.rep("function together(v){busy='';", "function together(v){if(WEBN)return;busy='';")
+d.rep("${sw('chat',!!SET.chat,'Чат','Сообщения друзей, когда вы играете вместе')}", "${WEBN?'':sw('chat',!!SET.chat,'Чат','Сообщения друзей, когда вы играете вместе')}")
+d.rep("<div class=\"sec\">Игра через Интернет</div>${sw('rooms',!!SET.rooms,'Комнаты','Вы видите комнаты других игроков, а они видят, что вы в игре')}", "${WEBN?'':`<div class=\"sec\">Игра через Интернет</div>${sw('rooms',!!SET.rooms,'Комнаты','Вы видите комнаты других игроков, а они видят, что вы в игре')}`}")
+d.rep("#micro.on{display:flex}", "#micro.on{display:flex}body.solo #micro #mfr{display:none}")
 # в настройках видно, какая сборка стоит
 d.rep("Версия игры: ${GAMEV}<br>", "Версия игры: ${GAMEV}${window.dgAds&&!window.dgWeb?', с рекламой':''}<br>")
 d.save(sys.argv[2])
