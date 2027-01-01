@@ -3,7 +3,7 @@ import sys, os, glob, subprocess, math
 from PIL import Image
 D, CAP, OUT = sys.argv[1:4]; W = int(sys.argv[4]) if len(sys.argv) > 4 else 1920; H = W * 9 // 16
 # сцена, с какого кадра, сколько кадров
-ORD = [('fire', 0, 104), ('ice', 2, 98), ('necro', 0, 104), ('town', 0, 80), ('home', 0, 84), ('arena', 0, 108), ('boss', 0, 140)]
+ORD = [('fire', 0, 104), ('ice', 2, 98), ('necro', 0, 104), ('town', 0, 80), ('home', 0, 84), ('arena', 0, 108), ('king', 0, 140)]
 END = 84; X = 8  # заставка и длина перехода в кадрах
 tmp = os.path.join(os.path.dirname(OUT), 'end'); os.makedirs(tmp, exist_ok=True)
 bg = Image.open('/tmp/qa/w57/art/pv2.png').convert('RGB'); ti = Image.open('/tmp/qa/w57/art/title.png').convert('RGBA'); BW, BH = bg.size

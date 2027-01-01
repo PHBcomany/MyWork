@@ -1,0 +1,207 @@
+co2|co2.js /tmp/qa/town/now57b.html
+co4|co4.js /tmp/qa/town/now57b.html
+mig|mig.js now.html now57b.html /tmp/qa/run57b/mig
+vox0|voxhero.js now57b.html 0 /tmp/qa/run57b/vox0.jpg
+walls1|walls.js now57b.html 1,3,4
+tabs|tabs.js now57b.html
+cover|cover.js now57b.html mid
+ctxloss|ctxloss.js now57b.html
+boot|boot.js now57b.html
+uipc|ui44.js now57b.html /tmp/qa/run57b/uipc 1280 720
+uiph|ui44.js now57b.html /tmp/qa/run57b/uiph 915 412 touch
+touch42|touch42.js /tmp/qa/town/now57b.html
+mvseen0|mvseen.js now57b.html 0 0
+mvseen1|mvseen.js now57b.html 1 4
+first|first.js now57b.html /tmp/qa/run57b/first
+ph_city|phone43.js now57b.html /tmp/qa/run57b/ph1 город
+ph_home|phone43.js now57b.html /tmp/qa/run57b/ph2 дом
+ph_dun|phone43.js now57b.html /tmp/qa/run57b/ph3 подземелье
+rew|rew.js now57b.html /tmp/qa/run57b/rew
+shop43|shop43.js now57b.html /tmp/qa/run57b/shop
+same|same.js /tmp/qa/town/now57b.html
+phone3|phone3.js /tmp/qa/town/now57b.html /tmp/qa/run57b/ph_
+full_home|full.js /tmp/qa/town/now57b.html home
+full_city|full.js /tmp/qa/town/now57b.html city
+full_dun1|full.js /tmp/qa/town/now57b.html dun1
+full_dun2|full.js /tmp/qa/town/now57b.html dun2
+full_death|full.js /tmp/qa/town/now57b.html death
+full_save|full.js /tmp/qa/town/now57b.html save
+plan915|plan43.js /tmp/qa/town/now57b.html /tmp/qa/run57b/pl1 915
+plan1366|plan43.js /tmp/qa/town/now57b.html /tmp/qa/run57b/pl2 1366
+movtab|movtab.js now57b.html /tmp/qa/run57b/mt1 915x412 1
+walls57|walls.js now57b.html 5,7
+c1|combo.js now57b.html /tmp/qa/run57b/c1.jpg 1
+c2|combo.js now57b.html /tmp/qa/run57b/c2.jpg 2
+c3|combo.js now57b.html /tmp/qa/run57b/c3.jpg 3
+c4|combo.js now57b.html /tmp/qa/run57b/c4.jpg 4
+c5|combo.js now57b.html /tmp/qa/run57b/c5.jpg 5
+c6|combo.js now57b.html /tmp/qa/run57b/c6.jpg 6
+c7|combo.js now57b.html /tmp/qa/run57b/c7.jpg 7
+farm2|farm2.js now57b.html /tmp/qa/run57b/farm.jpg
+bf10|bfight.js now57b.html /tmp/qa/run57b/bf10 10 mid
+combo0|combo.js now57b.html /tmp/qa/run57b/c0.jpg 0
+walls8|walls.js now57b.html 2,6,0
+ph_win|phone43.js now57b.html /tmp/qa/run57b/ph4 окна
+side|side44.js now57b.html /tmp/qa/run57b/side.png
+bint|bint.js now57b.html /tmp/qa/run57b/bint.png
+badmsg|badmsg.js now57b.html /tmp/qa/run57b/bad.png
+run44|run44.js now57b.html
+glcity|gl44.js now57b.html город
+gldun|gl44.js now57b.html подземелье
+glhome|gl44.js now57b.html дом
+first44|first44.js fin57b.html 6
+co6a|co6.js /tmp/qa/town/now57b.html /tmp/qa/run57b/co6a 1,2
+co6b|co6.js /tmp/qa/town/now57b.html /tmp/qa/run57b/co6b 3,4
+co6c|co6.js /tmp/qa/town/now57b.html /tmp/qa/run57b/co6c 5,6,7
+co7|co7.js /tmp/qa/town/now57b.html
+runp|runp.js /tmp/qa/town/now57b.html
+mapact|mapact.js /tmp/qa/town/now57b.html
+posehit|posehit.js /tmp/qa/town/now57b.html
+petw|petway.js /tmp/qa/town/now57b.html 4,25,46,67 wolf 1 25
+petb|petway.js /tmp/qa/town/now57b.html 7,18,39 bear 0 25
+bossw|bosswall.js /tmp/qa/town/now57b.html 20,60 25
+money|money.js /tmp/qa/town/now57b.html
+back|back.js /tmp/qa/town/now57b.html
+foefl|foefight.js /tmp/qa/town/now57b.html mid
+bed|oldbed.js now57b.html
+kbd1|kbd.js now57b.html
+kbd2|kbd.js now57b.html /tmp/qa/run57b/kb 640x360
+xf123|xfer.js now57b.html /tmp/qa/run57b/xh 1,2,3
+xf45|xfer.js now57b.html /tmp/qa/run57b/xf 4,5
+xf67|xfer.js now57b.html /tmp/qa/run57b/xg 6,7
+xfent|xfenter.js now57b.html
+eat|eat48.js now57b.html /tmp/qa/run57b/eat.jpg
+runco|runco.js /tmp/qa/town/now57b.html
+rco1|rco.js /tmp/qa/town/now57b.html 1
+rco2|rco.js /tmp/qa/town/now57b.html 2
+rcsc|rcsc.js /tmp/qa/town/now57b.html
+sexco|sexco.js /tmp/qa/town/now57b.html /tmp/qa/run57x/sexco
+lvco|lvco.js /tmp/qa/town/now57b.html /tmp/qa/run57x/lvco.png
+fart|fart.js now57b.html /tmp/qa/run57x
+ruint|ruint.js now57b.html /tmp/qa/run57x/ruin 10
+readt|readt.js now57b.html /tmp/qa/run57x/read 0,4
+craftt|craftt.js now57b.html /tmp/qa/run57x/craft
+lvlt1|lvlt.js now57b.html 1
+lvlt2|lvlt.js now57b.html 2
+bal|bal.js now57b.html 1,5,12,25
+bossdur|bossdur.js now57b.html 0,4 10
+sexui1|sexui.js now57b.html /tmp/qa/run57x/sexui 1
+sexui2|sexui.js now57b.html /tmp/qa/run57x/sexui 2
+savems|savems.js now57b.html
+relo|relo.js /tmp/qa/town/now57b.html 6
+mbt|mbt.js now57b.html /tmp/qa/run57x/mbt.png
+mbc|mbc.js now57b.html
+mball|mball.js now57b.html /tmp/qa/run57x/mball
+uipc_2|ui44.js now57b.html /tmp/qa/run57d/uipc 1280 720
+uiph_2|ui44.js now57b.html /tmp/qa/run57d/uiph 915 412 touch
+first_2|first.js now57b.html /tmp/qa/run57d/first
+ph_city_2|phone43.js now57b.html /tmp/qa/run57d/ph1 город
+ph_home_2|phone43.js now57b.html /tmp/qa/run57d/ph2 дом
+ph_dun_2|phone43.js now57b.html /tmp/qa/run57d/ph3 подземелье
+rew_2|rew.js now57b.html /tmp/qa/run57d/rew
+shop43_2|shop43.js now57b.html /tmp/qa/run57d/shop
+phone3_2|phone3.js /tmp/qa/town/now57b.html /tmp/qa/run57d/ph_
+side_2|side44.js now57b.html /tmp/qa/run57d/side.png
+kbd2_2|kbd.js now57b.html /tmp/qa/run57d/kb 640x360
+eat_2|eat48.js now57b.html /tmp/qa/run57d/eat.jpg
+rew_3|rew.js now57b.html /tmp/qa/run57r/o/rew
+shop43_3|shop43.js now57b.html /tmp/qa/run57r/o/shop
+phone3_3|phone3.js /tmp/qa/town/now57b.html /tmp/qa/run57r/o/ph_
+movtab_2|movtab.js now57b.html /tmp/qa/run57r/o/mt1 915x412 1
+c2_2|combo.js now57b.html /tmp/qa/run57r/o/c2.jpg 2
+c3_2|combo.js now57b.html /tmp/qa/run57r/o/c3.jpg 3
+c5_2|combo.js now57b.html /tmp/qa/run57r/o/c5.jpg 5
+c6_2|combo.js now57b.html /tmp/qa/run57r/o/c6.jpg 6
+c7_2|combo.js now57b.html /tmp/qa/run57r/o/c7.jpg 7
+bf10_2|bfight.js now57b.html /tmp/qa/run57r/o/bf10 10 mid
+combo0_2|combo.js now57b.html /tmp/qa/run57r/o/c0.jpg 0
+ph_win_2|phone43.js now57b.html /tmp/qa/run57r/o/ph4 окна
+bint_2|bint.js now57b.html /tmp/qa/run57r/o/bint.png
+co6b_2|co6.js /tmp/qa/town/now57b.html /tmp/qa/run57r/o/co6b 3,4
+co6c_2|co6.js /tmp/qa/town/now57b.html /tmp/qa/run57r/o/co6c 5,6,7
+kbd2_3|kbd.js now57b.html /tmp/qa/run57r/o/kb 640x360
+eat_3|eat48.js now57b.html /tmp/qa/run57r/o/eat.jpg
+sexco_2|sexco.js /tmp/qa/town/now57b.html /tmp/qa/run57r/o/sexco
+fart_2|fart.js now57b.html /tmp/qa/run57r/o
+ruint_2|ruint.js now57b.html /tmp/qa/run57r/o/ruin 10
+readt_2|readt.js now57b.html /tmp/qa/run57r/o/read 0,4
+craftt_2|craftt.js now57b.html /tmp/qa/run57r/o/craft
+mbt_2|mbt.js now57b.html /tmp/qa/run57r/o/mbt.png
+mball_2|mball.js now57b.html /tmp/qa/run57r/o/mball
+uipcx|ui44.js now57b.html /tmp/qa/run57r/o/uipc 1280 720
+uiphx|ui44.js now57b.html /tmp/qa/run57r/o/uiph 915 412 touch
+firstx|first.js now57b.html /tmp/qa/run57r/o/first
+ph_cityx|phone43.js now57b.html /tmp/qa/run57r/o/ph1 город
+ph_homex|phone43.js now57b.html /tmp/qa/run57r/o/ph2 дом
+ph_dunx|phone43.js now57b.html /tmp/qa/run57r/o/ph3 подземелье
+sidex|side44.js now57b.html /tmp/qa/run57r/o/side.png
+c_ar1_0|ar1_53.js off57b.html /tmp/qa/run57c/o/ar0 0 1
+c_ar1_8|ar1_53.js off57b.html /tmp/qa/run57c/o/ar8 8 2
+c_ar1_5|ar1_53.js off57b.html /tmp/qa/run57c/o/ar5 3 5 low 915x412 touch
+c_arco|arco53.js /tmp/qa/town/off57b.html
+c_arco_n|arco53_n.js /tmp/qa/town/off57b.html
+c_arcob|arcob53.js /tmp/qa/town/off57b.html
+c_arcoc|arcoc53.js /tmp/qa/town/off57b.html
+c_arhelp|arhelp53.js off57b.html /tmp/qa/run57c/o/arhelp
+c_artal|artal54u.js off57b.html 0,4,8
+c_win53|win53.js off57b.html /tmp/qa/run57c/o/win53
+c_arfly|arfly55w.js now57b.html
+c_petd1|petd54u.js off57b.html wolf,bear,cat
+c_petw|petw54u.js off57b.html
+c_peth_yard|peth54u.js off57b.html /tmp/qa/run57c/o/peth yard
+c_peth_win|peth54u.js off57b.html /tmp/qa/run57c/o/peth win
+c_peth_new|peth54u.js off57b.html /tmp/qa/run57c/o/peth new
+c_peth_phone|peth54u.js off57b.html /tmp/qa/run57c/o/peth phone
+c_peth_walk|peth54u.js off57b.html /tmp/qa/run57c/o/peth walk
+c_cota0|cota54u.js /tmp/qa/town/off57b.html 0
+c_cota1|cota54u.js /tmp/qa/town/off57b.html 1
+c_cota2|cota54u.js /tmp/qa/town/off57b.html 2
+c_cota3|cota54u.js /tmp/qa/town/off57b.html 3
+c_copet|copet54u.js /tmp/qa/town/off57b.html
+c_codot1|codot54u.js /tmp/qa/town/off57b.html 2 4
+c_codot2|codot54u.js /tmp/qa/town/off57b.html 8 6
+c_mig|mig54u.js off55.html off57b.html /tmp/qa/run57c/o/mig
+c_bar|bar54u.js off57b.html
+c_newh|newh54u.js off57b.html
+c_hswait|hswait54u.js off57b.html
+c_tala|tala54u.js off57b.html
+c_talb1|talb54u.js off57b.html 3,4
+c_talb2|talb54u.js off57b.html 5,6,7
+c_ntst1|ntst56.js off57b.html 1
+c_ntst2|ntst56.js off57b.html 2
+c_ntst3|ntst56.js off57b.html 3
+c_deco|deco54u.js off57b.html
+c_farml|farml54u.js off57b.html /tmp/qa/run57c/o/farml
+c_hom_pen|hom54u.js off57b.html /tmp/qa/run57c/o/hom pen
+c_hom_act|hom54u.js off57b.html /tmp/qa/run57c/o/hom act
+c_hom_beds|hom54u.js off57b.html /tmp/qa/run57c/o/hom beds
+c_use55|use55.js off57b.html
+c_use55b|use55b.js off57b.html /tmp/qa/run57c/o/use55b
+c_use55c|use55c.js off57b.html /tmp/qa/run57c/o/use55c
+c_use55d|use55d.js /tmp/qa/town/off57b.html
+c_use55e|use55e.js off57b.html
+c_recs|recs55.js off57b.html
+c_lvl|lvl55.js off57b.html /tmp/qa/run57c/o/lvl
+c_mixt|mixt55.js off57b.html /tmp/qa/run57c/o/mixt
+c_mixs|mixs55.js off57b.html /tmp/qa/run57c/o/mixs 740x360 touch
+c_hairui|hairui55.js off57b.html /tmp/qa/run57c/o/hair
+c_hairui_t|hairui55.js off57b.html /tmp/qa/run57c/o/hairt 740x360 touch
+c_roomt|roomt55.js off57b.html
+c_roomx1|roomx55.js off57b.html 1
+c_roomx2|roomx55.js off57b.html 2
+c_brk|brk55.js off57b.html
+c_roomp|roomp55.js /tmp/qa/town/off57b.html /tmp/qa/run57c/o/roomp 740x360 touch
+c_trph|trph.js /tmp/qa/town/off57b.html /tmp/qa/run57c/o/trph 740x360
+c_sexco|sexco.js /tmp/qa/town/off57b.html /tmp/qa/run57c/o/sexco
+c_talhd|talhd54u.js off57b.html /tmp/qa/run57c/o/talhd
+c_flow|flow54u.js off57b.html /tmp/qa/run57c/o/flow
+c_leak|leak54u.js off57b.html 4
+c_ovft1|ovft54u.js off57b.html 2,5
+c_dragt|dragt.js off57b.html
+c_stuck|stuck_item.js off57b.html
+c_inv42|inv42.js /tmp/qa/town/off57b.html
+c_menuact|menuact.js off57b.html /tmp/qa/run57c/o/menuact
+c_ncoA|ncoop56.js /tmp/qa/town/off57b.html A
+c_ncoB|ncoop56.js /tmp/qa/town/off57b.html B
+c_ncoar|ncoop56.js /tmp/qa/town/off57b.html arena
+c_trn|trn56.js off57b.html
