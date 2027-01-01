@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.provider.Settings;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
@@ -93,19 +92,14 @@ public class AdsPlugin extends Plugin {
         if (open && page == null) done("close");
     }
 
-    /** У рекламы так и не появилась кнопка закрытия: закрываем её окно сами, иначе человек застрял бы на ней. */
+    /** Рекламу никто не закрыл (телефон положили) или она не закрывается: убираем её окно сами, игра за ней вечно стоять не должна. */
     private void rescue() {
         if (!open) return;
-        Log.w(TAG, "не закрывается, закрываю сама");
+        Log.w(TAG, "висит слишком долго, окно закрыто");
         if (page != null) page.finish();
         ui.postDelayed(() -> {
             if (open) done("close");
         }, 1500);
-    }
-
-    /** Если в настройках телефона выключены анимации, кнопка закрытия у рекламы не появляется: тогда реклама не показывается совсем. */
-    private boolean moves() {
-        return Settings.Global.getFloat(getContext().getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0;
     }
 
     /** То, что видит страница. Вызовы приходят из чужого потока, а библиотека рекламы работает только в главном. */
@@ -117,7 +111,7 @@ public class AdsPlugin extends Plugin {
 
         @JavascriptInterface
         public boolean ready() {
-            return ready && SystemClock.elapsedRealtime() - keptAt < OLD && moves();
+            return ready && SystemClock.elapsedRealtime() - keptAt < OLD;
         }
 
         @JavascriptInterface
@@ -150,7 +144,6 @@ public class AdsPlugin extends Plugin {
 
     /** Первый раз библиотека просыпается здесь, а не при запуске приложения: вход в игру от неё не медленнее. */
     private void start() {
-        if (!moves()) return;
         if (loader == null) {
             YandexAds.setUserConsent(false);     // личные данные для подбора рекламы не передаём
             YandexAds.setLocationTracking(false);

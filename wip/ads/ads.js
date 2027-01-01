@@ -36,17 +36,19 @@ function tree() {
 }
 const anim = v => { for (const k of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) sh(`adb shell settings put global ${k} ${v}`); };
 const btns = () => tree().filter(v => v.tap && v.w > 8 && v.h > 8 && v.w < SCR.w * .6), name = v => `${v.id || v.c} ${v.w}×${v.h} в ${v.x},${v.y}`;
-const exit = v => /close|skip|dismiss|cross/i.test(v.id) || (v.x + v.w / 2 > SCR.w * .6 && v.y + v.h / 2 < SCR.h * .45 && v.w < SCR.w * .2 && v.h < SCR.h * .35), onTop = () => /AdActivity/.test(top());
+const exit = v => v.c === 't91' && v.w < SCR.w * .1, onTop = () => /AdActivity/.test(top());
 // смотрим рекламу, ничего не нажимая: снимки и кнопки, какие появляются и пропадают
 async function watch(tag, sec) {
   const t = Date.now(); let was = '', n = 0; while (Date.now() - t < sec * 1000 && onTop()) { cap(`${tag}${String(++n).padStart(2, '0')}`); const now = btns().map(name).join(' | '), at = ((Date.now() - t) / 1000).toFixed(0); if (now !== was) log(`  ${tag} ${n}, ${at} с: кнопки:`, now || 'нет'); was = now; await wait(2500); }
   log(`  ${tag}: смотрели`, ((Date.now() - t) / 1000).toFixed(0), 'с, реклама', onTop() ? 'ещё на экране' : 'ушла сама');
 }
-// закрываем так же, как человек: пропустить или крестик вверху справа
+// закрываем так же, как человек: стрелка пропуска у правого края ролика, потом такая же на второй странице, на третьей крестик. В библиотеке 8.6.0 это вид t91.
+// Через 6 секунд стрелка на ролике прячется, касание экрана её возвращает. Пока стрелки ещё не было, касание считается нажатием на рекламу
 async function shut(tag, max = 120) {
-  const t = Date.now(), how = []; while (Date.now() - t < max * 1000) {
+  const t = Date.now(), how = [], sec = () => ((Date.now() - t) / 1000).toFixed(0); let free = t + 2000; while (Date.now() - t < max * 1000) {
     if (!onTop()) return (how.join(', потом ') || 'закрылась сама') + ', через ' + ((Date.now() - t) / 1000).toFixed(1) + ' с';
-    const b = btns().filter(exit)[0]; if (b) { cap(`${tag}x${how.length + 1}`); sh(`adb shell input tap ${b.x + (b.w >> 1)} ${b.y + (b.h >> 1)}`); how.push(name(b) + ' на ' + ((Date.now() - t) / 1000).toFixed(0) + '-й секунде'); } await wait(1500);
+    const b = btns().filter(exit)[0]; if (b) { cap(`${tag}x${how.length + 1}`); sh(`adb shell input tap ${b.x + (b.w >> 1)} ${b.y + (b.h >> 1)}`); how.push(name(b) + ' на ' + sec() + '-й секунде'); free = Date.now(); await wait(900); }
+    else if (Date.now() - free > 6000) { sh(`adb shell input tap ${Math.round(SCR.w * .12)} ${Math.round(SCR.h * .6)}`); how.push('пустое место на ' + sec() + '-й секунде'); free = Date.now(); await wait(300); } else await wait(400);
   }
   cap(`${tag}stuck`); return 'НЕ ЗАКРЫЛАСЬ за ' + max + ' с, нажимали: ' + (how.join(', ') || 'ничего');
 }
@@ -61,6 +63,7 @@ async function shut(tag, max = 120) {
   const b = await ev(`var r=document.querySelector('#jb').getBoundingClientRect(),d=devicePixelRatio;return[(r.x+r.width/2)*d,(r.y+r.height/2)*d]`), stick = async (dx, dy, ms) => { sh(`adb shell input swipe ${Math.round(b[0])} ${Math.round(b[1])} ${Math.round(b[0] + dx)} ${Math.round(b[1] + dy)} ${ms}`); await wait(300); };
   const toGate = async () => { let h = await hint(), side = 110; for (let i = 0; i < 90 && !/Портал/.test(h); i++) { await stick(side, 0, 420); h = await hint(); if (i === 44) side = -side; } return h; };
   const home = async () => { log('у портала:', await toGate()); await tap('.hint.on'); await wait(1500); return say('Домой'); };
+  const leave = async () => { const from = await view(); if (from !== 'home') { await home(); return from; } let h = await hint(); for (let i = 0; i < 60 && !/Портал/.test(h); i++) { await stick(0, i < 30 ? 110 : -110, 420); h = await hint(); } log('у портала двора:', h); await tap('.hint.on'); await wait(300); return from; };
   log('нажали «Домой»:', await home()); await wait(600); cap('cover'); log('экран загрузки:', await cover() || 'ЕГО НЕТ', '· герой пока:', await view(), '· счёт:', await ad());
   let t = Date.now(); while (Date.now() - t < 15000 && !/AdActivity/.test(top())) await wait(300); log('РЕКЛАМА НА ЭКРАНЕ:', /AdActivity/.test(top()) ? 'да, через ' + ((Date.now() - t) / 1000).toFixed(1) + ' с' : 'НЕТ', top()); await wait(2500); cap('ad');
   log('игра под рекламой: спрятана', await ev(`return document.hidden`), '·', await cover(), '·', await about()); await watch('w', 14); if (onTop()) { sh('adb shell input keyevent KEYCODE_BACK'); await wait(2000); log('кнопка «Назад»:', onTop() ? 'реклама осталась' : 'реклама закрылась'); } log('закрыли:', await shut('w', 90)); cap('after');
@@ -73,13 +76,17 @@ async function shut(tag, max = 120) {
   sh('adb shell wm size reset'); sh('adb shell wm density reset'); await wait(6000); { const m = [...sh('adb shell wm size').matchAll(/(\d+)x(\d+)/g)].pop(); if (m) { SCR.w = Math.max(+m[1], +m[2]); SCR.h = Math.min(+m[1], +m[2]); } } log('экран телефона:', SCR.w + '×' + SCR.h);
   await again('f'); await watch('f', 9); log('закрыли на обычном экране:', await shut('f', 90)); await back();
   sh('adb shell wm size 540x1200'); sh('adb shell wm density 210'); await wait(5000); SCR.w = 1200; SCR.h = 540;
-  // анимации телефона выключили уже во время показа: кнопки закрытия нет, окно закрывается само
-  await ev(`window.dgAds.load()`); log('показ s: скачана', await until(`window.dgAds.ready()`, 60000)); anim(0); await wait(700); await ev(`window.dgAds.show()`); t = Date.now(); while (Date.now() - t < 15000 && !onTop()) await wait(300); log('показ s без анимаций:', onTop() ? 'на экране' : 'НЕТ'); await watch('s', 8);
-  while (Date.now() - t < 110000 && onTop()) await wait(1500); log('застрявшая реклама:', onTop() ? 'ОСТАЛАСЬ' : 'закрылась сама через ' + ((Date.now() - t) / 1000).toFixed(0) + ' с'); await back();
-  await wait(6000); log('анимации выключены, можно показывать:', await ev(`return window.dgAds.ready()`)); anim(1); await wait(600); await ev(`window.dgAds.load()`); log('анимации снова включены, можно показывать:', await until(`window.dgAds.ready()`, 60000));
+  // никто не трогает: окно закрывается само
+  await again('s'); t = Date.now(); while (Date.now() - t < 110000 && onTop()) await wait(1500); log('рекламу никто не трогал:', onTop() ? 'ОСТАЛАСЬ' : 'закрылась сама через ' + ((Date.now() - t) / 1000).toFixed(0) + ' с'); await back();
+  // анимации телефона выключены: реклама закрывается так же
+  anim(0); await wait(700); await again('z'); log('закрыли без анимаций:', await shut('z', 90)); await back(); anim(1); await wait(600);
+  // случайно нажали на саму рекламу: открылся браузер, человек возвращается кнопкой «Назад» или значком игры
+  await arm(); log('реклама скачана:', await until(`window.dgAds.ready()`, 120000)); const was = await leave(); t = Date.now(); while (Date.now() - t < 15000 && !onTop()) await wait(300); log('показ c:', onTop() ? 'на экране' : 'НЕТ', top()); await wait(1800);
+  sh(`adb shell input tap ${Math.round(SCR.w * .35)} ${Math.round(SCR.h * .5)}`); await wait(5000); cap('c1'); log('нажали на рекламу, сверху:', top()); for (let i = 0; i < 3 && !/phb/.test(top()); i++) { sh('adb shell input keyevent KEYCODE_BACK'); await wait(2500); }
+  if (!/phb/.test(top())) { log('кнопкой «Назад» не вернулись, нажимаем значок игры'); sh('adb shell monkey -p com.phb.dungeons -c android.intent.category.LAUNCHER 1'); await wait(3000); } log('вернулись, сверху:', top()); cap('c2'); if (onTop()) log('закрыли после браузера:', await shut('c', 90));
+  log('ПОСЛЕ НАЖАТИЯ НА РЕКЛАМУ игра идёт дальше:', await until(`!document.querySelector('#ui-${was}').classList.contains('on')&&${open}`, 30000), was, '→', await view(), '· на экране по словам моста:', await ev(`return window.dgAds.showing()`), '· счёт:', await ad()); await wait(1500); cap('c3');
   // сети нет: скачать нечего, переходы идут сразу
   sh('adb shell svc wifi disable'); sh('adb shell svc data disable'); await wait(4000); sh('adb shell am force-stop com.phb.dungeons'); await wait(1500); sh('adb shell am start -W -n com.phb.dungeons/.MainActivity'); await wait(15000); await attach(); await until(`(document.querySelector('#ui-city').classList.contains('on')||document.querySelector('#ui-home').classList.contains('on'))&&${open}`);
-  await arm(); await wait(12000); log('без сети:', await about()); t = Date.now(); const from = await view();
-  if (from === 'home') { let h = await hint(); for (let i = 0; i < 60 && !/Портал/.test(h); i++) { await stick(0, i < 30 ? 110 : -110, 420); h = await hint(); } log('у портала двора:', h); await tap('.hint.on'); await wait(300); } else await home(); await wait(500); log('переход без сети:', await until(`!document.querySelector('#ui-${from}').classList.contains('on')&&${open}`, 30000), from, '→', await view(), '· счёт:', await ad()); cap('offline');
+  await arm(); await wait(12000); log('без сети:', await about()); const from = await leave(); await wait(500); log('переход без сети:', await until(`!document.querySelector('#ui-${from}').classList.contains('on')&&${open}`, 30000), from, '→', await view(), '· счёт:', await ad()); cap('offline');
   log('ошибки страницы:', errs.length ? [...new Set(errs)].join(' || ') : 'нет'); log('падения:', (L().match(/FATAL EXCEPTION[^\n]*\n[^\n]*\n[^\n]*/g) || ['нет']).slice(0, 2).join(' | ').slice(0, 500));
 })().catch(e => { log('СБОЙ', String(e.stack || e).slice(0, 400)); cap('fail'); }).finally(() => { fs.writeFileSync('shots/ads_log.txt', L().split('\n').filter(s => /DungeonsAds|Yandex|AndroidRuntime|FATAL|Capacitor/i.test(s)).map(s => s.slice(0, 260)).slice(0, 260).join('\n')); process.exit(0); });

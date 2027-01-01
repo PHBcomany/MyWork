@@ -131,7 +131,7 @@ body.touch #pur{left:81px;top:91px;transform:scale(.8);transform-origin:0 0}body
 .ubar.hp i{background:linear-gradient(#6ae05a,#2a8a2a)}.ubar.mp i{background:linear-gradient(#5a9aff,#1a4ab0)}.ubar.fd{height:12px}.ubar.fd s{line-height:10px;font-size:10px}.ubar.fd i{background:linear-gradient(#f0b050,#a86a20)}.ubar.fd.low i{background:linear-gradient(#ff6a4a,#a02a1a)}
 .ubar.xp{height:5px;margin-top:5px}.ubar.xp i{background:linear-gradient(90deg,#8a3aff,#c07bff)}
 #micro{position:absolute;right:12px;bottom:12px;display:none;gap:6px;padding:6px;z-index:4;margin:0}
-#micro.on{display:flex}
+#micro.on{display:flex}body.solo #micro #mfr{display:none}
 #micro button{width:46px;height:46px;border-radius:10px;padding:0;display:grid;place-items:center}
 #micro svg{width:24px;height:24px;fill:var(--gold)}
 #micro button:hover{border-color:var(--gold)}#micro kbd{position:absolute;right:3px;bottom:1px;font:600 10px Rubik;color:var(--ink);margin:0}
@@ -1237,6 +1237,7 @@ const nz=(a,b)=>a==null?b:a;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const stage=$('#stage'),cv=$('#gl');
 // Праздник: с 20 декабря по 14 января. NYR: год, который встречаем, вне праздника 0
+const WEBN=!!window.dgWeb&&!window.dgMp;if(WEBN)document.body.classList.add('solo');
 const NYR=(()=>{const d=new Date(),m=d.getMonth(),k=d.getDate();return m===11&&k>=20?d.getFullYear()+1:m===0&&k<=14?d.getFullYear():0})();
 const V3=THREE.Vector3,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],lerp=(a,b,k)=>a+(b-a)*k,lerpA=(a,b,k)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*Math.min(1,k)},ease=k=>1-(1-k)**3;
 const LOWGFX=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
@@ -1529,7 +1530,7 @@ let PGLD=null,PSEA=null,UIT0=1;function purse(){const el=$('#pur');if(!el||!S)re
 
 // Сохраняет только одна вкладка, открытая последней: старые вкладки не затирают чужой прогресс.
 // Кто новее, решает время запуска: сообщения вкладок могут прийти в любом порядке
-let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2),TAB_AT=performance.timeOrigin||Date.now(),APP=!!(window.dgSave||window.Capacitor);
+let READONLY=false;const TAB_ID=Math.random().toString(36).slice(2),TAB_AT=performance.timeOrigin||Date.now(),APP=!!(window.dgSave&&!window.dgWeb||window.Capacitor);
 // Пустой список героев ничего не перезаписывает, если игрок сам не удалил последнего героя
 function save(){if(READONLY||!DB.chars.length&&!DB.del)return;const h=DB.chars[DB.cur];if(h&&S===h.S&&PLAYT>(h.at||0))h.at=DB.pt=PLAYT;DB.at=Date.now();const t=seal(DB);try{putS(t,DB.at)}catch(e){}if(window.dgSave)try{window.dgSave.put(t)}catch(e){}if(typeof MP!=='undefined')MP.mark()}
 try{const bc=new BroadcastChannel('dungeons-save'),say=()=>bc.postMessage({t:'takeover',id:TAB_ID,at:TAB_AT});
@@ -11059,9 +11060,9 @@ function openSettings(){const seg=(k,L)=>`<div class="seg2">${L.map(([v,t])=>`<b
  modal('Настройки',`<div class="setg"><div class="sec">Графика</div>${seg('gfx',[['auto','Авто'],['low','Низкая'],['mid','Средняя'],['high','Высокая']])}<p class="sm dim">Авто: игра сама подбирает чёткость, чтобы картинка была красивой, а движение плавным. Низкая убирает тени и рисует проще, для самых слабых телефонов и компьютеров.</p>
  <div class="sec">Вид интерфейса</div><div class="skp">${SKINS.map(([k,n])=>`<button data-sk="skin" data-sv="${k}" class="skt sk-${k}${sk===k?' on':''}" aria-pressed="${sk===k}"><span class="skf"><i></i><u></u></span><b>${n}</b></button>`).join('')}</div>
  <div class="sec">Громкость: <b id="svv">${SET.vol}%</b></div><input type="range" id="svol" min="0" max="100" step="5" value="${SET.vol}" style="--v:${SET.vol}%" aria-label="Громкость">
- <div class="sec">Игра</div>${sw('labels',!!SET.labels,'Вывески над домами','Названия лавок и мастерских в столице')}${sw('chat',!!SET.chat,'Чат','Сообщения друзей, когда вы играете вместе')}${sw('daynight',!!SET.daynight,'Смена дня и ночи','Выключено: на улице всегда день')}${sw('autofood',!!SET.autofood,'Блюдо само встаёт в слот','Выключено: приготовленное остаётся в сумке')}${isTouch()?'':sw('help',helpOn(),'Подсказки по клавишам','Окошко слева внизу')}
- <div class="sec">Игра через Интернет</div>${sw('rooms',!!SET.rooms,'Комнаты','Вы видите комнаты других игроков, а они видят, что вы в игре')}
- <div class="sec">Сохранение</div><div class="vrow"><button class="btn ghost" id="sxf">Перенос и запасная копия</button></div><p class="sm dim" style="margin-top:14px">Версия игры: ${GAMEV}${window.dgAds?', с рекламой':''}<br>${arInfo()}</p></div>`,[['Готово']]);$('#sxf').onclick=()=>XF.open();{const b=$('#modal .mbody');if(b&&keep)b.scrollTop=keep}
+ <div class="sec">Игра</div>${sw('labels',!!SET.labels,'Вывески над домами','Названия лавок и мастерских в столице')}${WEBN?'':sw('chat',!!SET.chat,'Чат','Сообщения друзей, когда вы играете вместе')}${sw('daynight',!!SET.daynight,'Смена дня и ночи','Выключено: на улице всегда день')}${sw('autofood',!!SET.autofood,'Блюдо само встаёт в слот','Выключено: приготовленное остаётся в сумке')}${isTouch()?'':sw('help',helpOn(),'Подсказки по клавишам','Окошко слева внизу')}
+ ${WEBN?'':`<div class="sec">Игра через Интернет</div>${sw('rooms',!!SET.rooms,'Комнаты','Вы видите комнаты других игроков, а они видят, что вы в игре')}`}
+ <div class="sec">Сохранение</div><div class="vrow"><button class="btn ghost" id="sxf">Перенос и запасная копия</button></div><p class="sm dim" style="margin-top:14px">Версия игры: ${GAMEV}${window.dgAds&&!window.dgWeb?', с рекламой':''}<br>${arInfo()}</p></div>`,[['Готово']]);$('#sxf').onclick=()=>XF.open();{const b=$('#modal .mbody');if(b&&keep)b.scrollTop=keep}
  $$('#modal [data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk,v=b.dataset.sv;SET[k]=v==='true'?true:v==='false'?false:v;if(k==='gfx')for(const n in views){const sc=views[n].sc;if(sc)sc.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)})}sfx('click');saveSet();applySet();openSettings()});
  const r=$('#svol');r.oninput=()=>{SET.vol=+r.value;$('#svv').textContent=SET.vol+'%';r.style.setProperty('--v',SET.vol+'%');applySet();saveSet()}}
 // ===== достижения и ежедневные задания =====
@@ -11114,13 +11115,13 @@ function dayNight(sc){if(!sc)return;const u=sc.userData;if(!u.dn){u.dn={L:[],bg:
  const ph=(Date.now()/1000%1200)/1200,sun=Math.sin(ph*PI*2);let k=SET.daynight?Math.max(.44,Math.min(1,(NYR?.52:.62)+sun*.6)):1;if(NYDIM>0)k-=(k-Math.min(k,.47))*NYDIM;if(u.lm){const n=Math.max(0,Math.min(1,(.86-k)/.36)),T=u.inn&&u.lmI||u.lm;LMU.a.value=n;LMU.w.value=0;LMU.map.value=T;LMU.rc.value.fromArray(T.userData.rc);u.hal.visible=n>.01;u.hal.material.color.setScalar(n)}else LMU.a.value=0;
  if(Math.abs((u.dn.k||0)-k)<.004&&!(NYF.v>0)&&!u.nf)return;u.nf=NYF.v>0;u.dn.k=k;const nk=1-(k-.44)/.56;for(const[o,i,c]of u.dn.L){o.intensity=i*k*(1+nk*.12);o.color.copy(c).lerp(MOON,nk*.62);if(u.nf&&o.isHemisphereLight){o.intensity+=NYF.v*.55;o.color.lerp(NYF.c,Math.min(.6,NYF.v*1.3))}}const night=new THREE.Color(0x141a34);if(u.dn.bg){sc.background.copy(u.dn.bg).lerp(night,nk)}if(u.dn.fog){sc.fog.color.copy(u.dn.fog).lerp(night,nk)}}
 const TIPS=['С другом можно меняться вещами, золотом и ресурсами: подойдите к нему в столице.','Печати очага общие для всех ваших героев. За них покупают постройки и украшения для дома.','Дом, огороды, загоны и мастерские можно переставлять сколько угодно раз. Перенос бесплатный.','Отдохните перед походом в кровати или в палатке: опыта будет больше.','У каждого вида дома своя польза. Сменить вид можно на доске построек.','Чем уютнее дом, тем больше опыта получают все ваши герои.','Вторая такая же вещь даёт половину уюта, поэтому дом украшают разными.','Монета, брошенная в свой фонтан, раз в день возвращается печатью очага.','Хранительница Веста у южных ворот каждый день даёт поручение за три печати.','Свиток возврата вернёт героя домой вместе с добычей. Его продаёт лавочница Ута.','Свиток возврата читают восемь секунд. Друзья в круге, до четырёх, вернутся вместе с вами.','На 70% и 30% здоровья босс прячется под щит. Разбейте три опоры, и он останется без защиты.','Рунный круг под ногами: печать рока. Она снимает 30% здоровья, поэтому выйдите из круга сразу.','Редис растёт две с половиной минуты. Им можно накормить и себя, и зверей.','Блюдо из быстрого слота съедается сразу, и его сила держится весь поход.','Золото из копилки может взять любой ваш герой.','Сытый герой бьёт сильнее. Еду готовят у костра.','Выйти из подземелья можно через портал на пятом этаже или после победы над боссом.','Погибший герой теряет добычу похода, но сумку иногда присылают по почте.','Задания дают жители со знаком «!» и доска гильдии.','Профессиям учат мастера в столице.','Звери в загоне едят сами, пока в кормушке есть корм.','Ненужную добычу купят торговцы у фонтана.','Перед сильным ударом враг замахивается. Успейте отскочить.','Удар в прыжке приходит в землю и ранит всех вокруг.','Удар сразу после рывка всегда критический.','Воин, паладин и ассасин с разбега делают выпад: он достаёт дальше.','Держите атаку: удары идут серией, и последний самый сильный.','Все приёмы вашего класса с живым показом есть в окне героя, вкладка «Приёмы».'];
-let LDN=0,LDT=0,LDH=0;const SEEN={}; // LDN: идёт загрузка, 3: самый первый экран; LDH: мир стоит и ждёт видеокарту
+let LDN=0,LDT=0,LDH=0,HLD=0;const SEEN={}; // LDN: идёт загрузка, 3: самый первый экран; LDH: мир стоит и ждёт видеокарту
 // новое место собирается не сразу: сначала показываем экран загрузки, потом строим
 // ===== Реклама. Её умеет показать только сама программа на телефоне: она даёт странице window.dgAds.
 // На компьютере и в сборке без номера рекламного блока моста нет, и всё ниже ничего не делает.
 // Показ только под экраном загрузки: на каждом третьем переходе, не чаще раза в две минуты. Новичок играет без неё, пока не пройдёт три этажа =====
 const ADV=(()=>{
- const EVERY=3,FIRST=3,GAP=120000,KEY='dungeons.ad',st={n:0,f:0,t:0};let run=null;
+ const EVERY=3,FIRST=3,GAP=120000,KEY='dungeons.ad',st={n:0,f:0,t:0};let run=null;const hs=()=>SFX.hush(run||HLD);
  try{const q=JSON.parse(localStorage.getItem(KEY));if(q&&typeof q==='object')for(const k in st)st[k]=Math.max(0,+q[k]||0)}catch(e){}
  const B=()=>{const b=window.dgAds;return b&&typeof b.show==='function'?b:null},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},
   ask=(k,z)=>{try{const b=B();return b&&b[k]?b[k]():z}catch(e){return z}},
@@ -11135,13 +11136,15 @@ const ADV=(()=>{
   st.n=0;st.t=now;keep();return true}
  // показать и идти дальше. Что бы ни случилось с рекламой, переход состоится
  function show(fn){const b=B();if(!b||run){fn();return}let op=0,end=0,lost=0,tm=0,id=0;const L=$('#load'),s=L.querySelector('span'),was=s.textContent;
-  s.textContent='Короткая реклама. Она помогает развивать игру.';SFX.hush(1);LDH=1;
-  const fin=()=>{if(end)return;end=1;clearInterval(id);clearTimeout(tm);run=null;s.textContent=was;SFX.hush(0);LDH=0;fn()};
-  run=w=>{if(w==='open'){op=1;clearTimeout(tm)}else fin()};
-  setTimeout(()=>{if(end)return;tm=setTimeout(()=>{if(!op){ask('cancel');fin()}},5000);try{b.mute&&b.mute(!SFX.on);b.show()}catch(e){fin()}},900);
+  s.textContent='Короткая реклама, потом игра продолжится.';LDH=1;
+  const fin=()=>{if(end)return;end=1;clearInterval(id);clearTimeout(tm);run=null;s.textContent=was;hs();LDH=0;fn()};
+  run=w=>{if(w==='open'){op=1;clearTimeout(tm)}else fin()};hs();
+  setTimeout(()=>{if(end)return;tm=setTimeout(()=>{if(!op){ask('cancel');fin()}},5000);try{b.mute&&b.mute(!SFX.on||!SET.vol);b.show()}catch(e){fin()}},900);
   // ответ мог потеряться: страница снова на экране, а рекламы на нём нет
   id=setInterval(()=>{if(!op||document.hidden)return;lost=ask('showing',false)?0:lost+1;if(lost>3)fin()},500)}
  window.dgAd=w=>{if(run)run(String(w))};
+ // площадка сама останавливает игру (своя реклама при запуске, окно оплаты) и спрашивает, играет ли сейчас человек
+ window.dgHold=v=>{HLD=v?1:0;hs()};window.dgPlay=()=>!!(cur&&cur.walk&&!paused&&!LDN&&!P.dead);
  setTimeout(()=>ask('load'),9000);
  return{hop,show,st}})();
 function loadS(t,fn,ad){if(LDN&&LDN!==3)return;LDN=1;LDH=0;const my=++LDT;loadOn(t);P.hold=false;if(ad){ADV.show(()=>{LDN=0;loadS(t,fn)});return}requestAnimationFrame(()=>setTimeout(()=>{try{fn()}finally{loadEnd(my,20000)}},50))}
@@ -11661,7 +11664,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
   // ---- окно «Играть вместе» ----
   // открыть игру и найти чужую умеет приложение: на Windows действия даёт программа, на телефоне часть Android
   const L0=()=>{if(!window.dgLan){const c=window.Capacitor,l=c&&c.Plugins&&c.Plugins.Lan;if(l&&l.open)window.dgLan={open:name=>l.open({name}),close:()=>l.close(),find:()=>l.find().then(r=>r.games||[]),share:text=>l.share({text}),paste:()=>l.paste().then(r=>r.text||'')}}return window.dgLan};
-  function together(v){busy='';tgT=0;near=[];if(far)tgV=1;else if(v||!L0())tgV=ROOMTAB;ROOMS.look();modal('Играть вместе','<div id="tg"></div>',[['Закрыть',null,'ghost']]);tgDraw();look()}
+  function together(v){if(WEBN)return;busy='';tgT=0;near=[];if(far)tgV=1;else if(v||!L0())tgV=ROOMTAB;ROOMS.look();modal('Играть вместе','<div id="tg"></div>',[['Закрыть',null,'ghost']]);tgDraw();look()}
   async function look(){if(lan||!L0()||finding)return;finding=1;try{const l=await L0().find();if(Array.isArray(l)){near=l.filter(g=>g&&typeof g.ip==='string'&&String(g.name||'').charAt(0)!==XF.MK).slice(0,8);tgDraw()}}catch(e){}finding=0}
   let tgK='';function tgDraw(){const el=$('#tg');if(!el)return;const show=c=>c.slice(0,4)+' '+c.slice(4),fr=[...gp.values()].filter(p=>p.hi),list=fr.map(p=>`<div class="tgr" style="--c:${hx(p.C.col)}"><div><b>${esc(p.nm)}</b><span>${p.cn||p.C.n}, ${p.lv} ур. · ${p.dead?'упал':where(p)}</span></div>${ARB.can(p)?`<button class="btn" data-go="${esc(p.peer)}">На арену</button>`:run(p)&&!(cur===views.dungeon&&p.fk===CO.fk)||p.v==='city'&&cur===views.home?`<button class="btn" data-go="${esc(p.peer)}">К нему</button>`:TRD.can(p)?`<button class="btn" data-go="${esc(p.peer)}">Обмен</button>`:''}${ROOMS.can(p.peer)?`<button class="btn bad" data-kick="${esc(p.peer)}">Убрать</button>`:''}</div>`).join('')+(fr.length?`<p class="sm dim">В столице подойдите к другу, чтобы обменяться вещами, золотом и ресурсами${isTouch()?'':': клавиша X'}. На арене можно сразиться вместе или друг против друга: распорядитель ждёт у южного портала.</p>`:'');let h;
    if(lan&&lan.net){h=lan.lost?'<p>Связь пропала. Подключаюсь снова…</p>':`<p><b>Вы в комнате.</b> Скажите другу код: он откроет «Играть вместе» и введёт его.</p><p class="tga">Код комнаты: <b>${show(lan.net)}</b></p>`;
@@ -11751,7 +11754,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
  // Комната подписывает каждое объявление своим ключом: чужой не может её переименовать, подменить или закрыть
  const ROOMS=(()=>{
   const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker-cn.emqx.io:8084/mqtt','wss://public:public@public.cloud.shiftr.io/'],
-   TOP='dungeons-5f1c9e/1/',MAXP=10,SB=window.crypto&&crypto.subtle,OK=!!(SB&&FAR.ok&&window.TextEncoder&&window.WebSocket),now=()=>performance.now(),PLC=['city','home','dungeon','arena'];
+   TOP='dungeons-5f1c9e/1/',MAXP=10,SB=window.crypto&&crypto.subtle,OK=!WEBN&&!!(SB&&FAR.ok&&window.TextEncoder&&window.WebSocket),now=()=>performance.now(),PLC=['city','home','dungeon','arena'];
   const te=OK?new TextEncoder():null,td=OK?new TextDecoder():null,b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un=s=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
    rid=n=>b64(crypto.getRandomValues(new Uint8Array(n))).replace(/[-_]/g,'x').slice(0,n),cut=(v,n)=>String(v==null?'':v).replace(/[<>"&\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,'').trim().slice(0,n),lim=(v,a,b)=>{v=Math.floor(+v);return v>a?v<b?v:b:a},wait=ms=>new Promise(z=>setTimeout(z,ms));
   // ---- ключи ----
@@ -12051,7 +12054,7 @@ const ro=new ResizeObserver(fit);ro.observe(stage);
 // Прежнее сохранение остаётся в запасе, его можно вернуть в этом же окне
 const XF=(()=>{
  const BKEY='dungeons.back',PART=12000,MK='⇄',W1=ms=>new Promise(r=>setTimeout(r,ms));
- const phone=()=>!!window.Capacitor||!window.dgSave&&isTouch(),dev=()=>phone()?'Телефон':'Компьютер';
+ const phone=()=>!!window.Capacitor||(!window.dgSave||window.dgWeb)&&isTouch(),dev=()=>phone()?'Телефон':'Компьютер';
  const DV={'Телефон':['телефон','телефона','телефоне'],'Компьютер':['компьютер','компьютера','компьютере']},dw=(d,i)=>(DV[d]||['другое устройство','другого устройства','другом устройстве'])[i],up=t=>t.charAt(0).toUpperCase()+t.slice(1);
  const plN=(n,q)=>{const a=n%100,b=a%10;return n+' '+(a>10&&a<20?q[2]:b===1?q[0]:b>1&&b<5?q[1]:q[2])};
  const hm=d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),day=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
@@ -12213,8 +12216,8 @@ try{applySet()}catch(e){}
 {const f=()=>{if(S)try{S.esc=document.hidden?runRisk():0;if(document.hidden)save()}catch(e){}};document.addEventListener('visibilitychange',f);
  addEventListener('pagehide',()=>{if(S)try{S.esc=runRisk();save()}catch(e){}})}
 const clock=new THREE.Clock();let UIT=0,CMPV=null,SHF=0,SHV=null;
-(function loop(){requestAnimationFrame(loop);const RAW=clock.getDelta();let dt=Math.min(RAW,.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(cur===views.dungeon&&!P.dead&&!LDH){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
-if(LDH){try{MP.tick(dt)}catch(e){}return}
+(function loop(){requestAnimationFrame(loop);const RAW=clock.getDelta();let dt=Math.min(RAW,.05);if(hitstop>0){hitstop-=dt;dt*=.12}if(cur===views.dungeon&&!P.dead&&!LDH&&!HLD){RUNT+=dt;if(Math.floor(RUNT)!==RUNS){RUNS=Math.floor(RUNT);runHud()}}
+if(LDH||HLD){try{MP.tick(dt)}catch(e){}return}
 if(cur&&!cur.nogl){cur.update(dt);try{MP.tick(dt)}catch(e){}try{QB.tick(dt)}catch(e){}try{fsTick(dt)}catch(e){console.warn(e)}if(cur===views.city||cur===views.home)dayNight(cur.sc);else if(cur===views.dungeon)cur.light();else LMU.a.value=0;if(cur.walk&&!paused&&!ANON&&cur!==views.dungeon){hungerTick(dt);if(S&&P.max&&!P.dead){const fed=(nz(S.hunger,100))>=50;if(fed&&P.hp<P.max)P.hp=Math.min(P.max,P.hp+dt*P.max*.02);if(P.mp<P.mmax)P.mp=Math.min(P.mmax,P.mp+dt*P.mmax*(fed?.03:.015))}}if((UIT-=dt)<=0||UIT0){UIT=.2;UIT0=0;updUnit();purse();updUtil()}renderGMap(dt);updLowHP(dt);SFX.tick(dt,cur===views.city?'city':cur===views.home?'home':ANON?'arena':cur===views.dungeon?'dungeon':'',ANON?cur.heat():cur===views.dungeon&&cur.mapInfo?(()=>{const I=cur.mapInfo();if(!I)return 0;let n=0;for(const e of I.foes)if(e.hp>0&&e.st==='chase')n++;return Math.min(1,n/4+(I.boss&&!I.boss.dead&&I.boss.agg?.8:0))})():0);if(cur.walk&&!paused)updParts(dt);arTick(RAW);if(cur!==CMPV){CMPV=cur;try{R.compile(cur.sc,cur.cam)}catch(e){}}if(LOWGFX&&R.shadowMap.enabled){R.shadowMap.autoUpdate=false;if(cur!==SHV||(SHF^=1)){SHV=cur;R.shadowMap.needsUpdate=true}}if(!dwOn()&&!BM.on||!(WFRM=(WFRM+1)%4))R.render(cur.sc,cur.cam);updFl(dt)}})();
 if(DB.cur>=0&&DB.chars[DB.cur])useChar(DB.cur);else DB.cur=-1;
 renderWho();
