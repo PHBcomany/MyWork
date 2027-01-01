@@ -32,6 +32,8 @@ async function play() {
   await ev(`var f=window.dgKb;if(f)window.dgKb=function(k){window.__k=k;f(k)};return 1`);
   const fin = async q => { const b = await ev(`var L=[].slice.call(document.querySelectorAll(${JSON.stringify(q)})).filter(function(x){return x.getBoundingClientRect().width>2});if(!L[0])return null;var r=L[0].getBoundingClientRect(),d=devicePixelRatio;return[Math.round((r.x+r.width/2)*d),Math.round((r.y+r.height/2)*d)]`); if (b) sh(`adb shell input tap ${b[0]} ${b[1]}`); return !!b; };
   const see = () => ev(`var r=document.querySelector('#cname').getBoundingClientRect(),k=window.__k||0,H=innerHeight*(1-k);return (k>0&&r.top>=0&&r.bottom<=H+1?'ВИДНО':'НЕ ВИДНО')+', клавиатура закрыла '+Math.round(k*100)+'% экрана, поле '+Math.round(r.top)+'..'+Math.round(r.bottom)+', граница '+Math.round(H)+', размер страницы '+innerWidth+'x'+innerHeight`);
+  // с версии 56 героем на старых телефонах идёт новый класс: весь путь, арена и подземелье проверяют и его
+  log('класс героя:', await tap('#clist .cbtn[data-i="8"]') ? await ev(`return document.querySelector('#cinfo').innerText.replace(/\\s+/g,' ').slice(0,70)`) : 'НЕТ КЛАССА'); await wait(1500); cap('1_class');
   await fin('#cname'); await wait(5000); log('поле имени:', await see()); cap('1_name'); sh('adb shell input text Tester'); await wait(2500); log('набрано:', await ev(`return document.querySelector('#cname').value`)); cap('1_typed'); await fin('#cnew button'); await wait(2500);
   if (!await ev(`return document.querySelector('#ui-city').classList.contains('on')`)) { log('кнопка рядом с полем не сработала'); await ev(`document.querySelector('#cname').value='Tester';var f=document.querySelector('#cnew');f.requestSubmit?f.requestSubmit():f.querySelector('button[type=submit],button:not([type])').click();return 1`); }
   log('клавиатура убрана, сдвиг страницы:', await ev(`return document.body.style.transform||'нет'`)); await wait(2500); log('полосы телефона после клавиатуры:', bars());
@@ -42,7 +44,7 @@ async function play() {
   { const c = q => ev(`var L=[].slice.call(document.querySelectorAll(${JSON.stringify(q)})).filter(function(x){return x.getBoundingClientRect().width>2});if(!L[0])return null;var r=L[0].getBoundingClientRect(),d=devicePixelRatio;return[Math.round((r.left+r.width/2)*d),Math.round((r.top+r.height/2)*d),L[0].dataset.i||'']`),
       say = () => ev(`return 'надето '+document.querySelectorAll('.hsl .cell[data-src="eq"]').length+', в сумке '+document.querySelectorAll('.hside .cell[data-src="inv"]').length+', лишних иконок '+document.querySelectorAll('.dragg').length`),
       dr = async (a, b) => { const A = await c(a), B = await c(b); if (!A || !B) { log('перетаскивание: НЕТ КЛЕТКИ', A ? b : a); return ''; } sh(`adb shell input swipe ${A[0]} ${A[1]} ${B[0]} ${B[1]} 900`); await wait(1200); return A[2]; };
-    log('перетаскивание:', await say()); const k = await dr('.hsl .cell[data-src="eq"]', '.hside .det'); log('перетаскивание, сняли:', await say()); await dr('.hside .cell[data-src="inv"]', '.hsl .cell.empty[data-di="' + k + '"]'); log('перетаскивание, надели:', await say()); }
+    log('перетаскивание:', await say()); const k = await dr('.hsl .cell[data-src="eq"]', '.hside'); log('перетаскивание, сняли:', await say()); await dr('.hside .cell[data-src="inv"]', '.hsl .cell.empty[data-di="' + k + '"]'); log('перетаскивание, надели:', await say()); }
   sh('adb shell input keyevent KEYCODE_BACK'); await wait(1200);
   await tap('#mtog'); await wait(1000); await tap('#mjour,[data-w="jour"]'); await wait(1500); cap('5_window'); sh('adb shell input keyevent KEYCODE_BACK'); await wait(1200);
   // к порталу столицы и в подземелье
@@ -104,4 +106,4 @@ async function pidOf(want) { let q = ''; for (let i = 0; i < 4; i++) { q = sh('a
   try { await play(); } catch (e) { log('СБОЙ игры', String(e.stack || e).slice(0, 300)); cap('fail'); }
   fs.writeFileSync(`shots/old_${tag}_log.txt`, L().split('\n').filter(s => /Capacitor|chromium|AndroidRuntime|FATAL|cr_/i.test(s)).map(s => s.slice(0, 260)).slice(0, 200).join('\n'));
 })().catch(e => log('СБОЙ', String(e.stack || e).slice(0, 300))).finally(() => process.exit(0));
-// версия 55: прогон черновика с комнатами
+// версия 56: некромант на старых телефонах

@@ -13,7 +13,7 @@ const shot = async (p, n) => { if (QUICK) return; try { await draw(p, true); awa
 const told = p => p.evaluate(() => { if (!window.__ts) { window.__ts = []; new MutationObserver(L => { for (const m of L) for (const n of m.addedNodes) if (n.textContent) window.__ts.push(n.textContent.slice(0, 120)); }).observe(document.querySelector('#toast'), { childList: true, subtree: true }); } return window.__ts.splice(0).join(' / '); });
 (async () => {
   run('a', 9333); const A = (await attach(9333, errs, 'A')); run('b', 9334); const B = (await attach(9334, errs, 'B')); const a = A.p, b = B.p;
-  log('двор A', await hero(a, 'Лира', 0), 'двор B', await hero(b, 'Борис', 2)); log('кадров в секунду:', await rate(a), await rate(b));
+  log('двор A', await hero(a, 'Лира', 0), 'двор B', await hero(b, 'Борис', 8)); log('кадров в секунду:', await rate(a), await rate(b));
   if (!process.env.NOROOMS) await require('../far/roomstep.js')(a, b, 'Лира', 'Борис', log);
   await key(a, 'KeyO', 'keydown'); await wait(1500); log('окно A:', await text(a, '#modal')); await press(a, '#tg [data-a="v0"]'); await press(a, '#tg button', 'Открыть'); await till(a, () => /открыта/.test(document.querySelector('#tg').innerText)); await wait(500); log('A открыл игру:', await text(a, '#tg')); await shot(a, '1open');
   await key(b, 'KeyO', 'keydown'); log('B нашёл игру:', !!await till(b, () => !!document.querySelector('#tg [data-n]'), null, 30000), await text(b, '#tg')); await shot(b, '2find'); await told(b); let inn = false; const t1 = Date.now();

@@ -12,7 +12,7 @@ const fl = p => p.evaluate(() => [document.querySelector('#floor').textContent, 
   sh('adb shell am start -n com.phb.dungeons/.MainActivity'); await wait(9000); sh('adb forward tcp:17810 tcp:47800');
   const P = (await attachPhone(async () => { sh('adb forward tcp:9333 localabstract:webview_devtools_remote_' + sh('adb shell pidof com.phb.dungeons').trim()); return (await fetch('http://127.0.0.1:9333/json')).json(); }, errs, 'телефон')).p; log('телефон на связи');
   const app = spawn('npx', ['electron', '.', '--no-sandbox', '--remote-debugging-port=9334', '--user-data-dir=' + path.join(os.tmpdir(), 'dg-pc')], { detached: true, stdio: 'ignore' }); app.unref(); pc = app.pid; const C = (await attach(9334, errs, 'компьютер')).p; log('компьютер на связи');
-  log('двор: телефон', await hero(P, 'Лира', 0), 'компьютер', await hero(C, 'Борис', 2));
+  log('двор: телефон', await hero(P, 'Лира', 0), 'компьютер', await hero(C, 'Борис', 8));
   // телефон открывает игру настоящими касаниями и рисует всё время, компьютер рисует только для снимка
   await draw(P, true); await wait(3000);
   await tap(P, '#mtog'); await tap(P, '#mfr'); await wait(1500); cap('1window'); log('окно на телефоне:', await text(P, '#modal')); await tap(P, '#tg [data-a="v0"]'); await tap(P, '#tg button', 'Открыть'); log('телефон открыл игру:', !!await till(P, () => /открыта/.test(document.querySelector('#tg').innerText)), await text(P, '#tg')); cap('2open');

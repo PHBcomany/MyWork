@@ -14,8 +14,8 @@ body.touch.rcme #ms .mb.ut:not([data-x="d"]):not([data-x="j"]){visibility:hidden
 body.touch #pur{top:107px;left:14px}body.pon #party{top:170px}body.touch.pon #party{top:136px}
 /* «Первые шаги»: под деньгами, на телефоне ниже ростом, кнопка чата справа от них */
 #fsb{top:172px}body.fson.pon #party{top:calc(180px + var(--fsh,96px))}body.touch.fson.pon #party{top:12px;left:278px}
-body.touch #fsb{top:133px;width:342px;padding:1px 28px 4px 9px;font-size:13px;line-height:1.22}body.touch #fsb p{margin:0;font-size:15px}body.touch #fsb div{margin-top:5px}
-body.touch.fson:has(#party .pm) #chatb{top:137px;left:262px}
+body.touch #fsb{top:132px;width:342px;padding:1px 28px 2px 9px;font-size:13px;line-height:1.18}body.touch #fsb p{margin:0;font-size:15px}body.touch #fsb div{margin-top:3px}
+body.touch.fson:has(#party .pm) #chatb{top:137px;left:262px}@media(max-width:700px){body.touch.fson:has(#party .pm) #chatb{top:169px}}
 /* телефон: двое друзей и больше встают в два столбца, чтобы список не заходил на джойстик */
 body.touch #party:has(.pm~.pm){flex-direction:row;flex-wrap:wrap;gap:0;width:314px}body.touch .pm:not(:only-child){width:152px;margin:0 4px 3px 0;padding:1px 6px 1px 11px}body.touch .pm:not(:only-child) em{display:none}
 body.touch:not(.fson):has(#party .pm~.pm) #chatb{top:137px;left:238px}
