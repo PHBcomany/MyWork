@@ -1,0 +1,9 @@
+// cook56.js <страница> <папка> <ШxВ> <touch|pc> : готовка на костре и в котле: панель, снятие с огня
+const L = require('./lib52.js'), fs = require('fs'); const [, , page, dir, size, kind] = process.argv; fs.mkdirSync(dir, { recursive: true });
+(async () => { const touch = kind === 'touch', T = await L.start(page, { size, touch, gfx: 'mid', own: 'all', hs: [1, 0, 0], cls: 0 }); await T.yard();
+  await T.ev(() => { const D = __dbg, S = D.S; S.lv = 40; for (const p of ['cook', 'alch']) S.prof[p] = 900; for (const k of Object.keys(D.RES)) S.store[k] = 60; });
+  const labs = await T.ev(() => __dbg.views.home.inter().map(i => i.label || i.l || '').filter(Boolean)); console.log(labs.join(' | ').slice(0, 600));
+  for (const [k, re] of [['fire', 'остёр|огонь|Готовить'], ['kettle', 'отёл|отел']]) { const ok = await T.ev(re => { const q = __dbg.views.home.inter().find(i => new RegExp(re).test(i.label || '')); if (!q) return 0; if (q.p) { __dbg.P.pos.set(q.p.x + 1.4, 0, q.p.z + 1.4) } q.act(); return 1 }, re); await T.w(600); await T.shot(`${dir}/${k}0.png`);
+    const r = await T.ev(() => { const a = [...document.querySelectorAll('#crl .rc:not(.lock)')]; if (a[1]) a[1].click(); const b = document.querySelector('#crgo'); if (b && !b.disabled) { b.click(); return 1 } return b ? 'нельзя' : 'нет кнопки' }); await T.w(1800); await T.shot(`${dir}/${k}1.png`);
+    const c = await T.ev(() => { const e = document.querySelector('#craft'), r = e.getBoundingClientRect(); return [e.className, getComputedStyle(e).display, [r.left, r.top, r.right, r.bottom].map(Math.round).join(','), e.textContent.replace(/\s+/g, ' ').slice(0, 200)] }); console.log(k, ok, r, JSON.stringify(c)); await T.ev(() => { for (const q of ['#crx', '#invx']) { const x = document.querySelector(q); x && x.click() } const s = document.querySelector('#craft button'); s && s.click() }); await T.w(700) }
+  await T.end() })().catch(e => { console.log('СБОЙ', e.stack || e); process.exit(1) });

@@ -23,6 +23,8 @@ d.s = d.s[:i] + css.rstrip() + '\n' + d.s[i:]
 # ---------- разметка ----------
 d.rep('<button class="btn ghost" id="invx">Закрыть</button>', '<span class="mon" id="invm"></span><button class="mx" id="invx" aria-label="Закрыть">✕</button>')
 d.rep('<button class="btn ghost" id="crx">Закрыть</button>', '<button class="mx" id="crx" aria-label="Закрыть">✕</button>')
+d.rep("closeModal();if(cur&&cur.leave)try{cur.leave()}", "closeModal();document.body.classList.remove('rcme');if(cur&&cur.leave)try{cur.leave()}")
+d.rep("if(k!==rcL){rcL=k;el.style.display=c?'block':'none'}", "if(k!==rcL){rcL=k;el.style.display=c?'block':'none';document.body.classList.toggle('rcme',k==='me')}")
 d.rep('<button data-t="bag">Инвентарь <kbd>I</kbd></button>', '<button data-t="bag">Сумка <kbd>I</kbd></button>')
 d.rep('<button data-l="Звук" id="msnd" title="Звук вкл/выкл"></button>', '<button data-l="Звук" id="msnd" title="Звук вкл/выкл"></button><button data-l="Подсказки" id="mhelp" title="Подсказки по клавишам"></button>')
 # тема ставится до первого кадра, пока игра ещё загружается
