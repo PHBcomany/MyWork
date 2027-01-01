@@ -11,7 +11,15 @@ body.touch.rcme #ms .mb.ut:not([data-x="d"]):not([data-x="j"]){visibility:hidden
 .mb b{z-index:2;font-weight:600;text-shadow:0 0 2px #000,1px 0 1px #000,-1px 0 1px #000,0 1px 1px #000}.mb.atk b{bottom:13px;font-size:13px}
 .mb .ic .pix{width:60%;height:60%}
 #jb{border:0;background:rgba(17,13,21,.34)}#jb::before,#jk::before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;background:var(--i-rG) 0 0/100% 100% no-repeat;pointer-events:none}#jb::before{opacity:.6}#jk{position:relative;background:var(--gold);box-shadow:inset 6px 6px 0 rgba(255,255,255,.25),inset -6px -6px 0 rgba(0,0,0,.22)}#jk{overflow:hidden}
-body.touch #pur{top:107px;left:14px}body.pon #party{top:170px}body.touch.pon #party{top:136px}body.touch #fsb{top:136px}
+body.touch #pur{top:107px;left:14px}body.pon #party{top:170px}body.touch.pon #party{top:136px}
+/* «Первые шаги»: под деньгами, на телефоне ниже ростом, кнопка чата справа от них */
+#fsb{top:172px}body.fson.pon #party{top:calc(180px + var(--fsh,96px))}body.touch.fson.pon #party{top:12px;left:278px}
+body.touch #fsb{top:133px;width:342px;padding:1px 28px 4px 9px;font-size:13px;line-height:1.22}body.touch #fsb p{margin:0;font-size:15px}body.touch #fsb div{margin-top:5px}
+body.touch.fson:has(#party .pm) #chatb{top:137px;left:262px}
+/* телефон: двое друзей и больше встают в два столбца, чтобы список не заходил на джойстик */
+body.touch #party:has(.pm~.pm){flex-direction:row;flex-wrap:wrap;gap:0;width:314px}body.touch .pm:not(:only-child){width:152px;margin:0 4px 3px 0;padding:1px 6px 1px 11px}body.touch .pm:not(:only-child) em{display:none}
+body.touch:not(.fson):has(#party .pm~.pm) #chatb{top:137px;left:238px}
+body.touch #party:has(.pm~.pm~.pm~.pm~.pm){width:470px}body.touch:not(.fson):has(#party .pm~.pm~.pm~.pm~.pm) #chatb{left:352px}
 body.touch #toast div{padding:2px 9px 3px;font-size:13px;line-height:1.3}
 body.touch .side{--h:1.5px;padding:1px 5px 3px}body.touch .side h3{font-size:14.5px;margin:0}body.touch #ui-dungeon .top{padding:0 8px 2px}
 body.touch .hint{--h:1.5px;padding:3px 13px 5px 8px;background:rgba(60,41,18,.94);background-clip:padding-box;box-shadow:none}
@@ -54,6 +62,6 @@ body.touch #micro{padding:3px}body.touch #micro button{border:2px solid transpar
 #cinfo{padding:2px 9px 6px}#cinfo h1{font-size:25px;filter:brightness(1.28)}#cnew{padding:1px;gap:5px}
 }
 @media(max-height:375px){.cbtn span{display:none}.cbtn .ci{width:26px;height:26px}}
-@media(max-width:700px){#clist .cbtn{font-size:13.5px;padding:0 1px}#clist .cbtn .ci{margin-right:6px}}
+@media(max-width:700px){body.touch .hint{max-width:calc(100% - 410px);font-size:13.5px;line-height:1.2}#dwt button{padding:4px 7px;font-size:13px}#clist .cbtn{font-size:13.5px;padding:0 1px}#clist .cbtn .ci{margin-right:6px}}
 .bk{display:none;align-items:center;height:32px;margin:0 0 6px;padding:0 11px 3px 8px;font:600 13px/1 Rubik,sans-serif;color:var(--k-ink);border:2px solid transparent;border-image:var(--i-bg) 12 fill/8px stretch;border-radius:0;background:none}
 @media(max-width:700px){body.touch #bossbar{min-width:0;width:calc(100% - 478px)}}

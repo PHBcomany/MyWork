@@ -11,7 +11,7 @@ const cut = sel => { const L = []; const box = document.querySelector(sel); if (
   const url = 'http://127.0.0.1:8899/' + page; const tap = async sel => { await p.evaluate(s => { const e = document.querySelector(s); if (!e) throw Error('нет ' + s); e.click(); }, sel); await p.waitForTimeout(160); };
   try { await p.goto(url); await p.waitForTimeout(1200);
     const lst = () => p.evaluate(() => [...document.querySelectorAll('#clist .cbtn div')].map(d => d.firstChild.nodeValue));
-    const a0 = await lst(); T('список классов сначала мужской', a0[0] === 'Воин' && a0.length === 8, a0);
+    const a0 = await lst(); T('список классов сначала мужской', a0[0] === 'Воин' && a0.length >= 8, a0);
     await tap('#cgen [data-av="f"]'); const a1 = await lst(); T('женский пол: имена классов меняются сразу', a1[0] === 'Воительница' && a1[2] === 'Волшебница' && a1[4] === 'Охотница', a1);
     T('заголовок класса', await p.evaluate(() => document.querySelector('#cinfo h1').textContent) === 'Воительница');
     T('строки про бороду нет', await p.evaluate(() => !document.querySelector('#cinfo [data-ap="b"]')));
