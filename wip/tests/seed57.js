@@ -1,0 +1,5 @@
+// seed57.js <страница> <от> <до> : какие классы попадают в команды арены 10 на 10 при каждом жребии
+const { start } = require('./arl57r.js'); const [, , page, a = '1', b = '30'] = process.argv;
+(async () => { const T = await start(page, { gfx: 'low', size: '640x360', cls: 6, lv: 60 }); const N = ['воин', 'пал', 'маг', 'жрец', 'охот', 'баф', 'асс', 'дру', 'некр'];
+  for (let s = +a; s <= +b; s++) { const r = await T.ev(s => { const D = __dbg; D.go('city', 'tp'); __adv(4); D.go('arena', { n: 10, sk: .5, seed: s, lv: 60 }); __adv(4); const A = D.views.arena.AN; return A.F.map(f => [f.tm === A.ME.tm ? 0 : 1, f.ci === undefined ? (f.c === undefined ? f.cls : f.c) : f.ci]); }, s); if (s === +a) console.log(JSON.stringify(r).slice(0, 200)); const c = [[], []]; for (const [t, k] of r) c[t].push(k); const dr = r.filter(x => x[1] === 7).length; console.log(s, 'друидов', dr, c.map(q => q.map(k => N[k] || k).join(' ')).join('  |  ')); }
+  await T.end(); })().catch(e => { console.error('СБОЙ', e.stack || e); process.exit(2); });
