@@ -1,0 +1,143 @@
+01-01 10:41:14.041 W/.gms.persistent( 1449): Verification of void org.chromium.base.AndroidInfo.<init>() took 102.566ms (39.00 bytecodes/s) (0B arena alloc)
+01-01 10:41:15.332 I/cr_WVCFactoryProvider( 2724): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+01-01 10:41:15.395 D/nativeloader( 2724): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~WAfdvLJzAJ5GDhJtOqgivw==/com.google.android.webview-PlvT30yNA-Kyk7ne1VrNgw==/WebViewGoogle.apk): ok
+01-01 10:41:15.634 I/chromium( 2724): [0101/104115.613802:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 10:41:15.640 I/cr_VariationsUtils( 2724): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed_new"
+01-01 10:41:15.647 I/chromium( 2724): [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 10:41:15.649 I/cr_VariationsUtils( 2724): Failed reading seed file "/data/user/0/com.phb.dungeons/app_webview/variations_seed"
+01-01 10:41:15.651 I/cr_LibraryLoader( 2724): Successfully loaded native library
+01-01 10:41:15.661 I/cr_CachingUmaRecorder( 2724): Flushed 6 samples from 6 histograms, 0 samples were dropped.
+01-01 10:41:15.672 I/cr_VariationsUtils( 2724): Requesting new seed from IVariationsSeedServer
+01-01 10:41:15.712 I/cr_CombinedPProvider( 2724): #registerProvider() provider:WV.C8@2cb13e2 isPolicyCacheEnabled:false policyProvidersSize:0
+01-01 10:41:15.723 I/cr_PolicyProvider( 2724): #setManagerAndSource() 0
+01-01 10:41:15.734 I/ActivityManager(  669): Start proc 2805:com.google.android.webview:webview_service/u0a166 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 10:41:15.851 I/cr_CombinedPProvider( 2724): #linkNativeInternal() 1
+01-01 10:41:15.855 I/cr_AppResProvider( 2724): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+01-01 10:41:15.855 I/cr_PolicyProvider( 2724): #notifySettingsAvailable() 0
+01-01 10:41:15.855 I/cr_CombinedPProvider( 2724): #onSettingsAvailable() 0
+01-01 10:41:15.855 I/cr_CombinedPProvider( 2724): #flushPolicies()
+01-01 10:41:15.968 W/chromium( 2724): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 10:41:16.048 I/cr_WebViewApkApp( 2805): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+01-01 10:41:16.178 I/ActivityManager(  669): Start proc 2847:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.phb.dungeons/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 10:41:16.571 I/cr_WebViewApkApp( 2847): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 10:41:16.588 D/Capacitor( 2724): Starting BridgeActivity
+01-01 10:41:16.604 I/cr_ChildProcessService( 2847): Creating new ChildProcessService pid=2847
+01-01 10:41:16.647 D/Capacitor( 2724): Registering plugin instance: CapacitorCookies
+01-01 10:41:16.654 D/Capacitor( 2724): Registering plugin instance: WebView
+01-01 10:41:16.657 D/Capacitor( 2724): Registering plugin instance: CapacitorHttp
+01-01 10:41:16.660 D/Capacitor( 2724): Registering plugin instance: SystemBars
+01-01 10:41:16.666 D/Capacitor( 2724): Registering plugin instance: Lan
+01-01 10:41:16.668 D/Capacitor( 2724): Registering plugin instance: Save
+01-01 10:41:16.674 I/ActivityManager(  669): Start proc 2886:com.google.android.webview:webview_apk/u0a166 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-01 10:41:16.745 W/Capacitor( 2724): Unable to read file at path public/plugins
+01-01 10:41:16.754 D/Capacitor( 2724): Loading app at https://localhost
+01-01 10:41:16.786 W/cr_media( 2724): BLUETOOTH_CONNECT permission is missing.
+01-01 10:41:16.797 W/cr_media( 2724): getBluetoothAdapter() requires BLUETOOTH permission
+01-01 10:41:16.797 W/cr_media( 2724): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+01-01 10:41:16.824 I/cr_LibraryLoader( 2847): Successfully loaded native library
+01-01 10:41:16.837 I/cr_CachingUmaRecorder( 2847): Flushed 2 samples from 2 histograms, 0 samples were dropped.
+01-01 10:41:16.882 D/Capacitor( 2724): App started
+01-01 10:41:16.885 D/Capacitor( 2724): App resumed
+01-01 10:41:16.931 W/chromium( 2847): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 10:41:16.931 W/chromium( 2847): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 10:41:16.931 W/chromium( 2847): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 10:41:17.001 W/chromium( 2724): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 10:41:17.059 D/Capacitor( 2724): Handling local request: https://localhost/
+01-01 10:41:17.122 I/cr_VariationsUtils( 2805): Scheduling seed download job
+01-01 10:41:17.174 I/cr_WebViewApkApp( 2886): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+01-01 10:41:17.235 I/cr_VariationsUtils( 2805): Downloading new seed [fastMode=FALSE]
+01-01 10:41:17.548 I/cr_LibraryLoader( 2886): Successfully loaded native library
+01-01 10:41:17.596 I/cr_VariationsSeedFetch( 2805): Fetched first run seed in 362 ms
+01-01 10:41:17.984 D/Capacitor( 2724): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:41:18.034 D/Capacitor( 2724): Handling local request: https://localhost/three.min.js
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): IOException during downloadToFile.
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+01-01 10:41:18.926 W/cr_AWNetworkFetcherTask( 2886): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:58)
+01-01 10:41:19.366 D/Capacitor( 2724): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:41:19.368 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:41:19.372 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:41:19.379 E/chromium( 2886): [0101/104119.379209:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+01-01 10:41:21.835 I/cr_SplitCompatApp( 3065): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.android.chrome isIsolatedProcess=false
+01-01 10:41:23.094 D/Capacitor( 2724): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:41:23.125 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:41:23.127 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:41:25.872 W/chromium( 1912): [0101/104125.872576:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-01 10:41:25.872 W/chromium( 1912): 
+01-01 10:41:26.778 W/chromium( 1912): [0101/104126.777856:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-01 10:41:26.778 W/chromium( 1912): 
+01-01 10:41:32.326 D/Capacitor( 2724): Handling local request: https://localhost/favicon.ico
+01-01 10:41:53.620 I/cn_CronetUrlRequestContext( 3647): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@ea867ce
+01-01 10:41:54.613 I/cn_CronetUrlRequestContext( 3647): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@6adbb3e
+01-01 10:42:02.722 I/cn_CronetUrlRequestContext( 1565): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@8859dca
+01-01 10:42:07.600 I/cr_WVCFactoryProvider( 4426): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+01-01 10:42:07.683 D/nativeloader( 4426): Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~WAfdvLJzAJ5GDhJtOqgivw==/com.google.android.webview-PlvT30yNA-Kyk7ne1VrNgw==/WebViewGoogle.apk): ok
+01-01 10:42:07.702 I/chromium( 4426): [0101/104207.701615:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 10:42:07.702 I/cr_VariationsUtils( 4426): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview_assistant/variations_seed_new"
+01-01 10:42:07.702 I/chromium( 4426): [0101/104207.702233:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+01-01 10:42:07.702 I/cr_VariationsUtils( 4426): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview_assistant/variations_seed"
+01-01 10:42:07.702 I/cr_VariationsUtils( 4426): Requesting new seed from IVariationsSeedServer
+01-01 10:42:07.711 I/cr_LibraryLoader( 4426): Successfully loaded native library
+01-01 10:42:07.711 I/cr_CachingUmaRecorder( 4426): Flushed 7 samples from 7 histograms, 0 samples were dropped.
+01-01 10:42:07.712 I/cr_CombinedPProvider( 4426): #registerProvider() provider:WV.C8@5c1a6db isPolicyCacheEnabled:false policyProvidersSize:0
+01-01 10:42:07.796 I/cr_PolicyProvider( 4426): #setManagerAndSource() 0
+01-01 10:42:07.813 I/ActivityManager(  669): Start proc 4476:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:
+01-01 10:42:07.827 I/cr_CombinedPProvider( 4426): #linkNativeInternal() 1
+01-01 10:42:07.900 I/cr_AppResProvider( 4426): #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+01-01 10:42:07.901 I/cr_PolicyProvider( 4426): #notifySettingsAvailable() 0
+01-01 10:42:07.901 I/cr_CombinedPProvider( 4426): #onSettingsAvailable() 0
+01-01 10:42:07.901 I/cr_CombinedPProvider( 4426): #flushPolicies()
+01-01 10:42:07.979 I/cr_WebViewApkApp( 4476): version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 10:42:08.040 I/cr_ChildProcessService( 4476): Creating new ChildProcessService pid=4476
+01-01 10:42:08.103 E/chromium( 4426): [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+01-01 10:42:08.107 E/chromium( 4426): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.google.android.googlequicksearchbox/cache/webview_assistant/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-01 10:42:08.107 E/chromium( 4426): [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+01-01 10:42:08.180 W/chbox:googleapp( 4426): Long monitor contention with owner main (4426) at void WV.tZ.run()(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:14) waiters=1 in java.lang.reflect.InvocationHandler WV.oS.getStatics() for 467ms
+01-01 10:42:08.217 I/cr_VariationsUtils( 2805): Throttling seed download job
+01-01 10:42:08.217 I/cr_VariationsUtils( 2805): Writing new seed to app's data directory
+01-01 10:42:08.283 I/cr_LibraryLoader( 4476): Successfully loaded native library
+01-01 10:42:08.298 I/cr_CachingUmaRecorder( 4476): Flushed 2 samples from 2 histograms, 0 samples were dropped.
+01-01 10:42:08.334 W/chromium( 4476): [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+01-01 10:42:08.334 W/chromium( 4476): [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+01-01 10:42:08.334 W/chromium( 4476): [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+01-01 10:42:08.655 W/chromium( 4426): [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+01-01 10:42:09.176 W/chromium( 4426): [0101/104209.176307:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+01-01 10:42:09.176 W/chromium( 4426): 
+01-01 10:42:45.309 I/chromium( 2847): [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
+01-01 10:42:45.361 W/cr_AwAutofillManager( 2724): Autofill is disabled: AutofillManager isn't available in given Context.
+01-01 10:42:51.280 W/cr_AwAutofillManager( 2724): Autofill is disabled: AutofillManager isn't available in given Context.
+01-01 10:42:58.934 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:42:58.937 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:43:03.303 I/ActivityManager(  669): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4476) has died: cch+5 CEM 
+01-01 10:43:03.303 W/ActivityManager(  669): Scheduling restart of crashed service com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+01-01 10:44:02.184 W/chromium( 4944): [0101/104402.184224:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+01-01 10:44:02.184 W/chromium( 4944): 
+01-01 10:45:00.807 W/Capacitor/Console( 2724): File:  - Line 1 - Msg: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas
+01-01 10:45:20.001 D/Capacitor( 2724): Handling local request: https://localhost/
+01-01 10:45:20.126 W/chromium( 2724): [WARNING:sync_reader.cc(148)] ASR: No room in socket buffer.: Broken pipe (32)
+01-01 10:45:20.382 D/Capacitor( 2724): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:45:20.382 D/Capacitor( 2724): Handling local request: https://localhost/three.min.js
+01-01 10:45:20.416 D/Capacitor( 2724): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:45:20.416 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:45:20.418 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:45:20.911 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:45:20.912 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:45:20.912 D/Capacitor( 2724): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:45:23.080 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:45:23.081 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:45:32.077 I/chromium( 2847): [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
+01-01 10:46:09.437 D/Capacitor( 2724): Handling local request: https://localhost/
+01-01 10:46:09.677 D/Capacitor( 2724): Handling local request: https://localhost/fonts/fonts.css
+01-01 10:46:09.678 D/Capacitor( 2724): Handling local request: https://localhost/three.min.js
+01-01 10:46:09.702 D/Capacitor( 2724): Handling local request: https://localhost/fonts/philosopher-cyrillic-700-normal.woff2
+01-01 10:46:09.703 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-400-normal.woff2
+01-01 10:46:09.704 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-400-normal.woff2
+01-01 10:46:10.201 D/Capacitor( 2724): Handling local request: https://localhost/fonts/philosopher-latin-700-normal.woff2
+01-01 10:46:10.201 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-600-normal.woff2
+01-01 10:46:10.204 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-600-normal.woff2
+01-01 10:46:12.372 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-latin-500-normal.woff2
+01-01 10:46:12.373 D/Capacitor( 2724): Handling local request: https://localhost/fonts/rubik-cyrillic-500-normal.woff2
+01-01 10:46:22.074 I/chromium( 2847): [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
